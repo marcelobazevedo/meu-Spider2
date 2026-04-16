@@ -1,0 +1,1 @@
+SELECT ROUND(AVG(m.value)::numeric, 4) AS metric_value FROM public.measure m JOIN public.kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'DEL' AND m.date_record >= DATE '2026-01-01' AND m.date_record < DATE '2026-02-01';

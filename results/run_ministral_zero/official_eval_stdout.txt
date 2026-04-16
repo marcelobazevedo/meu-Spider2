@@ -1,0 +1,17 @@
+pg_053 ERROR!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! No columns to parse from file
+pg_068 ERROR!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! No columns to parse from file
+pg_067 ERROR!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! No columns to parse from file
+pg_072 ERROR!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! No columns to parse from file
+pg_095 ERROR!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! No columns to parse from file
+pg_097 ERROR!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! No columns to parse from file
+pg_094 ERROR!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! No columns to parse from file
+pg_096 ERROR!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! No columns to parse from file
+pg_099 ERROR!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! No columns to parse from file
+pg_098 ERROR!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! No columns to parse from file
+pg_100 ERROR!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! No columns to parse from file
+Evaluating Exec Results:   0%|          | 0/100 [00:00<?, ?it/s]Evaluating Exec Results: 100%|##########| 100/100 [00:00<00:00, 694421.19it/s]
+{'pg_001': 1, 'pg_002': 0, 'pg_003': 1, 'pg_004': 1, 'pg_005': 1, 'pg_006': 1, 'pg_007': 0, 'pg_008': 1, 'pg_009': 0, 'pg_010': 0, 'pg_011': 0, 'pg_012': 0, 'pg_013': 1, 'pg_014': 0, 'pg_015': 0, 'pg_016': 0, 'pg_017': 0, 'pg_018': 0, 'pg_019': 0, 'pg_020': 0, 'pg_021': 0, 'pg_022': 0, 'pg_023': 0, 'pg_024': 0, 'pg_025': 0, 'pg_026': 0, 'pg_027': 0, 'pg_028': 0, 'pg_029': 0, 'pg_030': 0, 'pg_031': 0, 'pg_032': 0, 'pg_033': 0, 'pg_034': 0, 'pg_035': 0, 'pg_036': 0, 'pg_037': 0, 'pg_038': 0, 'pg_039': 1, 'pg_040': 0, 'pg_041': 0, 'pg_042': 0, 'pg_043': 0, 'pg_044': 0, 'pg_045': 0, 'pg_046': 0, 'pg_047': 0, 'pg_048': 0, 'pg_049': 0, 'pg_050': 0, 'pg_051': 0, 'pg_052': 1, 'pg_053': 0, 'pg_054': 0, 'pg_055': 1, 'pg_056': 0, 'pg_057': 1, 'pg_058': 1, 'pg_059': 0, 'pg_060': 0, 'pg_061': 0, 'pg_062': 0, 'pg_063': 0, 'pg_064': 0, 'pg_065': 1, 'pg_066': 1, 'pg_067': 0, 'pg_068': 0, 'pg_069': 1, 'pg_070': 1, 'pg_071': 0, 'pg_072': 0, 'pg_073': 0, 'pg_074': 1, 'pg_075': 0, 'pg_076': 0, 'pg_077': 0, 'pg_078': 0, 'pg_079': 0, 'pg_080': 0, 'pg_081': 0, 'pg_082': 0, 'pg_083': 1, 'pg_084': 0, 'pg_085': 0, 'pg_086': 1, 'pg_087': 1, 'pg_088': 0, 'pg_089': 1, 'pg_090': 1, 'pg_091': 0, 'pg_092': 0, 'pg_093': 1, 'pg_094': 0, 'pg_095': 0, 'pg_096': 0, 'pg_097': 0, 'pg_098': 0, 'pg_099': 0, 'pg_100': 0}
+Final score: 0.23, Correct examples: 23, Total examples: 100
+Real score: 0.04204753199268738, Correct examples: 23, Total examples: 547
+Correct IDs saved to: /home/marcelo/Development/meu-Spider2/results/run_ministral_zero/exec_result-ids.csv
+TOTAL_GB_PROCESSED: 0.00000 GB

@@ -1,0 +1,1 @@
+SELECT 'dado_complementar' AS table_name, COUNT(*) AS row_count FROM public.dado_complementar UNION ALL SELECT 'farm', COUNT(*) FROM public.farm UNION ALL SELECT 'kpi', COUNT(*) FROM public.kpi UNION ALL SELECT 'lote', COUNT(*) FROM public.lote UNION ALL SELECT 'measure', COUNT(*) FROM public.measure ORDER BY table_name;

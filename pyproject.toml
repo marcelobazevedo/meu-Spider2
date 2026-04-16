@@ -1,0 +1,13 @@
+[project]
+name = "meu-spider2"
+version = "0.1.0"
+description = "Spider2-style PostgreSQL benchmark project."
+requires-python = ">=3.13"
+dependencies = [
+    "google-cloud-bigquery>=3.41.0",
+    "pandas>=3.0.2",
+    "tqdm>=4.67.3",
+]
+
+[tool.uv]
+package = false

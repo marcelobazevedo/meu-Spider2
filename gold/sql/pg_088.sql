@@ -1,0 +1,1 @@
+WITH latest AS (SELECT atributo, MAX(data_ref) AS max_date FROM public.dado_complementar GROUP BY atributo) SELECT d.atributo, d.value FROM public.dado_complementar d JOIN latest l ON d.atributo = l.atributo AND d.data_ref = l.max_date WHERE d.atributo IN ('gordura','proteina','ccs','cbt','preco') ORDER BY d.atributo;

@@ -1,0 +1,31 @@
+{
+  "task_id": "agent_003",
+  "mode": "agent",
+  "question": "Monte um final_answer.json dizendo qual lote tem a maior razão média entre produção e consumo considerando apenas datas em que ambas as KPIs existem. Use as chaves metric, lote_name e avg_ratio.",
+  "tables": [
+    "measure",
+    "lote",
+    "kpi"
+  ],
+  "workspace_docs": [
+    "context/schema_reference.md",
+    "context/kpi_dictionary.md",
+    "material/perguntas.xlsx"
+  ],
+  "output_artifact": "final_answer.json",
+  "gold_sql": "WITH prod AS (SELECT lote_id, date_record, value AS production_value FROM public.measure m JOIN public.kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'Producao'), cons AS (SELECT lote_id, date_record, value AS consumption_value FROM public.measure m JOIN public.kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'Consumo'), paired AS (SELECT p.lote_id, p.production_value, c.consumption_value FROM prod p JOIN cons c ON c.lote_id = p.lote_id AND c.date_record = p.date_record) SELECT 'max_prod_consumption_ratio' AS metric, l.name AS lote_name, ROUND(AVG(paired.production_value / NULLIF(paired.consumption_value, 0))::numeric, 4) AS avg_ratio FROM paired JOIN public.lote l ON l.id = paired.lote_id GROUP BY l.name ORDER BY avg_ratio DESC, l.name LIMIT 1;",
+  "evaluation": {
+    "func": "json_sql_match",
+    "parameters": {
+      "required_fields": [
+        "metric",
+        "lote_name",
+        "avg_ratio"
+      ],
+      "numeric_fields": [
+        "avg_ratio"
+      ]
+    }
+  },
+  "difficulty": "hard"
+}

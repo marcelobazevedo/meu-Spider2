@@ -1,0 +1,16 @@
+{
+  "benchmark_name": "customer-postgres-spider2-style",
+  "database": {
+    "host": "localhost",
+    "port": 5432,
+    "dbname": "analytics",
+    "user": "postgres",
+    "password_env": "PGPASSWORD",
+    "sslmode": "prefer"
+  },
+  "evaluation": {
+    "default_timeout_seconds": 30,
+    "numeric_tolerance": 0.01,
+    "default_ignore_order": false
+  }
+}

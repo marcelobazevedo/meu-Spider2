@@ -1,0 +1,39 @@
+kpi_id,name_kpi,type_kpi
+104,fat,1
+105,pro,1
+106,preco_leite,1
+107,Animais,1
+108,Marmitas,1
+109,Sobras,1
+110,Peso Marmitas,1
+112,Feed Cost,1
+113,Consumo,1
+114,consumo_medio,1
+115,sobras_media,1
+116,Sobras (%),1
+117,DEL,1
+118,Controle Leiteiro,1
+120,Producao,1
+121,Media_Producao,1
+122,Feed Efficiency,1
+124,Feed Efficiency Product,1
+125,Consumo Dry Matter,1
+126,Total Feed Cost,1
+127,Cow Feed Cost,1
+128,(%) Desperdicio/Lt,1
+129,Desperdicio Faturamento,1
+130,Desperdicio Faturamento por Vaca,1
+132,Receita do Leite,1
+133,IoFC,1
+134,IoFC / vaca,1
+135,Receita do Leite/ vaca,1
+136,(%) Feed Cost/Lt,1
+137,Feed Cost/Lt,1
+138,iofc_litro_%,1
+139,IoFC / litro,1
+140,roi,1
+141,vaca_mastite,1
+142,vaca_carencia_mastite,1
+143,temperature,1
+144,humidity,1
+147,thi,1

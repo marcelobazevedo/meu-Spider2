@@ -1,0 +1,1 @@
+SELECT l.name AS lote_name, COUNT(*) AS measure_count, MIN(m.date_record) AS first_date, MAX(m.date_record) AS last_date FROM public.measure m JOIN public.lote l ON l.id = m.lote_id GROUP BY l.name ORDER BY l.name;

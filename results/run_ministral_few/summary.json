@@ -1,0 +1,16 @@
+{
+  "benchmark_mode": "lite",
+  "metric": "EX",
+  "score": 0.41,
+  "solved": 41,
+  "total": 100,
+  "evaluated": 100,
+  "evaluated_at": "2026-04-16T02:13:40.388755+00:00",
+  "evaluation_backend": "spider2-lite official evaluation_suite evaluate_spider2sql(mode=exec_result)",
+  "status_counts": {
+    "sql_error": 36,
+    "ok": 41,
+    "wrong_result": 41
+  },
+  "execution_success_count": 82
+}

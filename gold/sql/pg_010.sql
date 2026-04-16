@@ -1,0 +1,1 @@
+WITH latest AS (SELECT lote_id, id_kpi_mea, MAX(date_record) AS max_date FROM public.measure GROUP BY lote_id, id_kpi_mea) SELECT l.name AS lote_name, COUNT(*) AS measure_count FROM public.measure m JOIN public.lote l ON l.id = m.lote_id JOIN latest x ON m.date_record = x.max_date GROUP BY l.name ORDER BY l.name;

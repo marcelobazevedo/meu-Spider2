@@ -1,0 +1,1 @@
+SELECT EXTRACT(YEAR FROM data_ref)::int AS ref_year, ROUND(AVG(value)::numeric, 4) AS avg_value FROM public.dado_complementar WHERE atributo = 'preco' GROUP BY EXTRACT(YEAR FROM data_ref)::int ORDER BY ref_year;

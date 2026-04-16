@@ -1,0 +1,27 @@
+{
+  "benchmark_name": "meu-spider2-postgres",
+  "database": {
+    "host": "localhost",
+    "port": 54329,
+    "dbname": "meu_spider2",
+    "user": "postgres",
+    "password_env": "PGPASSWORD",
+    "sslmode": "prefer"
+  },
+  "docker": {
+    "container_name": "meu-spider2-postgres"
+  },
+  "evaluation": {
+    "default_timeout_seconds": 30,
+    "numeric_tolerance": 0.01,
+    "default_ignore_order": false
+  },
+  "model": {
+    "provider": "ollama",
+    "name": "ministral-3:14b",
+    "temperature": 0.0
+  },
+  "agent": {
+    "max_steps": 5
+  }
+}

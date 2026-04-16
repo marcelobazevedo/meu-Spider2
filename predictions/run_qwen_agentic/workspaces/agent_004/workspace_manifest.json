@@ -1,0 +1,14 @@
+{
+  "task_id": "agent_004",
+  "question": "Analise janeiro e fevereiro de 2026 e produza um final_answer.json com a variação absoluta da produção total da fazenda. Use as chaves metric, january_value, february_value e delta_value.",
+  "available_docs": [
+    "docs/schema_reference.md",
+    "docs/kpi_dictionary.md",
+    "docs/dashboard.jpeg.note.txt"
+  ],
+  "output_artifact": "final_answer.json",
+  "tables": [
+    "measure",
+    "kpi"
+  ]
+}
