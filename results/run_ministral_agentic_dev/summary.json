@@ -1,0 +1,13 @@
+{
+  "benchmark_mode": "agent",
+  "metric": "SR",
+  "score": 0.05,
+  "solved": 1,
+  "total": 20,
+  "evaluated_at": "2026-04-16T16:32:05.131185+00:00",
+  "status_counts": {
+    "wrong_result": 8,
+    "max_steps_exceeded": 11,
+    "ok": 1
+  }
+}

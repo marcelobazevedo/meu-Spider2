@@ -11,6 +11,8 @@ Use this contract when prompting a model for this benchmark.
 - Do not pluralize names if the exact plural does not exist.
 - When the question is about KPI measurements, use `measure`, `farm`, `lote`, and `kpi`.
 - When the question is about complementary monthly attributes, use `dado_complementar`.
+- When the question explicitly mentions consolidated monthly view, use `v_lote_kpi_monthly`.
+- When the question mentions quality/backfill metadata, use `v_measure_enriched` or `measure_event_history`.
 - Prefer exact `k.name_kpi` matches over semantic paraphrases.
 
 ## Strong negative instructions

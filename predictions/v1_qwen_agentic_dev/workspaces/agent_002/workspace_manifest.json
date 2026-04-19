@@ -1,0 +1,16 @@
+{
+  "task_id": "agent_002",
+  "question": "Investigue o workspace e produza um final_answer.json com o valor mais recente de DEL do Lote A na fazenda Parousia. O arquivo deve ter as chaves metric, lote_name, date_record e value.",
+  "available_docs": [
+    "docs/schema_reference.md",
+    "docs/kpi_dictionary.md",
+    "docs/few_shot_examples.md",
+    "docs/prompt_contract.md"
+  ],
+  "output_artifact": "final_answer.json",
+  "tables": [
+    "measure",
+    "lote",
+    "kpi"
+  ]
+}

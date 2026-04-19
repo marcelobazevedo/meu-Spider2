@@ -1,11 +1,17 @@
 #!/usr/bin/env python3
 import argparse
+import json
 import os
 import subprocess
 import sys
 import time
+from datetime import datetime, timezone
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+if PROJECT_ROOT not in sys.path:
+    sys.path.insert(0, PROJECT_ROOT)
+
+from eval_utils import load_json, sha256_file, write_json
 
 
 def run(command, cwd=None):
@@ -35,6 +41,28 @@ def uv_python(project_root):
     return ["uv", "run", "python"]
 
 
+def resolve_task_file(project_root, protocol, split_name, agentic):
+    if split_name == "all":
+        return os.path.join(project_root, "tasks", "agent_tasks.jsonl" if agentic else "tasks.jsonl")
+
+    split_cfg = protocol["splits"]["agentic" if agentic else "lite"]
+    key = "dev_output" if split_name == "dev" else "test_output"
+    return os.path.join(project_root, split_cfg[key])
+
+
+def ensure_split_files(project_root, protocol_path):
+    run(
+        uv_python(project_root)
+        + [os.path.join(project_root, "scripts", "create_task_splits.py"), "--protocol", protocol_path],
+        cwd=project_root,
+    )
+
+
+def write_run_manifest(path, payload):
+    write_json(path, payload)
+    print(f"Wrote {path}")
+
+
 def main():
     parser = argparse.ArgumentParser(description="Run the local PostgreSQL benchmark end to end with uv.")
     parser.add_argument("--project-root", default=PROJECT_ROOT, help="Path to meu-Spider2 project root.")
@@ -50,9 +78,15 @@ def main():
     parser.add_argument("--skip-eval", action="store_true", help="Do not evaluate predictions.")
     parser.add_argument("--agentic", action="store_true", help="Run the predictions using agentic loop.")
     parser.add_argument("--eval-backend", default="local", choices=["local"], help="Evaluation backend for lite mode.")
+    parser.add_argument("--protocol", default=os.path.join(PROJECT_ROOT, "manifests", "protocol_v1.json"), help="Protocol manifest path.")
+    parser.add_argument("--task-split", default="all", choices=["all", "dev", "test"], help="Task split to run.")
     args = parser.parse_args()
 
-    active_tasks = args.agent_tasks if args.agentic else args.tasks
+    protocol = load_json(args.protocol)
+    runtime_config = load_json(args.config)
+    if args.task_split != "all":
+        ensure_split_files(args.project_root, args.protocol)
+    active_tasks = resolve_task_file(args.project_root, protocol, args.task_split, args.agentic)
     predictions_dir = os.path.join(PROJECT_ROOT, "predictions", args.run_id)
     results_dir = os.path.join(PROJECT_ROOT, "results", args.run_id)
     scripts_dir = os.path.join(PROJECT_ROOT, "scripts")
@@ -124,6 +158,26 @@ def main():
             cwd=args.project_root,
         )
         run(uv_python(args.project_root) + [os.path.join(scripts_dir, "report_results.py"), "--results-dir", results_dir], cwd=args.project_root)
+
+    run_manifest = {
+        "protocol_version": protocol.get("protocol_version", "v1"),
+        "benchmark_name": protocol.get("benchmark_name", "meu-spider2-postgres"),
+        "benchmark_mode": "agent" if args.agentic else "lite",
+        "split": args.task_split,
+        "run_id": args.run_id,
+        "model_name": args.model,
+        "provider": protocol.get("model_policy", {}).get("provider", "ollama"),
+        "temperature": runtime_config.get("model", {}).get("temperature", 0.0),
+        "max_steps": runtime_config.get("agent", {}).get("max_steps"),
+        "timeout_seconds": runtime_config.get("evaluation", {}).get("default_timeout_seconds"),
+        "task_file": active_tasks,
+        "task_file_sha256": sha256_file(active_tasks),
+        "predictions_dir": predictions_dir,
+        "results_dir": results_dir,
+        "evaluation_timestamp": datetime.now(timezone.utc).isoformat(),
+        "notes": f"run_experiment.py automated manifest | split={args.task_split}",
+    }
+    write_run_manifest(os.path.join(results_dir, "run_manifest.generated.json"), run_manifest)
 
 
 if __name__ == "__main__":

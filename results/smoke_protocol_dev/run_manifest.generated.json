@@ -1,0 +1,18 @@
+{
+  "protocol_version": "v1",
+  "benchmark_name": "meu-spider2-postgres",
+  "benchmark_mode": "lite",
+  "split": "dev",
+  "run_id": "smoke_protocol_dev",
+  "model_name": "ministral-3:14b",
+  "provider": "ollama",
+  "temperature": 0.0,
+  "max_steps": 5,
+  "timeout_seconds": 30,
+  "task_file": "/home/marcelo/Development/meu-Spider2/tasks/tasks.dev.jsonl",
+  "task_file_sha256": "0e22016ed200737fc69ec93a6e89e62f2719b98011e25e609cd27904ed983d64",
+  "predictions_dir": "/home/marcelo/Development/meu-Spider2/predictions/smoke_protocol_dev",
+  "results_dir": "/home/marcelo/Development/meu-Spider2/results/smoke_protocol_dev",
+  "evaluation_timestamp": "2026-04-16T16:17:36.155465+00:00",
+  "notes": "run_experiment.py automated manifest | split=dev"
+}

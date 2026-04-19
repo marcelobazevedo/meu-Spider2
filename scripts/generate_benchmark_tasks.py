@@ -8,6 +8,12 @@ TASKS_PATH = os.path.join(PROJECT_ROOT, "tasks", "tasks.jsonl")
 
 FARM_NAME = "Parousia"
 LOTS = ["Lote A", "Lote B", "Lote C", "Lote D", "Lote E", "Lote N"]
+SOURCE_SNAPSHOT = "postgres_local_v1"
+DEFAULT_LITE_DOCS = [
+    "context/schema_reference.md",
+    "context/kpi_dictionary.md",
+    "context/prompt_contract.md",
+]
 
 
 def make_task(
@@ -23,22 +29,22 @@ def make_task(
 ):
     return {
         "task_id": task_id,
-        # "mode": "lite",
+        "mode": "lite",
         "question": question,
-        # "source_snapshot": "docker_init_recorte_fazenda",
+        "source_snapshot": SOURCE_SNAPSHOT,
         "schemas": ["public"],
         "tables": tables,
-        # "docs": ["material/perguntas.xlsx", "material/dashboard.jpeg"],
+        "docs": DEFAULT_LITE_DOCS,
         "gold_sql": sql_text,
         "gold_result_path": f"gold/{task_id}.csv",
         "difficulty": difficulty,
-        # "comparison_params": {
-        #     "ignore_order": ignore_order,
-        #     "condition_columns": [],
-        #     "required_columns": required_columns or [],
-        #     "allow_header_mismatch": allow_header_mismatch,
-        # },
-        # "tags": tags,
+        "comparison_params": {
+            "ignore_order": ignore_order,
+            "condition_columns": [],
+            "required_columns": required_columns or [],
+            "allow_header_mismatch": allow_header_mismatch,
+        },
+        "tags": tags,
     }
 
 
@@ -822,6 +828,236 @@ def generate_advanced_tasks(start_idx):
     return tasks
 
 
+def generate_lote_kpi_monthly_tasks(start_idx, limit=50):
+    tasks = []
+    idx = start_idx
+    kpis = ["Producao", "DEL", "Feed Cost", "Consumo", "fat", "pro", "vaca_mastite", "preco_leite"]
+    months = [
+        ("2026-01-01", "2026-02-01", "janeiro de 2026"),
+        ("2026-02-01", "2026-03-01", "fevereiro de 2026"),
+    ]
+    aggs = [("AVG", "media"), ("SUM", "total"), ("MAX", "maximo"), ("MIN", "minimo")]
+
+    for lote_name in LOTS:
+        for kpi_name in kpis:
+            for start_date, end_date, month_label in months:
+                for agg_fn, agg_label in aggs:
+                    if len(tasks) >= limit:
+                        return tasks
+                    task_difficulty = "easy" if len(tasks) < 80 else "medium"
+                    tasks.append(
+                        make_task(
+                            f"pg_{idx:03d}",
+                            f"Para o {lote_name}, qual o {agg_label} de {kpi_name} em {month_label}?",
+                            "SELECT "
+                            f"'{lote_name}' AS lote_name, "
+                            f"'{kpi_name}' AS kpi_name, "
+                            f"ROUND({agg_fn}(m.value)::numeric, 4) AS metric_value "
+                            "FROM public.measure m "
+                            "JOIN public.lote l ON l.id = m.lote_id "
+                            "JOIN public.kpi k ON k.id = m.id_kpi_mea "
+                            f"WHERE l.name = '{lote_name}' "
+                            f"AND k.name_kpi = '{kpi_name}' "
+                            f"AND m.date_record >= DATE '{start_date}' "
+                            f"AND m.date_record < DATE '{end_date}';",
+                            ["measure", "lote", "kpi"],
+                            ["monthly", "aggregation", "lote", "kpi"],
+                            task_difficulty,
+                        )
+                    )
+                    idx += 1
+    return tasks
+
+
+def generate_lote_kpi_compare_tasks(start_idx, limit=50):
+    tasks = []
+    idx = start_idx
+    kpis = ["Producao", "DEL", "Feed Cost", "Consumo", "fat", "pro", "vaca_mastite", "preco_leite"]
+    aggs = [("AVG", "media"), ("SUM", "total"), ("MAX", "maximo"), ("MIN", "minimo")]
+
+    for lote_name in LOTS:
+        for kpi_name in kpis:
+            for agg_fn, agg_label in aggs:
+                if len(tasks) >= limit:
+                    return tasks
+                task_difficulty = "medium" if len(tasks) < 60 else "hard"
+                tasks.append(
+                    make_task(
+                        f"pg_{idx:03d}",
+                        f"Para o {lote_name}, qual a variacao absoluta do {agg_label} de {kpi_name} entre fevereiro e janeiro de 2026?",
+                        "SELECT "
+                        f"'{lote_name}' AS lote_name, "
+                        f"'{kpi_name}' AS kpi_name, "
+                        "jan_metric_value, "
+                        "feb_metric_value, "
+                        "ROUND((feb_metric_value - jan_metric_value)::numeric, 4) AS delta_value "
+                        "FROM ("
+                        "SELECT "
+                        f"ROUND({agg_fn}(CASE WHEN m.date_record >= DATE '2026-01-01' AND m.date_record < DATE '2026-02-01' THEN m.value END)::numeric, 4) AS jan_metric_value, "
+                        f"ROUND({agg_fn}(CASE WHEN m.date_record >= DATE '2026-02-01' AND m.date_record < DATE '2026-03-01' THEN m.value END)::numeric, 4) AS feb_metric_value "
+                        "FROM public.measure m "
+                        "JOIN public.lote l ON l.id = m.lote_id "
+                        "JOIN public.kpi k ON k.id = m.id_kpi_mea "
+                        f"WHERE l.name = '{lote_name}' "
+                        f"AND k.name_kpi = '{kpi_name}'"
+                        ") sub;",
+                        ["measure", "lote", "kpi"],
+                        ["comparison", "monthly", "lote", "kpi"],
+                        task_difficulty,
+                    )
+                )
+                idx += 1
+    return tasks
+
+
+def generate_schema_v2_tasks(start_idx, limit=24):
+    tasks = []
+    idx = start_idx
+
+    static_specs = [
+        (
+            "Com base no JSON de perfil dos lotes, quantos lotes existem por região?",
+            "SELECT lp.profile->>'region' AS region, COUNT(*) AS lot_count "
+            "FROM public.lote_profile lp "
+            "GROUP BY lp.profile->>'region' ORDER BY region;",
+            ["lote_profile"],
+            ["jsonb", "group-by", "profile"],
+            "medium",
+        ),
+        (
+            "Quais lotes possuem a flag de risco mastite no JSON de perfil?",
+            "SELECT l.name AS lote_name "
+            "FROM public.lote_profile lp "
+            "JOIN public.lote l ON l.id = lp.lote_id "
+            "WHERE (lp.profile->'risk_flags') ? 'mastite' "
+            "ORDER BY l.name;",
+            ["lote_profile", "lote"],
+            ["jsonb", "filter", "risk-flags"],
+            "medium",
+        ),
+        (
+            "Quantas medições marcadas como backfill existem no histórico de eventos?",
+            "SELECT COUNT(*) AS backfill_events "
+            "FROM public.measure_event_history meh "
+            "WHERE COALESCE((meh.payload->>'is_backfill')::boolean, false) = true;",
+            ["measure_event_history"],
+            ["history", "jsonb", "count"],
+            "medium",
+        ),
+        (
+            "Em fevereiro de 2026, qual KPI teve a maior média de quality_score na view enriquecida?",
+            "SELECT k.name_kpi, ROUND(AVG(v.quality_score)::numeric, 4) AS avg_quality_score "
+            "FROM public.v_measure_enriched v "
+            "JOIN public.kpi k ON k.id = v.id_kpi_mea "
+            "WHERE v.date_record >= DATE '2026-02-01' AND v.date_record < DATE '2026-03-01' "
+            "GROUP BY k.name_kpi ORDER BY avg_quality_score DESC, k.name_kpi LIMIT 1;",
+            ["v_measure_enriched", "kpi"],
+            ["view", "quality", "ranking"],
+            "hard",
+        ),
+        (
+            "Na view mensal, qual lote tem maior média de produção em fevereiro de 2026?",
+            "SELECT lote_name, avg_value "
+            "FROM public.v_lote_kpi_monthly "
+            "WHERE month_start = DATE '2026-02-01' AND name_kpi = 'Producao' "
+            "ORDER BY avg_value DESC, lote_name LIMIT 1;",
+            ["v_lote_kpi_monthly"],
+            ["view", "monthly", "ranking"],
+            "medium",
+        ),
+        (
+            "Para o Lote A e KPI Producao, qual foi a variação de observações entre fevereiro e janeiro de 2026 na view mensal?",
+            "SELECT jan.obs_count AS january_obs, feb.obs_count AS february_obs, "
+            "(feb.obs_count - jan.obs_count) AS delta_obs "
+            "FROM public.v_lote_kpi_monthly jan "
+            "JOIN public.v_lote_kpi_monthly feb "
+            "ON feb.lote_name = jan.lote_name AND feb.name_kpi = jan.name_kpi "
+            "WHERE jan.lote_name = 'Lote A' AND jan.name_kpi = 'Producao' "
+            "AND jan.month_start = DATE '2026-01-01' "
+            "AND feb.month_start = DATE '2026-02-01';",
+            ["v_lote_kpi_monthly"],
+            ["view", "monthly", "comparison"],
+            "hard",
+        ),
+    ]
+
+    for question, sql_text, tables, tags, difficulty in static_specs:
+        if len(tasks) >= limit:
+            return tasks
+        tasks.append(
+            make_task(
+                f"pg_{idx:03d}",
+                question,
+                sql_text,
+                tables,
+                tags,
+                difficulty,
+            )
+        )
+        idx += 1
+
+    for lote_name in LOTS:
+        if len(tasks) >= limit:
+            return tasks
+        tasks.append(
+            make_task(
+                f"pg_{idx:03d}",
+                f"Na view mensal, qual a média de produção do {lote_name} em fevereiro de 2026?",
+                "SELECT lote_name, avg_value "
+                "FROM public.v_lote_kpi_monthly "
+                f"WHERE lote_name = '{lote_name}' AND name_kpi = 'Producao' "
+                "AND month_start = DATE '2026-02-01';",
+                ["v_lote_kpi_monthly"],
+                ["view", "monthly", "lote", "kpi"],
+                "medium",
+            )
+        )
+        idx += 1
+
+        if len(tasks) >= limit:
+            return tasks
+        tasks.append(
+            make_task(
+                f"pg_{idx:03d}",
+                f"Na view mensal, qual a variação absoluta da média de DEL do {lote_name} entre fevereiro e janeiro de 2026?",
+                "SELECT jan.lote_name, jan.avg_value AS january_avg, feb.avg_value AS february_avg, "
+                "ROUND((feb.avg_value - jan.avg_value)::numeric, 4) AS delta_value "
+                "FROM public.v_lote_kpi_monthly jan "
+                "JOIN public.v_lote_kpi_monthly feb "
+                "ON feb.lote_name = jan.lote_name AND feb.name_kpi = jan.name_kpi "
+                f"WHERE jan.lote_name = '{lote_name}' AND jan.name_kpi = 'DEL' "
+                "AND jan.month_start = DATE '2026-01-01' "
+                "AND feb.month_start = DATE '2026-02-01';",
+                ["v_lote_kpi_monthly"],
+                ["view", "monthly", "comparison", "kpi"],
+                "hard",
+            )
+        )
+        idx += 1
+
+        if len(tasks) >= limit:
+            return tasks
+        tasks.append(
+            make_task(
+                f"pg_{idx:03d}",
+                f"Entre janeiro e fevereiro de 2026, qual a média de quality_score para Feed Cost do {lote_name} na view enriquecida?",
+                "SELECT l.name AS lote_name, ROUND(AVG(v.quality_score)::numeric, 4) AS avg_quality_score "
+                "FROM public.v_measure_enriched v "
+                "JOIN public.lote l ON l.id = v.lote_id "
+                "JOIN public.kpi k ON k.id = v.id_kpi_mea "
+                f"WHERE l.name = '{lote_name}' AND k.name_kpi = 'Feed Cost' "
+                "AND v.date_record >= DATE '2026-01-01' AND v.date_record < DATE '2026-03-01' "
+                "GROUP BY l.name;",
+                ["v_measure_enriched", "lote", "kpi"],
+                ["view", "quality", "kpi", "lote"],
+                "hard",
+            )
+        )
+        idx += 1
+
+    return tasks
+
+
 def main():
     tasks = []
     tasks.extend(generate_metadata_tasks())
@@ -834,8 +1070,11 @@ def main():
     tasks.extend(generate_latest_date_summary_tasks(79))
     tasks.extend(generate_dado_tasks(85))
     tasks.extend(generate_advanced_tasks(95))
+    tasks.extend(generate_lote_kpi_monthly_tasks(101, limit=188))
+    tasks.extend(generate_lote_kpi_compare_tasks(289, limit=188))
+    tasks.extend(generate_schema_v2_tasks(477, limit=24))
 
-    assert len(tasks) == 100, len(tasks)
+    assert len(tasks) == 500, len(tasks)
 
     os.makedirs(os.path.dirname(TASKS_PATH), exist_ok=True)
     with open(TASKS_PATH, "w", encoding="utf-8") as handle:

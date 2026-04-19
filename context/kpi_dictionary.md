@@ -4,44 +4,44 @@ This is a light business dictionary for grounding language to the real `kpi.name
 
 ## Direct mappings
 
-- `fat` -> gordura do leite
-- `pro` -> proteina do leite
-- `preco_leite` -> preco do leite
-- `Animais` -> quantidade de animais
-- `Marmitas` -> marmitas
-- `Sobras` -> sobras
-- `Peso Marmitas` -> peso das marmitas
-- `Feed Cost` -> custo de alimentacao
-- `Consumo` -> consumo total
-- `consumo_medio` -> consumo medio
-- `sobras_media` -> sobra media
-- `Sobras (%)` -> percentual de sobras
-- `DEL` -> dias em lactacao
-- `Controle Leiteiro` -> controle leiteiro
-- `Producao` -> producao
-- `Media_Producao` -> media de producao
-- `Feed Efficiency` -> eficiencia alimentar
-- `Feed Efficiency Product` -> eficiencia alimentar produtiva
-- `Consumo Dry Matter` -> consumo de materia seca
-- `Total Feed Cost` -> custo total de alimentacao
-- `Cow Feed Cost` -> custo por vaca
-- `(%) Desperdicio/Lt` -> percentual de desperdicio por litro
-- `Desperdicio Faturamento` -> desperdicio de faturamento
-- `Desperdicio Faturamento por Vaca` -> desperdicio de faturamento por vaca
-- `Receita do Leite` -> receita do leite
-- `IoFC` -> income over feed cost
-- `IoFC / vaca` -> IOFC por vaca
-- `Receita do Leite/ vaca` -> receita do leite por vaca
-- `(%) Feed Cost/Lt` -> percentual do feed cost por litro
-- `Feed Cost/Lt` -> feed cost por litro
-- `iofc_litro_%` -> percentual de iofc por litro
-- `IoFC / litro` -> IOFC por litro
+- `fat` -> percentual de gordura no leite
+- `pro` -> percentual de proteína no leite
+- `preco_leite` -> preço pago por 1 litro ou kilo de leite
+- `Animais` -> número de animais
+- `Marmitas` -> é uma porção de alimento que é fornecida para um animal. Ela é um Mix de vários ingredientes que geralmente são definidos na dieta dos animais por um nutricionista
+- `Sobras` -> quantidade total de comida que sobrou em kilos (kg) 
+- `Peso Marmitas` -> peso em kilo (kg) de uma marmita
+- `Feed Cost` -> custo médio diário em R$ com alimentação para cada animal
+- `Consumo` -> consumo total de comida em kilos (kg)
+- `consumo_medio` -> consumo médio de comida por animal em kilos (kg)
+- `sobras_media` -> quantidade média de sobra de comida (kg) por animal 
+- `Sobras (%)` -> percentual de sobras. Calculado dividindo-se a quantidade total de sobras pelo total oferecido
+- `DEL` -> dias em lactação
+- `Controle Leiteiro` -> produção total de leite em kilos (kg)
+- `Producao` -> produção total de leite em kilos (kg)
+- `Media_Producao` -> produção média de leite por animal em kilos (kg)
+- `Feed Efficiency` -> Eficiência alimentar. Relação entre a energia corrigida presente no leite e consumo de alimento (kg energia corrigida no leite / kg matéria seca)
+- `Feed Efficiency Product` -> Eficiencia alimentar produtiva. Relação entre produção de leite e consumo de alimento (kg leite / kg matéria seca)
+- `Consumo Dry Matter` -> consumo médio de materia seca para cada animal
+- `Total Feed Cost` -> custo total diário em R$ com alimentação para todos os animais
+- `Cow Feed Cost` -> custo médio diário em R$ com alimentação para cada animal
+- `(%) Desperdicio/Lt` -> percentual de desperdicio por litro 
+- `Desperdicio Faturamento` -> receita total ou faturamento não realizado em virtue da sobra de comida existente
+- `Desperdicio Faturamento por Vaca` -> receita ou faturamento por vaca não realizado em virtue da sobra de comida existente
+- `Receita do Leite` -> receita total proveniente da venda do leite produzido
+- `IoFC` -> mede quanto dinheiro sobra da receita do leite depois de pagar a alimentação das vacas
+- `IoFC / vaca` -> mede quanto dinheiro sobra da receita do leite depois de pagar a alimentação das vacas
+- `Receita do Leite/ vaca` -> receita média por vaca proveniente da venda do leite produzido
+- `(%) Feed Cost/Lt` -> porcentagem da receita do leite que está sendo gasta com alimentação por litro de leite produzido
+- `Feed Cost/Lt` -> parte da receita do leite que está sendo gasta com alimentação por litro de leite produzido
+- `iofc_litro_%` -> porcentagem da receita do leite que corresponde ao lucro por litro de leite produzido
+- `IoFC / litro` -> parte do valor recebido do litro do leite que corresponde ao lucro por litro de leite produzido
 - `roi` -> retorno sobre investimento
-- `vaca_mastite` -> vacas com mastite
-- `vaca_carencia_mastite` -> vacas em carencia por mastite
+- `vaca_mastite` -> quantidade de vacas com mastite
+- `vaca_carencia_mastite` -> quantidade de vacas em carência por mastite
 - `temperature` -> temperatura
 - `humidity` -> umidade
-- `thi` -> indice temperatura-umidade
+- `thi` -> indice de temperatura e umidade
 
 ## Important disambiguation
 

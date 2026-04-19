@@ -1,0 +1,4 @@
+SELECT MIN(m.value) AS min_producao
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id

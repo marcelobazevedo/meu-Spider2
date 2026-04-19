@@ -1,0 +1,15 @@
+{
+  "task_id": "agent_081",
+  "question": "Use os documentos do workspace e consultas SQL exploratorias para calcular a variacao absoluta entre fevereiro e janeiro de 2026 para Producao do Lote C. Grave em final_answer.json com as chaves metric, lote_name e delta_value.",
+  "available_docs": [
+    "docs/schema_reference.md",
+    "docs/kpi_dictionary.md",
+    "docs/prompt_contract.md"
+  ],
+  "output_artifact": "final_answer.json",
+  "tables": [
+    "measure",
+    "lote",
+    "kpi"
+  ]
+}

@@ -1,0 +1,1 @@
+SELECT MAX(m.value) FROM public.measure m JOIN public.kpi k ON m.id_kpi_mea = k.id JOIN public.lote l ON m.lote_id = l.id WHERE l.name = 'A' AND k.name_kpi = 'pro' AND m.date_record >= '2026-01-01' AND m.date_record <= '2026-01-31';

@@ -1,0 +1,109 @@
+{
+  "benchmark_id": "benchmark_v1.0",
+  "frozen_at": "2026-04-16T21:46:48.904645+00:00",
+  "scope": {
+    "database": "postgres_local",
+    "model_policy": "local_only",
+    "evaluation": "local_only"
+  },
+  "counts": {
+    "lite_total": 500,
+    "agentic_total": 120,
+    "total_tasks": 620
+  },
+  "protocol": {
+    "protocol_version": "v1",
+    "created_at": "2026-04-16T00:00:00Z",
+    "benchmark_name": "meu-spider2-postgres",
+    "database_backend": "postgres",
+    "model_policy": {
+      "provider": "ollama",
+      "local_only": true
+    },
+    "evaluation_policy": {
+      "lite_backend": "local_table_match_on_exec_result",
+      "agent_backend": "local_artifact_evaluation",
+      "require_real_sql_execution": true
+    },
+    "runtime_defaults": {
+      "timeout_seconds": 30,
+      "max_steps_agentic": 5,
+      "temperature": 0.0
+    },
+    "splits": {
+      "seed": 20260416,
+      "lite": {
+        "source": "tasks/tasks.jsonl",
+        "dev_ratio": 0.8,
+        "test_ratio": 0.2,
+        "dev_output": "tasks/tasks.dev.jsonl",
+        "test_output": "tasks/tasks.test.jsonl"
+      },
+      "agentic": {
+        "source": "tasks/agent_tasks.jsonl",
+        "dev_ratio": 0.67,
+        "test_ratio": 0.33,
+        "dev_output": "tasks/agent_tasks.dev.jsonl",
+        "test_output": "tasks/agent_tasks.test.jsonl"
+      }
+    },
+    "run_id_convention": "<model>_<shots|agentic>_<split>_<yyyymmddhhmm>"
+  },
+  "artifacts": {
+    "tasks": {
+      "path": "tasks/tasks.jsonl",
+      "sha256": "389524c0ea71cd88fc0376c6776d073cf956bc746933e5bf3af9e7b132225416",
+      "size_bytes": 514889
+    },
+    "agent_tasks": {
+      "path": "tasks/agent_tasks.jsonl",
+      "sha256": "5c44ac598941109945b1dee5f2dd83f2d07fea9212b3d8da46380de900b93ea0",
+      "size_bytes": 155568
+    },
+    "tasks_dev": {
+      "path": "tasks/tasks.dev.jsonl",
+      "sha256": "817e7f7303c194da4cf9fcb77109e34965540c3fd10237cc757c15de0b3bc5ad",
+      "size_bytes": 408150
+    },
+    "tasks_test": {
+      "path": "tasks/tasks.test.jsonl",
+      "sha256": "54da9842aa88c290d5037712851f7cc6c8cac748f458c679876009eefeb457a7",
+      "size_bytes": 107771
+    },
+    "agent_tasks_dev": {
+      "path": "tasks/agent_tasks.dev.jsonl",
+      "sha256": "66e05e98c0d406b13cd4469de335d82f2c37718d4e0a5e5b309b20325b0366f9",
+      "size_bytes": 103452
+    },
+    "agent_tasks_test": {
+      "path": "tasks/agent_tasks.test.jsonl",
+      "sha256": "43b5be8f78d570d32933b0b9815296dad41305bf1d33e43f096c21ee6590beb9",
+      "size_bytes": 52272
+    },
+    "gold_eval_jsonl": {
+      "path": "gold/spider2lite_eval.jsonl",
+      "sha256": "e08cfa5d31d4eb97f852714a9a46c8114f95ea6cb90e793f74fa76d3986235a2",
+      "size_bytes": 28398
+    },
+    "protocol": {
+      "path": "manifests/protocol_v1.json",
+      "sha256": "a8e9f98b8dbfdbde5b2bb9ee2cd75e92d17f9b35cf2422d459f4f5077745bae5",
+      "size_bytes": 1038
+    },
+    "schema_apply": {
+      "path": "sql/v1_0/apply_v1_0.sql",
+      "sha256": "d7150f9d4dcb8feaf4c79413ae83fbec8ccd86e0ca4fdb1de4a76fdd3d3c3c33",
+      "size_bytes": 75
+    },
+    "schema_base": {
+      "path": "sql/v1_0/001_base_schema_seed.sql",
+      "sha256": "11763fddfbe8c450860c1a95dfeb6b6072b5fac85370092e4d53be81447332b5",
+      "size_bytes": 44
+    },
+    "schema_ext": {
+      "path": "sql/v1_0/002_phase2_extensions.sql",
+      "sha256": "e3c6b2449976deaa94497ed2ee18da45778fbccc2ff8bbb80fec10a0cca0f213",
+      "size_bytes": 56
+    }
+  }
+}

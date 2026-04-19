@@ -1,0 +1,564 @@
+{
+  "generated_at": "2026-04-16T22:27:36.975853+00:00",
+  "results_root": "/home/marcelo/Development/meu-Spider2/results",
+  "run_count": 6,
+  "run_prefix_filter": "v1_",
+  "modes": {
+    "agent": {
+      "run_count": 2,
+      "leaderboard_overall": [
+        {
+          "rank": 1,
+          "run_id": "v1_ministral_agentic_dev",
+          "score": 0.0,
+          "solved": 0,
+          "total": 80
+        },
+        {
+          "rank": 2,
+          "run_id": "v1_qwen_agentic_dev",
+          "score": 0.0,
+          "solved": 0,
+          "total": 80
+        }
+      ],
+      "leaderboard_by_error_category": {
+        "schema_linking": [
+          {
+            "rank": 1,
+            "run_id": "v1_ministral_agentic_dev",
+            "score": 0.0,
+            "rate": 0.0,
+            "count": 0,
+            "total": 80
+          },
+          {
+            "rank": 2,
+            "run_id": "v1_qwen_agentic_dev",
+            "score": 0.0,
+            "rate": 0.0,
+            "count": 0,
+            "total": 80
+          }
+        ],
+        "logica": [
+          {
+            "rank": 1,
+            "run_id": "v1_qwen_agentic_dev",
+            "score": 0.0,
+            "rate": 0.0625,
+            "count": 5,
+            "total": 80
+          },
+          {
+            "rank": 2,
+            "run_id": "v1_ministral_agentic_dev",
+            "score": 0.0,
+            "rate": 0.1875,
+            "count": 15,
+            "total": 80
+          }
+        ],
+        "temporal": [
+          {
+            "rank": 1,
+            "run_id": "v1_qwen_agentic_dev",
+            "score": 0.0,
+            "rate": 0.0,
+            "count": 0,
+            "total": 80
+          },
+          {
+            "rank": 2,
+            "run_id": "v1_ministral_agentic_dev",
+            "score": 0.0,
+            "rate": 0.2375,
+            "count": 19,
+            "total": 80
+          }
+        ],
+        "formato": [
+          {
+            "rank": 1,
+            "run_id": "v1_ministral_agentic_dev",
+            "score": 0.0,
+            "rate": 0.0,
+            "count": 0,
+            "total": 80
+          },
+          {
+            "rank": 2,
+            "run_id": "v1_qwen_agentic_dev",
+            "score": 0.0,
+            "rate": 0.0,
+            "count": 0,
+            "total": 80
+          }
+        ],
+        "execucao": [
+          {
+            "rank": 1,
+            "run_id": "v1_ministral_agentic_dev",
+            "score": 0.0,
+            "rate": 0.575,
+            "count": 46,
+            "total": 80
+          },
+          {
+            "rank": 2,
+            "run_id": "v1_qwen_agentic_dev",
+            "score": 0.0,
+            "rate": 0.9375,
+            "count": 75,
+            "total": 80
+          }
+        ],
+        "none": [
+          {
+            "rank": 1,
+            "run_id": "v1_ministral_agentic_dev",
+            "score": 0.0,
+            "rate": 0.0,
+            "count": 0,
+            "total": 80
+          },
+          {
+            "rank": 2,
+            "run_id": "v1_qwen_agentic_dev",
+            "score": 0.0,
+            "rate": 0.0,
+            "count": 0,
+            "total": 80
+          }
+        ]
+      },
+      "average_error_rate_by_category": {
+        "schema_linking": 0.0,
+        "logica": 0.125,
+        "temporal": 0.11875,
+        "formato": 0.0,
+        "execucao": 0.75625,
+        "none": 0.0
+      }
+    },
+    "lite": {
+      "run_count": 4,
+      "leaderboard_overall": [
+        {
+          "rank": 1,
+          "run_id": "v1_ministral_few_dev",
+          "score": 0.105,
+          "solved": 42,
+          "total": 400
+        },
+        {
+          "rank": 2,
+          "run_id": "v1_ministral_zero_dev",
+          "score": 0.06,
+          "solved": 24,
+          "total": 400
+        },
+        {
+          "rank": 3,
+          "run_id": "v1_qwen_few_dev",
+          "score": 0.0125,
+          "solved": 5,
+          "total": 400
+        },
+        {
+          "rank": 4,
+          "run_id": "v1_qwen_zero_dev",
+          "score": 0.0125,
+          "solved": 5,
+          "total": 400
+        }
+      ],
+      "leaderboard_by_error_category": {
+        "schema_linking": [
+          {
+            "rank": 1,
+            "run_id": "v1_qwen_few_dev",
+            "score": 0.0125,
+            "rate": 0.005,
+            "count": 2,
+            "total": 400
+          },
+          {
+            "rank": 2,
+            "run_id": "v1_qwen_zero_dev",
+            "score": 0.0125,
+            "rate": 0.005,
+            "count": 2,
+            "total": 400
+          },
+          {
+            "rank": 3,
+            "run_id": "v1_ministral_zero_dev",
+            "score": 0.06,
+            "rate": 0.0225,
+            "count": 9,
+            "total": 400
+          },
+          {
+            "rank": 4,
+            "run_id": "v1_ministral_few_dev",
+            "score": 0.105,
+            "rate": 0.05,
+            "count": 20,
+            "total": 400
+          }
+        ],
+        "logica": [
+          {
+            "rank": 1,
+            "run_id": "v1_qwen_zero_dev",
+            "score": 0.0125,
+            "rate": 0.0125,
+            "count": 5,
+            "total": 400
+          },
+          {
+            "rank": 2,
+            "run_id": "v1_qwen_few_dev",
+            "score": 0.0125,
+            "rate": 0.015,
+            "count": 6,
+            "total": 400
+          },
+          {
+            "rank": 3,
+            "run_id": "v1_ministral_few_dev",
+            "score": 0.105,
+            "rate": 0.07,
+            "count": 28,
+            "total": 400
+          },
+          {
+            "rank": 4,
+            "run_id": "v1_ministral_zero_dev",
+            "score": 0.06,
+            "rate": 0.085,
+            "count": 34,
+            "total": 400
+          }
+        ],
+        "temporal": [
+          {
+            "rank": 1,
+            "run_id": "v1_qwen_zero_dev",
+            "score": 0.0125,
+            "rate": 0.0025,
+            "count": 1,
+            "total": 400
+          },
+          {
+            "rank": 2,
+            "run_id": "v1_qwen_few_dev",
+            "score": 0.0125,
+            "rate": 0.015,
+            "count": 6,
+            "total": 400
+          },
+          {
+            "rank": 3,
+            "run_id": "v1_ministral_few_dev",
+            "score": 0.105,
+            "rate": 0.77,
+            "count": 308,
+            "total": 400
+          },
+          {
+            "rank": 4,
+            "run_id": "v1_ministral_zero_dev",
+            "score": 0.06,
+            "rate": 0.8125,
+            "count": 325,
+            "total": 400
+          }
+        ],
+        "formato": [
+          {
+            "rank": 1,
+            "run_id": "v1_ministral_few_dev",
+            "score": 0.105,
+            "rate": 0.005,
+            "count": 2,
+            "total": 400
+          },
+          {
+            "rank": 2,
+            "run_id": "v1_ministral_zero_dev",
+            "score": 0.06,
+            "rate": 0.015,
+            "count": 6,
+            "total": 400
+          },
+          {
+            "rank": 3,
+            "run_id": "v1_qwen_few_dev",
+            "score": 0.0125,
+            "rate": 0.95,
+            "count": 380,
+            "total": 400
+          },
+          {
+            "rank": 4,
+            "run_id": "v1_qwen_zero_dev",
+            "score": 0.0125,
+            "rate": 0.96,
+            "count": 384,
+            "total": 400
+          }
+        ],
+        "execucao": [
+          {
+            "rank": 1,
+            "run_id": "v1_ministral_few_dev",
+            "score": 0.105,
+            "rate": 0.0,
+            "count": 0,
+            "total": 400
+          },
+          {
+            "rank": 2,
+            "run_id": "v1_qwen_few_dev",
+            "score": 0.0125,
+            "rate": 0.0025,
+            "count": 1,
+            "total": 400
+          },
+          {
+            "rank": 3,
+            "run_id": "v1_ministral_zero_dev",
+            "score": 0.06,
+            "rate": 0.005,
+            "count": 2,
+            "total": 400
+          },
+          {
+            "rank": 4,
+            "run_id": "v1_qwen_zero_dev",
+            "score": 0.0125,
+            "rate": 0.0075,
+            "count": 3,
+            "total": 400
+          }
+        ],
+        "none": [
+          {
+            "rank": 1,
+            "run_id": "v1_ministral_few_dev",
+            "score": 0.105,
+            "rate": 0.105,
+            "count": 42,
+            "total": 400
+          },
+          {
+            "rank": 2,
+            "run_id": "v1_ministral_zero_dev",
+            "score": 0.06,
+            "rate": 0.06,
+            "count": 24,
+            "total": 400
+          },
+          {
+            "rank": 3,
+            "run_id": "v1_qwen_few_dev",
+            "score": 0.0125,
+            "rate": 0.0125,
+            "count": 5,
+            "total": 400
+          },
+          {
+            "rank": 4,
+            "run_id": "v1_qwen_zero_dev",
+            "score": 0.0125,
+            "rate": 0.0125,
+            "count": 5,
+            "total": 400
+          }
+        ]
+      },
+      "average_error_rate_by_category": {
+        "schema_linking": 0.020625,
+        "logica": 0.045625000000000006,
+        "temporal": 0.4,
+        "formato": 0.4825,
+        "execucao": 0.00375,
+        "none": 0.0475
+      }
+    }
+  },
+  "runs": [
+    {
+      "run_id": "v1_ministral_agentic_dev",
+      "mode": "agent",
+      "metric": "SR",
+      "score": 0.0,
+      "solved": 0,
+      "total": 80,
+      "evaluated": 80,
+      "evaluated_at": "2026-04-16T20:36:56.246538+00:00",
+      "status_counts": {
+        "wrong_result": 34,
+        "max_steps_exceeded": 46
+      },
+      "error_category_counts": {
+        "logica": 15,
+        "execucao": 46,
+        "temporal": 19
+      },
+      "error_category_rates": {
+        "logica": 0.1875,
+        "temporal": 0.2375,
+        "execucao": 0.575
+      }
+    },
+    {
+      "run_id": "v1_ministral_few_dev",
+      "mode": "lite",
+      "metric": "EX",
+      "score": 0.105,
+      "solved": 42,
+      "total": 400,
+      "evaluated": 371,
+      "evaluated_at": "2026-04-16T22:27:28.559264+00:00",
+      "status_counts": {
+        "wrong_result": 329,
+        "ok": 42,
+        "sql_error": 29
+      },
+      "error_category_counts": {
+        "temporal": 308,
+        "none": 42,
+        "logica": 28,
+        "schema_linking": 20,
+        "formato": 2
+      },
+      "error_category_rates": {
+        "schema_linking": 0.05,
+        "logica": 0.07,
+        "temporal": 0.77,
+        "formato": 0.005,
+        "none": 0.105
+      }
+    },
+    {
+      "run_id": "v1_ministral_zero_dev",
+      "mode": "lite",
+      "metric": "EX",
+      "score": 0.06,
+      "solved": 24,
+      "total": 400,
+      "evaluated": 372,
+      "evaluated_at": "2026-04-16T22:26:56.747956+00:00",
+      "status_counts": {
+        "wrong_result": 348,
+        "sql_error": 28,
+        "ok": 24
+      },
+      "error_category_counts": {
+        "temporal": 325,
+        "formato": 6,
+        "none": 24,
+        "schema_linking": 9,
+        "logica": 34,
+        "execucao": 2
+      },
+      "error_category_rates": {
+        "schema_linking": 0.0225,
+        "logica": 0.085,
+        "temporal": 0.8125,
+        "formato": 0.015,
+        "execucao": 0.005,
+        "none": 0.06
+      }
+    },
+    {
+      "run_id": "v1_qwen_agentic_dev",
+      "mode": "agent",
+      "metric": "SR",
+      "score": 0.0,
+      "solved": 0,
+      "total": 80,
+      "evaluated": 80,
+      "evaluated_at": "2026-04-16T21:46:48.837274+00:00",
+      "status_counts": {
+        "max_steps_exceeded": 75,
+        "wrong_result": 5
+      },
+      "error_category_counts": {
+        "execucao": 75,
+        "logica": 5
+      },
+      "error_category_rates": {
+        "logica": 0.0625,
+        "execucao": 0.9375
+      }
+    },
+    {
+      "run_id": "v1_qwen_few_dev",
+      "mode": "lite",
+      "metric": "EX",
+      "score": 0.0125,
+      "solved": 5,
+      "total": 400,
+      "evaluated": 14,
+      "evaluated_at": "2026-04-16T22:27:31.584946+00:00",
+      "status_counts": {
+        "empty_prediction": 370,
+        "sql_error": 16,
+        "wrong_result": 9,
+        "ok": 5
+      },
+      "error_category_counts": {
+        "formato": 380,
+        "temporal": 6,
+        "logica": 6,
+        "execucao": 1,
+        "none": 5,
+        "schema_linking": 2
+      },
+      "error_category_rates": {
+        "schema_linking": 0.005,
+        "logica": 0.015,
+        "temporal": 0.015,
+        "formato": 0.95,
+        "execucao": 0.0025,
+        "none": 0.0125
+      }
+    },
+    {
+      "run_id": "v1_qwen_zero_dev",
+      "mode": "lite",
+      "metric": "EX",
+      "score": 0.0125,
+      "solved": 5,
+      "total": 400,
+      "evaluated": 10,
+      "evaluated_at": "2026-04-16T22:27:29.886748+00:00",
+      "status_counts": {
+        "empty_prediction": 376,
+        "wrong_result": 5,
+        "ok": 5,
+        "sql_error": 14
+      },
+      "error_category_counts": {
+        "formato": 384,
+        "logica": 5,
+        "none": 5,
+        "execucao": 3,
+        "temporal": 1,
+        "schema_linking": 2
+      },
+      "error_category_rates": {
+        "schema_linking": 0.005,
+        "logica": 0.0125,
+        "temporal": 0.0025,
+        "formato": 0.96,
+        "execucao": 0.0075,
+        "none": 0.0125
+      }
+    }
+  ]
+}

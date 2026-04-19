@@ -1,0 +1,8 @@
+{
+  "task_id": "pg_305",
+  "started_at": "2026-04-16T20:40:33.899582+00:00",
+  "completed_at": "2026-04-16T20:40:37.223769+00:00",
+  "generation_time_seconds": 3.32417,
+  "model": "qwen3:14b",
+  "shots": "zero"
+}

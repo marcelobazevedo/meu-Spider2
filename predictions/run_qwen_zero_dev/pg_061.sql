@@ -1,0 +1,1 @@
+SELECT SUM(m.value) FROM public.measure m JOIN public.farm f ON m.farm_id = f.id JOIN public.kpi k ON m.id_kpi_mea = k.id WHERE f.name = 'Parousia' AND k.name_kpi = 'Consumo' AND m.date_record BETWEEN '2026-

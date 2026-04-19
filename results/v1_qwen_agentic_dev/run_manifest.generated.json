@@ -1,0 +1,18 @@
+{
+  "protocol_version": "v1",
+  "benchmark_name": "meu-spider2-postgres",
+  "benchmark_mode": "agent",
+  "split": "dev",
+  "run_id": "v1_qwen_agentic_dev",
+  "model_name": "qwen3:14b",
+  "provider": "ollama",
+  "temperature": 0.0,
+  "max_steps": 5,
+  "timeout_seconds": 30,
+  "task_file": "/home/marcelo/Development/meu-Spider2/tasks/agent_tasks.dev.jsonl",
+  "task_file_sha256": "66e05e98c0d406b13cd4469de335d82f2c37718d4e0a5e5b309b20325b0366f9",
+  "predictions_dir": "/home/marcelo/Development/meu-Spider2/predictions/v1_qwen_agentic_dev",
+  "results_dir": "/home/marcelo/Development/meu-Spider2/results/v1_qwen_agentic_dev",
+  "evaluation_timestamp": "2026-04-16T21:46:48.873020+00:00",
+  "notes": "run_experiment.py automated manifest | split=dev"
+}

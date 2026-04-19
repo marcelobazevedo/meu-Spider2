@@ -81,6 +81,60 @@ Use it for complementary indicators like:
 - `ccs`
 - `cbt`
 
+### `public.lote_profile`
+
+- `lote_id`: foreign key para `lote.id`
+- `profile`: `jsonb` com contexto do lote
+- `updated_at`
+
+Campos comuns dentro de `profile`:
+
+- `region`
+- `capacity_band`
+- `feeding_strategy`
+- `risk_flags` (array json)
+- `notes`
+
+### `public.measure_event_history`
+
+- `id`
+- `measure_id`: foreign key para `measure.id`
+- `event_type`
+- `event_at`
+- `payload` (`jsonb`)
+
+Campos comuns dentro de `payload`:
+
+- `source`
+- `quality_score`
+- `is_backfill`
+- `tags` (array json)
+
+## Views
+
+### `public.v_measure_enriched`
+
+View para consulta de medições com contexto de perfil e qualidade.
+
+Principais colunas:
+
+- `measure_id`, `id_kpi_mea`, `lote_id`, `farm_id`, `date_record`, `value`
+- `region`, `capacity_band`
+- `quality_score`, `is_backfill`
+
+### `public.v_lote_kpi_monthly`
+
+View mensal agregada por lote e KPI.
+
+Principais colunas:
+
+- `lote_name`
+- `name_kpi`
+- `month_start`
+- `avg_value`, `sum_value`, `min_value`, `max_value`
+- `obs_count`
+- `avg_quality_score`
+
 ## Do not use these fake names
 
 The model often hallucinates these. They do not exist:

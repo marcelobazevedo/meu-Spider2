@@ -1,0 +1,63 @@
+{
+  "benchmark_mode": "lite",
+  "metric": "EX",
+  "score": 0.06,
+  "status_counts": {
+    "wrong_result": 348,
+    "sql_error": 28,
+    "ok": 24
+  },
+  "error_category_counts": {
+    "temporal": 325,
+    "formato": 6,
+    "none": 24,
+    "schema_linking": 9,
+    "logica": 34,
+    "execucao": 2
+  },
+  "difficulty_metrics": {
+    "easy": {
+      "total": 106,
+      "solved": 13,
+      "score": 0.12264150943396226,
+      "sr_solved": 0,
+      "sr_score": 0.0
+    },
+    "hard": {
+      "total": 108,
+      "solved": 1,
+      "score": 0.009259259259259259,
+      "sr_solved": 0,
+      "sr_score": 0.0
+    },
+    "medium": {
+      "total": 186,
+      "solved": 10,
+      "score": 0.053763440860215055,
+      "sr_solved": 0,
+      "sr_score": 0.0
+    }
+  },
+  "error_by_difficulty": {
+    "easy": {
+      "temporal": 78,
+      "logica": 12,
+      "none": 13,
+      "schema_linking": 3
+    },
+    "hard": {
+      "temporal": 98,
+      "formato": 5,
+      "execucao": 2,
+      "none": 1,
+      "schema_linking": 2
+    },
+    "medium": {
+      "temporal": 149,
+      "none": 10,
+      "schema_linking": 4,
+      "logica": 22,
+      "formato": 1
+    }
+  }
+}

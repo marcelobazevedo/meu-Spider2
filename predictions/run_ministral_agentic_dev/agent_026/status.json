@@ -1,0 +1,6 @@
+{
+  "task_id": "agent_026",
+  "status": "max_steps_exceeded",
+  "detail": "Agent did not submit a valid artifact within the allowed steps.",
+  "transcript_path": "transcript.json"
+}

@@ -1,0 +1,19 @@
+{
+  "benchmark_mode": "lite",
+  "metric": "EX",
+  "score": 0.0,
+  "solved": 0,
+  "total": 400,
+  "evaluated": 0,
+  "evaluated_at": "2026-04-16T22:16:25.368524+00:00",
+  "evaluation_backend": "local_table_match_on_exec_result",
+  "status_counts": {
+    "missing_prediction": 400
+  },
+  "error_category_counts": {
+    "formato": 400
+  },
+  "execution_success_count": 0,
+  "avg_eval_time_per_task_seconds": 5e-06,
+  "avg_time_per_task_seconds": 5e-06
+}

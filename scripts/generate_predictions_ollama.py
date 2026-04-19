@@ -5,6 +5,7 @@ import os
 import re
 import sys
 import time
+from datetime import datetime, timezone
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -46,6 +47,41 @@ SCHEMA_MAP = {
         ("atributo", "attribute name"),
         ("data_ref", "reference date"),
         ("value", "attribute value"),
+    ],
+    "public.lote_profile": [
+        ("lote_id", "foreign key to lote.id"),
+        ("profile", "jsonb profile with region, strategy and flags"),
+        ("updated_at", "last profile update timestamp"),
+    ],
+    "public.measure_event_history": [
+        ("id", "history row id"),
+        ("measure_id", "foreign key to measure.id"),
+        ("event_type", "event label like ingested"),
+        ("event_at", "event timestamp"),
+        ("payload", "jsonb metadata"),
+    ],
+    "public.v_measure_enriched": [
+        ("measure_id", "measure row id"),
+        ("id_kpi_mea", "kpi id"),
+        ("lote_id", "lot id"),
+        ("farm_id", "farm id"),
+        ("date_record", "measurement date"),
+        ("value", "measurement value"),
+        ("region", "region from lote profile"),
+        ("capacity_band", "capacity band from lote profile"),
+        ("quality_score", "quality score from event payload"),
+        ("is_backfill", "backfill flag from event payload"),
+    ],
+    "public.v_lote_kpi_monthly": [
+        ("lote_name", "lot name"),
+        ("name_kpi", "kpi name"),
+        ("month_start", "month bucket"),
+        ("avg_value", "average value"),
+        ("sum_value", "sum value"),
+        ("min_value", "minimum value"),
+        ("max_value", "maximum value"),
+        ("obs_count", "number of observations"),
+        ("avg_quality_score", "average quality score"),
     ],
 }
 
@@ -119,6 +155,40 @@ def extract_sql(text):
     return text.strip()
 
 
+def normalize_sql_text(text):
+    candidate = (text or "").strip()
+    if not candidate:
+        return ""
+
+    lines = [line.rstrip() for line in candidate.splitlines()]
+    candidate = "\n".join(line for line in lines if line.strip())
+    lowered = candidate.lower().lstrip()
+
+    if lowered.startswith(("select ", "with ")):
+        return candidate
+
+    select_match = re.search(r"(?is)\b(select|with)\b.*", candidate)
+    if select_match:
+        return select_match.group(0).strip()
+    return ""
+
+
+def generate_sql_with_retries(model, prompt, temperature, max_attempts=3):
+    extra_instruction = ""
+    for _ in range(max_attempts):
+        full_prompt = prompt + extra_instruction
+        raw = ollama_generate(model, full_prompt, temperature)
+        sql_text = normalize_sql_text(extract_sql(raw))
+        if sql_text:
+            return sql_text
+        extra_instruction = (
+            "\n\nRETRY INSTRUCTION:\n"
+            "Your previous answer was invalid. Return only executable PostgreSQL SQL starting with "
+            "`SELECT` or `WITH`, with no explanation."
+        )
+    return ""
+
+
 def detect_relevant_schema(task):
     tables = task.get("tables", [])
     relevant = []
@@ -136,6 +206,14 @@ def detect_relevant_schema(task):
         relevant.append(format_table("public.measure"))
     if "dado_complementar" in tables:
         relevant.append(format_table("public.dado_complementar"))
+    if "lote_profile" in tables:
+        relevant.append(format_table("public.lote_profile"))
+    if "measure_event_history" in tables:
+        relevant.append(format_table("public.measure_event_history"))
+    if "v_measure_enriched" in tables:
+        relevant.append(format_table("public.v_measure_enriched"))
+    if "v_lote_kpi_monthly" in tables:
+        relevant.append(format_table("public.v_lote_kpi_monthly"))
     return "\n".join(relevant)
 
 
@@ -197,6 +275,8 @@ Hard rules:
 - Do not use pluralized names if they do not exist.
 - If the task is KPI-based, join `public.measure`, `public.farm`, `public.lote`, and `public.kpi`.
 - If the task is about complementary attributes like preco, gordura, proteina, ccs or cbt, use `public.dado_complementar`.
+- If the task references monthly consolidated views, use `public.v_lote_kpi_monthly`.
+- If the task references quality/backfill metadata, use `public.v_measure_enriched` or `public.measure_event_history`.
 - Return only SQL.
 - CRITICAL: Your final SQL MUST return EXACTLY the minimum columns asked. Do NOT include extra identifiers (like `id` or `name`) or metadata in your SELECT unless explicitly asked. The evaluator strictly compares column shapes.
 
@@ -243,10 +323,30 @@ def main():
         target = os.path.join(args.output_dir, f"{task['task_id']}.sql")
         if os.path.exists(target):
             continue
+        started_at = datetime.now(timezone.utc)
+        started_perf = time.perf_counter()
         prompt = build_prompt(task, context, shots=args.shots)
-        sql_text = extract_sql(ollama_generate(args.model, prompt, temperature))
+        sql_text = generate_sql_with_retries(args.model, prompt, temperature)
+        used_fallback_sql = False
+        if not sql_text:
+            sql_text = "SELECT 1 WHERE FALSE;"
+            used_fallback_sql = True
+        duration_seconds = round(time.perf_counter() - started_perf, 6)
+        completed_at = datetime.now(timezone.utc)
         with open(target, "w", encoding="utf-8") as handle:
             handle.write(sql_text + "\n")
+        metadata = {
+            "task_id": task["task_id"],
+            "started_at": started_at.isoformat(),
+            "completed_at": completed_at.isoformat(),
+            "generation_time_seconds": duration_seconds,
+            "model": args.model,
+            "shots": args.shots,
+            "used_fallback_sql": used_fallback_sql,
+        }
+        metadata_path = os.path.join(args.output_dir, f"{task['task_id']}.meta.json")
+        with open(metadata_path, "w", encoding="utf-8") as handle:
+            json.dump(metadata, handle, ensure_ascii=True, indent=2)
         print(f"Wrote {target}")
 
 

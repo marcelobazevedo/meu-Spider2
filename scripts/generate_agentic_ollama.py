@@ -6,6 +6,8 @@ import re
 import sys
 import urllib.request
 from pathlib import Path
+from datetime import datetime, timezone
+import time
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 if ROOT not in sys.path:
@@ -73,31 +75,37 @@ def read_file_action(relative_path, workspace_root):
     return candidate.read_text(encoding="utf-8")
 
 
-def write_failure(task_dir, task_id, status, detail, transcript):
+def write_failure(task_dir, task_id, status, detail, transcript, started_at, completed_at, duration_seconds):
     payload = {
         "task_id": task_id,
         "status": status,
         "detail": detail,
         "transcript_path": str((Path(task_dir) / "transcript.json").name),
+        "started_at": started_at,
+        "completed_at": completed_at,
+        "generation_time_seconds": duration_seconds,
     }
     write_json(os.path.join(task_dir, "status.json"), payload)
     write_json(os.path.join(task_dir, "transcript.json"), transcript)
 
 
-def write_success(task_dir, task_id, artifact_path, transcript):
+def write_success(task_dir, task_id, artifact_path, transcript, started_at, completed_at, duration_seconds):
     payload = {
         "task_id": task_id,
         "status": "completed",
         "artifact_path": artifact_path,
         "transcript_path": str((Path(task_dir) / "transcript.json").name),
+        "started_at": started_at,
+        "completed_at": completed_at,
+        "generation_time_seconds": duration_seconds,
     }
     write_json(os.path.join(task_dir, "status.json"), payload)
     write_json(os.path.join(task_dir, "transcript.json"), transcript)
 
 
 def parse_action(text):
-    action_match = re.search(r"Action:\s*(read_file|run_sql|submit_artifact)", text, re.IGNORECASE)
-    input_match = re.search(r"Action_Input:\s*(.*)", text, re.IGNORECASE | re.DOTALL)
+    action_match = re.search(r"Action\s*:\s*(read_file|run_sql|submit_artifact)", text, re.IGNORECASE)
+    input_match = re.search(r"Action[_\s]*Input\s*:\s*(.*)", text, re.IGNORECASE | re.DOTALL)
     if action_match and input_match:
         action = action_match.group(1).lower()
         action_input = input_match.group(1).strip()
@@ -108,6 +116,17 @@ def parse_action(text):
         if action_input.endswith("```"):
             action_input = action_input[:-3]
         return action, action_input.strip()
+
+    try:
+        payload = json.loads(text)
+        action = str(payload.get("action", "")).strip().lower()
+        if action in {"read_file", "run_sql", "submit_artifact"}:
+            action_input = payload.get("action_input", payload.get("input", ""))
+            if not isinstance(action_input, str):
+                action_input = json.dumps(action_input, ensure_ascii=False)
+            return action, action_input.strip()
+    except Exception:
+        pass
     return None, None
 
 def ollama_chat(model, messages, temperature):
@@ -158,6 +177,8 @@ def main():
             continue
 
         print(f"--- Starting Agentic Eval for {task['task_id']} ---")
+        started_dt = datetime.now(timezone.utc)
+        started_perf = time.perf_counter()
         task_workspace = workspace_root / task["task_id"]
         prompt = build_initial_prompt(task, task_workspace)
         messages = [{"role": "system", "content": prompt}, {"role": "user", "content": "Begin your investigation and emit your first Thought and Action."}]
@@ -165,6 +186,16 @@ def main():
         completed = False
 
         for step in range(max_steps):
+            if step == max_steps - 1:
+                messages.append(
+                    {
+                        "role": "user",
+                        "content": (
+                            "Final step: you must output Action: submit_artifact with Action_Input JSON "
+                            "containing path and content."
+                        ),
+                    }
+                )
             reply = ollama_chat(args.model, messages, temperature)
             print(f"> Step {step + 1}")
             print(reply)
@@ -173,15 +204,17 @@ def main():
 
             action, action_input = parse_action(reply)
             if action == "submit_artifact":
+                artifact_path = task["output_artifact"]
+                artifact_content = action_input
                 try:
                     artifact = json.loads(action_input)
-                    artifact_path = artifact["path"]
-                    artifact_content = artifact["content"]
-                except Exception as exc:
-                    observation = f"Observation: Invalid submit_artifact payload: {exc}"
-                    messages.append({"role": "user", "content": observation})
-                    transcript.append({"observation": observation})
-                    continue
+                    if isinstance(artifact, dict) and "path" in artifact and "content" in artifact:
+                        artifact_path = str(artifact["path"])
+                        artifact_content = artifact["content"]
+                    else:
+                        artifact_content = artifact
+                except Exception:
+                    artifact_content = action_input
 
                 if artifact_path != task["output_artifact"]:
                     observation = f"Observation: Artifact path must be exactly {task['output_artifact']}."
@@ -189,8 +222,20 @@ def main():
                     transcript.append({"observation": observation})
                     continue
 
+                if not isinstance(artifact_content, str):
+                    artifact_content = json.dumps(artifact_content, ensure_ascii=False)
                 target.write_text(artifact_content, encoding="utf-8")
-                write_success(task_dir, task["task_id"], artifact_path, transcript)
+                completed_dt = datetime.now(timezone.utc)
+                generation_time = round(time.perf_counter() - started_perf, 6)
+                write_success(
+                    task_dir,
+                    task["task_id"],
+                    artifact_path,
+                    transcript,
+                    started_dt.isoformat(),
+                    completed_dt.isoformat(),
+                    generation_time,
+                )
                 print(">> Submitting artifact!")
                 completed = True
                 break
@@ -211,7 +256,18 @@ def main():
                 messages.append({"role": "user", "content": observation})
 
         if not completed:
-            write_failure(task_dir, task["task_id"], "max_steps_exceeded", "Agent did not submit a valid artifact within the allowed steps.", transcript)
+            completed_dt = datetime.now(timezone.utc)
+            generation_time = round(time.perf_counter() - started_perf, 6)
+            write_failure(
+                task_dir,
+                task["task_id"],
+                "max_steps_exceeded",
+                "Agent did not submit a valid artifact within the allowed steps.",
+                transcript,
+                started_dt.isoformat(),
+                completed_dt.isoformat(),
+                generation_time,
+            )
             print(f"Agent failed for {task['task_id']}\n")
         else:
             print(f"Wrote {target}\n")

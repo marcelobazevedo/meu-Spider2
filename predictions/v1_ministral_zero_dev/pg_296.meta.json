@@ -1,0 +1,8 @@
+{
+  "task_id": "pg_296",
+  "started_at": "2026-04-16T20:08:09.270986+00:00",
+  "completed_at": "2026-04-16T20:08:10.620141+00:00",
+  "generation_time_seconds": 1.349146,
+  "model": "ministral-3:14b",
+  "shots": "zero"
+}

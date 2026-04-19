@@ -1,0 +1,54 @@
+{
+  "task_id": "agent_102",
+  "mode": "agent",
+  "source_snapshot": "postgres_local_v1",
+  "question": "Execute um fluxo em etapas para DEL do Lote B: 1) explore a view mensal para janeiro e fevereiro de 2026; 2) transforme em delta absoluto (fev - jan); 3) valide qualidade média (>= 0.95) na view enriquecida; 4) grave final_answer.json com metric, lote_name, january_value, february_value, delta_value e quality_gate.",
+  "tables": [
+    "v_lote_kpi_monthly",
+    "v_measure_enriched",
+    "lote",
+    "kpi"
+  ],
+  "workspace_docs": [
+    "context/schema_reference.md",
+    "context/kpi_dictionary.md",
+    "context/prompt_contract.md"
+  ],
+  "output_artifact": "final_answer.json",
+  "gold_sql": "WITH monthly AS (SELECT month_start, avg_value FROM public.v_lote_kpi_monthly WHERE lote_name = 'Lote B' AND name_kpi = 'DEL' AND month_start IN (DATE '2026-01-01', DATE '2026-02-01')), quality AS (SELECT ROUND(AVG(v.quality_score)::numeric, 4) AS avg_quality_score FROM public.v_measure_enriched v JOIN public.lote l ON l.id = v.lote_id JOIN public.kpi k ON k.id = v.id_kpi_mea WHERE l.name = 'Lote B' AND k.name_kpi = 'DEL' AND v.date_record >= DATE '2026-01-01' AND v.date_record < DATE '2026-03-01') SELECT 'pipeline_del_delta' AS metric, 'Lote B' AS lote_name, (SELECT avg_value FROM monthly WHERE month_start = DATE '2026-01-01') AS january_value, (SELECT avg_value FROM monthly WHERE month_start = DATE '2026-02-01') AS february_value, ROUND(((SELECT avg_value FROM monthly WHERE month_start = DATE '2026-02-01') - (SELECT avg_value FROM monthly WHERE month_start = DATE '2026-01-01'))::numeric, 4) AS delta_value, CASE WHEN (SELECT avg_quality_score FROM quality) >= 0.95 THEN 'pass' ELSE 'review' END AS quality_gate;",
+  "evaluation": {
+    "func": "json_sql_match",
+    "parameters": {
+      "required_fields": [
+        "metric",
+        "lote_name",
+        "january_value",
+        "february_value",
+        "delta_value",
+        "quality_gate"
+      ],
+      "numeric_fields": [
+        "january_value",
+        "february_value",
+        "delta_value"
+      ],
+      "rules": {
+        "non_empty_fields": [
+          "metric",
+          "lote_name",
+          "quality_gate"
+        ],
+        "enum_fields": {
+          "quality_gate": [
+            "pass",
+            "review"
+          ]
+        },
+        "regex_fields": {
+          "metric": "^pipeline_[a-z0-9_]+$"
+        }
+      }
+    }
+  },
+  "difficulty": "hard"
+}

@@ -1,0 +1,1 @@
+SELECT k.name_kpi, ROUND(AVG(v.quality_score)::numeric, 4) AS avg_quality_score FROM public.v_measure_enriched v JOIN public.kpi k ON k.id = v.id_kpi_mea WHERE v.date_record >= DATE '2026-02-01' AND v.date_record < DATE '2026-03-01' GROUP BY k.name_kpi ORDER BY avg_quality_score DESC, k.name_kpi LIMIT 1;

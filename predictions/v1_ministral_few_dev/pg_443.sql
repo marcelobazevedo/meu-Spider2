@@ -1,0 +1,10 @@
+SELECT MAX(CASE WHEN EXTRACT(MONTH FROM m.date_record) = 1 THEN m.value END) AS max_janeiro,
+       MAX(CASE WHEN EXTRACT(MONTH FROM m.date_record) = 2 THEN m.value END) AS max_fevereiro,
+       ABS(MAX(CASE WHEN EXTRACT(MONTH FROM m.date_record) = 2 THEN m.value END) -
+           MAX(CASE WHEN EXTRACT(MONTH FROM m.date_record) = 1 THEN m.value END)) AS variacao_absoluta
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'vaca_mastite'
+  AND EXTRACT(YEAR FROM m.date_record) = 2026;

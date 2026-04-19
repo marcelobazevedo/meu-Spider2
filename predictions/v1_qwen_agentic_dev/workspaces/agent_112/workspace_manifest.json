@@ -1,0 +1,16 @@
+{
+  "task_id": "agent_112",
+  "question": "Execute um fluxo em etapas para Consumo do Lote D: 1) explore a view mensal para janeiro e fevereiro de 2026; 2) transforme em delta absoluto (fev - jan); 3) valide qualidade média (>= 0.95) na view enriquecida; 4) grave final_answer.json com metric, lote_name, january_value, february_value, delta_value e quality_gate.",
+  "available_docs": [
+    "docs/schema_reference.md",
+    "docs/kpi_dictionary.md",
+    "docs/prompt_contract.md"
+  ],
+  "output_artifact": "final_answer.json",
+  "tables": [
+    "v_lote_kpi_monthly",
+    "v_measure_enriched",
+    "lote",
+    "kpi"
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "benchmark_mode": "lite",
+  "metric": "EX",
+  "score": 0.06,
+  "solved": 24,
+  "total": 400,
+  "evaluated": 372,
+  "evaluated_at": "2026-04-16T22:26:56.747956+00:00",
+  "evaluation_backend": "local_table_match_on_exec_result",
+  "status_counts": {
+    "wrong_result": 348,
+    "sql_error": 28,
+    "ok": 24
+  },
+  "error_category_counts": {
+    "temporal": 325,
+    "formato": 6,
+    "none": 24,
+    "schema_linking": 9,
+    "logica": 34,
+    "execucao": 2
+  },
+  "execution_success_count": 372,
+  "avg_eval_time_per_task_seconds": 0.121781,
+  "avg_time_per_task_seconds": 1.398914
+}

@@ -1,0 +1,32 @@
+{
+  "task_id": "agent_076",
+  "mode": "agent",
+  "source_snapshot": "postgres_local_v1",
+  "question": "Use os documentos do workspace e consultas SQL exploratorias para calcular a variacao absoluta entre fevereiro e janeiro de 2026 para Consumo do Lote A. Grave em final_answer.json com as chaves metric, lote_name e delta_value.",
+  "tables": [
+    "measure",
+    "lote",
+    "kpi"
+  ],
+  "workspace_docs": [
+    "context/schema_reference.md",
+    "context/kpi_dictionary.md",
+    "context/prompt_contract.md"
+  ],
+  "output_artifact": "final_answer.json",
+  "gold_sql": "SELECT 'delta_consumo_feb_jan' AS metric, 'Lote A' AS lote_name, ROUND((feb_metric_value - jan_metric_value)::numeric, 4) AS delta_value FROM (SELECT ROUND(AVG(CASE WHEN m.date_record >= DATE '2026-01-01' AND m.date_record < DATE '2026-02-01' THEN m.value END)::numeric, 4) AS jan_metric_value, ROUND(AVG(CASE WHEN m.date_record >= DATE '2026-02-01' AND m.date_record < DATE '2026-03-01' THEN m.value END)::numeric, 4) AS feb_metric_value FROM public.measure m JOIN public.lote l ON l.id = m.lote_id JOIN public.kpi k ON k.id = m.id_kpi_mea WHERE l.name = 'Lote A' AND k.name_kpi = 'Consumo') sub;",
+  "evaluation": {
+    "func": "json_sql_match",
+    "parameters": {
+      "required_fields": [
+        "metric",
+        "lote_name",
+        "delta_value"
+      ],
+      "numeric_fields": [
+        "delta_value"
+      ]
+    }
+  },
+  "difficulty": "hard"
+}

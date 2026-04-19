@@ -1,0 +1,32 @@
+{
+  "task_id": "agent_001",
+  "mode": "agent",
+  "question": "Use os documentos do workspace e consultas SQL exploratórias para descobrir a média histórica de produção do Lote A na fazenda Parousia. Grave o resultado em final_answer.json com as chaves metric, lote_name e value.",
+  "tables": [
+    "measure",
+    "lote",
+    "kpi"
+  ],
+  "workspace_docs": [
+    "context/schema_reference.md",
+    "context/kpi_dictionary.md",
+    "context/prompt_contract.md"
+  ],
+  "output_artifact": "final_answer.json",
+  "gold_sql": "SELECT 'avg_production' AS metric, 'Lote A' AS lote_name, ROUND(AVG(m.value)::numeric, 4) AS value FROM public.measure m JOIN public.lote l ON l.id = m.lote_id JOIN public.kpi k ON k.id = m.id_kpi_mea WHERE l.name = 'Lote A' AND k.name_kpi = 'Producao';",
+  "evaluation": {
+    "func": "json_sql_match",
+    "parameters": {
+      "required_fields": [
+        "metric",
+        "lote_name",
+        "value"
+      ],
+      "numeric_fields": [
+        "value"
+      ]
+    }
+  },
+  "difficulty": "medium",
+  "source_snapshot": "postgres_local_v1"
+}

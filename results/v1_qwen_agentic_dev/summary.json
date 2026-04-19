@@ -1,0 +1,18 @@
+{
+  "benchmark_mode": "agent",
+  "metric": "SR",
+  "score": 0.0,
+  "solved": 0,
+  "total": 80,
+  "evaluated_at": "2026-04-16T21:46:48.837274+00:00",
+  "status_counts": {
+    "max_steps_exceeded": 75,
+    "wrong_result": 5
+  },
+  "error_category_counts": {
+    "execucao": 75,
+    "logica": 5
+  },
+  "avg_eval_time_per_task_seconds": 0.003644,
+  "avg_time_per_task_seconds": 17.269335
+}

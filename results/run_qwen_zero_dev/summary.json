@@ -1,0 +1,17 @@
+{
+  "benchmark_mode": "lite",
+  "metric": "EX",
+  "score": 0.01875,
+  "solved": 3,
+  "total": 160,
+  "evaluated": 8,
+  "evaluated_at": "2026-04-16T16:40:47.808086+00:00",
+  "evaluation_backend": "local_table_match_on_exec_result",
+  "status_counts": {
+    "empty_prediction": 147,
+    "sql_error": 5,
+    "ok": 3,
+    "wrong_result": 5
+  },
+  "execution_success_count": 8
+}

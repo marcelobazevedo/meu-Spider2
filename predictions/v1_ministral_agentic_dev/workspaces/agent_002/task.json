@@ -1,0 +1,34 @@
+{
+  "task_id": "agent_002",
+  "mode": "agent",
+  "question": "Investigue o workspace e produza um final_answer.json com o valor mais recente de DEL do Lote A na fazenda Parousia. O arquivo deve ter as chaves metric, lote_name, date_record e value.",
+  "tables": [
+    "measure",
+    "lote",
+    "kpi"
+  ],
+  "workspace_docs": [
+    "context/schema_reference.md",
+    "context/kpi_dictionary.md",
+    "context/few_shot_examples.md",
+    "context/prompt_contract.md"
+  ],
+  "output_artifact": "final_answer.json",
+  "gold_sql": "SELECT 'latest_del' AS metric, l.name AS lote_name, m.date_record, ROUND(m.value::numeric, 4) AS value FROM public.measure m JOIN public.lote l ON l.id = m.lote_id JOIN public.kpi k ON k.id = m.id_kpi_mea WHERE l.name = 'Lote A' AND k.name_kpi = 'DEL' ORDER BY m.date_record DESC LIMIT 1;",
+  "evaluation": {
+    "func": "json_sql_match",
+    "parameters": {
+      "required_fields": [
+        "metric",
+        "lote_name",
+        "date_record",
+        "value"
+      ],
+      "numeric_fields": [
+        "value"
+      ]
+    }
+  },
+  "difficulty": "medium",
+  "source_snapshot": "postgres_local_v1"
+}

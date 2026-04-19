@@ -1,0 +1,45 @@
+{
+  "benchmark_mode": "lite",
+  "metric": "EX",
+  "score": 0.0,
+  "status_counts": {
+    "missing_prediction": 400
+  },
+  "error_category_counts": {
+    "formato": 400
+  },
+  "difficulty_metrics": {
+    "easy": {
+      "total": 106,
+      "solved": 0,
+      "score": 0.0,
+      "sr_solved": 0,
+      "sr_score": 0.0
+    },
+    "hard": {
+      "total": 108,
+      "solved": 0,
+      "score": 0.0,
+      "sr_solved": 0,
+      "sr_score": 0.0
+    },
+    "medium": {
+      "total": 186,
+      "solved": 0,
+      "score": 0.0,
+      "sr_solved": 0,
+      "sr_score": 0.0
+    }
+  },
+  "error_by_difficulty": {
+    "easy": {
+      "formato": 106
+    },
+    "hard": {
+      "formato": 108
+    },
+    "medium": {
+      "formato": 186
+    }
+  }
+}

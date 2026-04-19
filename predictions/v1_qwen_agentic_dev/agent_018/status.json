@@ -1,0 +1,9 @@
+{
+  "task_id": "agent_018",
+  "status": "max_steps_exceeded",
+  "detail": "Agent did not submit a valid artifact within the allowed steps.",
+  "transcript_path": "transcript.json",
+  "started_at": "2026-04-16T21:34:47.627558+00:00",
+  "completed_at": "2026-04-16T21:35:05.156943+00:00",
+  "generation_time_seconds": 17.529388
+}
