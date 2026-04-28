@@ -1,0 +1,26 @@
+{
+  "task_id": "pg_026",
+  "mode": "agent",
+  "started_at": "2026-04-28T22:10:05.286672+00:00",
+  "finished_at": "2026-04-28T22:10:30.536850+00:00",
+  "duration": 25.250124623000374,
+  "success": false,
+  "error_type": "RuntimeError",
+  "error_message": "Falha de execu\u00e7\u00e3o SQL: nenhum candidato v\u00e1lido foi gerado ap\u00f3s 3 tentativas.",
+  "error": null,
+  "cache_hit": false,
+  "fallback_used": false,
+  "validated": false,
+  "retry_count": 3,
+  "fatal_error": "Falha de execu\u00e7\u00e3o SQL: nenhum candidato v\u00e1lido foi gerado ap\u00f3s 3 tentativas.",
+  "last_db_error": null,
+  "retry_hint": "SQL rejeitado por schema guardrails: recencia por lote (DISTINCT ON) requer projecao lote, valor, data. Use apenas colunas reais do schema.",
+  "candidate_errors": [
+    "SQL rejeitado por schema guardrails: recencia por lote (DISTINCT ON) requer projecao lote, valor, data. Use apenas colunas reais do schema."
+  ],
+  "stage_metrics": {
+    "planner_ms": 3186.37,
+    "sql_generator_ms": 3955.51,
+    "executor_repair_ms": 52.85
+  }
+}

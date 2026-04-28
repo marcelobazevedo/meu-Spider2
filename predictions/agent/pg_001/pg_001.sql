@@ -1,0 +1,8 @@
+SELECT l.name AS lote, m.date_record, SUM(m.value) AS volume_produzido
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote A'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-01-08'
+GROUP BY l.name, m.date_record
+ORDER BY m.date_record;

@@ -1,9 +1,0 @@
-pg_018 ERROR!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! No columns to parse from file
-pg_062 ERROR!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! No columns to parse from file
-pg_034 ERROR!!!!!!!!!!!!!!!!!!!!!!!!!!!!!! No columns to parse from file
-Evaluating Exec Results:   0%|          | 0/12 [00:00<?, ?it/s]Evaluating Exec Results: 100%|##########| 12/12 [00:00<00:00, 213269.69it/s]
-{'pg_003': 1, 'pg_004': 1, 'pg_006': 1, 'pg_011': 1, 'pg_012': 1, 'pg_013': 0, 'pg_014': 1, 'pg_017': 1, 'pg_018': 0, 'pg_019': 1, 'pg_034': 0, 'pg_062': 0}
-Final score: 0.6666666666666666, Correct examples: 8, Total examples: 12
-Real score: 0.014625228519195612, Correct examples: 8, Total examples: 547
-Correct IDs saved to: /home/marcelo/Development/meu-Spider2/results/run_qwen_few/exec_result-ids.csv
-TOTAL_GB_PROCESSED: 0.00000 GB

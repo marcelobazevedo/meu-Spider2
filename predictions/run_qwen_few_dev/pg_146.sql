@@ -1,1 +1,0 @@
-SELECT SUM(m.value)

@@ -104,11 +104,14 @@ def table_match(
     ignore_order=False,
     tolerance=1e-2,
     allow_header_mismatch=False,
+    compare_by_index_when_header_mismatch=True,
 ):
     pred_rows, pred_header = read_csv_rows(pred_csv)
     gold_rows, gold_header = read_csv_rows(gold_csv)
 
     if allow_header_mismatch and not required_columns and not condition_columns:
+        if not compare_by_index_when_header_mismatch:
+            return 0
         return 1 if compare_rows_by_index(pred_rows, gold_rows, gold_header, pred_header, ignore_order, tolerance) else 0
 
     if required_columns:
@@ -124,6 +127,16 @@ def table_match(
     pred_projected = [{column: row.get(column, "") for column in columns} for row in pred_rows]
     gold_projected = [{column: row.get(column, "") for column in columns} for row in gold_rows]
     return 1 if compare_rows(pred_projected, gold_projected, columns, ignore_order, tolerance) else 0
+
+
+def table_match_value_only(pred_csv, gold_csv, ignore_order=False, tolerance=1e-2):
+    """
+    Compara apenas os valores retornados (ignora nomes de colunas).
+    Mantém alinhamento por posição de coluna e quantidade de linhas/colunas.
+    """
+    pred_rows, pred_header = read_csv_rows(pred_csv)
+    gold_rows, gold_header = read_csv_rows(gold_csv)
+    return 1 if compare_rows_by_index(pred_rows, gold_rows, gold_header, pred_header, ignore_order, tolerance) else 0
 
 
 def string_match(pred, gold, conj="or", exclude=None):
@@ -217,12 +230,28 @@ def psql_base_command(config):
 def run_sql_to_csv(config, sql_text, output_path, timeout_seconds):
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     command = psql_base_command(config)
+    db_cfg = config.get("database", {})
+    statement_timeout_ms = db_cfg.get("statement_timeout_ms")
+    if statement_timeout_ms is None:
+        statement_timeout_ms = int(max(1, timeout_seconds) * 1000)
+    try:
+        statement_timeout_ms = int(statement_timeout_ms)
+    except Exception:
+        statement_timeout_ms = int(max(1, timeout_seconds) * 1000)
+
+    sql_payload = sql_text
+    env = postgres_env_from_config(config)
+    if statement_timeout_ms > 0:
+        existing_pgoptions = str(env.get("PGOPTIONS", "")).strip()
+        timeout_opt = f"-c statement_timeout={statement_timeout_ms}"
+        env["PGOPTIONS"] = f"{existing_pgoptions} {timeout_opt}".strip() if existing_pgoptions else timeout_opt
+
     with open(output_path, "w", encoding="utf-8") as handle:
         try:
             completed = subprocess.run(
                 command,
-                input=sql_text,
-                env=postgres_env_from_config(config),
+                input=sql_payload,
+                env=env,
                 stdout=handle,
                 stderr=subprocess.PIPE,
                 text=True,

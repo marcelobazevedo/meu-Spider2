@@ -1,1 +1,0 @@
-SELECT l.name AS lote_name, ROUND(AVG(v.quality_score)::numeric, 4) AS avg_quality_score FROM public.v_measure_enriched v JOIN public.lote l ON l.id = v.lote_id JOIN public.kpi k ON k.id = v.id_kpi_mea WHERE l.name = 'Lote N' AND k.name_kpi = 'Feed Cost' AND v.date_record >= DATE '2026-01-01' AND v.date_record < DATE '2026-03-01' GROUP BY l.name;

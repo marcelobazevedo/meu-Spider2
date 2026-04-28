@@ -1,1 +1,0 @@
-SELECT ABS(min_f

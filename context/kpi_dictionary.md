@@ -50,6 +50,18 @@ This is a light business dictionary for grounding language to the real `kpi.name
 - `proteina` often maps to `k.name_kpi = 'pro'`
 - `gordura` often maps to `k.name_kpi = 'fat'`
 - `preco` may refer to `preco_leite` in `measure` or to `atributo = 'preco'` in `dado_complementar`
+- `marmita`/`marmitas` in business language maps to `k.name_kpi = 'Marmitas'` (exact case/spelling from dictionary)
+- `total feed cost` maps to `k.name_kpi = 'Total Feed Cost'`
+- `feed efficiency` maps to `k.name_kpi = 'Feed Efficiency'`
+- `cow feed cost` maps to `k.name_kpi = 'Cow Feed Cost'`
+- `del` maps to `k.name_kpi = 'DEL'`
+- `vaca mastite` maps to `k.name_kpi = 'vaca_mastite'`
+
+## Selection and output guardrails
+
+- For "mais recente por lote", use per-group recency (`DISTINCT ON (l.id) ... ORDER BY l.id, date DESC`), not global max date.
+- For "total", "diferença", or other final metric questions, return the final aggregate metric only (avoid row-level expansion).
+- Keep projection order aligned with the requested business output.
 
 ## Join reminder
 

@@ -1,3 +1,0 @@
-Original binary asset: perguntas.xlsx
-This file is binary and should be treated as a visual or spreadsheet reference.
-Use the surrounding workspace docs and the task instructions to infer how it relates to the task.

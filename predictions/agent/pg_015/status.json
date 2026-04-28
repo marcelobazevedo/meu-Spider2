@@ -1,0 +1,33 @@
+{
+  "task_id": "pg_015",
+  "mode": "agent",
+  "started_at": "2026-04-28T22:01:46.187291+00:00",
+  "finished_at": "2026-04-28T22:02:48.337645+00:00",
+  "duration": 62.150261726999815,
+  "success": true,
+  "error_type": null,
+  "error_message": null,
+  "error": null,
+  "cache_hit": false,
+  "fallback_used": false,
+  "validated": true,
+  "retry_count": 2,
+  "fatal_error": null,
+  "last_db_error": "Resultado vazio aceito ap\u00f3s tentativas de repair (execut\u00e1vel sem erro t\u00e9cnico).",
+  "retry_hint": "Resultado vazio aceito ap\u00f3s tentativas de repair (execut\u00e1vel sem erro t\u00e9cnico).",
+  "candidate_errors": [
+    "candidate_1: Resultado vazio (0 linhas).",
+    "repair_attempt_1: Resultado vazio (0 linhas).",
+    "repair_attempt_2: Resultado vazio (0 linhas).",
+    "repair_attempt_3: Resultado vazio (0 linhas).",
+    "repair_attempt_4: Resultado vazio (0 linhas)."
+  ],
+  "stage_metrics": {
+    "planner_ms": 3525.01,
+    "sql_generator_ms": 2583.0,
+    "executor_repair_llm_ms": 2629.8,
+    "executor_repair_attempts": 4.0,
+    "executor_repair_ms": 10876.65,
+    "executor_empty_accepted": 1.0
+  }
+}

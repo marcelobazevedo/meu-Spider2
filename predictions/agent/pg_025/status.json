@@ -1,0 +1,33 @@
+{
+  "task_id": "pg_025",
+  "mode": "agent",
+  "started_at": "2026-04-28T22:09:06.277256+00:00",
+  "finished_at": "2026-04-28T22:10:05.286581+00:00",
+  "duration": 59.00923603699994,
+  "success": true,
+  "error_type": null,
+  "error_message": null,
+  "error": null,
+  "cache_hit": false,
+  "fallback_used": false,
+  "validated": true,
+  "retry_count": 2,
+  "fatal_error": null,
+  "last_db_error": "Resultado vazio aceito ap\u00f3s tentativas de repair (execut\u00e1vel sem erro t\u00e9cnico).",
+  "retry_hint": "Resultado vazio aceito ap\u00f3s tentativas de repair (execut\u00e1vel sem erro t\u00e9cnico).",
+  "candidate_errors": [
+    "candidate_1: Resultado vazio (0 linhas).",
+    "repair_attempt_1: pergunta de recencia singular deve retornar apenas metrica e data",
+    "repair_attempt_2: pergunta de recencia singular deve retornar apenas metrica e data",
+    "repair_attempt_3: pergunta de recencia singular deve retornar apenas metrica e data",
+    "repair_attempt_4: pergunta de recencia singular deve retornar apenas metrica e data"
+  ],
+  "stage_metrics": {
+    "planner_ms": 2995.48,
+    "sql_generator_ms": 6305.15,
+    "executor_repair_llm_ms": 2625.99,
+    "executor_repair_attempts": 4.0,
+    "executor_repair_ms": 10512.0,
+    "executor_empty_accepted": 1.0
+  }
+}

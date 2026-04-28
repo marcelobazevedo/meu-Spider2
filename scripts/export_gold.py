@@ -35,8 +35,6 @@ def main():
     eval_rows = []
 
     for task in tasks:
-        if task.get("mode", "lite") != "lite":
-            continue
         sql = task.get("gold_sql")
         if not sql:
             continue

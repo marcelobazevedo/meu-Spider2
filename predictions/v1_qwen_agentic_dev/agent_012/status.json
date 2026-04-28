@@ -1,9 +1,0 @@
-{
-  "task_id": "agent_012",
-  "status": "completed",
-  "artifact_path": "final_answer.json",
-  "transcript_path": "transcript.json",
-  "started_at": "2026-04-16T21:42:21.897231+00:00",
-  "completed_at": "2026-04-16T21:42:38.243082+00:00",
-  "generation_time_seconds": 16.345855
-}

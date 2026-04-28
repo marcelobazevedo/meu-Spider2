@@ -1,1 +1,0 @@
-SELECT SUM(m.value) FROM public.measure m JOIN public.kpi k ON m.id_kpi_mea = k.id JOIN public.lote l ON m.lote_id = l.id JOIN public.farm f ON m.farm_id = f.id WHERE l.name = 'A' AND f.name = 'Parousia' AND k.name_kpi = 'Feed Cost';

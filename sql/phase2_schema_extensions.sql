@@ -1,5 +1,40 @@
 BEGIN;
 
+CREATE TABLE IF NOT EXISTS public.agent_knowledge (
+    id serial PRIMARY KEY,
+    task_id text,
+    db_fingerprint text NOT NULL,
+    db_name text,
+    schema_name text NOT NULL DEFAULT 'public',
+    source_id text,
+    key text,
+    value text,
+    category text,
+    created_at timestamp DEFAULT now()
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS agent_knowledge_db_key_unique
+    ON public.agent_knowledge (db_fingerprint, key);
+
+CREATE INDEX IF NOT EXISTS agent_knowledge_db_category_idx
+    ON public.agent_knowledge (db_fingerprint, category, created_at DESC);
+
+CREATE TABLE IF NOT EXISTS public.agent_db_catalog (
+    id serial PRIMARY KEY,
+    db_fingerprint text NOT NULL,
+    db_name text,
+    schema_name text NOT NULL DEFAULT 'public',
+    source_id text,
+    table_name text NOT NULL,
+    schema_csv text NOT NULL,
+    sample_csv text,
+    updated_at timestamptz NOT NULL DEFAULT now(),
+    UNIQUE (db_fingerprint, schema_name, table_name)
+);
+
+CREATE INDEX IF NOT EXISTS agent_db_catalog_lookup_idx
+    ON public.agent_db_catalog (db_fingerprint, schema_name, updated_at DESC);
+
 CREATE TABLE IF NOT EXISTS public.lote_profile (
     lote_id integer PRIMARY KEY REFERENCES public.lote(id) ON DELETE CASCADE,
     profile jsonb NOT NULL DEFAULT '{}'::jsonb,

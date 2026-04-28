@@ -1,1 +1,0 @@
-SELECT MAX(measure.value) FROM public.measure JOIN public.kpi ON measure.id_kpi_mea = kpi.id JOIN public.lote ON measure.lote_id = lote.id JOIN public.farm ON measure.farm_id = farm.id WHERE farm.name = 'Parousia' AND lote.name = 'B' AND kpi

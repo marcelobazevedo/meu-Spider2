@@ -1,1 +1,0 @@
-WITH latest AS (SELECT atributo, MAX(data_ref) AS max_date FROM public.dado_complementar GROUP BY atributo) SELECT COUNT(DISTINCT d.atributo) AS attribute_count FROM public.dado_complementar d JOIN latest l ON d.atributo = l.atributo AND d.data_ref = l.max_date;

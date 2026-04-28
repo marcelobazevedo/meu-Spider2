@@ -1,8 +1,0 @@
-{
-  "task_id": "pg_437",
-  "started_at": "2026-04-16T20:52:38.438123+00:00",
-  "completed_at": "2026-04-16T20:52:41.979405+00:00",
-  "generation_time_seconds": 3.541273,
-  "model": "qwen3:14b",
-  "shots": "zero"
-}

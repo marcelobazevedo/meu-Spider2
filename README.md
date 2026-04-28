@@ -1,150 +1,166 @@
 # meu-Spider2
 
-Benchmark local para PostgreSQL.
+Benchmark local NL2SQL para PostgreSQL com 3 modos de geração:
+- `zero-shot`
+- `few-shot`
+- `agent` (pipeline em grafo com exploração, planner, geração, execução+repair e persistência)
 
-## Avaliação
+## Visão rápida
 
-No modo `lite`, a avaliação é local: executa o SQL previsto no Postgres e compara o CSV gerado com o CSV gold usando `table_match`.
+O fluxo principal do projeto é:
+1. gerar SQL por tarefa (`scripts/run_benchmark.py`)
+2. executar e avaliar contra gold CSV (`scripts/evaluate_results.py`)
+3. comparar os modos (`scripts/compare_results.py`)
 
-Na prática, o projeto faz assim:
-1. gera `gold/exec_result/*.csv` e `gold/spider2lite_eval.jsonl`
-2. executa cada SQL previsto no Postgres
-3. grava `results/<run>/exec_result/*.csv`
-4. compara localmente com os golds para calcular `EX`
+Wrapper de execução: `benchmark.sh`.
 
-O modo `agentic` usa o avaliador local `scripts/evaluate_agent.py` (métrica `SR`).
-Ele usa um conjunto próprio de tarefas em [agent_tasks.jsonl](/home/marcelo/Development/meu-Spider2/tasks/agent_tasks.jsonl), prepara um workspace por tarefa e avalia artefatos finais como `final_answer.json` e `report.csv`.
-No ciclo atual, o avaliador agentic também suporta validações por regra/campo (ex.: enum, regex e não-vazio) via `evaluation.parameters.rules`.
-Os avaliadores `lite` e `agentic` também geram taxonomia automática de erro em `error_category` e `error_category_counts`.
+## Pré-requisitos
 
-## Fluxo padrão
+- Docker + Docker Compose
+- `uv` (gerenciamento Python)
+- Ollama ativo com o modelo configurado em `config.json`
 
-Use `uv run` como padrão em todos os comandos.
+Configuração de banco/modelo/agent: `config.json`.
 
-## Comandos principais
-
-Subir o banco:
+## Subir ambiente
 
 ```bash
 docker compose up -d
 ```
 
-Rodar o experimento completo:
+O Postgres sobe na porta `54329` e executa automaticamente:
+- `docker/postgres/init/recorte_fazenda.sql`
+- `docker/postgres/init/99_phase2_schema_extensions.sql`
+
+## Execução do benchmark
+
+Executar todos os modos:
 
 ```bash
-uv run python scripts/run_experiment.py --run-id run_001
+./benchmark.sh all
 ```
 
-Rodar com split `dev` usando protocolo:
+Executar modo único:
 
 ```bash
-uv run python scripts/run_experiment.py \
-  --run-id run_dev_001 \
-  --task-split dev \
-  --protocol manifests/protocol_v1.json
+./benchmark.sh zero-shot
+./benchmark.sh few-shot
+./benchmark.sh agent
 ```
 
-Rodar o trilho `agentic`:
+Executar N iterações:
 
 ```bash
-uv run python scripts/run_experiment.py --run-id run_agent_001 --agentic --model ministral-3:14b
+./benchmark.sh 3 all
+./benchmark.sh 5 agent
 ```
 
-Gerar tarefas e golds locais:
+Flags úteis:
+- `--skip-preflight`: pula checagens iniciais de SQL/modelo.
+- `--resume`: reaproveita tarefas já concluídas no `output-dir`.
+- `--output-dir <dir>`: muda raiz de saída (padrão: `predictions`).
+
+Exemplo:
 
 ```bash
-uv run python -B scripts/generate_benchmark_tasks.py
-uv run python scripts/export_gold.py --config config.json --tasks tasks/tasks.jsonl
+./benchmark.sh agent --output-dir predictions_run_2026_04_24 --skip-preflight
 ```
 
-Aplicar extensões de schema da Fase 2 no banco já existente:
+## Execução manual (sem wrapper)
+
+Geração:
 
 ```bash
-cat sql/phase2_schema_extensions.sql | docker exec -i meu-spider2-postgres psql -U postgres -d meu_spider2 -v ON_ERROR_STOP=1 -f -
+UV_CACHE_DIR=.uv-cache uv run python scripts/run_benchmark.py --mode agent
 ```
 
-Schema/seed versionado do benchmark `v1.0`:
+Avaliação:
 
 ```bash
-cat sql/v1_0/apply_v1_0.sql | docker exec -i meu-spider2-postgres psql -U postgres -d meu_spider2 -v ON_ERROR_STOP=1 -f -
+UV_CACHE_DIR=.uv-cache uv run python scripts/evaluate_results.py --mode agent
 ```
 
-Gerar splits determinísticos `dev/test`:
+Comparativo final:
 
 ```bash
-uv run python scripts/create_task_splits.py --protocol manifests/protocol_v1.json
+UV_CACHE_DIR=.uv-cache uv run python scripts/compare_results.py
 ```
 
-Gerar previsões com Ollama:
+## Artefatos gerados
+
+- `predictions/<mode>/<task_id>/<task_id>.sql`
+- `predictions/<mode>/<task_id>/status.json`
+- `predictions/<mode>/evaluation_report.json`
+- `results_comparison.md`
+
+Observação importante: use `--output-dir` novo ou limpe `predictions/` entre rodadas para evitar mistura com artefatos antigos.
+
+## Modos e few-shot
+
+- `few-shot` (modo): injeta o conteúdo completo de `context/few_shot_examples.md` no prompt.
+- `agent`: usa seleção contextual dinâmica de few-shot (top-K por similaridade da pergunta/tabelas), implementada em `scripts/spider_graph/nodes.py` (`_load_relevant_few_shot_examples`).
+
+## Contexto dinâmico por modelo
+
+Em tempo de execução, o projeto garante contexto de erro específico por modelo:
+- `context/error_analysis_template.md` (base)
+- `context/error_analysis_<modelo>.md` (gerado automaticamente)
+
+Integração em:
+- `scripts/run_benchmark.py`
+- `scripts/evaluate_results.py`
+- `scripts/model_error_analysis.py`
+
+Somente eventos de erro são registrados dinamicamente (sucessos não são gravados nesse arquivo).
+
+## Preparação de tarefas e gold
+
+Gerar tarefas a partir da planilha:
 
 ```bash
-uv run python scripts/generate_predictions_ollama.py \
-  --config config.json \
-  --tasks tasks/tasks.jsonl \
-  --output-dir predictions/run_001 \
-  --model ministral-3:14b
+./cria_tasks.sh all
 ```
 
-Avaliar previsões no modo `lite`:
+Gerar gold CSV (pasta `gold/`):
 
 ```bash
-uv run python scripts/evaluate_sql.py \
-  --config config.json \
-  --tasks tasks/tasks.jsonl \
-  --predictions-dir predictions/run_001 \
-  --results-dir results/run_001
+./criar_gold.sh
 ```
 
-Avaliar previsões no modo `agentic`:
+Alternativa direta:
 
 ```bash
-uv run python scripts/evaluate_agent.py \
-  --config config.json \
-  --tasks tasks/agent_tasks.jsonl \
-  --predictions-dir predictions/run_agent_001 \
-  --results-dir results/run_agent_001
+UV_CACHE_DIR=.uv-cache uv run python scripts/export_gold_csv_only.py --config config.json --tasks tasks/benchmark_tasks.jsonl --output-dir gold
 ```
 
-Mostrar relatório:
+## Modo agent (pipeline)
 
-```bash
-uv run python scripts/report_results.py --results-dir results/run_001
-```
+Grafo definido em `scripts/spider_graph/graph.py`:
 
-Esse comando também grava `error_difficulty_report.json` no diretório da run com o consolidado por dificuldade × categoria de erro.
+`explorer -> schema_linker -> planner -> sql_generator -> executor_repair -> reflection -> persistence`
 
-Gerar leaderboard multi-run por categoria de erro:
+Pontos centrais:
+- guardrails de schema/intenção/contrato de saída em `scripts/spider_graph/nodes.py`
+- repair guiado por erro de execução
+- persistência de aprendizado no banco (`agent_knowledge` e `agent_db_catalog`)
 
-```bash
-uv run python scripts/build_error_leaderboard.py
-```
+Documentação detalhada: `AGENT.MD`.
 
-Saída: `results/benchmark_error_leaderboard.json`
-Por padrão considera apenas runs `v1_*` (use `--run-prefix ''` para incluir todas).
+## Métricas
 
-Congelar benchmark `v1.0`:
+No `evaluation_report.json`:
+- `SR` (success rate de geração de SQL)
+- `EM` (exact match textual normalizado)
+- `EX` (execution accuracy por comparação de CSV)
+- `EX value` (comparação só de valores)
+- `Levenshtein`
+- `VES`
 
-```bash
-uv run python scripts/freeze_benchmark_v1_0.py
-uv run python scripts/build_benchmark_v1_0_leaderboard.py
-```
+## Troubleshooting rápido
 
-Saídas:
-- `manifests/benchmark_v1_0.json`
-- `results/benchmark_v1_0_leaderboard.json`
-  
-`build_benchmark_v1_0_leaderboard.py` também filtra `v1_*` por padrão.
-
-Rodar a bateria completa:
-
-```bash
-./run_all.sh
-```
-
-Reprodução `v1.0` (pipeline completo):
-
-```bash
-./run_benchmark_v1_0.sh
-```
-
-Guia detalhado: `docs/benchmark_v1_0_repro.md`
+- Erro de cache do `uv` em ambiente restrito:
+  - rode com `UV_CACHE_DIR=.uv-cache`.
+- Se o agente parecer “acertar demais” após falhas:
+  - valide se não há SQL antigo em `predictions/<mode>/<task_id>/`.
+- Para afrouxar guardrails de contrato (debug):
+  - `SPIDER_STRICT_OUTPUT_CONTRACT=0`.

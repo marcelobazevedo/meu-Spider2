@@ -1,0 +1,497 @@
+Reuniao Marcelo / Projeto & TCC especializacao
+sex., 24 de abr. de 2026
+
+0:00 - Marcelo de Azevedo
+E basicamente, assim, se for levar ao pé da letra, é basicamente impromptu. Mas eu queria entender um pouquinho melhor agora.
+
+0:07 - Sergio Daniel Carvalho Canuto
+Eu não tive tempo de olhar a parte que você implementou do agente com a correção de erro. Ontem a gente conversou pelo telefone. Ontem, eu acho. Ontem a gente conversou pelo WhatsApp, só.
+
+0:21 - Marcelo de Azevedo
+Tá.
+
+0:21 - Sergio Daniel Carvalho Canuto
+Aí você me explicou que faz a correção a partir do você viu o erro, né?
+
+0:28 - Marcelo de Azevedo
+Isso. Tá. Então, você tem uma base com quantas perguntas mesmo, no total?
+
+0:33 - Sergio Daniel Carvalho Canuto
+Eu tenho uma base com 20 perguntas.
+
+0:36 - Marcelo de Azevedo
+Certo.
+
+0:36 - Sergio Daniel Carvalho Canuto
+Então, aí me corrija se eu estiver errado, tá? Você passa pela primeira pergunta e encontrou um erro.
+
+0:44 - Palestrante Não Identificado
+Sim.
+
+0:44 - Sergio Daniel Carvalho Canuto
+Aí você vai lá e armazena esse erro para você, na segunda pergunta, considerar esse erro, né?
+
+0:51 - Palestrante Não Identificado
+É.
+
+0:51 - Marcelo de Azevedo
+Ele tenta mais vezes corrigir esse antes de passar para a próxima pergunta. Tudo bem.
+
+0:57 - Sergio Daniel Carvalho Canuto
+Aí a minha dúvida é a seguinte, você alimentou a sua base lá de erros, né? Aí vamos supor que você vai executar agora pela segunda vez. Sim. Você passou pela primeira pergunta de novo, a sua base está vazia ou já tem as informações de outras execuções ou outros modelos?
+
+1:15 - Marcelo de Azevedo
+Não, ele já tem a informação de outras execuções, né?
+
+1:18 - Sergio Daniel Carvalho Canuto
+Tá, eu acho que aí pode Porque, olha, se você armazena a informação de correção... Aí, se me corrija se eu estiver errado, tá? Um problema que eu vou levantar aqui agora. De alguma maneira, você conseguiria fazer a correção sem ter a consulta correta? Deixa eu tentar entender. Olha só, pessoal.
+
+1:56 - Marcelo de Azevedo
+Eu vou lá e uso o modelo pela primeira vez. Eu tenho o meu arquivo de FieldShot, que tem alguns exemplos de consultas, de perguntas e consulta com resposta. E o arquivo de erro, ele é gerado em tempo de execução.
+
+2:19 - Palestrante Não Identificado
+Certo.
+
+2:19 - Marcelo de Azevedo
+Quando eu executo a primeira vez, o modelo vai tentar algumas vezes, ele vai errar, ele vai errar, ele guarda o erro, ele vai errar, ele guarda o erro, ele acerta, ele passa para a próxima. E aí ele só considera o resultado quando ele acerta, porque esse é o papel do agente, é aprender. Mas como é que ele sabe que ele está acertando? Porque ele faz a faz a pergunta, vai lá no Gold e verifica a resposta.
+
+2:53 - Sergio Daniel Carvalho Canuto
+Entendi. Esse aí pode ser um problema para avaliação, Marcelo. É isso que eu estava pensando. Se você tem a informação privilegiada do Gold, vou colocar aqui um outro método, vou inventar um método agora bem mais simples, tá? É um método que chuta aleatório qualquer coisa, aí eventualmente, daqui a alguns anos, ele vai acertar a consulta.
+
+3:26 - Marcelo de Azevedo
+Sabe? Sim. Tá.
+
+3:28 - Sergio Daniel Carvalho Canuto
+Mas aí, eu usei essa informação e armazenei no meu banco de dados, os meus erros anteriores, até chegar na consulta correta, né? Sim. E aí, Quando eu chego na consulta correta, eu só preciso de tempo pra ficar chutando tudo que eu quiser nesse modelo que eu inventei agora, tá? Só preciso de tempo, que eventualmente vai ter um momento que ele vai acertar essa consulta. E aí eu vou considerar isso como um acerto.
+
+4:03 - Marcelo de Azevedo
+Sabe? Eu entendi. Mas, professor, olha só. É... Aí o senhor vai me corrigindo aí, tá? Isso para o zero shot, para o free shot, eu concordo plenamente com o senhor, tá? Mas o papel do agente não é aprender e ele precisa aprender com os acertos e com os erros. Então, quando ele vai lá e compara com o gold, ele já acertou, ele só está verificando o seguinte. Pô, é esse o resultado? É o resultado. Aí ele parte para a próxima.
+
+4:38 - Sergio Daniel Carvalho Canuto
+de alguma maneira tá usando o Gold, tá, né, pra você parar os testes do agente.
+
+4:45 - Marcelo de Azevedo
+Mas só depois que eu já tenha a resposta correta. Antes não. Pois é.
+
+4:51 - Sergio Daniel Carvalho Canuto
+Esse daí que é o ponto. Pra você descobrir a resposta correta, você precisou do Gold. Pra você descobrir quando você vai parar o agente.
+
+5:05 - Marcelo de Azevedo
+mas não está contaminando não a pessoa. Agora, vamos pegar aqui no caso de teste.
+
+5:12 - Sergio Daniel Carvalho Canuto
+Eu não tenho a resposta correta. Na verdade, não tenho resposta nenhuma. Eu tenho só o meu exemplo, né? Sim. Se eu tiver esse caso, o que vai acontecer? Ele não vai saber quando parar. Ele não vai saber quando corrigir. Então, esse aí, você incorporou no seu algoritmo uma etapa de correção que está inflando o resultado. Agora, isso aí não é um problema não, tá, Marcelo? Não é um problema se a gente mudar uma pequena, assim, fazer uma pequena modificação na sua estratégia de avaliação. A modificação seria a seguinte, vamos que você vai dividir essas 20 perguntas que você tem em 5 pedaços, né? Aí você dividiu em 5 pedaços. Os 4 primeiros pedaços, você pode usar para fazer isso aí que você está fazendo agora, sabe? De aprender a corrigir os erros, de construir uma base de conhecimento de erros, do jeito que você está usando agora. Agora, na quinta parte, você vai usar o agente escondendo dele a resposta correta.
+
+6:34 - Marcelo de Azevedo
+Igual treinar o modelo, só quer dizer um treino e teste. É isso.
+
+6:40 - Sergio Daniel Carvalho Canuto
+Aí você entendeu. É isso mesmo. É igualzinho. Aí você só tem o teste para aquelas perguntas ali que você escondeu dele o gabarito. Entendi.
+
+6:50 - Marcelo de Azevedo
+Só que aí você tem um problema.
+
+6:53 - Sergio Daniel Carvalho Canuto
+Agora que você escondeu o gabarito, você não vai saber quando parar. Como que ele está acertando-se?
+
+7:01 - Marcelo de Azevedo
+Olha professor, eu tenho no relatório de erro, deixa eu ver aqui, para eu poder mostrar para o senhor os erros que acontecem, tá? Deixa eu ver se eu consigo compartilhar aqui, pode ser? Pode. Vou compartilhar Vou jogar para a minha tela de cima para não tocar muito.
+
+7:32 - Sergio Daniel Carvalho Canuto
+Só consegue ver aí? Possível. Olha só, eu tenho um arquivo aqui de QShot.
+
+7:41 - Marcelo de Azevedo
+Aí sim. Eu tive o maior cuidado de criar perguntas e respostas que não sejam nem parecido com as perguntas que vão gerar os meus goals, tá? Que está aqui em tasks. Então, eu tenho aqui esse arquivo aqui, com as perguntas e as respostas. Esse gold aqui. Esse gold me gera, aqui dentro, um arquivo CSV com as respostas. Então, o que ele faz é comparar a resposta, tá? É uma das formas de avaliar. Quando eu executo um modelo, aí eu tenho as KPI, que estão aqui, são aquelas KPI que o professor Eduardo passou. Algumas até ele conversou comigo que tem problema. Por exemplo, ele falou aqui, Feed Cust, custo médio. Aí depois tem aqui, custo médio em reais com alimentação para cada animal. E aí depois tem A mesma HPI com o mesmo... Aliás, desculpa, HPI diferente com a mesma descrição, tá? Isso tem que ser ajustado, só que para ajustar eu vou ter que mexer no banco de dados, porque cada HPI dessa tem uma chave primária, ok?
+
+9:04 - Sergio Daniel Carvalho Canuto
+Mas a descrição teria que ser diferente, né?
+
+9:06 - Marcelo de Azevedo
+É, mas eu acho que é um erro na base de dados mesmo, tá? Deixa eu ver se eu acho aqui, ó. Ó, Feed Eficiência não... Aqui, ó. Aqui, cofid custo, custo médio diário, tá vendo? É a mesma aqui de cima, mas com nome diferente de KPI.
+
+9:27 - Sergio Daniel Carvalho Canuto
+E lá na tabela não tá duplicado isso, tá?
+
+9:32 - Marcelo de Azevedo
+Não, tá desse jeito aqui, exatamente desse jeito aqui.
+
+9:36 - Sergio Daniel Carvalho Canuto
+Mas eu falo assim, esse atributo, ele tem o mesmo valor?
+
+9:44 - Marcelo de Azevedo
+Sim, eles criaram dois nomes para o mesmo atributo. Entendi. Então isso aí é algo que vai ter que dar uma pôr normalizada, na ele base de dados. Eu vou pensar melhor o que fazer. E tem mais um caso aqui assim também. São dois ou três casos desses. Mas está ok. E aí, professor, aqui é o tal do arquivo de erro. Então, eu rodei aqui com Gema 3, com Ministral. Vou pegar aqui o Queen 2.5, que foi o que eu tive o melhor resultado. Então, quando eu executo... Ah, eu tenho... Antes disso, eu tenho aqui um... Um template. Está aqui, ó. Field Shot Example. Não. É besteira. Aqui, ó. Erro Análise Template. Então, eu tenho só um templatezinho aqui para gerar o meu arquivo de erro. E aí, eu executei o modelo. Executei uma delas e já pegou lá do template e aqui ele começa. Estou usando quiser o shot total de tarefas. E aqui quando ele começa a errar ele coloca aqui erro relacionamento farmácia produção não existe. Tá vendo. Não é não é. Não é o SQL é por isso que eu acho que não está influenciando uma coisa influenciando a outra entendeu. Não é assim. É o SQL que vem com o erro. Não, ele só guarda a dica. Olha, a dica é essa. Isso aqui tá errado, isso aqui você não pode fazer, esse relacionamento não existe. Tá vendo?
+
+11:17 - Sergio Daniel Carvalho Canuto
+Esse daí, o erro aí é o erro de execução que ele vai ter. Isso, exatamente. Agora, tem algum erro que tenha a ver com a resposta estar diferente? Do Gold? Não, é... É uma boa pergunta. Porque, olha, para esse tipo de erro aí, você nem precisa fazer aquilo que eu falei para você, de separar uma parte para aprender o erro e outra parte para o teste, sabe? Sim. Esse daí é um erro de execução, isso aí é tranquilo. Agora, se tiver erro que não é de execução, que é porque a consulta está retornando coisa diferente, aí precisaria, teria que fazer aquela separação que eu te falei.
+
+12:09 - Marcelo de Azevedo
+Eu tenho, deixa eu olhar aqui, aqui ó, não, não é isso, não. Aqui são tantos arquivos que eu tenho que parar e organizar. Mas você viu que não tem SQL.
+
+12:23 - Sergio Daniel Carvalho Canuto
+É, isso é bom. Talvez o que você está fazendo está baseado mais no erro do SQL.
+
+12:31 - Marcelo de Azevedo
+Isso, ou seja, não é uma cola.
+
+12:34 - Sergio Daniel Carvalho Canuto
+Bom, então eu tenho uma modificação bem mais simples do que fazer a separação, tá, Marcelo? Que é ignorar a rotulação e considerar só os erros de SQL. Só para a gente ver o resultado, sabe? Ignorar o Gold. Nessa etapa do agente?
+
+12:54 - Marcelo de Azevedo
+Aqui, professor, olha só, aqui ele, conforme ele vai aprendendo, eu tenho isso aqui tanto em banco de dados quanto aqui. Aí eu comecei a ver que estava guardando muita coisa em banco de dados, eu tenho que separar o que eu vou guardar em banco de dados, são, é como se fosse um arquivo de aprendizado, o que ele vai aprendendo ele vai armazenando, aqui e na base de dados. Eu gostaria de armazenar um pouco na base de dados, porque eu percebi o seguinte, que é mais fácil eu extrair dado daqui do próprio banco de dados. Quando você começa a trabalhar com banco de dados, você começa a ter problema de consulta banco de dados mesmo. Você tem que ter um bom eixo esquema, consultar o dado. Mas isso aqui é algo que eu vou melhorar. Então, eu tenho errado, mas eu não tenho o SQL errado. E o resultado melhorou muito. Deixa eu ver aqui. Aqui ó, o resultado foi esse aqui ó, não sei se o senhor já viu a última vez ó, 85%.
+
+13:59 - Sergio Daniel Carvalho Canuto
+Pois é, não, ele melhorou tanto que eu até achei, eu até, por isso que eu perguntei pra você, pra eu entender um pouco melhor, sabe? Ah, e outra coisa pro senhor.
+
+14:12 - Marcelo de Azevedo
+É assim ó, quando eu falo que ele utiliza o Fillshot dinâmico, não é que ele vai alimentando o Fillshot, ele vai pegando os exemplos ó, Fillshot exemplo. Aí eu vou lá no arquivo, eu até anotei porque assim, é muita coisa pra eu mandar de cabeça. Eu vou lá no arquivo lá no script. O arquivo... Ai meu Deus. O arquivo de note e aí ele pega por exemplo lá na linha 600 e pouquinho 696 ele pega o exemplo aqui ó ele pega o exemplo que tem a ver com aquela pergunta lá dentro do arquivo de fio shot então ele vai ele Ele não carrega todo o fioshot de uma vez, ele carrega por demanda e dentro daquela tarefa. Ah, é uma pergunta que tem agregação, que o modelo entende que tem agregação, ele vai lá e carrega o fioshot, o exemplo. Agora, no fioshot, que a gente tem o zeroshot, o fioshot e a forma gêntica. Agora, no fioshot, não. Eu deixei de burrão, ele carrega todo o arquivo de fioshot.
+
+15:34 - Sergio Daniel Carvalho Canuto
+Ah, ele está carregando tudo, então.
+
+15:37 - Marcelo de Azevedo
+Na forma agêntica, não. Na forma agêntica, ele carrega de forma inteligente. Ele vem aqui e carrega. O exemplo, a pergunta está relacionada com isso aqui. Ele vai carregar só o exemplo. Deixa eu ver aqui. Aqui, exemplo 7. Lixe os três maiores valores de marmitos. O modelo entende, faz uma comparação. Esse modelo aqui, esse exemplo aqui está relacionado com a pergunta que eu estou fazendo. Ele carrega isso aqui. Entendi. Olha só.
+
+16:05 - Sergio Daniel Carvalho Canuto
+Eu acho que a gente tem que avaliar os fatores de contribuição, sabe? Então, o fioshot burrão que você está usando é uma boa linha base para a gente, sabe? Agora, a gente pode fazer uma segunda versão do fioshot que não tem correção, não tem nada. Só para a gente avaliar o impacto dessa estratégia inteligente de recuperar os shots, tá? Tá.
+
+16:33 - Marcelo de Azevedo
+Então, fazer um fioshort, mas de forma inteligente, é isso? Modificar esse fioshort pra ele não recuperar todo mundo.
+
+16:41 - Sergio Daniel Carvalho Canuto
+Ele tá pegando todo mundo, né? Sim, fioshort sim.
+
+16:45 - Marcelo de Azevedo
+Mas o fioshort clássico, ele faz isso, né?
+
+16:48 - Sergio Daniel Carvalho Canuto
+O fioshort clássico é assim, você passa um conjunto de exemplos fixo pra ele, e daí, com esse conjunto fixo, você vai lá e inclui ele no prompt, só como exemplo mesmo, isso aí é o fioshot clássico. Agora uma dúvida aqui, ele está carregando tudo com exceção da consulta atual?
+
+17:20 - Marcelo de Azevedo
+Sim, ele carrega todo o fioshot. Quando eu rodo o fioshot, ele carrega todo esse arquivo de fioshot, exemplo, como um fioshot clássico. Quando é a forma agêntica, aí não, ele vai lá e pega o exemplo que corresponde ao tipo de pergunta que está sendo respondida. Entendi.
+
+17:45 - Sergio Daniel Carvalho Canuto
+Só me mostra esse arquivo todo que ele está carregando aí do fioshot, só para eu ver.
+
+17:52 - Marcelo de Azevedo
+Esse aí tem 198 minhas, como essa aqui, ó. Mostra a produção total da fazenda. Mas essas perguntas não... Nada idêntico, tá, professor? Qual DEL mais recente do ODC da fazenda Arueira? Até a fazenda mudou, tá vendo? Mostra o FII de eficiência mais recente da fazenda. Eu acho que eu coloquei sete exemplos. Tá bom.
+
+18:19 - Sergio Daniel Carvalho Canuto
+Não, a gente vai ter que preocupar, então, com uma coisa aqui. Diferentes, a gente tem que ter uma preocupação aqui no fio shot. Aquela separação das perguntas, vamos pegar que você tem vinte perguntas, essas sete aí não fazem parte das vinte, né? Isso, não faz. Por que? Por que?
+
+18:48 - Marcelo de Azevedo
+Porque senão eu vou vir ser modelo. O modelo vai saber a resposta antes da análise.
+
+18:56 - Sergio Daniel Carvalho Canuto
+Tudo bem. Agora, por que a gente não pega e usa 27 perguntas, incluindo essas?
+
+19:01 - Marcelo de Azevedo
+Eu posso colocar, só que a gente vai saber a resposta, né? Ou seja, o meu pessoal, o meu percentual, a eficiência da execução lá vai ser maior ainda do que 85%. Não, tudo bem.
+
+19:14 - Sergio Daniel Carvalho Canuto
+Agora, a minha questão é a seguinte. Essas daí foram você que fez essas perguntas?
+
+19:21 - Palestrante Não Identificado
+Entendi.
+
+19:21 - Sergio Daniel Carvalho Canuto
+Aquelas outras 20 também? As outras 20 também. Entendi. Ok. Então você tem no total uma base de 27 perguntas com a consulta e a resposta, né? Isso.
+
+19:34 - Marcelo de Azevedo
+Só que peraí, professor. É assim. Aquelas 20 perguntas, elas têm respostas, de verdade. Essas aqui não. Essas aqui são exemplos. Se eu aqui pegar e esse tentar SQL fazer uma consulta lá na minha base de dados, não vai funcionar. Por que não?
+
+19:51 - Sergio Daniel Carvalho Canuto
+Não entendi. Por que que não vai funcionar?
+
+19:54 - Marcelo de Azevedo
+Por exemplo, aqui o nome da fazenda lá é outro nome, que agora me fugiu o nome. Não é Aroeira, já começa por aí. Não existe fazenda Aroeira.
+
+20:05 - Sergio Daniel Carvalho Canuto
+Entendi, está mudando o nome da fazenda.
+
+20:08 - Marcelo de Azevedo
+É, e mais alguns dados, não é? É um exemplo, é como se eu, como se existisse, é claro, que o SQA tem que estar de acordo com a pergunta, mas não existe essa pergunta na base de dados.
+
+20:27 - Sergio Daniel Carvalho Canuto
+Entendi, mas tem uma avaliação dessa pergunta lá muito próxima que muda o nome da fazenda e alguns valores, né?
+
+20:36 - Marcelo de Azevedo
+Isso, isso. Não só o nome da fazenda, porque senão também é outra cola, né?
+
+20:43 - Palestrante Não Identificado
+Entendi.
+
+20:43 - Sergio Daniel Carvalho Canuto
+Ok, e das 20 perguntas lá, tem perguntas que são parecidas assim também, uma com a outra, que muda só o nome e o valor?
+
+20:55 - Marcelo de Azevedo
+Professor, eu procurei, porque assim, eu gerei, teve pergunta teve pergunta que eu peguei daquele questionário que o professor Eduardo passou, né? E teve pergunta que eu pedi para LLM, para o chat do IPT, para o Gemini, não lembro, acho que foi o chat do IPT, me ajudar a construir, tá? Então, assim, olhando visualmente, às 20, até foi... Esse foi um dos motivos que eu reduzi a quantidade de perguntas, né? O professor Eduardo, na nossa última reunião, falou para reduzir, que estava 50, e para mim foi melhor porque eu pude de ler melhor as perguntas e ver se não tinha nada igual. E não tem igual. Só para você ter uma noção, aí vem a... Eu criei aqui um criar task. Eu estava criando... Está aqui, Genate benchmark task aqui. Eu estava usando o meu modelo aqui, local, para criar as perguntas e as respostas. Pô, muito ruim, muito ruim, muito ruim mesmo. Perguntas ruins e respostas e encontro as perguntas. Aí eu abandonei. Está aqui o código ainda. Pode ser que em algum momento eu conecte, por exemplo, com um modelo da OpenAI, não um modelo local. E aí eu fui criar fora, em vez de criar aqui dentro as perguntas. Entendi.
+
+22:17 - Sergio Daniel Carvalho Canuto
+Tá bom. Então, você selecionou, daquelas 50, você selecionou 20 para fazer parte dessa base sua real, não é? Isso. Ah, ok. Que são essas aqui. Deixa eu só dar uma passada rápida aqui, que eu tô pensando numa metodologia pra gente avaliar. Metodologia clássica de avaliação, tá Marcelo?
+
+22:43 - Marcelo de Azevedo
+Sim, sim. Mostra a produção.
+
+22:49 - Marcelo de Azevedo
+Está fazendo a parose. Agora, professor, eu pensei em fazer o seguinte. Criar no prompt para eu colocar a pergunta sem eu ter o gold e eu avaliar a resposta, entendeu? Ele gera o SQL, eu pego o SQL, vou lá na base de dados e colo. E eu tenho a resposta. Você está falando da geração? É.
+
+23:17 - Sergio Daniel Carvalho Canuto
+Sem eu ter o Gold.
+
+23:20 - Marcelo de Azevedo
+Sem eu ter a forma de avaliar. Eu avaliar anualmente. É, não.
+
+23:26 - Sergio Daniel Carvalho Canuto
+Sem ter o Gold é sem ter o SQL, né? Isso. Tá. É, não. Isso aí é uma forma comum que a gente usa para gerar perguntas Porque a gente só vai ter a resposta esperada. Aí tem só aquela métrica lá da execução, né? Isso. É, eu não vou ter, por exemplo, a distância de Liebenstein.
+
+23:52 - Marcelo de Azevedo
+Na realidade, professor, o que eu percebi é que a distância de Liebenstein, eu não sei se... Eu não sei porque que o professor quis usar, né? Mas eu tenho dúvida se é uma boa métrica. Porque, às vezes, O SQL que o modelo escreve é melhor do que o que eu escrevi, muito melhor. Ou é muito pior, mas é tão parecido quanto o que eu escrevi. E aí vai ficar muito próximo. Tem outra forma que depois a gente pode discutir de métrica.
+
+24:30 - Sergio Daniel Carvalho Canuto
+SDI é melhor do que o casamento exato, sabe? A distância. E aí, uma outra forma seria a gente decompor a consulta e usar uma outra métrica para verificar só as cláusulas, sabe? O casamento das cláusulas. Mas essa daí é outra métrica que eu vou te falar depois. Por enquanto, a gente tem que tratar essa questão aqui da coleção que você está usando. Daquelas sete perguntas que você colocou, Vamos pegar a primeira pergunta que você tem, que você está usando lá no Fillshot.
+
+25:10 - Marcelo de Azevedo
+Deixa eu ver aqui.
+
+25:11 - Sergio Daniel Carvalho Canuto
+E repare, você está fazendo o Fillshot clássico mesmo, tá? Ficou só umas perguntas e colocou como referência. Mostra a produção total dessa fazenda em março de 2026. Tudo bem. Agora vamos voltar lá na sua base. Na minha base, como é que eu faço?
+
+25:32 - Marcelo de Azevedo
+Ah, tá.
+
+25:33 - Sergio Daniel Carvalho Canuto
+Aí, para a primeira pergunta, ela é muito parecida com a primeira pergunta aqui, só que de uma fazenda real, né? Que está na base.
+
+25:44 - Marcelo de Azevedo
+Não, e outra coisa, e não tem mês.
+
+25:48 - Sergio Daniel Carvalho Canuto
+A segunda já tem o mês e o ano. Tá, tudo bem. Então, você tem uma pergunta lá que é bem parecida, tá. Eu tenho uma sugestão, então, para a gente poder tratar essa questão das perguntas e fazer de uma forma que a gente consiga avaliar o fioshot dinâmico.
+
+26:16 - Marcelo de Azevedo
+Avaliar o fioshot dinâmico? Sem ter esse viés.
+
+26:23 - Sergio Daniel Carvalho Canuto
+Deixa eu... Eu tinha pedido para o professor Eduardo me mandar um print das telas daquele sistema que ele mostrou.
+
+26:34 - Marcelo de Azevedo
+Eu vou falar com ele novamente porque eu peço para o modelo me ajudar a criar perguntas porque provavelmente não vai aparecer nada com isso aqui. Tá bom. Olha, vamos fazer assim.
+
+26:53 - Sergio Daniel Carvalho Canuto
+Primeira coisa, para esse fio shot que você tem, mantenha ele do jeito que está, mesmo que algumas perguntas sejam muito próximas, tá? Esse é um problema, viu, Marcelo? É um problema porque a consulta daquela pergunta sintética que você deu de exemplo, ela vai ser quase igual à consulta da primeira e da segunda. Vai ter um select a mais ali, mas vai ficar muito próximo. E na segunda você vai mudar um atributo. Então tem perguntas muito próximas ali nos exemplos. Agora, para a gente poder tirar esse risco, tirar esse problema, o Fillshot, eu acho que vale a pena você fazer um experimento, onde você pega essas perguntas que você tem, essas 20, e faz a divisão que eu mencionei para você. Uma parte para treino, uma parte para teste, tá? Tá. Então, a minha proposta seria dividir a coleção em cinco partes, fazer um cincofold. Igual você já viu lá em aprendizado de máquina tradicional, Daí vão ficar quatro perguntas de teste para o resto de treino, né? Sim. E daí o que a gente vai fazer, então, agora nesses folds aí no short dinâmico? A estratégia que você implementou lá no agente, eu queria que você usasse ela aí também pra fazer o feelshot dinâmico, sabe? Só que usando só as perguntas do conjunto de treino.
+
+28:49 - Marcelo de Azevedo
+Ah, tá. Solo de treino.
+
+29:04 - Marcelo de Azevedo
+Só que eu tenho uma dúvida, pessoal. Olha só. Quando eu estou lá fazendo, treinando no modelo e eu separo lá treino e teste, eu estou criando, estou armazenando algo para depois eu validar. Aqui eu vou criar, vou criar, vou armazenar os golds para depois avaliar. Não, mas não é o gold, porque o gold é só a comparação.
+
+29:29 - Sergio Daniel Carvalho Canuto
+O short, ele tem as duas coisas, ele tem a pergunta e o gold. Sabe? Sim. Então é por isso que a gente tem que de alguma forma separar o treino do teste. Eu vou colocar uma outra sugestão que vai ficar com resultado até melhor, ao invés de colocar só 5 folds, a gente pode fazer 20 folds. É uma pergunta de teste e o resto tudo de treino, sabe?
+
+29:57 - Marcelo de Azevedo
+20 folds.
+
+29:58 - Sergio Daniel Carvalho Canuto
+Assim, eu estou usando a linguagem do fold, mas aqui na verdade é você considerar como possível esse todas as outras com exceção da atual, sabe? Entendi. E daí fica até melhor um pouco, você coloca um pouquinho mais de exemplos, cuidado que você tem só 20. Também. A gente chama isso daí de leave on out, tá? Na estratégia de validação clássica. Como é que é o nome? Leave on one out. Então é leave on one out.
+
+30:30 - Marcelo de Azevedo
+Você deixa um de fora.
+
+30:32 - Sergio Daniel Carvalho Canuto
+Tá. Aí, então são 20 folds, então, é melhor do que 5. E aí, como é que vai ser o fioshot dinâmico? Tem duas versões de fioshot dinâmico, tá? Uma é essa que você implementou, que é a clássica, que você tenta encontrar as perguntas mais próximas, pelo texto da pergunta, não é? Isso, isso é ela. Beleza, tudo bem. Agora, eu quero versão que essa é a contribuição, essa pode ser, se ficar bom, pode ser a sua contribuição de trabalho de novidade, tá? A contribuição é a seguinte, ao invés de você olhar o texto da pergunta, você vai passar pelo modelo da pergunta, ele vai gerar a resposta para a pergunta que você não, você escondeu o gold dela, né, que é que você tá querendo avaliar, né, aquilo que ele gera, e você vai para regerar lá um SQL. Zero-Shot mesmo, tá, Marcelo? É só para ele gerar um SQL lá dessa pergunta dado esquema. Então, no Fill Shot eu vou armazenar só o SQL?
+
+31:45 - Marcelo de Azevedo
+É, você vai usar...
+
+31:47 - Sergio Daniel Carvalho Canuto
+bom, eu estou falando só a primeira etapa. No Fill Shot você roda um Zero-Shot primeiro só para regerar o da pergunta que você está querendo tratar, tá? Beleza, agora você tem o SQL. E aí, o que você vai fazer vai ser comparar esse SQL que você tem com os SQL das outras perguntas, sabe? Das 19 outras perguntas que você tem ali com o Google. Você vai comparar só o SQL com a SQL. Aí, depois que você fizer a comparação, a ideia é você selecionar para o seu contexto só as perguntas mais parecidas. Só o que o SQL ficou mais próximo, sabe? Aí, beleza. Selecionou as perguntas, você pode rodar o Fillshot. Entendi.
+
+33:04 - Marcelo de Azevedo
+Então repare que você tem duas versões do Fillshot, né?
+
+33:16 - Sergio Daniel Carvalho Canuto
+Uma delas é usando a pergunta para você encontrar as mais próximas, igual você já fez no Agente. E a segunda versão do Fieldshot é usando os SQLs para encontrar as perguntas mais próximas para colocar no contexto. Entendi, a partir do SQL encontrar a pergunta. É, o problema dessa segunda versão, falando para você agora, que é novidade, ninguém testou isso, o problema dela é que você vai ter que rodar duas vezes o seu LLM para gerar consulta. Uma primeira vez com zero shot, sem contexto, né, sem nenhum shot, só para você gerar o SQL, e uma segunda vez para você rodar para essa pergunta de teste, colocando as perguntas que tem o SQL mais parecido do SQL que você gerou primeiro. Tá bom. Eu não sei se ficou claro, não, Marcelo?
+
+34:27 - Marcelo de Azevedo
+Não, eu entendi, professor. Eu vou separar as 20 perguntas em folds. A partir delas, eu vou gerar o SQL para o FieldShot. Que na verdade no primeiro momento vai ser um zero shot. Executo novamente e a partir do SQL eu vou encontrar a pergunta.
+
+34:50 - Sergio Daniel Carvalho Canuto
+Isso. É isso? É isso. Aí aqui, esse separar, essa primeira etapa, dá pra implementar ela fácil, porque aí você pode considerar todas essas outras perguntas aí com exceção da pergunta atual que você quer gerar. Sim. É só excluir uma, né, que é atual. Sim, sim.
+
+35:09 - Marcelo de Azevedo
+Vai ser quase que uma matriz, né? Porque eu vou passar por todas, não é isso? Pela 19? Caralho, eu vou passar pelas 20, só que cada hora eu vou deixar uma de fora.
+
+35:22 - Sergio Daniel Carvalho Canuto
+É, quando você chegar... Agora aqui, vamos pegar aqui só para deixar claro, para a primeira pergunta, né? Essa daqui você quer gerar a resposta dela. Aí, nessa versão do fichage, Você passa essa primeira pergunta aqui pro modelo, só pra ele te gerar um SQL, sem ter nenhum shot, nem nada, né?
+
+35:44 - Marcelo de Azevedo
+Sim.
+
+35:45 - Sergio Daniel Carvalho Canuto
+Aí ele te gerou o SQL. Agora você pega esse SQL e compara com o SQL de todas as... Todos os SQLs da 2, 3, até a 20, pra encontrar qual que é o mais próximo. E daí você pega esses mais próximos e coloca como contexto. É, como shot, né? Pô, eu acho que o resultado vai ficar melhor ainda, professor. É, porque, assim, aí ele vai dar alguns exemplos, pelo menos de SQL, que está sendo gerado mais próximo, não depender tanto das palavras que estão na pergunta, sabe? Sim. Ele vai depender mais da lógica do SQL ao invés da pergunta. Essa é a versão que eu queria que fosse a nossa proposta, sabe? De novidade.
+
+36:32 - Marcelo de Azevedo
+É que na realidade, olha só, no OsinoShot eu tenho a pergunta sem a resposta. No Fioshot eu tenho a pergunta e a resposta. O senhor está querendo a resposta. É um Fioshot diferente.
+
+36:47 - Sergio Daniel Carvalho Canuto
+É um Fioshot diferente, porque agora a gente está comparando, para você encontrar os mais próximos, você está comparando o SQL, associado à pergunta, com o SQL das outras perguntas.
+
+36:59 - Marcelo de Azevedo
+Eu acho que tem de ser o resultado até melhor, porque quando eu tenho a pergunta e tenho o S... Apesar que quando eu pergunto o SFL eu tenho a resposta pronta, né? Porque o grande problema que eu percebi nesses experimentos que eu tenho feito aqui é o modelo entender não o esquema do bom porque ele tem o information schema, mas o dado que tem dentro do banco. É. Aí ele começa a alucinar, ele começa a criar coisa que não tem. Apesar que eu vi um experimento que mesmo tendo o information schema, ele criou uma coluna que não existia. Tá.
+
+37:46 - Sergio Daniel Carvalho Canuto
+É, isso é comum mesmo. Isso é comum, né? Imagino. Que a gente fica dependendo muito do raciocínio do modelo, aí, quando ele não sabe alguma coisa, ele inventa. Então, essa daí foi a primeira versão do FieldShot, que eu queria que fosse a nossa contribuição de estratégia de FieldShot, sabe? A segunda versão é o FieldShot dinâmico, que aí você compara a pergunta, aí, voltando aqui para o exemplo, Para eu fazer o feel shot aqui com a primeira pergunta que você está mostrando aí, eu vou comparar o texto dessa primeira pergunta com o texto da segunda, com o texto da terceira e assim por diante. E daí, as perguntas que tiverem um texto mais parecido vão ser usadas como shots.
+
+38:51 - Sergio Daniel Carvalho Canuto
+Então, assim, com essas duas versões de shot, a gente está eliminando aqueles sete exemplos que você criou e a gente está se baseando só nessa coleção de perguntas, tá? Entendi. Tudo bem. Agora eu vou...
+
+39:07 - Marcelo de Azevedo
+Ele não vai fazer aquela separação agêntica, né? Da pergunta com a resposta do exemplo. É, não. A gente está usando...
+
+39:16 - Sergio Daniel Carvalho Canuto
+O problema que a gente tem aqui fixar uma coleção, sabe? A gente tem que ter uma coleção para trabalhar. E eu não queria contaminar essa coleção com aquelas perguntas que podem ser muito próximas da coleção-alvo que a gente está trabalhando, sabe? Eu não vou chamar de roubar porque é o que o o que o clássico faz, você define um pouquinho de perguntas ali para ser o contexto sempre, que é o que você fez, isso aí está ok. Só que para o nosso contexto querendo a gente uma está avaliação que não dependa desse conjunto externo, sabe? Eu entendi, eu entendi. Então aí a gente vai ter 20 perguntas e vai fazer a avaliação do modelo nelas com essas duas versões do FieldShot. Só que eu vou ter que validar esse SQL gerado, né?
+
+40:22 - Marcelo de Azevedo
+Como assim? Porque olha só, eu gerei o SQL, mas aí eu gero o SQL, gero a resposta e valido. Porque eu preciso validar o SQL que vai ser gerado. Entendeu? Olha só. Deixa eu só desenhar aqui, só um minutinho. É porque aqui, pessoal, quando eu executo o experimento... Aqui, olha. Aí eu tenho aqui ó, não sei se o senhor tá vendo. O senhor tá vendo? Tá, tá, voltou. Tava preto aqui.
+
+41:09 - Sergio Daniel Carvalho Canuto
+O senhor tá vendo? Tô vendo. Quando eu executo ele cria essa faixa aqui, o Petition, e aí ele coloca aqui no shot, pergunta 1.
+
+41:18 - Marcelo de Azevedo
+Aí ele coloca o resultado, foi vazio. Coloca um SQL que ele criou, marca o número, o resultado e o status aqui, ó. Validado? Não. Eu guardo até o tempo, quanto tempo ele gerou, porque eu vi que tem coisa que é demorada. Por exemplo, a formagêntica é demorada, né? Porque ela executa um monte de coisa. Aí eu venho para o fielshot, a mesma coisa. PK pergunta o quê, ó. P.O.S.Q.L. O resultado, ele trouxe o resultado. Aí o status aqui, ó. É... Não, é validado, não é. Sucesso aqui, ó. Sucesso. E para formar a gente com a mesma coisa. Ou seja, para eu validar esse SQL que vai ser gerado, eu vou ter que gerar um resultado para eu ver se o SQL gerado foi validado. E eu não sei, eu vou ter o SQL e vou ter o resultado, mas não vou ter a pergunta, vou ter que inferir a pergunta. Aí eu vou ter que ver se a pergunta casa com o resultado. Vai ser a forma que eu vou ter para validar.
+
+42:22 - Sergio Daniel Carvalho Canuto
+Mas é a mesma coisa, eu não estou vendo mudança.
+
+42:26 - Marcelo de Azevedo
+Não, a mudança é porque na hora de validar, eu valido aqui, eu venho aqui no Gold e olho o resultado. Porque o que eu comparo lá? Como é que eu sei se o meu SQL está perfeito no sentido de responder a pergunta? Eu vejo esse resultado aqui, PG001, e venho aqui no PG001 do agente e olho o resultado. É o mesmo resultado? Ok. Que é o que o Spyder 2.0 definiu. A forma que ele usou para poder validar foi essa aqui.
+
+42:59 - Sergio Daniel Carvalho Canuto
+Tá. Essa aí é a métrica que você chama de execution match, não é?
+
+43:05 - Marcelo de Azevedo
+Isso. Tudo bem.
+
+43:06 - Sergio Daniel Carvalho Canuto
+E a outra que você usa também é o match da consulta, não é? Sim. Ok. Agora aqui. Para essas duas versões do FieldShot que eu mencionei para você, não dá para aplicar as mesmas métricas? É porque... Eu comparo só o resultado, né?
+
+43:25 - Marcelo de Azevedo
+Porque eu não vou ter a pergunta. Você vai ter a pergunta e o resultado. Vai ter a mesma coisa. Mas é porque na primeira rodada eu não vou ter a pergunta, eu vou ter só o SQL. Vai me gerar um resultado.
+
+43:47 - Sergio Daniel Carvalho Canuto
+A primeira rodada... Da versão zero shot, sabe? Você não vai ter nada de contexto, você vai ter só o SQL. E aí você não precisa de rodar nenhuma métrica, nem nada. Você só vai ter o texto lá do SQL como saída, e aí o que você vai fazer vai ser comparar esse texto do SQL com o texto do SQL do Gold das 19 outras perguntas. Isso aí é só para descobrir quais são as perguntas que têm mais similar com esse que você gerou, sabe? Aí, sempre que você tiver com uma pergunta, você esconde o gold, esconde a resposta, esconde tudo, fica só com a pergunta, sabe? Porque é como se você estivesse querendo prever ela na vida real mesmo, descobrir ela na vida real. E aí, agora, então a etapa de predição é sempre assim, tá? Você esconde tudo que você sabe da pergunta e assume não sobe mais nada, só tem a pergunta. E aí, depois que você descobriu quais perguntas que você vai incluir no Fillshot, aí sim, você executa igualzinho que você está executando no Fillshot agora, só que ao invés daquele arquivo Node que você colocou com as perguntas fixas, você vai incluir as perguntas dinâmicas, as perguntas que você vai selecionar, para a questão atual, para a pergunta atual. Deixa eu só, eu não sei se ficou claro, eu vou desenhar aqui. Talvez a gente consiga tirar... Por favor, aí eu vou colocar aqui.
+
+45:37 - Marcelo de Azevedo
+Enquanto o senhor está vendo isso aí, tem a questão do do abstract, né? Ah, verdade.
+
+45:58 - Sergio Daniel Carvalho Canuto
+Porque assim, o deadline curto que eu tô vendo aí é o abstract.
+
+46:05 - Marcelo de Azevedo
+Então tem que ver o que eu tenho que fazer pra poder ir pra curtir, né? Hoje é 24, uma semana. É, você vai pro abstract, né? Pra qual dia? É dia primeiro, só que...
+
+46:25 - Sergio Daniel Carvalho Canuto
+Tá, tem uma semana. Tá bom. Então, deixa eu passar pra você. Então, o que é essa modificação? Você... Passar isso aqui primeiro, depois a gente fala do Abstract, tá? Tá bom.
+
+46:41 - Marcelo de Azevedo
+Ah, você consegue ver a minha tela?
+
+46:45 - Palestrante Não Identificado
+Possivo.
+
+46:45 - Marcelo de Azevedo
+Tô vendo aí o... O visual. Ok.
+
+46:49 - Sergio Daniel Carvalho Canuto
+Aqui eu vou colocar três perguntas aqui na minha base, tá? Então esse aqui é a... Beleza.
+
+47:17 - Sergio Daniel Carvalho Canuto
+E cada pergunta está associada a esse SQL. Esse aqui é o SQLI. É o gold1, gold2 e o gold3. O que é o método que eu estou propondo aqui? Pra essa pergunta P1, eu vou falar primeiro do mais fácil, tá? Tá bom. O mais fácil é você pegar... Vamos supor que eu vou escolher aqui... Que eu vou... Eu quero escolher só uma pergunta pra colocar lá no meu filshot. Aí a gente chama de one shot, né? Uma pergunta só pra colocar no filshot, no seu arquivo de Node. Aí eu vou comparar o texto dessa pergunta com o texto da pergunta 2, o texto da Então, com o texto da pergunta 3, o que fica mais similar vai ser o que eu vou escolher. Então, vamos supor que eu escolha essa segunda aqui. Se eu escolher essa daqui, você vai ter só ela lá no seu arquivo de note. Tá? Se eu estou falando da pergunta mais próxima. Então, esse aqui é o fichote dinâmico. E aí, para a pergunta 2, a gente vai fazer a mesma coisa. A gente compara essa daqui com essa, essa com essa, escolhe a mais próxima e coloca lá no seu arquivo de Node para ser a pergunta de referência. E aqui, quando eu chego nessa pergunta P2, depois que eu descobri a... Depois que eu descobri a pergunta mais próxima, eu vou executar o seu SQL, vou gerar um SQL... Depois eu executo, se eu estou aqui na pergunta P2, eu vou executar o modelo UDLM com P2, e aí eu vou gerar o SQL predito do 2, ok? Sim. Eu só vou comparar esse SQL predito com o Gold e tirar aquelas métricas suas. Então, isso aqui foi a estratégia simples do fio short dinâmico, tá?
+
+49:47 - Palestrante Não Identificado
+Ok.
+
+49:47 - Sergio Daniel Carvalho Canuto
+Agora, a segunda estratégia de SQL, você tem a mesma situação aqui e agora a gente vai para o meu nosso SQL primeiro Gold exemplo aqui P1. Também Eu e tenho aí o que eu vou fazer A primeira coisa que eu vou fazer aqui vai ser gerar o... Rodar o LLM com a minha pergunta P1, sem contexto nem nada, para gerar o SQL Predito 1. Ok? Sim. E agora o que eu vou fazer? Ao invés de eu comparar a sanidade das perguntas, eu vou pegar esse SQL predito 1 comparar com o SQL Gold 2, ou SQL predito 1 comparar com o SQL Gold 3. Daí o que fica mais similar vai ser o que eu vou escolher para fazer parte do seu arquivo de note, que vai ser a pergunta de contexto. Então vamos supor que o mais próximo é o SQL Gold 2. Então eu vou colocar essa pergunta e esse SQL lá no e vou gerar de novo o LLM com a pergunta P1 mais o contexto, que vai ser o P2 mais o SQL do Gold, lá no seu arquivo de Node.
+
+51:25 - Sergio Daniel Carvalho Canuto
+Isso para eu gerar o meu SQL Predito 2. E agora aqui, com esse SQL Predito 2, eu posso executar todas as métricas que vão comparar o SQL Predito 2 com o SQL Gold 1. Você viu que eu não usei o SQL Gold 1 em nenhum momento, né? Só agora. Porque assim, a gente estava Então a gente esconde esse cara aqui, aí eu comparo esse SQL e comparo a resposta daqui com a resposta Gold também, que eu não coloquei aqui, mas... E tiro todas as métricas que você já tem lá do jeito que tá.
+
+52:10 - Marcelo de Azevedo
+Compara a distância também de Levenstein, né?
+
+52:13 - Sergio Daniel Carvalho Canuto
+Então assim, o que isso traz pra gente? O potencial da sua ideia de fazer a consulta pelo SQL, essa daqui, pelo SQL predito 1, ao invés de fazer pela singularidade entre as perguntas. Entendi.
+
+52:32 - Marcelo de Azevedo
+Tudo bem.
+
+52:33 - Sergio Daniel Carvalho Canuto
+Ok, então aqui, para a parte do filhote, eu acho que se você fizer esses dois filhotes aí, a gente consegue incluir isso lá no seu resumo e incluir, inclusive, essa estratégia que você está propondo como uma estratégia nova, se o resultado ficar bom. Se ficar ruim, aí a gente mantém os métodos tradicionais e coloca o foco só na aplicação, tá? Agora, a outra coisa também que é contribuição, deixa eu parar de compartilhar aqui, a outra coisa que pode ser contribuição também é a sua estratégia de agente. O único problema da estratégia de agente que eu estou vendo é depender do Gold da pergunta em questão, sabe? Ou do Gold resposta Gold também, né, a resposta da execução. Aí, na versão atual, o que que você está fazendo para colocar o Fieldshot no seu modelo agêntico? Você está pegando aquelas sete perguntas e escolhendo a melhor, não é?
+
+54:00 - Marcelo de Azevedo
+Isso. Tá.
+
+54:01 - Sergio Daniel Carvalho Canuto
+Tudo bem, então a minha proposta é substituir 7 perguntas por uma daquelas 19. Tá procurando as melhores das 19. Tudo bem? Um único exemplo.
+
+54:17 - Marcelo de Azevedo
+Não sei.
+
+54:18 - Sergio Daniel Carvalho Canuto
+Isso é um hiperparâmetro. É difícil falar pra você qual vai ficar melhor, viu, Marcelo?
+
+54:28 - Marcelo de Azevedo
+Vou usar um único exemplo.
+
+54:33 - Sergio Daniel Carvalho Canuto
+Não, assim, ao invés de você usar os 7 exemplos, você vai usar 19 exemplos. São 19 da sua base. O que eu estou querendo com isso? Eu estou querendo desvincular essa dependência dessa base que a gente está usando, essa base fixa. Agora eu fiquei um pouco confuso.
+
+55:00 - Marcelo de Azevedo
+Lá naquele arquivo de Fillshot que eu tenho, em vez de eu ter os sete exemplos, eu vou usar um único exemplo da minha base?
+
+55:14 - Sergio Daniel Carvalho Canuto
+Não, ao invés de você ter os sete exemplos, você vai ter 19 exemplos. São os 19 consultas que você tem, com exceção da consulta atual.
+
+55:29 - Marcelo de Azevedo
+Ah, tá. Sabe?
+
+55:30 - Sergio Daniel Carvalho Canuto
+Só que aí, você não está usando 19, né? No modelo de agente agora, você seleciona, eu não sei se é o mais próximo ou os K mais próximos, você seleciona um só, dos 7? Um só. Tá bom. Então, esse aí é um IP pra gente. A gente não sabe se só um é suficiente, tá? Pode fazer o teste com um, dois, cinco, pra ver qual fica melhor. Mas só colocar esses caras também como contexto. Igual isso aí você não muda nada na sua estratégia de agente. A única coisa que eu tô falando é pra você deixar de usar as sete perguntas que você criou. Mas aí eu não vou ter meio que a cola, pessoal? Não porque você está usando os golds das outras perguntas com exceção da atual. A cola é você usar o gold da sua pergunta atual.
+
+56:36 - Marcelo de Azevedo
+Entendi.
+
+56:37 - Sergio Daniel Carvalho Canuto
+E aí a outra coisa, essa estratégia de agente Vamos fazer de uma maneira simples primeiro, que aí ela combina com o que você já tem, tá? Atualmente, para você descobrir quando que você vai parar o seu método, você vai comparando a resposta com o Gold, não é?
+
+57:16 - Palestrante Não Identificado
+Exatamente.
+
+57:16 - Marcelo de Azevedo
+Tá bom.
+
+57:17 - Sergio Daniel Carvalho Canuto
+Então, isso aí é o que a gente vai tirar do método. A gente não pode comparar a resposta com o Gold, não. Eu vou te falar por que que não. Deixa eu voltar aqui de novo no meu exemplo aqui.
+
+57:35 - Marcelo de Azevedo
+Mas aí, professor, aí a gente tá fugindo daquela estratégia lá do Spider 2.0. Tá, é impossível de fazer isso aqui.
+
+57:49 - Sergio Daniel Carvalho Canuto
+Você pegar isso aqui, aí você gera um SQL predito pra ele, né?
+
+58:06 - Sergio Daniel Carvalho Canuto
+E daí você pega esse predito e compara com Gold. Quando você vai testar a abordagem, qualquer que seja ela, você não tem esse cara aqui. Você não tem com o que comparar na hora de você fazer a geração. Ou seja, ele gerou um SQL válido, fez a consulta, eu vou passar para a próxima.
+
+58:35 - Marcelo de Azevedo
+Porque hoje é a hora de eu saber, a hora que eu sei, a hora de parar e passar para a próxima. Ele fez, errou, fez, errou, fez, acertou, comparou com o Gold e passa para a próxima.
+
+58:49 - Palestrante Não Identificado
+Entendi.
+
+58:49 - Sergio Daniel Carvalho Canuto
+É exatamente isso, Marcelo. No artigo do Spider, ele não pode estar fazendo isso. Ele tem que checar essa parte da comparação aí, mas ele não pode estar comparando a SQL Predict com a SQL Gold consulta de teste. Porque na vida real, quando chega pra você, só vai ter essa pergunta.
+
+59:09 - Palestrante Não Identificado
+Você nunca tem isso aqui. Você nunca saberia quando parar.
