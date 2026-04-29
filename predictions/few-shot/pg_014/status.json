@@ -1,9 +1,9 @@
 {
   "task_id": "pg_014",
   "mode": "few-shot",
-  "started_at": "2026-04-28T21:55:01.616229+00:00",
-  "finished_at": "2026-04-28T21:55:04.777173+00:00",
-  "duration": 3.1607475820001127,
+  "started_at": "2026-04-29T22:03:05.593825+00:00",
+  "finished_at": "2026-04-29T22:03:08.493924+00:00",
+  "duration": 2.899899332005589,
   "success": true,
   "error_type": null,
   "error_message": null,

@@ -1,11 +1,18 @@
-WITH recent_measure AS (
-    SELECT DISTINCT ON (l.id) l.id AS lote_id, m.value AS volume_produzido, m.date_record
-    FROM measure m
-    JOIN kpi k ON k.id = m.id_kpi_mea
-    JOIN lote l ON l.id = m.lote_id
-    WHERE k.name_kpi = 'Producao'
-    ORDER BY l.id, m.date_record DESC
-)
-SELECT lote_id
-FROM recent_measure
-WHERE volume_produzido > 2400;
+SELECT 
+    l.id AS lote_id,
+    l.name AS lote_name,
+    SUM(m.value) AS total_producao
+FROM 
+    measure m
+JOIN 
+    kpi k ON k.id = m.id_kpi_mea
+JOIN 
+    lote l ON l.id = m.lote_id
+WHERE 
+    k.name_kpi = 'Producao'
+    AND DATE_TRUNC('month', m.date_record)::date >= '2026-02-01'::date
+    AND DATE_TRUNC('month', m.date_record)::date < '2026-03-01'::date
+GROUP BY 
+    l.id, l.name
+ORDER BY 
+    lote_id;

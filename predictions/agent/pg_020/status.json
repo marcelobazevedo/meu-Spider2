@@ -1,9 +1,9 @@
 {
   "task_id": "pg_020",
   "mode": "agent",
-  "started_at": "2026-04-28T22:05:58.406231+00:00",
-  "finished_at": "2026-04-28T22:07:08.050607+00:00",
-  "duration": 69.64421249099996,
+  "started_at": "2026-04-29T22:08:35.614108+00:00",
+  "finished_at": "2026-04-29T22:09:04.153741+00:00",
+  "duration": 28.539544960003695,
   "success": true,
   "error_type": null,
   "error_message": null,
@@ -11,24 +11,14 @@
   "cache_hit": false,
   "fallback_used": false,
   "validated": true,
-  "retry_count": 2,
+  "retry_count": 1,
   "fatal_error": null,
-  "last_db_error": "Resultado vazio aceito ap\u00f3s tentativas de repair (execut\u00e1vel sem erro t\u00e9cnico).",
-  "retry_hint": "Resultado vazio aceito ap\u00f3s tentativas de repair (execut\u00e1vel sem erro t\u00e9cnico).",
-  "candidate_errors": [
-    "candidate_1: Resultado vazio (0 linhas).",
-    "candidate_2: Resultado vazio (0 linhas).",
-    "repair_attempt_1: rec\u00eancia por grupo requer DISTINCT ON ou ROW_NUMBER PARTITION BY",
-    "repair_attempt_2: Resultado vazio (0 linhas).",
-    "repair_attempt_3: Resultado vazio (0 linhas).",
-    "repair_attempt_4: Resultado vazio (0 linhas)."
-  ],
+  "last_db_error": null,
+  "retry_hint": "SQL rejeitado por schema guardrails: m\u00e9dia por lote deve ordenar pela m\u00e9trica agregada (DESC), n\u00e3o por lote.; m\u00e9dia por lote deve ordenar pela m\u00e9trica agregada (DESC), n\u00e3o por lote.. Use apenas colunas reais do schema.",
+  "candidate_errors": [],
   "stage_metrics": {
-    "planner_ms": 3035.76,
-    "sql_generator_ms": 5087.45,
-    "executor_repair_llm_ms": 3021.49,
-    "executor_repair_attempts": 4.0,
-    "executor_repair_ms": 12768.67,
-    "executor_empty_accepted": 1.0
+    "planner_ms": 4269.13,
+    "sql_generator_ms": 8129.82,
+    "executor_repair_ms": 115.58
   }
 }

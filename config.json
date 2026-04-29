@@ -23,11 +23,12 @@
   "model": {
     "provider": "ollama",
     "name": "qwen2.5-coder:14b",
-    "temperature": 0.1,
+    "temperature": 0.0,
     "timeout": 120
   },
   "agent": {
     "max_steps": 8,
+    "max_retries": 5,
     "cache_first": true,
     "learning_mode": true,
     "cache_write_on_hit": true,
@@ -40,10 +41,11 @@
     "few_shot_top_k": 2,
     "few_shot_max_chars": 2200,
     "use_context_files": true,
-    "context_max_chars": 3000,
+    "context_max_chars": 4200,
     "context_files_allowlist": [
       "schema_reference.md",
       "prompt_contract.md",
+      "kpi_dictionary.md",
       "few_shot_examples.md"
     ]
   }

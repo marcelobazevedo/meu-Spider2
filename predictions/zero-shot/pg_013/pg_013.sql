@@ -1,6 +1,19 @@
-SELECT AVG(m.value) AS media_ingestao
-FROM measure m
-JOIN kpi k ON k.id = m.id_kpi_mea
-WHERE k.name_kpi = 'Feed Efficiency'
-  AND DATE_TRUNC('month', m.date_record)::date >= '2026-02-01'
-  AND DATE_TRUNC('month', m.date_record)::date < '2026-03-01';
+SELECT 
+    l.id AS lote_id,
+    l.name AS lote_name,
+    AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura,
+    AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina
+FROM 
+    measure m
+JOIN 
+    kpi k ON k.id = m.id_kpi_mea
+JOIN 
+    lote l ON l.id = m.lote_id
+JOIN 
+    farm f ON f.id = m.farm_id
+WHERE 
+    f.name = 'Parousia'
+    AND m.date_record >= DATE_TRUNC('month', '2026-02-01'::date)::date
+    AND m.date_record < DATE_TRUNC('month', '2026-03-01'::date)::date
+GROUP BY 
+    l.id, l.name;

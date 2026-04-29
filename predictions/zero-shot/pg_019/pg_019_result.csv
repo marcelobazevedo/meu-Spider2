@@ -1,1 +1,7 @@
-lote_id
+lote_id,lote_name,total_producao
+17,Lote A,32875.75
+18,Lote B,30141.281
+19,Lote C,24050.883
+20,Lote D,25542.406
+21,Lote N,24113.03
+41,Lote E,18457.652

@@ -1,7 +1,4 @@
-lote,total_volume
-Lote A,219617.03
-Lote B,203003.23
-Lote D,178240.56
-Lote C,161747.2
-Lote N,161317.9
-Lote E,145012.05
+data,fazenda,lote,valor
+2026-02-05,Parousia,Lote D,45.484737
+2026-02-18,Parousia,Lote D,43.251637
+2026-02-20,Parousia,Lote D,43.251637

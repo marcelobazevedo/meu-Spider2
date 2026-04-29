@@ -1,8 +1,17 @@
-SELECT COUNT(*) AS total_records
-FROM measure m
-JOIN kpi k ON k.id = m.id_kpi_mea
-JOIN lote l ON l.id = m.lote_id
-WHERE k.name_kpi = 'Producao'
-  AND l.name = 'A'
-  AND m.date_record >= DATE_TRUNC('month', '2026-02-01'::date)
-  AND m.date_record < DATE_TRUNC('month', '2026-03-01'::date);
+SELECT DISTINCT ON (l.id) 
+    l.name AS lote, 
+    m.date_record AS data, 
+    m.value AS preco_leite
+FROM 
+    measure m
+JOIN 
+    kpi k ON k.id = m.id_kpi_mea
+JOIN 
+    lote l ON l.id = m.lote_id
+JOIN 
+    farm f ON f.id = m.farm_id
+WHERE 
+    k.name_kpi = 'preco_leite' 
+    AND f.name = 'Parousia'
+ORDER BY 
+    l.id, m.date_record DESC;

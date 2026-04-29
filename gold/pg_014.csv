@@ -1,7 +1,4 @@
-lote,valor_total
-Lote A,32875.75
-Lote B,30141.281
-Lote C,24050.88
-Lote D,25542.404
-Lote E,18457.652
-Lote N,24113.025
+lote,data_registro,total_feed_cost
+Lote D,2026-02-05,45.484737
+Lote D,2026-02-18,43.251637
+Lote D,2026-02-20,43.251637

@@ -1,11 +1,11 @@
-SELECT DISTINCT ON (l.id)
+SELECT
   l.name AS lote,
-  m.value AS ingestao_mais_recente,
-  m.date_record AS data_registro
+  COUNT(*) AS quantidade
 FROM public.measure m
 JOIN public.farm f ON f.id = m.farm_id
 JOIN public.lote l ON l.id = m.lote_id
 JOIN public.kpi k ON k.id = m.id_kpi_mea
-WHERE f.name = 'Aroeira'
-  AND k.name_kpi = 'Ingestao'
-ORDER BY l.id, m.date_record DESC;
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name;

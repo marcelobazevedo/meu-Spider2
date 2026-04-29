@@ -1,9 +1,9 @@
 {
   "task_id": "pg_008",
   "mode": "agent",
-  "started_at": "2026-04-28T21:57:33.878936+00:00",
-  "finished_at": "2026-04-28T21:57:46.058531+00:00",
-  "duration": 12.179521823999494,
+  "started_at": "2026-04-29T22:04:59.698951+00:00",
+  "finished_at": "2026-04-29T22:05:10.924218+00:00",
+  "duration": 11.225153092003893,
   "success": true,
   "error_type": null,
   "error_message": null,
@@ -15,12 +15,10 @@
   "fatal_error": null,
   "last_db_error": null,
   "retry_hint": "",
-  "candidate_errors": [
-    "candidate_1: contrato de resultado: pergunta escalar requer exatamente 1 linha e 1 coluna."
-  ],
+  "candidate_errors": [],
   "stage_metrics": {
-    "planner_ms": 3681.11,
-    "sql_generator_ms": 4026.45,
-    "executor_repair_ms": 177.64
+    "planner_ms": 3681.82,
+    "sql_generator_ms": 2791.9,
+    "executor_repair_ms": 109.6
   }
 }

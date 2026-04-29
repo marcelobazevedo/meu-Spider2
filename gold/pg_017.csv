@@ -1,7 +1,4 @@
-lote,data,valor
-Lote A,2026-02-28,2.215
-Lote B,2026-02-28,2.215
-Lote C,2026-02-28,2.215
-Lote D,2026-02-28,2.215
-Lote E,2026-02-28,2.215
-Lote N,2026-02-28,2.215
+atributo,valor_mais_recente,data_ref
+gordura,3.99,2026-03-01
+preco,2.215,2026-03-01
+proteina,3.4,2026-03-01

@@ -1,8 +1,4 @@
-SELECT DISTINCT ON (m.lote_id) 
-    m.lote_id AS lote, 
-    m.value AS valor, 
-    m.date_record AS data
-FROM measure m
-JOIN kpi k ON k.id = m.id_kpi_mea
-WHERE k.name_kpi = 'preco_leite'
-ORDER BY m.lote_id, m.date_record DESC;
+SELECT DISTINCT ON (dc.atributo) dc.atributo, dc.data_ref, dc.value
+FROM dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC;

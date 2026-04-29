@@ -1,28 +1,24 @@
 {
   "task_id": "pg_019",
   "mode": "agent",
-  "started_at": "2026-04-28T22:05:04.508023+00:00",
-  "finished_at": "2026-04-28T22:05:58.406053+00:00",
-  "duration": 53.897974700000304,
-  "success": false,
-  "error_type": "RuntimeError",
-  "error_message": "Falha de execu\u00e7\u00e3o SQL: nenhum candidato v\u00e1lido foi gerado ap\u00f3s 3 tentativas.",
+  "started_at": "2026-04-29T22:08:03.878694+00:00",
+  "finished_at": "2026-04-29T22:08:35.614031+00:00",
+  "duration": 31.73526436400425,
+  "success": true,
+  "error_type": null,
+  "error_message": null,
   "error": null,
   "cache_hit": false,
   "fallback_used": false,
-  "validated": false,
-  "retry_count": 3,
-  "fatal_error": "Falha de execu\u00e7\u00e3o SQL: nenhum candidato v\u00e1lido foi gerado ap\u00f3s 3 tentativas.",
-  "last_db_error": "candidate_1: Resultado vazio (0 linhas).; repair_attempt_1: Resultado vazio (0 linhas).",
-  "retry_hint": "SQL rejeitado por schema guardrails: rec\u00eancia por grupo requer DISTINCT ON ou ROW_NUMBER PARTITION BY; recencia por lote (DISTINCT ON) requer projecao lote, valor, data. Use apenas colunas reais do schema.",
-  "candidate_errors": [
-    "SQL rejeitado por schema guardrails: rec\u00eancia por grupo requer DISTINCT ON ou ROW_NUMBER PARTITION BY; recencia por lote (DISTINCT ON) requer projecao lote, valor, data. Use apenas colunas reais do schema."
-  ],
+  "validated": true,
+  "retry_count": 2,
+  "fatal_error": null,
+  "last_db_error": null,
+  "retry_hint": "SQL rejeitado por schema guardrails: pergunta mensal requer uso de bucket mensal consistente; soma mensal requer cast para date no bucket de mes. Use apenas colunas reais do schema.",
+  "candidate_errors": [],
   "stage_metrics": {
-    "planner_ms": 3174.59,
-    "sql_generator_ms": 5957.99,
-    "executor_repair_llm_ms": 3030.58,
-    "executor_repair_attempts": 4.0,
-    "executor_repair_ms": 54.82
+    "planner_ms": 3896.76,
+    "sql_generator_ms": 2986.01,
+    "executor_repair_ms": 102.48
   }
 }

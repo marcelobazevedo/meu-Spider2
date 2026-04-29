@@ -2,8 +2,8 @@
 
 | Modo      |   Tasks |   SR % |   EM % |   EX % |   EX value % |   Levenshtein % |   VES % |
 |:----------|--------:|-------:|-------:|-------:|-------------:|----------------:|--------:|
-| zero-shot |      30 | 100    |      0 |      0 |            0 |           56.88 |       0 |
-| few-shot  |      30 | 100    |      0 |      0 |            0 |           50.4  |       0 |
-| agent     |      30 |  83.33 |      0 |      0 |            0 |           47.36 |       0 |
+| zero-shot |      20 |    100 |      0 |     25 |           25 |           42.79 |   23.97 |
+| few-shot  |      20 |    100 |      0 |     40 |           40 |           32.46 |   37.29 |
+| agent     |      20 |     95 |      0 |     70 |           70 |           20.69 |   68.15 |
 
 *Legenda: EM (Exact Match), Exec (Execution Accuracy), VES (Valid Efficiency Score)*

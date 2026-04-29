@@ -47,6 +47,7 @@ This is a light business dictionary for grounding language to the real `kpi.name
 
 - `producao` in the business question usually maps to `k.name_kpi = 'Producao'`
 - `consumo medio` maps to `k.name_kpi = 'consumo_medio'`, not `Consumo`
+- `custo de alimentação` / `custo alimentacao` maps to `k.name_kpi = 'Feed Cost'`
 - `proteina` often maps to `k.name_kpi = 'pro'`
 - `gordura` often maps to `k.name_kpi = 'fat'`
 - `preco` may refer to `preco_leite` in `measure` or to `atributo = 'preco'` in `dado_complementar`
@@ -56,12 +57,47 @@ This is a light business dictionary for grounding language to the real `kpi.name
 - `cow feed cost` maps to `k.name_kpi = 'Cow Feed Cost'`
 - `del` maps to `k.name_kpi = 'DEL'`
 - `vaca mastite` maps to `k.name_kpi = 'vaca_mastite'`
+- `nota de qualidade` does not map to `kpi`; derive from `measure_event_history.payload->>'quality_score'`
+- `recomposição de histórico` / `backfill` does not map to `kpi`; derive from `measure_event_history.payload->>'is_backfill'`
+- `indicador complementar` does not map to `kpi`; use `dado_complementar.atributo`
+
+## Anti-deriva (use exact values)
+
+When filtering KPI in SQL, prefer exact `k.name_kpi` values from this dictionary.
+
+Do not use semantic or translated aliases as if they were real `k.name_kpi`, such as:
+
+- `Volume Produzido` (use `Producao`)
+- `Ingestão` or `Total Ingestion` (use `Consumo` or `consumo_medio`, depending on question)
+- `Faturamento com leite` or `Faturamento Leite` (use `Receita do Leite`)
+- `Venda do litro` (use `preco_leite`)
+- `Eficiência alimentar` textual form in filter (use `Feed Efficiency`)
+
+## Practical map for this benchmark
+
+- pergunta sobre "volume produzido" -> `k.name_kpi = 'Producao'`
+- pergunta sobre "ingestão/consumo total" -> `k.name_kpi = 'Consumo'`
+- pergunta sobre "consumo por animal" -> `k.name_kpi = 'consumo_medio'`
+- pergunta sobre "faturamento com leite" -> `k.name_kpi = 'Receita do Leite'`
+- pergunta sobre "venda do litro/preço do leite" -> `k.name_kpi = 'preco_leite'`
 
 ## Selection and output guardrails
 
 - For "mais recente por lote", use per-group recency (`DISTINCT ON (l.id) ... ORDER BY l.id, date DESC`), not global max date.
 - For "total", "diferença", or other final metric questions, return the final aggregate metric only (avoid row-level expansion).
 - Keep projection order aligned with the requested business output.
+- For quality-based ranking/listing, keep context columns (`lote`, `data`, `valor`) plus `nota_qualidade`.
+- For complementary history, partition and order by `atributo` + `data_ref` (not `lote_id`).
+- Do not force join between `dado_complementar` and `kpi`; they are different semantic namespaces here.
+- `nota de qualidade` is a metadata field from event history, not a KPI measurement value.
+- `recomposição de histórico` should be interpreted as boolean event metadata (`is_backfill`).
+
+Question-shape hints:
+
+- `média da nota de qualidade ... por lote` -> output shape: `lote`, `media_qualidade`.
+- `compare ... nota de qualidade entre produção e DEL` -> output shape: `indicador`, `media_qualidade`.
+- `registro mais recente ... por lote ... nota de qualidade` -> output shape: `lote`, `dia/data`, `valor`, `nota_qualidade`.
+- `indicador complementar` questions -> output must reference `atributo` (not `lote`).
 
 ## Join reminder
 

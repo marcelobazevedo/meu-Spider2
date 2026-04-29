@@ -14099,3 +14099,11248 @@ WHERE rn <= 5; (Task: pg_027)
 - **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2090.85, "sql_generator_ms": 3216.11, "executor_repair_llm_ms": 2893.24, "executor_repair_attempts": 2.0, "executor_repair_ms": 61.56} (Task: pg_028)
 - **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 4045.11, "sql_generator_ms": 6024.07, "executor_repair_ms": 64.4, "executor_repair_llm_ms": 2717.96, "executor_repair_attempts": 4.0} (Task: pg_029)
 - **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 4022.91, "sql_generator_ms": 4610.29, "executor_repair_ms": 57.03} (Task: pg_030)
+- **[lote_id]** Lote A: 17 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre os valores diários de volume produzido no Lote A entre 1 e 7 de janeiro de 2026. || sql=SELECT m.date_record AS data,
+       m.value AS valor
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-01-08'
+ORDER BY m.date_record; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3638.67, "sql_generator_ms": 2840.59, "executor_repair_ms": 116.56} (Task: pg_001)
+- **[lote_id]** Lote B: 18 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre os valores diários de volume produzido no Lote B entre 1 e 7 de janeiro de 2026. || sql=SELECT m.date_record AS data,
+       m.value AS valor
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote B'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-01-08'
+ORDER BY m.date_record; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3653.16, "sql_generator_ms": 4771.37, "executor_repair_ms": 121.71} (Task: pg_002)
+- **[lote_id]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre os valores diários de ingestão no Lote C entre 1 e 7 de fevereiro de 2026. || sql=SELECT m.date_record AS data,
+       m.value AS valor
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote C'
+  AND k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-02-08'
+ORDER BY m.date_record; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3656.42, "sql_generator_ms": 4749.16, "executor_repair_ms": 117.09} (Task: pg_003)
+- **[lote_id]** Lote E: 19 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre os valores diários de ingestão no Lote E entre 1 e 7 de fevereiro de 2026. || sql=SELECT m.date_record AS data,
+       m.value AS valor
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-02-08'
+ORDER BY m.date_record; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3661.87, "sql_generator_ms": 2823.86, "executor_repair_ms": 115.72} (Task: pg_004)
+- **[lote_id]** Lote A: 17 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Qual foi a média de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS valor_medio
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3810.81, "sql_generator_ms": 4705.32, "executor_repair_ms": 116.8} (Task: pg_005)
+- **[lote_id]** Lote B: 18 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual foi a média de volume produzido no Lote B em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS valor_medio
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote B'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3765.31, "sql_generator_ms": 4817.09, "executor_repair_ms": 115.75} (Task: pg_006)
+- **[lote_id]** Lote A: 17 (Task: pg_007)
+- **[kpi_id]** Producao: 104 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o total de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT SUM(m.value) AS total_volume
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3668.61, "sql_generator_ms": 2638.52, "executor_repair_ms": 121.78} (Task: pg_007)
+- **[lote_id]** Lote C: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Qual foi o total de ingestão no Lote C em fevereiro de 2026? || sql=SELECT SUM(m.value) AS valor_total
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote C'
+  AND k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3792.58, "sql_generator_ms": 2772.0, "executor_repair_ms": 100.68} (Task: pg_008)
+- **[lote_id]** Lote E: 18 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual foi o maior valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT m.date_record, l.name AS lote, k.name_kpi, m.value
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Faturamento com leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 3752.75, "sql_generator_ms": 4622.88, "executor_repair_llm_ms": 2941.08, "executor_repair_attempts": 4.0, "executor_repair_ms": 11993.05, "executor_empty_accepted": 1.0} (Task: pg_009)
+- **[lote_id]** Lote E: 18 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual foi o menor valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT m.date_record, l.name, k.name_kpi, m.value
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Faturamento com leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3844.9, "sql_generator_ms": 4780.48, "executor_repair_llm_ms": 2873.05, "executor_repair_attempts": 4.0, "executor_repair_ms": 11831.65, "executor_empty_accepted": 1.0} (Task: pg_010)
+- **[lote_id]** Lote A: 17 (Task: pg_011)
+- **[id_kpi_mea]** Producao: 104 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Quantos registros de volume produzido existem no Lote A em fevereiro de 2026? || sql=SELECT COUNT(*) AS registros
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3654.94, "sql_generator_ms": 4461.32, "executor_repair_ms": 120.62} (Task: pg_011)
+- **[lote_id]** Lote C: 19 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quantos registros de ingestão existem no Lote C em fevereiro de 2026? || sql=SELECT COUNT(*) AS registros
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote C'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3547.6, "sql_generator_ms": 2508.12, "executor_repair_ms": 108.15} (Task: pg_012)
+- **[id_kpi_mea]** Consumo: 112 (Task: pg_013)
+- **[lote_id]** Lote A: 17 (Task: pg_013)
+- **[lote_id]** Lote B: 18 (Task: pg_013)
+- **[lote_id]** Lote C: 19 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Qual foi a média de ingestão por lote em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS valor_medio
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Ingestao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3812.01, "sql_generator_ms": 4610.13, "executor_repair_llm_ms": 2669.85, "executor_repair_attempts": 4.0, "executor_repair_ms": 11147.77, "executor_empty_accepted": 1.0} (Task: pg_013)
+- **[kpi_id]** Producao: 104 (Task: pg_014)
+- **[lote_id]** Lote A: 17 (Task: pg_014)
+- **[lote_id]** Lote B: 18 (Task: pg_014)
+- **[lote_id]** Lote C: 19 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Qual foi o total de volume produzido por lote em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       SUM(m.value) AS total_volume
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3946.58, "sql_generator_ms": 2821.85, "executor_repair_ms": 112.32} (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3187.28, "sql_generator_ms": 2571.69, "executor_repair_llm_ms": 2904.8, "executor_repair_attempts": 2.0, "executor_repair_ms": 60.29} (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2612.95, "sql_generator_ms": 3695.14, "executor_repair_ms": 54.55} (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 2705.47, "sql_generator_ms": 2639.52, "executor_repair_llm_ms": 2805.78, "executor_repair_attempts": 4.0, "executor_repair_ms": 49.87} (Task: pg_017)
+- **[kpi_id]** Faturamento com leite: 106 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre os valores mais recentes de faturamento com leite por lote. || sql=WITH ranked_measure AS (
+    SELECT l.name AS lote,
+           m.date_record AS data,
+           m.value AS valor,
+           ROW_NUMBER() OVER (PARTITION BY l.id ORDER BY m.date_record DESC) as rn
+    FROM public.measure m
+    JOIN public.lote l ON l.id = m.lote_id
+    WHERE m.id_kpi_mea IN (
+        SELECT id FROM kpi WHERE name_kpi LIKE '%Faturamento%'
+    )
+)
+SELECT lote, data, valor
+FROM ranked_measure
+WHERE rn = 1
+ORDER BY lote; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2638.8, "sql_generator_ms": 4513.99, "executor_repair_ms": 113.84} (Task: pg_018)
+- **[KPI ID]** Producao: 113 (Task: pg_019)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Farm ID]** Parousia: 1 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Quais lotes têm valor mais recente de volume produzido maior que 2400? || sql=WITH RecentMeasure AS (
+    SELECT m.lote_id, m.date_record, m.value,
+           ROW_NUMBER() OVER (PARTITION BY m.lote_id ORDER BY m.date_record DESC) as rn
+    FROM public.measure m
+    JOIN public.kpi k ON k.id = m.id_kpi_mea
+    WHERE k.name_kpi = 'Producao'
+)
+SELECT l.name AS lote, rm.date_record AS data, rm.value AS valor
+FROM RecentMeasure rm
+JOIN public.lote l ON l.id = rm.lote_id
+WHERE rm.rn = 1 AND rm.value > 2400
+ORDER BY l.name; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3345.16, "sql_generator_ms": 6004.29, "executor_repair_llm_ms": 2885.55, "executor_repair_attempts": 4.0, "executor_repair_ms": 11903.32, "executor_empty_accepted": 1.0} (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 3247.31, "sql_generator_ms": 2636.34, "executor_repair_ms": 66.56} (Task: pg_020)
+- **[solved_sql]** task_sql::pg_021: question=Quantos registros existem para cada indicador complementar? || sql=SELECT COUNT(*) AS count_records, l.name AS lote, k.name_kpi AS indicador_complementar
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+GROUP BY l.name, k.name_kpi
+ORDER BY count_records DESC; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 3256.19, "sql_generator_ms": 3018.43, "executor_repair_ms": 119.64} (Task: pg_021)
+- **[KPI]** Producao: 120 (Task: pg_022)
+- **[KPI]** Consumo: 50 (Task: pg_022)
+- **[KPI]** Sobras: 10 (Task: pg_022)
+- **[solved_sql]** task_sql::pg_022: question=Qual é a média de valor de cada indicador complementar? || sql=SELECT k.name_kpi AS indicador_complementar,
+       AVG(m.value) AS valor_medio
+FROM public.measure m
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 3187.94, "sql_generator_ms": 3708.39, "executor_repair_ms": 125.46} (Task: pg_022)
+- **[task_sql::pg_019]** Producao: 120 (Task: pg_023)
+- **[task_sql::pg_019]** Consumo: 50 (Task: pg_023)
+- **[solved_sql]** task_sql::pg_023: question=Qual é o maior valor já registrado para cada indicador complementar? || sql=SELECT l.name AS lote,
+       m.date_record AS data,
+       m.value AS valor
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+ORDER BY l.name, m.date_record DESC
+LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 3204.75, "sql_generator_ms": 2422.49, "executor_repair_llm_ms": 2339.31, "executor_repair_attempts": 1.0, "executor_repair_ms": 2503.53} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_024: question=Qual é o menor valor já registrado para cada indicador complementar? || sql=SELECT l.name AS lote,
+       m.date_record AS data,
+       m.value AS valor
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+ORDER BY l.name, m.date_record DESC
+LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 3206.1, "sql_generator_ms": 2439.06, "executor_repair_llm_ms": 2328.45, "executor_repair_attempts": 1.0, "executor_repair_ms": 2503.81} (Task: pg_024)
+- **[solved_sql]** task_sql::pg_025: question=Mostre os valores dos indicadores complementares na data mais recente do histórico. || sql=SELECT DISTINCT ON (k.id)
+       k.name_kpi AS indicador,
+       m.date_record AS data,
+       m.value AS valor
+FROM public.measure m
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.type_measure = 'complementar'
+ORDER BY k.id, m.date_record DESC; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 2983.38, "sql_generator_ms": 5817.85, "executor_repair_llm_ms": 2393.92, "executor_repair_attempts": 4.0, "executor_repair_ms": 9758.51, "executor_empty_accepted": 1.0} (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 3287.31, "sql_generator_ms": 2552.65, "executor_repair_ms": 61.55} (Task: pg_026)
+- **[KPI]** Producao: 120 (Task: pg_027)
+- **[Lote]** Lote A: 17 (Task: pg_027)
+- **[solved_sql]** task_sql::pg_027: question=Quais são os 5 maiores valores já registrados no histórico complementar? || sql=SELECT d.atributo AS indicador,
+       d.data_ref AS data,
+       d.value AS valor
+FROM public.dado_complementar d
+WHERE d.id IN (
+    SELECT id
+    FROM public.dado_complementar
+    ORDER BY value DESC, data_ref DESC
+    LIMIT 5
+)
+ORDER BY d.value DESC, d.data_ref DESC; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 2188.89, "sql_generator_ms": 3760.42, "executor_repair_ms": 111.83} (Task: pg_027)
+- **[solved_sql]** task_sql::pg_028: question=Quais são os 5 menores valores já registrados no histórico complementar? || sql=SELECT d.atributo AS indicador,
+       d.data_ref AS data,
+       d.value AS valor
+FROM public.dado_complementar d
+WHERE d.id IN (
+    SELECT id
+    FROM public.dado_complementar
+    ORDER BY value ASC, data_ref DESC
+    LIMIT 5
+); (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2176.78, "sql_generator_ms": 3571.91, "executor_repair_ms": 117.16} (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 3640.77, "sql_generator_ms": 2908.8, "executor_repair_ms": 55.75} (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 4026.98, "sql_generator_ms": 4525.87, "executor_repair_ms": 60.86} (Task: pg_030)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT SUM(m.value) AS valor_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3687.8, "sql_generator_ms": 2821.73, "executor_repair_ms": 117.95} (Task: pg_001)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[KPI]** Producao: 120 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT SUM(m.value) AS valor_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3816.0, "sql_generator_ms": 2769.92, "executor_repair_ms": 95.21} (Task: pg_002)
+- **[KPI]** Producao: 120 (Task: pg_003)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4374.02, "sql_generator_ms": 3108.63, "executor_repair_ms": 112.79} (Task: pg_003)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[KPI]** Producao: 120 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=WITH recent_measure AS (
+  SELECT m.lote_id,
+         m.date_record,
+         m.value,
+         ROW_NUMBER() OVER (PARTITION BY m.lote_id ORDER BY m.date_record DESC) as rn
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia' AND k.name_kpi = 'Producao'
+)
+SELECT l.name AS lote,
+       rm.date_record AS data,
+       rm.value AS valor
+FROM recent_measure rm
+JOIN public.lote l ON l.id = rm.lote_id
+WHERE rm.rn = 1
+ORDER BY l.name, rm.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3610.76, "sql_generator_ms": 5705.94, "executor_repair_ms": 114.08} (Task: pg_004)
+- **[KPI]** Producao: 120 (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT SUM(m.value) AS valor_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3768.85, "sql_generator_ms": 2807.44, "executor_repair_ms": 117.06} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 107 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT m.date_record, f.name AS farm_name, k.name_kpi, l.name AS lote_name, m.value
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 4108.81, "sql_generator_ms": 5775.23, "executor_repair_ms": 121.27} (Task: pg_006)
+- **[KPI ID]** Feed Cost: 118 (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT l.name AS lote, AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4553.23, "sql_generator_ms": 3125.32, "executor_repair_ms": 105.8} (Task: pg_007)
+- **[Lote ID]** Lote D: 18 (Task: pg_008)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+       m.value AS metric,
+       m.date_record AS data
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.farm f ON f.id = m.farm_id
+WHERE k.name_kpi = 'DEL'
+  AND l.name = 'Lote D'
+  AND f.name = 'Parousia'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3782.98, "sql_generator_ms": 2906.28, "executor_repair_ms": 116.61} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 119 (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4235.05, "sql_generator_ms": 3036.49, "executor_repair_ms": 116.69} (Task: pg_009)
+- **[KPI ID]** Marmitas: 117 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4254.51, "sql_generator_ms": 3050.41, "executor_repair_ms": 131.31} (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3653.18, "sql_generator_ms": 2855.56, "executor_repair_ms": 60.29} (Task: pg_011)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Utilizando o valor mais recente por lote, mostre o total de vaca_mastite na fazenda Parousia. || sql=SELECT SUM(m.value) AS valor_total
+FROM (
+  SELECT DISTINCT ON (l.id)
+         l.id,
+         m.value
+  FROM public.measure m
+  JOIN public.lote l ON l.id = m.lote_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  JOIN public.farm f ON f.id = m.farm_id
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'vaca_mastite'
+  ORDER BY l.id, m.date_record DESC
+) m; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3475.73, "sql_generator_ms": 5103.97, "executor_repair_llm_ms": 2796.75, "executor_repair_attempts": 2.0, "executor_repair_ms": 123.36} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura,
+       AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND k.name_kpi IN ('fat', 'pro')
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4560.31, "sql_generator_ms": 3421.98, "executor_repair_ms": 109.31} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3577.45, "sql_generator_ms": 2909.17, "executor_repair_ms": 58.05} (Task: pg_014)
+- **[KPI ID]** Producao: 104 (Task: pg_015)
+- **[Farm ID]** Parousia: 1 (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH producao_lotes AS (
+    SELECT l.name AS lote_name, SUM(m.value) AS total_producao
+    FROM public.measure m
+    JOIN public.farm f ON f.id = m.farm_id
+    JOIN public.lote l ON l.id = m.lote_id
+    JOIN public.kpi k ON k.id = m.id_kpi_mea
+    WHERE f.name = 'Parousia'
+      AND k.name_kpi = 'Producao'
+      AND m.date_record >= DATE '2026-02-01'
+      AND m.date_record < DATE '2026-03-01'
+    GROUP BY l.name
+)
+SELECT (SELECT total_producao FROM producao_lotes WHERE lote_name = 'Lote A') - 
+       (SELECT total_producao FROM producao_lotes WHERE lote_name = 'Lote B') AS diferenca_producao; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4394.08, "sql_generator_ms": 7454.69, "executor_repair_ms": 113.65} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT l.name AS lote,
+       COUNT(m.id) AS quantidade
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3778.81, "sql_generator_ms": 4452.37, "executor_repair_ms": 119.73} (Task: pg_016)
+- **[attribute_mapping]** gordura: preco (Task: pg_017)
+- **[attribute_mapping]** proteina: preco (Task: pg_017)
+- **[attribute_mapping]** preco: preco (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (d.atributo)
+       d.atributo AS indicador,
+       d.data_ref AS data,
+       d.value AS valor
+FROM public.dado_complementar d
+WHERE d.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY d.atributo, d.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3167.1, "sql_generator_ms": 3999.88, "executor_repair_ms": 114.27} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT DATE_TRUNC('month', m.date_record)::date AS mes,
+       SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.farm f ON f.id = m.farm_id
+WHERE k.name_kpi = 'Producao'
+  AND f.name = 'Parousia'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3679.48, "sql_generator_ms": 2664.04, "executor_repair_ms": 118.32} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       DATE_TRUNC('month', m.date_record)::date AS mes,
+       SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND DATE_TRUNC('month', m.date_record)::date = DATE '2026-02-01'
+GROUP BY l.name, mes
+ORDER BY mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3691.77, "sql_generator_ms": 2956.33, "executor_repair_ms": 122.65} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT l.name AS lote, AVG(m.value) AS media_quality_score
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4362.38, "sql_generator_ms": 5206.66, "executor_repair_ms": 117.06} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3766.89, "sql_generator_ms": 2852.08, "executor_repair_ms": 117.23} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3920.16, "sql_generator_ms": 4677.99, "executor_repair_llm_ms": 2706.15, "executor_repair_attempts": 2.0, "executor_repair_ms": 187.33} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'Producao'
+  AND f.name = 'Parousia'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4376.37, "sql_generator_ms": 4487.81, "executor_repair_ms": 117.64} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS producao_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3780.0, "sql_generator_ms": 4868.39, "executor_repair_ms": 114.8} (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3712.29, "sql_generator_ms": 4572.49, "executor_repair_llm_ms": 2664.86, "executor_repair_attempts": 2.0, "executor_repair_ms": 189.61} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 107 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_consumo_medio_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_consumo_medio_fev DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 4020.88, "sql_generator_ms": 5835.73, "executor_repair_ms": 120.18} (Task: pg_006)
+- **[KPI ID]** Feed Cost: 117 (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT l.name AS lote_name, AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4177.52, "sql_generator_ms": 4980.32, "executor_repair_ms": 124.7} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'DEL'
+  AND l.name = 'Lote D'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3672.09, "sql_generator_ms": 2797.96, "executor_repair_ms": 107.93} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 117 (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_feed_efficiency
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4320.52, "sql_generator_ms": 4978.58, "executor_repair_ms": 111.31} (Task: pg_009)
+- **[KPI ID]** Marmitas: 117 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4349.68, "sql_generator_ms": 3047.71, "executor_repair_llm_ms": 3122.66, "executor_repair_attempts": 2.0, "executor_repair_ms": 118.45} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS preco_leite_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3688.4, "sql_generator_ms": 4883.12, "executor_repair_ms": 113.92} (Task: pg_011)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Utilizando o valor mais recente por lote, mostre o total de vaca_mastite na fazenda Parousia. || sql=SELECT SUM(latest.value) AS total_vacas_mastite_mais_recente
+FROM (
+  SELECT DISTINCT ON (l.id)
+         l.id,
+         m.value
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  JOIN public.lote l ON l.id = m.lote_id
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'vaca_mastite'
+  ORDER BY l.id, m.date_record DESC
+) latest; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3705.53, "sql_generator_ms": 5310.46, "executor_repair_ms": 114.75} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura_fev,
+       AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4798.98, "sql_generator_ms": 3475.11, "executor_repair_ms": 126.82} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 4058.37, "sql_generator_ms": 3109.22, "executor_repair_ms": 66.72} (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH prod AS (
+  SELECT l.name AS lote,
+         SUM(m.value) AS soma_producao
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  JOIN public.lote l ON l.id = m.lote_id
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND l.name IN ('Lote A', 'Lote B')
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT (SELECT soma_producao FROM prod WHERE lote = 'Lote A') - 
+       (SELECT soma_producao FROM prod WHERE lote = 'Lote B') AS diferenca_a_menos_b; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4684.88, "sql_generator_ms": 5892.64, "executor_repair_llm_ms": 3502.98, "executor_repair_attempts": 2.0, "executor_repair_ms": 7171.78} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT l.name AS lote,
+       COUNT(m.id) AS quantidade_medicoes
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND f.name = 'Parousia'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3628.51, "sql_generator_ms": 2750.85, "executor_repair_ms": 116.89} (Task: pg_016)
+- **[KPI ID]** gordura: preco (Task: pg_017)
+- **[KPI ID]** proteina: preco (Task: pg_017)
+- **[KPI ID]** preco: preco (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value AS valor_mais_recente,
+  dc.data_ref AS data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3209.09, "sql_generator_ms": 2548.08, "executor_repair_ms": 117.28} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT DATE_TRUNC('month', measure.date_record)::date AS mes, SUM(measure.value) AS soma_producao
+FROM measure
+JOIN kpi ON measure.id_kpi_mea = kpi.id
+JOIN farm ON measure.farm_id = farm.id
+WHERE kpi.name_kpi = 'Producao' AND farm.name = 'Parousia'
+GROUP BY DATE_TRUNC('month', measure.date_record)::date
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3679.34, "sql_generator_ms": 3023.95, "executor_repair_ms": 138.77} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       DATE_TRUNC('month', m.date_record)::date AS mes,
+       SUM(m.value) AS soma_producao
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'Producao'
+  AND DATE_TRUNC('month', m.date_record)::date = '2026-02-01'
+GROUP BY l.name, mes
+ORDER BY l.name, mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3970.31, "sql_generator_ms": 2867.08, "executor_repair_ms": 116.15} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_quality_score_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4246.9, "sql_generator_ms": 5165.27, "executor_repair_ms": 117.28} (Task: pg_020)
+- **[Lote ID]** Lote A: 17 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre os valores diários de volume produzido no Lote A entre 1 e 7 de janeiro de 2026. || sql=SELECT l.name AS lote,
+       m.date_record,
+       SUM(m.value) AS volume_produzido
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote A'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-01-08'
+GROUP BY l.name, m.date_record
+ORDER BY m.date_record; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3620.33, "sql_generator_ms": 4341.96, "executor_repair_ms": 115.48} (Task: pg_001)
+- **[Lote ID]** Lote B: 18 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre os valores diários de volume produzido no Lote B entre 1 e 7 de janeiro de 2026. || sql=SELECT measure.date_record, SUM(measure.value) AS volume_produzido
+FROM measure
+JOIN lote ON measure.lote_id = lote.id
+JOIN kpi ON measure.id_kpi_mea = kpi.id
+WHERE lote.name = 'Lote B'
+  AND measure.date_record >= DATE '2026-01-01'
+  AND measure.date_record < DATE '2026-01-08'
+GROUP BY measure.date_record
+ORDER BY measure.date_record; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3652.44, "sql_generator_ms": 4598.78, "executor_repair_ms": 124.75} (Task: pg_002)
+- **[Lote ID]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre os valores diários de ingestão no Lote C entre 1 e 7 de fevereiro de 2026. || sql=SELECT m.date_record AS data,
+       m.value AS valor_ingestao
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote C'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-02-08'
+ORDER BY m.date_record; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3250.19, "sql_generator_ms": 2737.78, "executor_repair_ms": 114.04} (Task: pg_003)
+- **[Lote ID]** Lote E: 19 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre os valores diários de ingestão no Lote E entre 1 e 7 de fevereiro de 2026. || sql=SELECT l.name AS lote,
+       m.date_record,
+       SUM(m.value) AS ingestao_diaria
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote E'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-02-08'
+GROUP BY l.name, m.date_record
+ORDER BY l.name, m.date_record; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3725.5, "sql_generator_ms": 4623.8, "executor_repair_ms": 119.54} (Task: pg_004)
+- **[Lote ID]** Lote A: 17 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Qual foi a média de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT l.name AS lote, AVG(m.value) AS media_volume_produzido
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote A'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3800.23, "sql_generator_ms": 6287.33, "executor_repair_llm_ms": 2731.93, "executor_repair_attempts": 4.0, "executor_repair_ms": 126.93} (Task: pg_005)
+- **[Lote ID]** Lote B: 18 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual foi a média de volume produzido no Lote B em fevereiro de 2026? || sql=SELECT AVG(m.value) AS media_volume_produzido
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote B'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3706.81, "sql_generator_ms": 3884.02, "executor_repair_ms": 108.42} (Task: pg_006)
+- **[Lote ID]** Lote A: 17 (Task: pg_007)
+- **[KPI ID]** Producao: 120 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o total de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT 
+    SUM(CASE WHEN l.name = 'Lote A' THEN m.value ELSE 0 END) - 
+    SUM(CASE WHEN l.name = 'Lote B' THEN m.value ELSE 0 END) AS total_volume_produzido
+FROM 
+    public.measure m
+JOIN 
+    public.lote l ON l.id = m.lote_id
+WHERE 
+    l.name IN ('Lote A', 'Lote B')
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3825.54, "sql_generator_ms": 5033.95, "executor_repair_llm_ms": 2734.63, "executor_repair_attempts": 1.0, "executor_repair_ms": 2970.96} (Task: pg_007)
+- **[Lote ID]** Lote C: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Qual foi o total de ingestão no Lote C em fevereiro de 2026? || sql=SELECT SUM(m.value) AS total_ingestion
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote C'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3726.03, "sql_generator_ms": 4828.6, "executor_repair_llm_ms": 3333.18, "executor_repair_attempts": 4.0, "executor_repair_ms": 186.93} (Task: pg_008)
+- **[Lote ID]** Lote E: 19 (Task: pg_009)
+- **[KPI ID]** preco_leite: 106 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual foi o maior valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT MAX(m.value) AS maior_faturamento
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'faturamento'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 3859.35, "sql_generator_ms": 4701.09, "executor_repair_llm_ms": 2637.88, "executor_repair_attempts": 4.0, "executor_repair_ms": 10925.72, "executor_empty_accepted": 1.0} (Task: pg_009)
+- **[Lote ID]** Lote E: 19 (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual foi o menor valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT l.name, m.date_record, m.value
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'faturamento com leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3527.7, "sql_generator_ms": 5597.5, "executor_repair_llm_ms": 2781.9, "executor_repair_attempts": 4.0, "executor_repair_ms": 11634.58, "executor_empty_accepted": 1.0} (Task: pg_010)
+- **[Lote ID]** Lote A: 17 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Quantos registros de volume produzido existem no Lote A em fevereiro de 2026? || sql=SELECT COUNT(m.id) AS quantidade_registros
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote A'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3877.93, "sql_generator_ms": 2608.38, "executor_repair_ms": 121.02} (Task: pg_011)
+- **[Lote ID]** Lote C: 19 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quantos registros de ingestão existem no Lote C em fevereiro de 2026? || sql=SELECT COUNT(*) AS count_records
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote C'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3673.27, "sql_generator_ms": 3893.96, "executor_repair_ms": 117.51} (Task: pg_012)
+- **[Lote ID]** Lote A: 17 (Task: pg_013)
+- **[Lote ID]** Lote C: 19 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Qual foi a média de ingestão por lote em fevereiro de 2026? || sql=SELECT l.name AS lote, AVG(m.value) AS media_ingestao
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-02-01' AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3964.98, "sql_generator_ms": 5682.85, "executor_repair_llm_ms": 2689.16, "executor_repair_attempts": 4.0, "executor_repair_ms": 107.63} (Task: pg_013)
+- **[KPI ID]** Producao: 104 (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_014)
+- **[Lote ID]** Lote B: 18 (Task: pg_014)
+- **[Lote ID]** Lote C: 19 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Qual foi o total de volume produzido por lote em fevereiro de 2026? || sql=SELECT l.name AS lote_name, SUM(m.value) AS total_volume
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY total_volume DESC; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3828.91, "sql_generator_ms": 4277.55, "executor_repair_llm_ms": 2787.85, "executor_repair_attempts": 4.0, "executor_repair_ms": 114.22} (Task: pg_014)
+- **[KPI ID]** Producao: 104 (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[Lote ID]** Lote C: 19 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor mais recente de volume produzido de cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS volume_produzido_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Volume'
+ORDER BY l.id, m.date_record DESC; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3660.75, "sql_generator_ms": 4245.2, "executor_repair_llm_ms": 2695.92, "executor_repair_attempts": 4.0, "executor_repair_ms": 11551.24, "executor_empty_accepted": 1.0} (Task: pg_015)
+- **[KPI ID]** Ingestão: 105 (Task: pg_016)
+- **[Lote ID]** Lote A: 17 (Task: pg_016)
+- **[Lote ID]** Lote B: 18 (Task: pg_016)
+- **[Lote ID]** Lote C: 19 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Qual foi o valor mais recente de ingestão de cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS valor,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2908.56, "sql_generator_ms": 3760.43, "executor_repair_ms": 111.62} (Task: pg_016)
+- **[KPI]** venda_litro: preco_leite (Task: pg_017)
+- **[Lote ID]** Lote A: 17 (Task: pg_017)
+- **[Lote ID]** Lote B: 18 (Task: pg_017)
+- **[Lote ID]** Lote C: 19 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre os valores mais recentes de venda do litro por lote. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS valor,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'venda do litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3208.09, "sql_generator_ms": 5290.36, "executor_repair_ms": 12731.98, "executor_repair_llm_ms": 3002.62, "executor_repair_attempts": 4.0, "executor_empty_accepted": 1.0} (Task: pg_017)
+- **[KPI]** faturamento_leite: Desperdicio Faturamento (Task: pg_018)
+- **[Lote ID]** Lote A: 17 (Task: pg_018)
+- **[Lote ID]** Lote B: 18 (Task: pg_018)
+- **[Lote ID]** Lote C: 19 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre os valores mais recentes de faturamento com leite por lote. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS faturamento_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Faturamento com leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3324.2, "sql_generator_ms": 4351.09, "executor_repair_llm_ms": 2494.65, "executor_repair_attempts": 4.0, "executor_repair_ms": 10259.9, "executor_empty_accepted": 1.0} (Task: pg_018)
+- **[KPI ID]** Volume: 113 (Task: pg_019)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[Lote ID]** Lote C: 19 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Quais lotes têm valor mais recente de volume produzido maior que 2400? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS volume_produzido_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'volume produzido'
+  AND m.value > 2400
+ORDER BY l.id, m.date_record DESC; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3279.13, "sql_generator_ms": 2832.52, "executor_repair_llm_ms": 2390.17, "executor_repair_attempts": 4.0, "executor_repair_ms": 10245.29, "executor_empty_accepted": 1.0} (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 1899.35, "sql_generator_ms": 3847.02, "executor_repair_llm_ms": 2234.29, "executor_repair_attempts": 4.0, "executor_repair_ms": 59.54} (Task: pg_020)
+- **[solved_sql]** task_sql::pg_021: question=Quantos registros existem para cada indicador complementar? || sql=SELECT l.name AS lote, k.name_kpi AS indicador_complementar, COUNT(*) AS count_records
+FROM public.measure m
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+GROUP BY l.name, k.name_kpi
+ORDER BY l.name, k.name_kpi; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 3751.98, "sql_generator_ms": 4364.47, "executor_repair_llm_ms": 1410.1, "executor_repair_attempts": 4.0, "executor_repair_ms": 112.14} (Task: pg_021)
+- **[lote_id]** Lote A: 17 (Task: pg_022)
+- **[lote_id]** Lote B: 18 (Task: pg_022)
+- **[lote_id]** Lote C: 19 (Task: pg_022)
+- **[solved_sql]** task_sql::pg_022: question=Qual é a média de valor de cada indicador complementar? || sql=SELECT AVG(m.value) AS media_valor,
+       k.name_kpi,
+       l.name AS lote
+FROM public.measure m
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+GROUP BY k.name_kpi, l.name
+ORDER BY k.name_kpi, l.name; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 2642.36, "sql_generator_ms": 1997.71, "executor_repair_ms": 112.53} (Task: pg_022)
+- **[lote_id]** Lote A: 17 (Task: pg_023)
+- **[lote_id]** Lote B: 18 (Task: pg_023)
+- **[lote_id]** Lote C: 19 (Task: pg_023)
+- **[solved_sql]** task_sql::pg_023: question=Qual é o maior valor já registrado para cada indicador complementar? || sql=WITH RankedMeasures AS (
+    SELECT 
+        m.id_kpi_mea,
+        l.name AS lote_name,
+        m.value AS feed_efficiency,
+        m.date_record,
+        ROW_NUMBER() OVER (PARTITION BY l.id ORDER BY m.date_record DESC) as rn
+    FROM 
+        public.measure m
+    JOIN 
+        public.kpi k ON k.id = m.id_kpi_mea
+    JOIN 
+        public.lote l ON l.id = m.lote_id
+    JOIN 
+        public.farm f ON f.id = m.farm_id
+    WHERE 
+        f.name = 'Aroeira'
+        AND k.name_kpi = 'Feed Efficiency'
+)
+SELECT 
+    lote_name,
+    feed_efficiency,
+    date_record
+FROM 
+    RankedMeasures
+WHERE 
+    rn = 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 2699.6, "sql_generator_ms": 6053.39, "executor_repair_llm_ms": 3247.86, "executor_repair_attempts": 2.0, "executor_repair_ms": 6767.52, "executor_empty_accepted": 1.0} (Task: pg_023)
+- **[KPI ID]** fat: 104 (Task: pg_024)
+- **[KPI ID]** pro: 105 (Task: pg_024)
+- **[KPI ID]** preco_leite: 106 (Task: pg_024)
+- **[solved_sql]** task_sql::pg_024: question=Qual é o menor valor já registrado para cada indicador complementar? || sql=SELECT l.name AS lote,
+       m.value AS del_mais_recente,
+       m.date_record AS data_registro
+FROM measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Aroeira'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 4095.23, "sql_generator_ms": 4372.01, "executor_repair_llm_ms": 2004.38, "executor_repair_attempts": 2.0, "executor_repair_ms": 3921.4, "executor_empty_accepted": 1.0} (Task: pg_024)
+- **[kpi_id]** Producao: 113 (Task: pg_001)
+- **[lote_id]** Lote A: 17 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre os valores diários de volume produzido no Lote A entre 1 e 7 de janeiro de 2026. || sql=SELECT measure.date_record, SUM(measure.value) AS volume_produzido
+FROM measure
+JOIN lote ON measure.lote_id = lote.id
+JOIN kpi ON measure.id_kpi_mea = kpi.id
+WHERE kpi.name_kpi = 'Producao'
+  AND lote.name = 'Lote A'
+  AND measure.date_record >= DATE '2026-01-01'
+  AND measure.date_record < DATE '2026-01-08'
+GROUP BY measure.date_record
+ORDER BY measure.date_record; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 4369.83, "sql_generator_ms": 6928.46, "executor_repair_ms": 122.52} (Task: pg_001)
+- **[lote_id]** Lote B: 18 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre os valores diários de volume produzido no Lote B entre 1 e 7 de janeiro de 2026. || sql=SELECT measure.date_record, SUM(measure.value) AS volume_produzido
+FROM measure
+JOIN lote ON measure.lote_id = lote.id
+JOIN kpi ON measure.id_kpi_mea = kpi.id
+WHERE kpi.name_kpi = 'Producao'
+  AND lote.name = 'Lote B'
+  AND measure.date_record >= DATE '2026-01-01'
+  AND measure.date_record < DATE '2026-01-08'
+GROUP BY measure.date_record
+ORDER BY measure.date_record; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3960.52, "sql_generator_ms": 4195.96, "executor_repair_ms": 112.04} (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 4130.27, "sql_generator_ms": 6055.72, "executor_repair_llm_ms": 3409.02, "executor_repair_attempts": 4.0, "executor_repair_ms": 54.64} (Task: pg_025)
+- **[lote_id]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre os valores diários de ingestão no Lote C entre 1 e 7 de fevereiro de 2026. || sql=SELECT m.date_record, SUM(m.value) AS daily_consumption
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote C'
+  AND k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-02-08'
+GROUP BY m.date_record
+ORDER BY m.date_record; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 6271.25, "sql_generator_ms": 4327.06, "executor_repair_ms": 97.07} (Task: pg_003)
+- **[lote_id]** Lote E: 19 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre os valores diários de ingestão no Lote E entre 1 e 7 de fevereiro de 2026. || sql=SELECT m.date_record AS data,
+       m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-02-08'
+ORDER BY m.date_record; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3595.93, "sql_generator_ms": 2280.79, "executor_repair_ms": 119.11} (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 2221.43, "sql_generator_ms": 1888.19, "executor_repair_ms": 37.94} (Task: pg_026)
+- **[lote_id]** Lote A: 17 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Qual foi a média de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_volume_produzido
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3812.98, "sql_generator_ms": 2956.97, "executor_repair_ms": 113.21} (Task: pg_005)
+- **[solved_sql]** task_sql::pg_027: question=Quais são os 5 maiores valores já registrados no histórico complementar? || sql=SELECT l.name AS lote,
+       m.date_record AS data_registro,
+       m.value AS valor
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+WHERE m.value IN (
+    SELECT DISTINCT value
+    FROM measure
+    ORDER BY value DESC
+    LIMIT 5
+)
+ORDER BY m.value DESC, m.date_record DESC; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 4593.38, "sql_generator_ms": 3397.99, "executor_repair_ms": 114.9} (Task: pg_027)
+- **[lote_id]** Lote B: 18 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual foi a média de volume produzido no Lote B em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_volume_produzido
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote B'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3841.24, "sql_generator_ms": 2001.68, "executor_repair_ms": 117.45} (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2414.62, "sql_generator_ms": 3143.64, "executor_repair_ms": 65.2, "executor_repair_llm_ms": 4549.04, "executor_repair_attempts": 2.0} (Task: pg_028)
+- **[kpi_id]** Producao: 113 (Task: pg_007)
+- **[lote_id]** Lote A: 17 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o total de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT SUM(m.value) AS total_volume_produzido
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 2963.6, "sql_generator_ms": 1945.92, "executor_repair_ms": 105.87} (Task: pg_007)
+- **[lote_id]** Lote C: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Qual foi o total de ingestão no Lote C em fevereiro de 2026? || sql=SELECT SUM(m.value) AS total_ingestao
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote C'
+  AND k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 4357.13, "sql_generator_ms": 5258.03, "executor_repair_ms": 183.26} (Task: pg_008)
+- **[lote_id]** Lote E: 19 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual foi o maior valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT MAX(m.value) AS maior_faturamento
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Receita do Leite'
+  AND l.name = 'Lote E'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4503.61, "sql_generator_ms": 2360.85, "executor_repair_ms": 115.41} (Task: pg_009)
+- **[lote_id]** Lote E: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual foi o menor valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT l.name AS lote, MIN(m.value) AS menor_valor_faturamento
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Receita do Leite'
+  AND l.name = 'Lote E'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 2503.74, "sql_generator_ms": 2581.17, "executor_repair_ms": 117.27} (Task: pg_010)
+- **[KPI ID]** Producao: 104 (Task: pg_029)
+- **[Farm ID]** Parousia: 1 (Task: pg_029)
+- **[solved_sql]** task_sql::pg_029: question=Qual foi a média de volume produzido da fazenda em fevereiro de 2026? || sql=SELECT m.value, f.name AS fazenda, k.name_kpi, m.date_record
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'em'
+  AND k.name_kpi = 'volume_produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 3331.87, "sql_generator_ms": 3735.68, "executor_repair_ms": 13587.42, "executor_repair_llm_ms": 2643.15, "executor_repair_attempts": 4.0, "executor_empty_accepted": 1.0} (Task: pg_029)
+- **[kpi_id]** Producao: 113 (Task: pg_011)
+- **[lote_id]** Lote A: 17 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Quantos registros de volume produzido existem no Lote A em fevereiro de 2026? || sql=SELECT COUNT(*) 
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 2594.1, "sql_generator_ms": 5637.01, "executor_repair_ms": 115.4} (Task: pg_011)
+- **[lote_id]** Lote C: 19 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quantos registros de ingestão existem no Lote C em fevereiro de 2026? || sql=SELECT COUNT(*) AS registros
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote C'
+  AND k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2762.25, "sql_generator_ms": 4299.36, "executor_repair_ms": 116.5} (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 3071.16, "sql_generator_ms": 2065.25, "executor_repair_ms": 56.47} (Task: pg_030)
+- **[id_kpi_mea]** Consumo: 112 (Task: pg_013)
+- **[lote_id]** Lote A: 17 (Task: pg_013)
+- **[lote_id]** Lote B: 18 (Task: pg_013)
+- **[lote_id]** Lote C: 19 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Qual foi a média de ingestão por lote em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_ingestao
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3808.86, "sql_generator_ms": 4913.09, "executor_repair_ms": 107.5} (Task: pg_013)
+- **[kpi_id]** Producao: 104 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Qual foi o total de volume produzido por lote em fevereiro de 2026? || sql=SELECT l.name AS lote, SUM(m.value) AS total_volume_produzido
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY total_volume_produzido DESC; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3924.08, "sql_generator_ms": 4654.24, "executor_repair_ms": 110.97} (Task: pg_014)
+- **[kpi_id]** Producao: 104 (Task: pg_015)
+- **[lote_id]** Lote A: 17 (Task: pg_015)
+- **[lote_id]** Lote B: 18 (Task: pg_015)
+- **[lote_id]** Lote C: 19 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor mais recente de volume produzido de cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS volume_produzido_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3186.44, "sql_generator_ms": 4084.01, "executor_repair_ms": 107.8} (Task: pg_015)
+- **[kpi_id]** Consumo: 105 (Task: pg_016)
+- **[lote_id]** Lote A: 17 (Task: pg_016)
+- **[lote_id]** Lote B: 18 (Task: pg_016)
+- **[lote_id]** Lote C: 19 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Qual foi o valor mais recente de ingestão de cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS valor,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Consumo'
+ORDER BY l.id, m.date_record DESC; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3119.4, "sql_generator_ms": 2589.0, "executor_repair_ms": 113.76} (Task: pg_016)
+- **[kpi_id]** preco_leite: 106 (Task: pg_017)
+- **[lote_id]** Lote A: 17 (Task: pg_017)
+- **[lote_id]** Lote B: 18 (Task: pg_017)
+- **[lote_id]** Lote C: 19 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre os valores mais recentes de venda do litro por lote. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS valor,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3188.36, "sql_generator_ms": 3894.25, "executor_repair_ms": 107.11} (Task: pg_017)
+- **[lote_id]** Lote A: 17 (Task: pg_018)
+- **[lote_id]** Lote B: 18 (Task: pg_018)
+- **[lote_id]** Lote C: 19 (Task: pg_018)
+- **[kpi_id]** preco_leite: 106 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre os valores mais recentes de faturamento com leite por lote. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS faturamento_leite_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Receita do Leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3282.05, "sql_generator_ms": 4244.17, "executor_repair_ms": 117.38} (Task: pg_018)
+- **[KPI ID]** Producao: 113 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Quais lotes têm valor mais recente de volume produzido maior que 2400? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS volume_produzido_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'Producao'
+  AND m.value > 2400
+ORDER BY l.id, m.date_record DESC; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3240.77, "sql_generator_ms": 4303.07, "executor_repair_ms": 112.85} (Task: pg_019)
+- **[KPI ID]** Consumo: 112 (Task: pg_020)
+- **[Lote ID]** Lote A: 17 (Task: pg_020)
+- **[Lote ID]** Lote B: 18 (Task: pg_020)
+- **[Lote ID]** Lote C: 19 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Quais lotes têm valor mais recente de ingestão maior que 30? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS valor,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'Consumo'
+ORDER BY l.id, m.date_record DESC; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 3167.41, "sql_generator_ms": 4141.22, "executor_repair_ms": 113.47} (Task: pg_020)
+- **[solved_sql]** task_sql::pg_021: question=Quantos registros existem para cada indicador complementar? || sql=SELECT m.id_kpi_mea, k.name_kpi AS indicador_complementar, l.name AS lote, COUNT(*) AS count_records
+FROM public.measure m
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+GROUP BY m.id_kpi_mea, k.name_kpi, l.name
+ORDER BY k.name_kpi, l.name; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 3177.42, "sql_generator_ms": 5424.46, "executor_repair_ms": 116.05} (Task: pg_021)
+- **[KPI ID]** fat: 104 (Task: pg_022)
+- **[KPI ID]** pro: 105 (Task: pg_022)
+- **[KPI ID]** preco_leite: 106 (Task: pg_022)
+- **[solved_sql]** task_sql::pg_022: question=Qual é a média de valor de cada indicador complementar? || sql=SELECT l.name AS lote,
+       m.value AS DEL_mais_recente,
+       m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 3100.85, "sql_generator_ms": 4771.54, "executor_repair_llm_ms": 2597.7, "executor_repair_attempts": 1.0, "executor_repair_ms": 2771.51} (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 3492.43, "sql_generator_ms": 2637.81, "executor_repair_llm_ms": 3224.32, "executor_repair_attempts": 2.0, "executor_repair_ms": 6527.65} (Task: pg_023)
+- **[lote_id]** Lote A: 17 (Task: pg_024)
+- **[lote_id]** Lote B: 18 (Task: pg_024)
+- **[lote_id]** Lote C: 19 (Task: pg_024)
+- **[solved_sql]** task_sql::pg_024: question=Qual é o menor valor já registrado para cada indicador complementar? || sql=SELECT 
+    l.name AS lote,
+    m.value AS del_mais_recente,
+    m.date_record AS data_registro
+FROM 
+    public.measure m
+JOIN 
+    public.farm f ON f.id = m.farm_id
+JOIN 
+    public.kpi k ON k.id = m.id_kpi_mea
+JOIN 
+    public.lote l ON l.id = m.lote_id
+WHERE 
+    f.name = 'Parousia'
+    AND k.name_kpi = 'DEL'
+    AND l.name = 'Lote C'
+ORDER BY 
+    m.date_record DESC
+LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 3336.77, "sql_generator_ms": 2430.96, "executor_repair_llm_ms": 2767.27, "executor_repair_attempts": 1.0, "executor_repair_ms": 2946.78} (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 2352.1, "sql_generator_ms": 11362.45, "executor_repair_llm_ms": 2748.5, "executor_repair_attempts": 4.0, "executor_repair_ms": 57.71} (Task: pg_025)
+- **[KPI ID]** Producao: 113 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT SUM(m.value) AS producao_total_2026
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 4800.69, "sql_generator_ms": 10661.14, "executor_repair_ms": 107.51} (Task: pg_001)
+- **[KPI ID]** Producao: 113 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 6979.99, "sql_generator_ms": 10848.81, "executor_repair_ms": 106.5} (Task: pg_001)
+- **[KPI ID]** Producao: 113 (Task: pg_001)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT SUM(m.value) AS producao_total_2026
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 8994.1, "sql_generator_ms": 9875.87, "executor_repair_ms": 114.91} (Task: pg_001)
+- **[lote_id]** Lote A: 17 (Task: pg_026)
+- **[farm_id]** Parousia: 1 (Task: pg_026)
+- **[solved_sql]** task_sql::pg_026: question=Na data mais recente do histórico complementar, quais indicadores têm valor maior que zero? || sql=WITH RecentMeasure AS (
+  SELECT
+    kpi.name_kpi,
+    measure.value,
+    measure.date_record,
+    ROW_NUMBER() OVER (PARTITION BY l.id ORDER BY measure.date_record DESC) as rn
+  FROM public.measure measure
+  JOIN public.kpi kpi ON kpi.id = measure.id_kpi_mea
+  JOIN public.lote l ON l.id = measure.lote_id
+  WHERE measure.value > 0
+)
+SELECT name_kpi, value, date_record
+FROM RecentMeasure
+WHERE rn = 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 7003.09, "sql_generator_ms": 7903.02, "executor_repair_ms": 106.46} (Task: pg_026)
+- **[KPI ID]** Producao: 113 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT SUM(measure.value) AS total_producao
+FROM measure
+JOIN farm ON measure.farm_id = farm.id
+JOIN kpi ON measure.id_kpi_mea = kpi.id
+WHERE farm.name = 'Parousia'
+  AND kpi.name_kpi = 'Producao'
+  AND measure.date_record >= DATE '2026-01-01'
+  AND measure.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 7559.33, "sql_generator_ms": 10074.88, "executor_repair_ms": 155.42} (Task: pg_002)
+- **[KPI ID]** Producao: 113 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT SUM(measure.value) AS total_producao
+FROM measure
+JOIN farm ON measure.farm_id = farm.id
+JOIN kpi ON measure.id_kpi_mea = kpi.id
+WHERE farm.name = 'Parousia'
+  AND kpi.name_kpi = 'Producao'
+  AND measure.date_record >= DATE '2026-01-01'
+  AND measure.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 9090.12, "sql_generator_ms": 11110.27, "executor_repair_llm_ms": 7014.91, "executor_repair_attempts": 1.0, "executor_repair_ms": 7234.26} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[KPI ID]** Producao: 113 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT SUM(measure.value) AS total_producao
+FROM measure
+JOIN farm ON measure.farm_id = farm.id
+JOIN kpi ON measure.id_kpi_mea = kpi.id
+WHERE farm.name = 'Parousia'
+  AND kpi.name_kpi = 'Producao'
+  AND measure.date_record >= DATE '2026-01-01'
+  AND measure.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 12497.37, "sql_generator_ms": 11561.1, "executor_repair_llm_ms": 4158.35, "executor_repair_attempts": 1.0, "executor_repair_ms": 4391.57} (Task: pg_002)
+- **[lote_id]** Lote A: 17 (Task: pg_027)
+- **[farm_id]** Parousia: 1 (Task: pg_027)
+- **[solved_sql]** task_sql::pg_027: question=Quais são os 5 maiores valores já registrados no histórico complementar? || sql=SELECT * FROM dado_complementar LIMIT 5; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 9274.69, "sql_generator_ms": 5184.9, "executor_repair_ms": 113.7} (Task: pg_027)
+- **[KPI ID]** Producao: 113 (Task: pg_003)
+- **[farm_id]** Parousia: 1 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT lote.name AS lote, AVG(measure.value) AS media_producao
+FROM measure
+JOIN farm ON farm.id = measure.farm_id
+JOIN lote ON lote.id = measure.lote_id
+JOIN kpi ON kpi.id = measure.id_kpi_mea
+WHERE kpi.name_kpi = 'Producao'
+  AND farm.name = 'Parousia'
+  AND measure.date_record >= DATE '2026-02-01'
+  AND measure.date_record < DATE '2026-03-01'
+GROUP BY lote.name
+ORDER BY lote.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 7205.89, "sql_generator_ms": 8842.7, "executor_repair_ms": 112.93} (Task: pg_003)
+- **[KPI ID]** Producao: 113 (Task: pg_003)
+- **[farm_id]** Parousia: 1 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote, AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND f.name = 'Parousia'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 7763.47, "sql_generator_ms": 10747.56, "executor_repair_ms": 124.07} (Task: pg_003)
+- **[KPI ID]** Producao: 113 (Task: pg_003)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote, AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND f.name = 'Parousia'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 8556.94, "sql_generator_ms": 10225.18, "executor_repair_ms": 119.66} (Task: pg_003)
+- **[farm_id]** Parousia: 1 (Task: pg_004)
+- **[KPI ID]** Producao: 113 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS producao_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 8564.98, "sql_generator_ms": 10701.81, "executor_repair_ms": 97.49} (Task: pg_004)
+- **[farm_id]** Parousia: 1 (Task: pg_004)
+- **[KPI ID]** Producao: 113 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS producao_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 8862.93, "sql_generator_ms": 12207.25, "executor_repair_ms": 111.04} (Task: pg_004)
+- **[KPI ID]** Producao: 113 (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS producao_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 11529.86, "sql_generator_ms": 11177.93, "executor_repair_ms": 114.85} (Task: pg_004)
+- **[KPI ID]** Producao: 113 (Task: pg_005)
+- **[farm_id]** Parousia: 1 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 8472.43, "sql_generator_ms": 9786.98, "executor_repair_ms": 168.02} (Task: pg_005)
+- **[KPI ID]** Producao: 113 (Task: pg_005)
+- **[farm_id]** Parousia: 1 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 7717.17, "sql_generator_ms": 9342.15, "executor_repair_ms": 116.3} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI ID]** Producao: 113 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 8889.13, "sql_generator_ms": 8102.94, "executor_repair_ms": 162.28} (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 9264.49, "sql_generator_ms": 8463.79, "executor_repair_llm_ms": 10423.71, "executor_repair_attempts": 2.0, "executor_repair_ms": 18002.92} (Task: pg_028)
+- **[farm_id]** Parousia: 1 (Task: pg_006)
+- **[kpi_name]** Consumo Médio: consumo_medio (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_consumo_medio_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_consumo_medio_fev DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 7284.03, "sql_generator_ms": 11327.9, "executor_repair_ms": 112.32} (Task: pg_006)
+- **[farm_id]** Parousia: 1 (Task: pg_006)
+- **[kpi_id]** Consumo: 106 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_consumo_medio_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_consumo_medio_fev DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 8007.05, "sql_generator_ms": 10453.56, "executor_repair_ms": 108.98} (Task: pg_006)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** Consumo: 106 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_consumo_medio_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_consumo_medio_fev DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 12234.08, "sql_generator_ms": 7337.45, "executor_repair_ms": 107.68} (Task: pg_006)
+- **[id_kpi_mea]** Feed Cost: 118 (Task: pg_007)
+- **[farm_id]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT l.name AS lote, AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 6460.81, "sql_generator_ms": 11821.9, "executor_repair_ms": 116.28} (Task: pg_007)
+- **[KPI ID]** Producao: 104 (Task: pg_029)
+- **[Farm ID]** Parousia: 1 (Task: pg_029)
+- **[solved_sql]** task_sql::pg_029: question=Qual foi a média de volume produzido da fazenda em fevereiro de 2026? || sql=SELECT AVG(m.value) AS media_volume_produzido
+FROM public.measure m
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 9635.64, "sql_generator_ms": 11346.89, "executor_repair_ms": 102.99} (Task: pg_029)
+- **[KPI ID]** Feed Cost: 117 (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT l.name AS lote, AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 11918.49, "sql_generator_ms": 11875.08, "executor_repair_ms": 113.29} (Task: pg_007)
+- **[KPI ID]** Feed Cost: 117 (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 10493.64, "sql_generator_ms": 7473.03, "executor_repair_ms": 69.61} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'DEL'
+  AND l.name = 'Lote D'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 7709.15, "sql_generator_ms": 8320.72, "executor_repair_ms": 103.76} (Task: pg_008)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'DEL'
+  AND l.name = 'Lote D'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 7696.36, "sql_generator_ms": 8517.04, "executor_repair_ms": 103.03} (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 8757.92, "sql_generator_ms": 8556.49, "executor_repair_ms": 50.27} (Task: pg_030)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'DEL'
+  AND l.name = 'Lote D'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 7002.41, "sql_generator_ms": 9217.14, "executor_repair_ms": 76.06} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 117 (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_feed_efficiency
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 8622.13, "sql_generator_ms": 8082.65, "executor_repair_ms": 109.36} (Task: pg_009)
+- **[KPI ID]** Feed Efficiency: 118 (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_feed_efficiency
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 10587.38, "sql_generator_ms": 7469.56, "executor_repair_ms": 115.51} (Task: pg_009)
+- **[KPI ID]** Feed Efficiency: 117 (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_feed_efficiency
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 6888.89, "sql_generator_ms": 9545.31, "executor_repair_ms": 109.19} (Task: pg_009)
+- **[KPI ID]** Marmitas: 117 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 6136.04, "sql_generator_ms": 7890.1, "executor_repair_ms": 111.98} (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 7288.04, "sql_generator_ms": 8901.77, "executor_repair_llm_ms": 8756.12, "executor_repair_attempts": 2.0, "executor_repair_ms": 154.79} (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 8295.64, "sql_generator_ms": 7738.85, "executor_repair_ms": 110.56} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS preco_leite_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 4505.69, "sql_generator_ms": 8380.65, "executor_repair_ms": 113.91} (Task: pg_011)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS preco_leite_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 6750.38, "sql_generator_ms": 9701.46, "executor_repair_ms": 113.03} (Task: pg_011)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS preco_leite_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 5454.86, "sql_generator_ms": 10765.33, "executor_repair_ms": 108.03} (Task: pg_011)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Utilizando o valor mais recente por lote, mostre o total de vaca_mastite na fazenda Parousia. || sql=SELECT SUM(latest.value) AS total_vacas_mastite_mais_recente
+FROM (
+  SELECT DISTINCT ON (l.id)
+         l.id,
+         m.value
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  JOIN public.lote l ON l.id = m.lote_id
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'vaca_mastite'
+  ORDER BY l.id, m.date_record DESC
+) latest; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 5416.09, "sql_generator_ms": 10623.31, "executor_repair_ms": 106.87} (Task: pg_012)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Utilizando o valor mais recente por lote, mostre o total de vaca_mastite na fazenda Parousia. || sql=SELECT SUM(latest.value) AS total_vacas_mastite_mais_recente
+FROM (
+  SELECT DISTINCT ON (l.id)
+         l.id,
+         m.value
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  JOIN public.lote l ON l.id = m.lote_id
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'vaca_mastite'
+  ORDER BY l.id, m.date_record DESC
+) latest; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 4735.33, "sql_generator_ms": 11792.21, "executor_repair_ms": 154.15} (Task: pg_012)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Utilizando o valor mais recente por lote, mostre o total de vaca_mastite na fazenda Parousia. || sql=SELECT SUM(latest.value) AS total_vacas_mastite
+FROM (
+  SELECT DISTINCT ON (l.id)
+         l.id,
+         m.value
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  JOIN public.lote l ON l.id = m.lote_id
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'vaca_mastite'
+  ORDER BY l.id, m.date_record DESC
+) latest; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 8728.02, "sql_generator_ms": 11970.07, "executor_repair_ms": 170.22} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura_fev,
+       AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4632.69, "sql_generator_ms": 12547.79, "executor_repair_ms": 108.92} (Task: pg_013)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura_fev,
+       AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 8663.11, "sql_generator_ms": 13307.14, "executor_repair_ms": 105.73} (Task: pg_013)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura_fev,
+       AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 9469.68, "sql_generator_ms": 14323.04, "executor_repair_ms": 112.85} (Task: pg_013)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT SUM(m.value) AS producao_total_2026
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 8202.48, "sql_generator_ms": 6948.54, "executor_repair_ms": 112.4} (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 6138.62, "sql_generator_ms": 9170.69, "executor_repair_ms": 66.87} (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 8618.7, "sql_generator_ms": 11496.0, "executor_repair_ms": 53.78} (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 9515.46, "sql_generator_ms": 10555.92, "executor_repair_ms": 54.47} (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT SUM(measure.value) AS total_producao
+FROM measure
+JOIN farm ON measure.farm_id = farm.id
+JOIN kpi ON measure.id_kpi_mea = kpi.id
+WHERE farm.name = 'Parousia'
+  AND kpi.name_kpi = 'Producao'
+  AND measure.date_record >= DATE '2026-01-01'
+  AND measure.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 6296.62, "sql_generator_ms": 9922.3, "executor_repair_ms": 103.01} (Task: pg_002)
+- **[KPI ID]** Producao: 104 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH prod AS (
+  SELECT l.name AS lote,
+         SUM(m.value) AS soma_producao
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  JOIN public.lote l ON l.id = m.lote_id
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND l.name IN ('Lote A', 'Lote B')
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT MAX(CASE WHEN lote = 'Lote A' THEN soma_producao END)
+       - MAX(CASE WHEN lote = 'Lote B' THEN soma_producao END) AS diferenca_a_menos_b
+FROM prod; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 10326.86, "sql_generator_ms": 11592.7, "executor_repair_ms": 105.89} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH prod AS (
+  SELECT l.name AS lote,
+         SUM(m.value) AS soma_producao_fev
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  JOIN public.lote l ON l.id = m.lote_id
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND l.name IN ('Lote A', 'Lote B')
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT MAX(CASE WHEN lote = 'Lote A' THEN soma_producao_fev END)
+       - MAX(CASE WHEN lote = 'Lote B' THEN soma_producao_fev END) AS diferenca_a_menos_b
+FROM prod; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 6968.5, "sql_generator_ms": 14280.05, "executor_repair_ms": 101.86} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_015)
+- **[Farm ID]** Parousia: 1 (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH prod AS (
+  SELECT l.name AS lote,
+         SUM(m.value) AS soma_producao
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  JOIN public.lote l ON l.id = m.lote_id
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND l.name IN ('Lote A', 'Lote B')
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT MAX(CASE WHEN lote = 'Lote A' THEN soma_producao END)
+       - MAX(CASE WHEN lote = 'Lote B' THEN soma_producao END) AS diferenca_a_menos_b
+FROM prod; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 8568.35, "sql_generator_ms": 15867.16, "executor_repair_ms": 116.8} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote, AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND f.name = 'Parousia'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 11602.56, "sql_generator_ms": 13201.1, "executor_repair_ms": 115.47} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT l.name AS lote,
+       COUNT(*) AS quantidade_medicoes_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 6347.07, "sql_generator_ms": 7066.58, "executor_repair_ms": 106.78} (Task: pg_016)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT l.name AS lote,
+       COUNT(*) AS quantidade_medicoes_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 5340.95, "sql_generator_ms": 7092.34, "executor_repair_ms": 114.21} (Task: pg_016)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT l.name AS lote,
+       COUNT(m.id) AS quantidade_medicoes
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 6249.11, "sql_generator_ms": 7922.61, "executor_repair_ms": 107.66} (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS producao_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 6406.14, "sql_generator_ms": 8824.4, "executor_repair_ms": 101.22} (Task: pg_004)
+- **[KPI ID]** gordura: 104 (Task: pg_017)
+- **[KPI ID]** proteina: 105 (Task: pg_017)
+- **[KPI ID]** preco_leite: 106 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value AS valor_mais_recente,
+  dc.data_ref AS data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 5484.01, "sql_generator_ms": 3854.8, "executor_repair_ms": 100.21} (Task: pg_017)
+- **[KPI ID]** gordura: 104 (Task: pg_017)
+- **[KPI ID]** proteina: 105 (Task: pg_017)
+- **[KPI ID]** preco_leite: 106 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value AS valor_mais_recente,
+  dc.data_ref AS data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3634.02, "sql_generator_ms": 3851.29, "executor_repair_ms": 113.04} (Task: pg_017)
+- **[KPI ID]** gordura: 104 (Task: pg_017)
+- **[KPI ID]** proteina: 105 (Task: pg_017)
+- **[KPI ID]** preco_leite: 106 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value AS valor_mais_recente,
+  dc.data_ref AS data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 5704.38, "sql_generator_ms": 8065.8, "executor_repair_ms": 114.11} (Task: pg_017)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT DATE_TRUNC('month', measure.date_record)::date AS mes,
+       SUM(measure.value) AS soma_producao
+FROM measure
+JOIN kpi ON measure.id_kpi_mea = kpi.id
+JOIN farm ON measure.farm_id = farm.id
+WHERE kpi.name_kpi = 'Producao'
+  AND farm.name = 'Parousia'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 8301.23, "sql_generator_ms": 6207.5, "executor_repair_ms": 106.68} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT DATE_TRUNC('month', m.date_record)::date AS mes, SUM(m.value) AS soma_producao
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN farm f ON f.id = m.farm_id
+WHERE k.name_kpi = 'Producao'
+  AND f.name = 'Parousia'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 7825.8, "sql_generator_ms": 6390.7, "executor_repair_ms": 108.5} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT DATE_TRUNC('month', measure.date_record)::date AS mes, SUM(measure.value) AS soma_producao
+FROM measure
+JOIN kpi ON measure.id_kpi_mea = kpi.id
+JOIN farm ON measure.farm_id = farm.id
+WHERE kpi.name_kpi = 'Producao'
+  AND farm.name = 'Parousia'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 5151.25, "sql_generator_ms": 5499.58, "executor_repair_ms": 86.72} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 5371.8, "sql_generator_ms": 9521.45, "executor_repair_llm_ms": 6480.92, "executor_repair_attempts": 2.0, "executor_repair_ms": 109.02} (Task: pg_005)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       DATE_TRUNC('month', m.date_record)::date AS mes,
+       SUM(m.value) AS soma_producao
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'Producao'
+  AND DATE_TRUNC('month', m.date_record)::date = '2026-02-01'
+GROUP BY l.name, mes
+ORDER BY l.name, mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 6749.65, "sql_generator_ms": 12007.3, "executor_repair_ms": 120.54} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       DATE_TRUNC('month', m.date_record)::date AS mes,
+       SUM(m.value) AS soma_producao
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND DATE_TRUNC('month', m.date_record)::date = '2026-02-01'
+GROUP BY l.name, mes
+ORDER BY l.name, mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 6646.16, "sql_generator_ms": 13059.03, "executor_repair_ms": 111.8} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       DATE_TRUNC('month', m.date_record)::date AS mes,
+       SUM(m.value) AS soma_producao
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, mes
+ORDER BY mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 9136.78, "sql_generator_ms": 10494.93, "executor_repair_ms": 106.06} (Task: pg_019)
+- **[KPI ID]** Consumo: 112 (Task: pg_006)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_consumo_medio_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_consumo_medio_fev DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 4656.64, "sql_generator_ms": 9497.3, "executor_repair_ms": 95.19} (Task: pg_006)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_quality_score_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 5133.95, "sql_generator_ms": 9860.11, "executor_repair_ms": 113.3} (Task: pg_020)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_quality_score_producao
+FROM measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 6936.52, "sql_generator_ms": 10225.85, "executor_repair_ms": 121.71} (Task: pg_020)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_quality_score_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 9188.2, "sql_generator_ms": 10682.54, "executor_repair_ms": 105.29} (Task: pg_020)
+- **[KPI ID]** Feed Cost: 117 (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3958.38, "sql_generator_ms": 3135.14, "executor_repair_ms": 117.2} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'DEL'
+  AND l.name = 'Lote D'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3220.24, "sql_generator_ms": 2708.6, "executor_repair_ms": 127.1} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 118 (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_feed_efficiency
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 3946.44, "sql_generator_ms": 2987.77, "executor_repair_ms": 112.64} (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3891.35, "sql_generator_ms": 4947.78, "executor_repair_llm_ms": 2945.24, "executor_repair_attempts": 2.0, "executor_repair_ms": 171.1} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS preco_leite_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3450.36, "sql_generator_ms": 4547.14, "executor_repair_ms": 111.61} (Task: pg_011)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Utilizando o valor mais recente por lote, mostre o total de vaca_mastite na fazenda Parousia. || sql=SELECT SUM(latest.value) AS total_vacas_mastite_mais_recente
+FROM (
+  SELECT DISTINCT ON (l.id)
+         l.id,
+         m.value
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  JOIN public.lote l ON l.id = m.lote_id
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'vaca_mastite'
+  ORDER BY l.id, m.date_record DESC
+) latest; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3576.2, "sql_generator_ms": 4122.85, "executor_repair_ms": 130.49} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura_fev,
+       AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4314.31, "sql_generator_ms": 5173.8, "executor_repair_ms": 123.28} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3753.05, "sql_generator_ms": 3026.14, "executor_repair_ms": 65.76} (Task: pg_014)
+- **[KPI ID]** Producao: 104 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH prod AS (
+  SELECT l.name AS lote,
+         SUM(m.value) AS soma_producao
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  JOIN public.lote l ON l.id = m.lote_id
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND l.name IN ('Lote A', 'Lote B')
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT (SELECT soma_producao FROM prod WHERE lote = 'Lote A') - 
+       (SELECT soma_producao FROM prod WHERE lote = 'Lote B') AS diferenca_a_menos_b; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4270.27, "sql_generator_ms": 3479.07, "executor_repair_llm_ms": 3287.06, "executor_repair_attempts": 2.0, "executor_repair_ms": 6811.16} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT l.name AS lote,
+       COUNT(*) AS quantidade_medicoes_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3402.75, "sql_generator_ms": 2482.81, "executor_repair_ms": 112.78} (Task: pg_016)
+- **[KPI ID]** gordura: 104 (Task: pg_017)
+- **[KPI ID]** proteina: 105 (Task: pg_017)
+- **[KPI ID]** preco_leite: 106 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value AS valor_mais_recente,
+  dc.data_ref AS data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3029.43, "sql_generator_ms": 2452.32, "executor_repair_ms": 107.43} (Task: pg_017)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT DATE_TRUNC('month', measure.date_record)::date AS mes, SUM(measure.value) AS soma_producao
+FROM measure
+JOIN kpi ON measure.id_kpi_mea = kpi.id
+JOIN farm ON measure.farm_id = farm.id
+WHERE kpi.name_kpi = 'Producao'
+  AND farm.name = 'Parousia'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3492.94, "sql_generator_ms": 2807.37, "executor_repair_ms": 114.91} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       DATE_TRUNC('month', m.date_record)::date AS mes,
+       SUM(m.value) AS soma_producao
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND DATE_TRUNC('month', m.date_record)::date = '2026-02-01'
+GROUP BY l.name, mes
+ORDER BY mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3618.28, "sql_generator_ms": 2726.13, "executor_repair_ms": 110.77} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_quality_score_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 3934.43, "sql_generator_ms": 4097.64, "executor_repair_ms": 108.99} (Task: pg_020)
+- **[lote_id]** Lote A: 17 (Task: pg_001)
+- **[id_kpi_mea]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre os valores diários de volume produzido no Lote A entre 1 e 7 de janeiro de 2026. || sql=SELECT l.name AS lote,
+       m.date_record AS data_registro,
+       SUM(m.value) AS volume_produzido
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-01-08'
+GROUP BY l.name, m.date_record
+ORDER BY m.date_record; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3892.04, "sql_generator_ms": 5163.0, "executor_repair_ms": 116.36} (Task: pg_001)
+- **[lote_id]** Lote B: 18 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre os valores diários de volume produzido no Lote B entre 1 e 7 de janeiro de 2026. || sql=SELECT m.date_record, SUM(m.value) AS volume_produzido
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND l.name = 'Lote B'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-01-08'
+GROUP BY m.date_record
+ORDER BY m.date_record; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3946.36, "sql_generator_ms": 4777.08, "executor_repair_ms": 120.32} (Task: pg_002)
+- **[lote_id]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre os valores diários de ingestão no Lote C entre 1 e 7 de fevereiro de 2026. || sql=SELECT m.date_record AS data,
+       m.value AS valor
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote C'
+  AND k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-02-08'; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3664.04, "sql_generator_ms": 2787.1, "executor_repair_ms": 121.46} (Task: pg_003)
+- **[lote_id]** Lote E: 19 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre os valores diários de ingestão no Lote E entre 1 e 7 de fevereiro de 2026. || sql=SELECT m.date_record AS data,
+       m.value AS valor
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3487.22, "sql_generator_ms": 2780.48, "executor_repair_ms": 106.13} (Task: pg_004)
+- **[lote_id]** Lote A: 17 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Qual foi a média de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_volume_produzido
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3755.64, "sql_generator_ms": 2878.7, "executor_repair_ms": 113.95} (Task: pg_005)
+- **[lote_id]** Lote B: 18 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual foi a média de volume produzido no Lote B em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_volume_produzido
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote B'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3669.69, "sql_generator_ms": 2781.84, "executor_repair_ms": 121.03} (Task: pg_006)
+- **[lote_id]** Lote A: 17 (Task: pg_007)
+- **[kpi_id]** Producao: 104 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o total de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT SUM(m.value) AS total_volume_produzido
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3738.61, "sql_generator_ms": 2769.94, "executor_repair_ms": 110.57} (Task: pg_007)
+- **[lote_id]** Lote C: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Qual foi o total de ingestão no Lote C em fevereiro de 2026? || sql=SELECT SUM(m.value) AS total_ingestao
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote C'
+  AND k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3588.7, "sql_generator_ms": 2729.67, "executor_repair_ms": 127.33} (Task: pg_008)
+- **[lote_id]** Lote E: 19 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual foi o maior valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       m.date_record AS data,
+       m.value AS valor
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Receita do Leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC
+LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4015.21, "sql_generator_ms": 5063.22, "executor_repair_ms": 121.28} (Task: pg_009)
+- **[lote_id]** Lote E: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual foi o menor valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       m.date_record AS data,
+       m.value AS valor
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Receita do Leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value ASC, m.date_record DESC
+LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3620.32, "sql_generator_ms": 3012.14, "executor_repair_ms": 110.7} (Task: pg_010)
+- **[lote_id]** Lote A: 17 (Task: pg_011)
+- **[id_kpi_mea]** Producao: 104 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Quantos registros de volume produzido existem no Lote A em fevereiro de 2026? || sql=SELECT COUNT(*) AS count_records
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3562.46, "sql_generator_ms": 2729.23, "executor_repair_ms": 116.95} (Task: pg_011)
+- **[lote_id]** Lote C: 19 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quantos registros de ingestão existem no Lote C em fevereiro de 2026? || sql=SELECT COUNT(*) AS count_registros
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote C'
+  AND k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3563.42, "sql_generator_ms": 4179.46, "executor_repair_ms": 128.67} (Task: pg_012)
+- **[id_kpi_mea]** Consumo: 112 (Task: pg_013)
+- **[lote_id]** Lote A: 17 (Task: pg_013)
+- **[lote_id]** Lote B: 18 (Task: pg_013)
+- **[lote_id]** Lote C: 19 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Qual foi a média de ingestão por lote em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_ingestao
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3663.17, "sql_generator_ms": 4532.17, "executor_repair_ms": 114.67} (Task: pg_013)
+- **[kpi_id]** Producao: 104 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Qual foi o total de volume produzido por lote em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       SUM(m.value) AS total_volume_produzido
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY total_volume_produzido DESC; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3800.03, "sql_generator_ms": 2740.3, "executor_repair_ms": 117.71} (Task: pg_014)
+- **[kpi_id]** Producao: 104 (Task: pg_015)
+- **[lote_id]** Lote A: 17 (Task: pg_015)
+- **[lote_id]** Lote B: 18 (Task: pg_015)
+- **[lote_id]** Lote C: 19 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor mais recente de volume produzido de cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS volume_produzido_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3175.04, "sql_generator_ms": 4178.76, "executor_repair_ms": 114.78} (Task: pg_015)
+- **[kpi_id]** Consumo: 112 (Task: pg_016)
+- **[lote_id]** Lote A: 17 (Task: pg_016)
+- **[lote_id]** Lote B: 18 (Task: pg_016)
+- **[lote_id]** Lote C: 19 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Qual foi o valor mais recente de ingestão de cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS valor,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Consumo'
+ORDER BY l.id, m.date_record DESC; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3105.01, "sql_generator_ms": 2887.52, "executor_repair_ms": 114.6} (Task: pg_016)
+- **[kpi_id]** preco_leite: 106 (Task: pg_017)
+- **[lote_id]** Lote A: 17 (Task: pg_017)
+- **[lote_id]** Lote B: 18 (Task: pg_017)
+- **[lote_id]** Lote C: 19 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre os valores mais recentes de venda do litro por lote. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS valor,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3111.96, "sql_generator_ms": 2807.61, "executor_repair_ms": 118.89} (Task: pg_017)
+- **[lote_id]** Lote A: 17 (Task: pg_018)
+- **[lote_id]** Lote B: 18 (Task: pg_018)
+- **[lote_id]** Lote C: 19 (Task: pg_018)
+- **[kpi_id]** preco_leite: 106 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre os valores mais recentes de faturamento com leite por lote. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS faturamento_leite_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Receita do Leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3192.08, "sql_generator_ms": 4238.02, "executor_repair_ms": 104.61} (Task: pg_018)
+- **[KPI ID]** Producao: 113 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Quais lotes têm valor mais recente de volume produzido maior que 2400? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS volume_produzido_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'Producao'
+  AND m.value > 2400
+ORDER BY l.id, m.date_record DESC; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3218.66, "sql_generator_ms": 4053.58, "executor_repair_ms": 122.35} (Task: pg_019)
+- **[KPI ID]** Consumo: 112 (Task: pg_020)
+- **[Lote ID]** Lote A: 17 (Task: pg_020)
+- **[Lote ID]** Lote B: 18 (Task: pg_020)
+- **[Lote ID]** Lote C: 19 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Quais lotes têm valor mais recente de ingestão maior que 30? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS valor,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'Consumo'
+ORDER BY l.id, m.date_record DESC; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 3134.14, "sql_generator_ms": 5349.61, "executor_repair_ms": 109.3} (Task: pg_020)
+- **[solved_sql]** task_sql::pg_021: question=Quantos registros existem para cada indicador complementar? || sql=SELECT 
+  l.name AS lote,
+  k.name_kpi AS indicador_complementar,
+  COUNT(*) AS count_records
+FROM 
+  public.measure m
+JOIN 
+  public.lote l ON l.id = m.lote_id
+JOIN 
+  public.kpi k ON k.id = m.id_kpi_mea
+GROUP BY 
+  l.name, k.name_kpi
+ORDER BY 
+  l.name, k.name_kpi; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 3225.02, "sql_generator_ms": 2640.82, "executor_repair_ms": 113.86} (Task: pg_021)
+- **[lote_id]** Lote A: 17 (Task: pg_022)
+- **[lote_id]** Lote B: 18 (Task: pg_022)
+- **[lote_id]** Lote C: 19 (Task: pg_022)
+- **[solved_sql]** task_sql::pg_022: question=Qual é a média de valor de cada indicador complementar? || sql=SELECT k.name_kpi, AVG(m.value) AS media_valor
+FROM public.measure m
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 3008.81, "sql_generator_ms": 3314.63, "executor_repair_ms": 111.87} (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 2978.68, "sql_generator_ms": 3383.05, "executor_repair_llm_ms": 3311.72, "executor_repair_attempts": 2.0, "executor_repair_ms": 6666.23} (Task: pg_023)
+- **[lote_id]** Lote A: 17 (Task: pg_024)
+- **[lote_id]** Lote B: 18 (Task: pg_024)
+- **[lote_id]** Lote C: 19 (Task: pg_024)
+- **[solved_sql]** task_sql::pg_024: question=Qual é o menor valor já registrado para cada indicador complementar? || sql=SELECT 
+  l.name AS lote,
+  m.value AS del_mais_recente,
+  m.date_record AS data_registro
+FROM 
+  public.measure m
+JOIN 
+  public.farm f ON f.id = m.farm_id
+JOIN 
+  public.kpi k ON k.id = m.id_kpi_mea
+JOIN 
+  public.lote l ON l.id = m.lote_id
+WHERE 
+  f.name = 'Parousia'
+  AND k.name_kpi = 'DEL'
+  AND l.name = 'Lote C'
+ORDER BY 
+  m.date_record DESC
+LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 3206.97, "sql_generator_ms": 2633.63, "executor_repair_llm_ms": 2646.6, "executor_repair_attempts": 1.0, "executor_repair_ms": 2839.44} (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 2669.54, "sql_generator_ms": 5121.78, "executor_repair_llm_ms": 2601.48, "executor_repair_attempts": 2.0, "executor_repair_ms": 5233.82} (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 3146.05, "sql_generator_ms": 2592.71, "executor_repair_ms": 64.07} (Task: pg_026)
+- **[lote_id]** Lote A: 17 (Task: pg_027)
+- **[lote_id]** Lote B: 18 (Task: pg_027)
+- **[lote_id]** Lote C: 19 (Task: pg_027)
+- **[solved_sql]** task_sql::pg_027: question=Quais são os 5 maiores valores já registrados no histórico complementar? || sql=WITH RankedValues AS (
+    SELECT m.value, m.date_record, l.name AS lote,
+           ROW_NUMBER() OVER (ORDER BY m.value DESC) as rn
+    FROM public.measure m
+    JOIN public.lote l ON l.id = m.lote_id
+)
+SELECT value, date_record, lote
+FROM RankedValues
+WHERE rn <= 5
+ORDER BY value DESC; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 2138.14, "sql_generator_ms": 2552.58, "executor_repair_ms": 2499.71, "executor_repair_llm_ms": 2321.32, "executor_repair_attempts": 1.0} (Task: pg_027)
+- **[lote_id]** Lote A: 17 (Task: pg_028)
+- **[farm_id]** Parousia: 1 (Task: pg_028)
+- **[solved_sql]** task_sql::pg_028: question=Quais são os 5 menores valores já registrados no histórico complementar? || sql=WITH RankedValues AS (
+    SELECT 
+        m.value,
+        m.date_record,
+        l.name AS lote_name,
+        f.name AS farm_name,
+        ROW_NUMBER() OVER (PARTITION BY l.id ORDER BY m.value ASC) as rn
+    FROM 
+        measure m
+    JOIN 
+        public.farm f ON f.id = m.farm_id
+    JOIN 
+        public.lote l ON l.id = m.lote_id
+    JOIN 
+        public.kpi k ON k.id = m.id_kpi_mea
+    WHERE 
+        k.name_kpi = 'DEL'
+)
+SELECT 
+    value,
+    date_record,
+    lote_name,
+    farm_name
+FROM 
+    RankedValues
+WHERE 
+    rn <= 5
+ORDER BY 
+    value ASC; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2160.91, "sql_generator_ms": 2701.84, "executor_repair_llm_ms": 3036.99, "executor_repair_attempts": 1.0, "executor_repair_ms": 3216.97} (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 3751.97, "sql_generator_ms": 4593.43, "executor_repair_ms": 61.81} (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 3433.2, "sql_generator_ms": 2736.84, "executor_repair_ms": 64.59} (Task: pg_030)
+- **[farm_id]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 113 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3575.07, "sql_generator_ms": 4139.25, "executor_repair_ms": 125.46} (Task: pg_001)
+- **[KPI ID]** Producao: 113 (Task: pg_002)
+- **[farm_id]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT SUM(m.value) AS producao_total_jan
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3717.82, "sql_generator_ms": 2744.77, "executor_repair_ms": 123.09} (Task: pg_002)
+- **[farm_id]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 113 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4221.24, "sql_generator_ms": 2997.62, "executor_repair_ms": 112.33} (Task: pg_003)
+- **[KPI ID]** Producao: 113 (Task: pg_004)
+- **[farm_id]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS producao_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3586.13, "sql_generator_ms": 4687.29, "executor_repair_ms": 123.49} (Task: pg_004)
+- **[farm_id]** Parousia: 1 (Task: pg_005)
+- **[KPI ID]** Producao: 113 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3592.24, "sql_generator_ms": 2716.22, "executor_repair_ms": 122.11} (Task: pg_005)
+- **[farm_id]** Parousia: 1 (Task: pg_006)
+- **[kpi_name]** Consumo Médio: consumo_medio (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_consumo_medio_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_consumo_medio_fev DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3889.13, "sql_generator_ms": 3100.32, "executor_repair_ms": 109.39} (Task: pg_006)
+- **[id_kpi_mea]** Feed Cost: 118 (Task: pg_007)
+- **[farm_id]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT l.name AS lote, AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4042.92, "sql_generator_ms": 4976.73, "executor_repair_ms": 119.5} (Task: pg_007)
+- **[kpi_id]** DEL: 104 (Task: pg_008)
+- **[farm_id]** Parousia: 1 (Task: pg_008)
+- **[lote_id]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS del_mais_recente_lote_d,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3388.56, "sql_generator_ms": 4743.39, "executor_repair_ms": 107.51} (Task: pg_008)
+- **[id_kpi_mea]** Feed Efficiency: 118 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_feed_efficiency
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_feed_efficiency DESC; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 3955.19, "sql_generator_ms": 2996.36, "executor_repair_ms": 119.83} (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4004.45, "sql_generator_ms": 5042.89, "executor_repair_ms": 53.23} (Task: pg_010)
+- **[kpi_id]** preco_leite: 106 (Task: pg_011)
+- **[farm_id]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS preco_leite_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3552.2, "sql_generator_ms": 4731.29, "executor_repair_ms": 118.43} (Task: pg_011)
+- **[kpi_id]** vaca_mastite: 107 (Task: pg_012)
+- **[farm_id]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Utilizando o valor mais recente por lote, mostre o total de vaca_mastite na fazenda Parousia. || sql=SELECT SUM(latest.value) AS total_vacas_mastite_mais_recente
+FROM (
+  SELECT DISTINCT ON (l.id)
+         l.id,
+         m.value
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  JOIN public.lote l ON l.id = m.lote_id
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'vaca_mastite'
+  ORDER BY l.id, m.date_record DESC
+) latest; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3659.59, "sql_generator_ms": 4473.67, "executor_repair_ms": 175.64} (Task: pg_012)
+- **[kpi_id]** fat: 104 (Task: pg_013)
+- **[kpi_id]** pro: 105 (Task: pg_013)
+- **[farm_id]** Parousia: 1 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura_fev,
+       AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4531.08, "sql_generator_ms": 6341.69, "executor_repair_ms": 115.69} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 4261.13, "sql_generator_ms": 3089.59, "executor_repair_ms": 56.55} (Task: pg_014)
+- **[KPI ID]** Producao: 104 (Task: pg_015)
+- **[Farm ID]** Parousia: 1 (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH prod AS (
+  SELECT l.name AS lote,
+         SUM(m.value) AS soma_producao
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  JOIN public.lote l ON l.id = m.lote_id
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+    AND l.name IN ('Lote A', 'Lote B')
+  GROUP BY l.name
+)
+SELECT MAX(CASE WHEN lote = 'Lote A' THEN soma_producao END)
+       - MAX(CASE WHEN lote = 'Lote B' THEN soma_producao END) AS diferenca_a_menos_b
+FROM prod; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4330.1, "sql_generator_ms": 5747.78, "executor_repair_ms": 178.93} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT l.name AS lote, COUNT(m.id) AS quantidade_medicoes
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3747.13, "sql_generator_ms": 2618.6, "executor_repair_ms": 128.89} (Task: pg_016)
+- **[attribute_mapping]** gordura: preco (Task: pg_017)
+- **[attribute_mapping]** proteina: preco (Task: pg_017)
+- **[attribute_mapping]** preco: preco (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT atributo,
+       value AS valor_mais_recente,
+       data_ref
+FROM (
+  SELECT DISTINCT ON (atributo)
+    atributo,
+    value,
+    data_ref
+  FROM public.dado_complementar
+  WHERE atributo IN ('gordura', 'proteina', 'preco')
+  ORDER BY atributo, data_ref DESC
+) d
+ORDER BY atributo; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3100.73, "sql_generator_ms": 3885.14, "executor_repair_ms": 118.06} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT DATE_TRUNC('month', m.date_record)::date AS mes,
+       SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY DATE_TRUNC('month', m.date_record)
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3498.34, "sql_generator_ms": 4224.58, "executor_repair_ms": 115.31} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       DATE_TRUNC('month', m.date_record)::date AS mes,
+       SUM(m.value) AS soma_producao
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, mes
+ORDER BY mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3866.72, "sql_generator_ms": 4468.02, "executor_repair_ms": 114.65} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_quality_score
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4091.62, "sql_generator_ms": 4857.67, "executor_repair_ms": 94.29} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT SUM(m.value) AS producao_total_2026
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3808.81, "sql_generator_ms": 2797.47, "executor_repair_ms": 117.43} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3962.27, "sql_generator_ms": 4691.48, "executor_repair_ms": 174.61} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT lote.name AS lote, AVG(measure.value) AS media_producao
+FROM measure
+JOIN farm ON farm.id = measure.farm_id
+JOIN lote ON lote.id = measure.lote_id
+JOIN kpi ON kpi.id = measure.id_kpi_mea
+WHERE kpi.name_kpi = 'Producao'
+  AND farm.name = 'Parousia'
+  AND measure.date_record >= DATE '2026-02-01'
+  AND measure.date_record < DATE '2026-03-01'
+GROUP BY lote.name
+ORDER BY lote.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4167.02, "sql_generator_ms": 5060.47, "executor_repair_ms": 114.49} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS producao_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3689.24, "sql_generator_ms": 4860.09, "executor_repair_ms": 105.8} (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT SUM(m.value) AS producao_total
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN farm f ON f.id = m.farm_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3616.83, "sql_generator_ms": 4644.29, "executor_repair_ms": 158.94} (Task: pg_005)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_consumo_medio_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_consumo_medio_fev DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 4016.13, "sql_generator_ms": 3183.45, "executor_repair_ms": 107.24} (Task: pg_006)
+- **[KPI ID]** Feed Cost: 118 (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4092.1, "sql_generator_ms": 3079.31, "executor_repair_ms": 127.83} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'DEL'
+  AND l.name = 'Lote D'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3560.41, "sql_generator_ms": 2838.3, "executor_repair_ms": 107.95} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 118 (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_feed_efficiency
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4070.21, "sql_generator_ms": 3100.58, "executor_repair_ms": 104.94} (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4240.6, "sql_generator_ms": 5149.34, "executor_repair_ms": 119.59} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS preco_leite_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3714.28, "sql_generator_ms": 4991.22, "executor_repair_ms": 106.06} (Task: pg_011)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Utilizando o valor mais recente por lote, mostre o total de vaca_mastite na fazenda Parousia. || sql=SELECT SUM(latest.value) AS total_vacas_mastite_mais_recente
+FROM (
+  SELECT DISTINCT ON (l.id)
+         l.id,
+         m.value
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  JOIN public.lote l ON l.id = m.lote_id
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'vaca_mastite'
+  ORDER BY l.id, m.date_record DESC
+) latest; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3776.7, "sql_generator_ms": 4879.23, "executor_repair_ms": 167.7} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura_fev,
+       AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4750.75, "sql_generator_ms": 6688.43, "executor_repair_ms": 120.41} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 4047.02, "sql_generator_ms": 3153.83, "executor_repair_ms": 59.55} (Task: pg_014)
+- **[KPI ID]** Producao: 104 (Task: pg_015)
+- **[Farm ID]** Parousia: 1 (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH prod AS (
+  SELECT l.name AS lote,
+         SUM(m.value) AS soma_producao
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  JOIN public.lote l ON l.id = m.lote_id
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND l.name IN ('Lote A', 'Lote B')
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT (SELECT soma_producao FROM prod WHERE lote = 'Lote A') -
+       (SELECT soma_producao FROM prod WHERE lote = 'Lote B') AS diferenca_a_menos_b; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4657.47, "sql_generator_ms": 3764.51, "executor_repair_llm_ms": 3474.61, "executor_repair_attempts": 2.0, "executor_repair_ms": 7136.97} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT l.name AS lote,
+       COUNT(m.id) AS quantidade_medicoes
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3653.13, "sql_generator_ms": 2682.63, "executor_repair_ms": 116.85} (Task: pg_016)
+- **[KPI ID]** gordura: preco (Task: pg_017)
+- **[KPI ID]** proteina: preco (Task: pg_017)
+- **[KPI ID]** preco: preco (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value AS valor_mais_recente,
+  dc.data_ref AS data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3250.71, "sql_generator_ms": 2560.73, "executor_repair_ms": 120.14} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT DATE_TRUNC('month', measure.date_record)::date AS mes, SUM(measure.value) AS soma_producao
+FROM measure
+JOIN kpi ON measure.id_kpi_mea = kpi.id
+JOIN farm ON measure.farm_id = farm.id
+WHERE kpi.name_kpi = 'Producao'
+  AND farm.name = 'Parousia'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3719.24, "sql_generator_ms": 3091.32, "executor_repair_ms": 114.68} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT lote.name AS lote,
+       DATE_TRUNC('month', measure.date_record)::date AS mes,
+       SUM(measure.value) AS soma_producao
+FROM measure
+JOIN kpi ON measure.id_kpi_mea = kpi.id
+JOIN lote ON measure.lote_id = lote.id
+WHERE kpi.name_kpi = 'Producao'
+  AND DATE_TRUNC('month', measure.date_record)::date = '2026-02-01'
+GROUP BY lote.name, mes
+ORDER BY lote.name, mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3929.26, "sql_generator_ms": 4604.21, "executor_repair_ms": 133.71} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_quality_score_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4280.85, "sql_generator_ms": 4193.5, "executor_repair_ms": 134.78} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT SUM(m.value) AS producao_total_2026
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3947.65, "sql_generator_ms": 4467.29, "executor_repair_ms": 123.72} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3946.05, "sql_generator_ms": 4583.74, "executor_repair_ms": 122.83} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote, AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND f.name = 'Parousia'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4188.28, "sql_generator_ms": 5165.42, "executor_repair_ms": 110.08} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS producao_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3688.81, "sql_generator_ms": 4896.74, "executor_repair_ms": 120.99} (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT SUM(m.value) AS producao_total
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN farm f ON f.id = m.farm_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3626.39, "sql_generator_ms": 4597.87, "executor_repair_ms": 174.11} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_consumo_medio_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_consumo_medio_fev DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 4018.0, "sql_generator_ms": 5950.01, "executor_repair_ms": 117.99} (Task: pg_006)
+- **[KPI ID]** Feed Cost: 118 (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT l.name AS lote_name, AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4171.61, "sql_generator_ms": 4976.64, "executor_repair_ms": 113.06} (Task: pg_007)
+- **[KPI ID]** DEL: 104 (Task: pg_008)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'DEL'
+  AND l.name = 'Lote D'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3558.35, "sql_generator_ms": 2884.37, "executor_repair_ms": 115.13} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 118 (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_feed_efficiency
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4220.52, "sql_generator_ms": 4661.2, "executor_repair_ms": 111.7} (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4278.48, "sql_generator_ms": 3060.3, "executor_repair_llm_ms": 3141.42, "executor_repair_attempts": 2.0, "executor_repair_ms": 118.31} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS preco_leite_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3737.36, "sql_generator_ms": 4971.59, "executor_repair_ms": 120.74} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3507.16, "sql_generator_ms": 5239.08, "executor_repair_llm_ms": 2878.77, "executor_repair_attempts": 2.0, "executor_repair_ms": 5859.44} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura_fev,
+       AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4571.77, "sql_generator_ms": 5513.74, "executor_repair_ms": 106.73} (Task: pg_013)
+- **[KPI ID]** Total Feed Cost: 106 (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       m.date_record AS data,
+       m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 4340.39, "sql_generator_ms": 3184.6, "executor_repair_ms": 122.23} (Task: pg_014)
+- **[KPI ID]** Producao: 104 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH prod AS (
+  SELECT l.name AS lote,
+         SUM(m.value) AS soma_producao
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  JOIN public.lote l ON l.id = m.lote_id
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND l.name IN ('Lote A', 'Lote B')
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT MAX(CASE WHEN lote = 'Lote A' THEN soma_producao END)
+       - MAX(CASE WHEN lote = 'Lote B' THEN soma_producao END) AS diferenca_a_menos_b
+FROM prod; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4723.6, "sql_generator_ms": 6080.9, "executor_repair_ms": 117.06} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT l.name AS lote,
+       COUNT(m.id) AS quantidade_medicoes
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3774.95, "sql_generator_ms": 2751.35, "executor_repair_ms": 116.0} (Task: pg_016)
+- **[KPI ID]** gordura: 104 (Task: pg_017)
+- **[KPI ID]** proteina: 105 (Task: pg_017)
+- **[KPI ID]** preco_leite: 106 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value AS valor_mais_recente,
+  dc.data_ref AS data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3236.63, "sql_generator_ms": 2565.8, "executor_repair_ms": 114.25} (Task: pg_017)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT DATE_TRUNC('month', measure.date_record)::date AS mes, SUM(measure.value) AS soma_producao
+FROM measure
+JOIN kpi ON measure.id_kpi_mea = kpi.id
+JOIN farm ON measure.farm_id = farm.id
+WHERE kpi.name_kpi = 'Producao'
+  AND farm.name = 'Parousia'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3732.3, "sql_generator_ms": 3031.75, "executor_repair_ms": 115.45} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT lote.name AS lote,
+       DATE_TRUNC('month', measure.date_record)::date AS mes,
+       SUM(measure.value) AS soma_producao
+FROM measure
+JOIN kpi ON measure.id_kpi_mea = kpi.id
+JOIN lote ON measure.lote_id = lote.id
+WHERE kpi.name_kpi = 'Producao'
+  AND DATE_TRUNC('month', measure.date_record)::date = '2026-02-01'
+GROUP BY lote.name, mes
+ORDER BY lote.name, mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3776.9, "sql_generator_ms": 4500.09, "executor_repair_ms": 116.66} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_quality_score_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4318.04, "sql_generator_ms": 4101.14, "executor_repair_ms": 116.7} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT SUM(m.value) AS producao_total_2026
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3980.63, "sql_generator_ms": 4471.2, "executor_repair_ms": 120.28} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3980.8, "sql_generator_ms": 4922.99, "executor_repair_llm_ms": 2734.4, "executor_repair_attempts": 2.0, "executor_repair_ms": 178.42} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT lote.name AS lote, AVG(measure.value) AS media_producao
+FROM measure
+JOIN farm ON farm.id = measure.farm_id
+JOIN lote ON lote.id = measure.lote_id
+JOIN kpi ON kpi.id = measure.id_kpi_mea
+WHERE kpi.name_kpi = 'Producao'
+  AND farm.name = 'Parousia'
+  AND measure.date_record >= DATE '2026-02-01'
+  AND measure.date_record < DATE '2026-03-01'
+GROUP BY lote.name
+ORDER BY lote.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4292.67, "sql_generator_ms": 5097.86, "executor_repair_ms": 127.5} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS producao_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3801.14, "sql_generator_ms": 5040.28, "executor_repair_ms": 112.84} (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3848.41, "sql_generator_ms": 4596.19, "executor_repair_ms": 120.86} (Task: pg_005)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_consumo_medio_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_consumo_medio_fev DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 4077.61, "sql_generator_ms": 6000.86, "executor_repair_ms": 116.64} (Task: pg_006)
+- **[KPI ID]** Feed Cost: 118 (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT l.name AS lote_name, AVG(m.value) AS avg_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4235.6, "sql_generator_ms": 5388.95, "executor_repair_ms": 110.11} (Task: pg_007)
+- **[KPI ID]** DEL: 104 (Task: pg_008)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'DEL'
+  AND l.name = 'Lote D'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3651.05, "sql_generator_ms": 2905.42, "executor_repair_ms": 113.57} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 118 (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_feed_efficiency
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4315.12, "sql_generator_ms": 5001.93, "executor_repair_ms": 118.4} (Task: pg_009)
+- **[KPI ID]** Marmitas: 117 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4184.47, "sql_generator_ms": 3018.65, "executor_repair_llm_ms": 3192.16, "executor_repair_attempts": 2.0, "executor_repair_ms": 118.83} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS preco_leite_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3798.17, "sql_generator_ms": 5110.98, "executor_repair_ms": 113.44} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3476.02, "sql_generator_ms": 5159.39, "executor_repair_llm_ms": 2892.87, "executor_repair_attempts": 2.0, "executor_repair_ms": 5906.54} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura_fev,
+       AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina_fev
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4829.77, "sql_generator_ms": 5676.04, "executor_repair_ms": 123.9} (Task: pg_013)
+- **[KPI ID]** Total Feed Cost: 12345.67 (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       m.date_record AS data,
+       m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 4470.48, "sql_generator_ms": 3245.12, "executor_repair_ms": 128.01} (Task: pg_014)
+- **[KPI ID]** Producao: 104 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH prod AS (
+  SELECT l.name AS lote,
+         SUM(m.value) AS soma_producao
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  JOIN public.lote l ON l.id = m.lote_id
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND l.name IN ('Lote A', 'Lote B')
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT MAX(CASE WHEN lote = 'Lote A' THEN soma_producao END)
+       - MAX(CASE WHEN lote = 'Lote B' THEN soma_producao END) AS diferenca_a_menos_b
+FROM prod; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4778.9, "sql_generator_ms": 6125.85, "executor_repair_ms": 111.5} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT l.name AS lote,
+       COUNT(*) AS quantidade_medicoes_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3850.18, "sql_generator_ms": 2802.84, "executor_repair_ms": 117.74} (Task: pg_016)
+- **[KPI ID]** gordura: 104 (Task: pg_017)
+- **[KPI ID]** proteina: 105 (Task: pg_017)
+- **[KPI ID]** preco_leite: 106 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value AS valor_mais_recente,
+  dc.data_ref AS data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3288.78, "sql_generator_ms": 2576.22, "executor_repair_ms": 119.97} (Task: pg_017)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT DATE_TRUNC('month', m.date_record)::date AS data,
+       SUM(m.value) AS soma_producao
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN farm f ON f.id = m.farm_id
+WHERE k.name_kpi = 'Producao'
+  AND f.name = 'Parousia'
+GROUP BY DATE_TRUNC('month', m.date_record)::date
+ORDER BY data; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3870.95, "sql_generator_ms": 2747.8, "executor_repair_ms": 118.53} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       DATE_TRUNC('month', m.date_record)::date AS mes,
+       SUM(m.value) AS soma_producao
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND DATE_TRUNC('month', m.date_record)::date = '2026-02-01'
+GROUP BY l.name, mes
+ORDER BY l.name, mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3965.05, "sql_generator_ms": 2967.37, "executor_repair_ms": 113.26} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_quality_score_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4457.47, "sql_generator_ms": 5591.22, "executor_repair_ms": 124.38} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT SUM(m.value) AS producao_total_2026
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3966.67, "sql_generator_ms": 4588.77, "executor_repair_ms": 118.01} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 4010.97, "sql_generator_ms": 4598.63, "executor_repair_ms": 126.24} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'Producao'
+  AND f.name = 'Parousia'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4279.53, "sql_generator_ms": 4667.13, "executor_repair_ms": 123.92} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS producao_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3763.63, "sql_generator_ms": 4979.57, "executor_repair_ms": 137.63} (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3815.44, "sql_generator_ms": 4570.69, "executor_repair_ms": 116.81} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 107 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_consumo_medio_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_consumo_medio_fev DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 4067.63, "sql_generator_ms": 5960.31, "executor_repair_ms": 115.09} (Task: pg_006)
+- **[KPI ID]** Feed Cost: 117 (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4109.99, "sql_generator_ms": 3195.4, "executor_repair_ms": 116.12} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'DEL'
+  AND l.name = 'Lote D'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3599.46, "sql_generator_ms": 2885.89, "executor_repair_ms": 118.95} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 117 (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_feed_efficiency
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4392.8, "sql_generator_ms": 4628.46, "executor_repair_ms": 106.65} (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4231.4, "sql_generator_ms": 7609.66, "executor_repair_llm_ms": 3183.66, "executor_repair_attempts": 2.0, "executor_repair_ms": 174.37} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.value AS preco_leite_mais_recente,
+  m.date_record AS data_registro
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3756.13, "sql_generator_ms": 4934.23, "executor_repair_ms": 104.68} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3564.68, "sql_generator_ms": 5328.63, "executor_repair_llm_ms": 2883.16, "executor_repair_attempts": 2.0, "executor_repair_ms": 5868.07} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura_fev,
+       AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina_fev
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4748.63, "sql_generator_ms": 5637.73, "executor_repair_ms": 113.07} (Task: pg_013)
+- **[KPI ID]** Total Feed Cost: 106 (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote,
+       m.date_record AS data,
+       m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+JOIN public.lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 4148.63, "sql_generator_ms": 3248.37, "executor_repair_ms": 114.91} (Task: pg_014)
+- **[KPI ID]** Producao: 104 (Task: pg_015)
+- **[Farm ID]** Parousia: 1 (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH prod AS (
+  SELECT l.name AS lote,
+         SUM(m.value) AS soma_producao
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  JOIN public.lote l ON l.id = m.lote_id
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND l.name IN ('Lote A', 'Lote B')
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT MAX(CASE WHEN lote = 'Lote A' THEN soma_producao END)
+       - MAX(CASE WHEN lote = 'Lote B' THEN soma_producao END) AS diferenca_a_menos_b
+FROM prod; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4760.27, "sql_generator_ms": 3805.89, "executor_repair_ms": 118.07} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT COUNT(*) AS total_measurements, l.name AS lote_name
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3568.53, "sql_generator_ms": 3143.59, "executor_repair_ms": 121.12} (Task: pg_016)
+- **[KPI ID]** gordura: 104 (Task: pg_017)
+- **[KPI ID]** proteina: 105 (Task: pg_017)
+- **[KPI ID]** preco_leite: 106 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value,
+  dc.data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3243.22, "sql_generator_ms": 2520.03, "executor_repair_ms": 123.86} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT DATE_TRUNC('month', measure.date_record)::date AS mes, SUM(measure.value) AS soma_producao
+FROM measure
+JOIN kpi ON measure.id_kpi_mea = kpi.id
+JOIN farm ON measure.farm_id = farm.id
+WHERE kpi.name_kpi = 'Producao'
+  AND farm.name = 'Parousia'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3756.2, "sql_generator_ms": 3029.79, "executor_repair_ms": 119.53} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT lote.name AS lote,
+       DATE_TRUNC('month', measure.date_record)::date AS mes,
+       SUM(measure.value) AS soma_producao
+FROM measure
+JOIN kpi ON measure.id_kpi_mea = kpi.id
+JOIN lote ON measure.lote_id = lote.id
+WHERE kpi.name_kpi = 'Producao'
+  AND DATE_TRUNC('month', measure.date_record)::date = '2026-02-01'
+GROUP BY lote.name, mes
+ORDER BY lote.name, mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3849.0, "sql_generator_ms": 4480.07, "executor_repair_ms": 118.19} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT l.name AS lote,
+       AVG(m.value) AS media_quality_score_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4326.29, "sql_generator_ms": 4716.14, "executor_repair_ms": 117.8} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND EXTRACT(YEAR FROM m.date_record) = 2026; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3424.23, "sql_generator_ms": 4450.99, "executor_repair_ms": 112.49} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3747.16, "sql_generator_ms": 4709.48, "executor_repair_ms": 112.64} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4734.73, "sql_generator_ms": 3197.28, "executor_repair_ms": 109.93} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3664.58, "sql_generator_ms": 4775.67, "executor_repair_ms": 115.7} (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3729.38, "sql_generator_ms": 4981.95, "executor_repair_llm_ms": 2940.69, "executor_repair_attempts": 2.0, "executor_repair_ms": 124.71} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record, m.value
+ORDER BY AVG(m.value) DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 4269.88, "sql_generator_ms": 6208.28, "executor_repair_ms": 112.47} (Task: pg_006)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4475.23, "sql_generator_ms": 3166.33, "executor_repair_ms": 114.51} (Task: pg_007)
+- **[KPI ID]** DEL: 107 (Task: pg_008)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3732.36, "sql_generator_ms": 2903.74, "executor_repair_ms": 124.39} (Task: pg_008)
+- **[KPI]** Feed Efficiency: Eficiência alimentar. Relação entre a energia corrigida presente no leite e consumo de alimento (kg energia corrigida no leite / kg matéria seca) (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[Lote ID]** Lote D: 20 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4506.19, "sql_generator_ms": 3149.94, "executor_repair_ms": 116.27} (Task: pg_009)
+- **[KPI ID]** Marmitas: 108 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4087.74, "sql_generator_ms": 3087.06, "executor_repair_ms": 127.1} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3713.53, "sql_generator_ms": 4887.55, "executor_repair_ms": 116.82} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3509.25, "sql_generator_ms": 2969.05, "executor_repair_llm_ms": 2841.29, "executor_repair_attempts": 2.0, "executor_repair_ms": 5673.52} (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura,
+  AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4152.54, "sql_generator_ms": 6416.12, "executor_repair_ms": 117.73} (Task: pg_013)
+- **[KPI]** Total Feed Cost: Feed Cost (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  m.date_record AS data,
+  f.name AS fazenda,
+  l.name AS lote,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3582.48, "sql_generator_ms": 3218.68, "executor_repair_llm_ms": 2807.14, "executor_repair_attempts": 2.0, "executor_repair_ms": 108.38} (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH producao_lotes AS (
+  SELECT 
+    l.name AS lote, 
+    SUM(m.value) AS total_producao
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.lote l ON l.id = m.lote_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND m.date_record BETWEEN DATE '2026-02-01' AND DATE '2026-02-28'
+  GROUP BY l.name
+)
+SELECT 
+  (SELECT total_producao FROM producao_lotes WHERE lote = 'Lote A') - 
+  (SELECT total_producao FROM producao_lotes WHERE lote = 'Lote B') AS diferenca_producao; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4163.04, "sql_generator_ms": 9516.06, "executor_repair_llm_ms": 3430.05, "executor_repair_attempts": 1.0, "executor_repair_ms": 3605.99} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS quantidade_medicoes
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3720.37, "sql_generator_ms": 4569.52, "executor_repair_ms": 125.28} (Task: pg_016)
+- **[KPI ID]** gordura: preco (Task: pg_017)
+- **[KPI ID]** proteina: preco (Task: pg_017)
+- **[KPI ID]** preco: preco (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value,
+  dc.data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3248.68, "sql_generator_ms": 2537.5, "executor_repair_ms": 114.41} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT 
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3702.72, "sql_generator_ms": 3078.34, "executor_repair_ms": 127.82} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, mes
+ORDER BY mes, lote; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 4189.53, "sql_generator_ms": 5147.14, "executor_repair_llm_ms": 2772.43, "executor_repair_attempts": 2.0, "executor_repair_ms": 116.12} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_quality_score
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4495.06, "sql_generator_ms": 6908.92, "executor_repair_ms": 111.4} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3738.83, "sql_generator_ms": 4555.12, "executor_repair_ms": 117.23} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3774.84, "sql_generator_ms": 4726.33, "executor_repair_ms": 116.06} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4459.62, "sql_generator_ms": 3161.63, "executor_repair_ms": 118.23} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3752.24, "sql_generator_ms": 4829.72, "executor_repair_ms": 116.84} (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3811.86, "sql_generator_ms": 3913.03, "executor_repair_llm_ms": 2779.71, "executor_repair_attempts": 2.0, "executor_repair_ms": 116.96} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record, m.value
+ORDER BY AVG(m.value) DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 4268.19, "sql_generator_ms": 6183.13, "executor_repair_ms": 121.48} (Task: pg_006)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4426.66, "sql_generator_ms": 3165.39, "executor_repair_ms": 98.51} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 4 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3715.02, "sql_generator_ms": 2849.61, "executor_repair_ms": 113.97} (Task: pg_008)
+- **[KPI]** Feed Efficiency: Eficiência alimentar. Relação entre a energia corrigida presente no leite e consumo de alimento (kg energia corrigida no leite / kg matéria seca) (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[Lote ID]** Lote D: 4 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4477.99, "sql_generator_ms": 3190.73, "executor_repair_ms": 116.39} (Task: pg_009)
+- **[KPI ID]** Marmitas: 107 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4325.77, "sql_generator_ms": 5397.57, "executor_repair_ms": 125.85} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3730.31, "sql_generator_ms": 4855.8, "executor_repair_ms": 132.59} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 4092.07, "sql_generator_ms": 5682.6, "executor_repair_llm_ms": 2834.45, "executor_repair_attempts": 2.0, "executor_repair_ms": 5672.57} (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura,
+  AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4189.53, "sql_generator_ms": 6565.43, "executor_repair_ms": 127.73} (Task: pg_013)
+- **[KPI]** Total Feed Cost: Feed Cost (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  m.date_record AS data,
+  f.name AS fazenda,
+  l.name AS lote,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3629.27, "sql_generator_ms": 3210.6, "executor_repair_llm_ms": 2833.0, "executor_repair_attempts": 2.0, "executor_repair_ms": 118.78} (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH lote_producao AS (
+  SELECT 
+    l.name AS lote,
+    SUM(m.value) AS total_producao
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.lote l ON l.id = m.lote_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT 
+  (SELECT total_producao FROM lote_producao WHERE lote = 'Lote A') - 
+  (SELECT total_producao FROM lote_producao WHERE lote = 'Lote B') AS diferenca_producao; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4521.26, "sql_generator_ms": 8708.95, "executor_repair_ms": 120.14} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS quantidade_medicoes
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3751.42, "sql_generator_ms": 4610.26, "executor_repair_ms": 125.85} (Task: pg_016)
+- **[KPI ID]** gordura: preco (Task: pg_017)
+- **[KPI ID]** proteina: preco (Task: pg_017)
+- **[KPI ID]** preco: preco (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value,
+  dc.data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3242.3, "sql_generator_ms": 2482.87, "executor_repair_ms": 109.66} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT 
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3740.15, "sql_generator_ms": 2692.22, "executor_repair_ms": 115.59} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, DATE_TRUNC('month', m.date_record)::date
+ORDER BY mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3983.47, "sql_generator_ms": 3158.41, "executor_repair_llm_ms": 2825.11, "executor_repair_attempts": 2.0, "executor_repair_ms": 119.63} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT * FROM measure LIMIT 5; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4500.03, "sql_generator_ms": 5396.93, "executor_repair_ms": 104.94} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3734.29, "sql_generator_ms": 2791.95, "executor_repair_ms": 125.82} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3695.15, "sql_generator_ms": 4688.72, "executor_repair_llm_ms": 2757.45, "executor_repair_attempts": 2.0, "executor_repair_ms": 104.99} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4383.54, "sql_generator_ms": 3143.13, "executor_repair_ms": 122.66} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3641.07, "sql_generator_ms": 4617.43, "executor_repair_ms": 114.34} (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3697.56, "sql_generator_ms": 2879.86, "executor_repair_ms": 106.82} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record, m.value
+ORDER BY AVG(m.value) DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 4287.47, "sql_generator_ms": 6302.79, "executor_repair_ms": 120.28} (Task: pg_006)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4401.72, "sql_generator_ms": 3148.88, "executor_repair_ms": 115.24} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 4 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3577.69, "sql_generator_ms": 2839.62, "executor_repair_ms": 116.53} (Task: pg_008)
+- **[KPI]** Feed Efficiency: Eficiência alimentar. Relação entre a energia corrigida presente no leite e consumo de alimento (kg energia corrigida no leite / kg matéria seca) (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[Lote ID]** Lote A: 17 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4427.46, "sql_generator_ms": 3144.38, "executor_repair_ms": 118.23} (Task: pg_009)
+- **[KPI ID]** Marmitas: 107 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4069.51, "sql_generator_ms": 3052.92, "executor_repair_ms": 108.95} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3668.45, "sql_generator_ms": 4792.12, "executor_repair_ms": 111.22} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3635.63, "sql_generator_ms": 5595.01, "executor_repair_llm_ms": 2875.18, "executor_repair_attempts": 2.0, "executor_repair_ms": 5699.75} (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  k.name_kpi AS metric,
+  AVG(m.value) AS media
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND k.name_kpi IN ('fat', 'pro')
+GROUP BY l.name, k.name_kpi
+ORDER BY l.name, k.name_kpi; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4385.38, "sql_generator_ms": 3310.66, "executor_repair_ms": 105.53} (Task: pg_013)
+- **[KPI]** Total Feed Cost: Feed Cost (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3855.06, "sql_generator_ms": 3186.63, "executor_repair_llm_ms": 2871.89, "executor_repair_attempts": 2.0, "executor_repair_ms": 102.56} (Task: pg_014)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH producao_lotes AS (
+  SELECT 
+    l.name AS lote, 
+    SUM(m.value) AS total_producao
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.lote l ON l.id = m.lote_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT 
+  (SELECT total_producao FROM producao_lotes WHERE lote = 'Lote A') - 
+  (SELECT total_producao FROM producao_lotes WHERE lote = 'Lote B') AS diferenca_producao; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4514.25, "sql_generator_ms": 8317.93, "executor_repair_ms": 122.76} (Task: pg_015)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS quantidade
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3748.43, "sql_generator_ms": 2782.11, "executor_repair_ms": 118.73} (Task: pg_016)
+- **[ID de atributo]** gordura: 82 (Task: pg_017)
+- **[ID de atributo]** proteina: 87 (Task: pg_017)
+- **[ID de atributo]** preco: 92 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value,
+  dc.data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3252.71, "sql_generator_ms": 2567.52, "executor_repair_ms": 119.96} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT 
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3708.3, "sql_generator_ms": 2715.88, "executor_repair_ms": 115.28} (Task: pg_018)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_019)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT 
+    l.name AS lote,
+    DATE_TRUNC('month', m.date_record)::date AS mes,
+    SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, mes
+ORDER BY mes, lote; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 4265.64, "sql_generator_ms": 4885.28, "executor_repair_llm_ms": 2840.99, "executor_repair_attempts": 2.0, "executor_repair_ms": 107.42} (Task: pg_019)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_quality_score
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4527.61, "sql_generator_ms": 6919.13, "executor_repair_ms": 115.88} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3788.28, "sql_generator_ms": 4567.68, "executor_repair_ms": 124.69} (Task: pg_001)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3649.1, "sql_generator_ms": 2834.04, "executor_repair_ms": 117.39} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4463.09, "sql_generator_ms": 3159.95, "executor_repair_ms": 106.17} (Task: pg_003)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3678.19, "sql_generator_ms": 4820.59, "executor_repair_ms": 123.1} (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3905.03, "sql_generator_ms": 4739.63, "executor_repair_ms": 122.58} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_consumo_medio
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_consumo_medio DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 4182.92, "sql_generator_ms": 3209.04, "executor_repair_ms": 123.98} (Task: pg_006)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4394.61, "sql_generator_ms": 3159.77, "executor_repair_ms": 133.65} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 4 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3600.97, "sql_generator_ms": 2876.3, "executor_repair_ms": 111.33} (Task: pg_008)
+- **[KPI]** Feed Efficiency: Eficiência alimentar. Relação entre a energia corrigida presente no leite e consumo de alimento (kg energia corrigida no leite / kg matéria seca) (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4474.1, "sql_generator_ms": 3126.98, "executor_repair_ms": 109.85} (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4093.88, "sql_generator_ms": 3085.29, "executor_repair_ms": 126.88} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3731.89, "sql_generator_ms": 4875.74, "executor_repair_ms": 122.24} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3527.73, "sql_generator_ms": 3008.85, "executor_repair_llm_ms": 2868.67, "executor_repair_attempts": 2.0, "executor_repair_ms": 5751.92} (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura,
+  AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4264.88, "sql_generator_ms": 7007.03, "executor_repair_ms": 106.96} (Task: pg_013)
+- **[KPI]** Total Feed Cost: Feed Cost (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 4430.85, "sql_generator_ms": 3167.1, "executor_repair_llm_ms": 2824.75, "executor_repair_attempts": 2.0, "executor_repair_ms": 115.63} (Task: pg_014)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[Farm ID]** Parousia: 1 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH total_production AS (
+  SELECT 
+    l.name AS lote,
+    SUM(m.value) AS total_producao
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.lote l ON l.id = m.lote_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+    AND (l.name = 'Lote A' OR l.name = 'Lote B')
+    AND k.name_kpi = 'Producao'
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT 
+  (SELECT total_producao FROM total_production WHERE lote = 'Lote A') -
+  (SELECT total_producao FROM total_production WHERE lote = 'Lote B') AS diferenca_producao; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4485.12, "sql_generator_ms": 10652.85, "executor_repair_ms": 176.31} (Task: pg_015)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS quantidade
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3858.99, "sql_generator_ms": 4518.18, "executor_repair_ms": 123.87} (Task: pg_016)
+- **[KPI ID]** gordura: preco (Task: pg_017)
+- **[KPI ID]** proteina: preco (Task: pg_017)
+- **[KPI ID]** preco: preco (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value,
+  dc.data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3235.52, "sql_generator_ms": 2484.15, "executor_repair_ms": 109.32} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT 
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3707.39, "sql_generator_ms": 2681.98, "executor_repair_ms": 126.81} (Task: pg_018)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_019)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT 
+  m.date_record, 
+  m.value, 
+  k.name_kpi, 
+  l.name AS lote_name
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3968.8, "sql_generator_ms": 4666.72, "executor_repair_ms": 115.9} (Task: pg_019)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT * FROM measure LIMIT 5; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4507.14, "sql_generator_ms": 4831.28, "executor_repair_ms": 104.47} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND EXTRACT(YEAR FROM m.date_record) = 2026; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3445.59, "sql_generator_ms": 4526.26, "executor_repair_ms": 119.17} (Task: pg_001)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3845.13, "sql_generator_ms": 4651.41, "executor_repair_ms": 108.8} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_producao DESC; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4518.77, "sql_generator_ms": 3268.79, "executor_repair_ms": 108.97} (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3684.95, "sql_generator_ms": 4840.06, "executor_repair_ms": 59.12} (Task: pg_004)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3767.25, "sql_generator_ms": 3888.1, "executor_repair_llm_ms": 2782.17, "executor_repair_attempts": 2.0, "executor_repair_ms": 108.38} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_consumo_medio
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_consumo_medio DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 4191.5, "sql_generator_ms": 5878.5, "executor_repair_ms": 111.45} (Task: pg_006)
+- **[KPI ID]** Feed Cost: 107 (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY media_feed_cost DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4494.68, "sql_generator_ms": 3183.28, "executor_repair_ms": 119.17} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 4 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3737.81, "sql_generator_ms": 2922.43, "executor_repair_ms": 119.48} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 108 (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_feed_efficiency DESC; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4437.63, "sql_generator_ms": 3182.13, "executor_repair_ms": 123.46} (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4188.35, "sql_generator_ms": 3096.81, "executor_repair_ms": 122.12} (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3673.93, "sql_generator_ms": 4854.72, "executor_repair_ms": 53.59} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 4184.35, "sql_generator_ms": 5009.3, "executor_repair_ms": 6195.46, "executor_repair_llm_ms": 2994.21, "executor_repair_attempts": 2.0} (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4657.87, "sql_generator_ms": 5840.33, "executor_repair_ms": 56.69} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3920.76, "sql_generator_ms": 3026.39, "executor_repair_ms": 57.65} (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH producao_lotes AS (
+  SELECT 
+    l.name AS lote, 
+    SUM(m.value) AS total_producao
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.lote l ON l.id = m.lote_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT 
+  (SELECT total_producao FROM producao_lotes WHERE lote = 'Lote A') - 
+  (SELECT total_producao FROM producao_lotes WHERE lote = 'Lote B') AS diferenca_producao; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4485.79, "sql_generator_ms": 7891.19, "executor_repair_ms": 124.06} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(m.id) AS count
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3686.7, "sql_generator_ms": 4591.84, "executor_repair_ms": 115.29} (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3059.31, "sql_generator_ms": 2561.51, "executor_repair_ms": 62.88} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT 
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3748.45, "sql_generator_ms": 2691.39, "executor_repair_ms": 114.4} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[Lote ID]** Lote C: 19 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  SUM(m.value) AS valor
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND DATE_TRUNC('month', m.date_record)::date = DATE '2026-02-01'
+GROUP BY l.name, m.date_record
+ORDER BY l.name, m.date_record; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 4135.22, "sql_generator_ms": 4793.46, "executor_repair_llm_ms": 2645.86, "executor_repair_attempts": 1.0, "executor_repair_ms": 2819.44} (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4432.13, "sql_generator_ms": 5520.97, "executor_repair_ms": 63.81} (Task: pg_020)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3846.31, "sql_generator_ms": 4528.47, "executor_repair_ms": 103.93} (Task: pg_001)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3766.68, "sql_generator_ms": 4637.62, "executor_repair_ms": 120.4} (Task: pg_002)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4495.87, "sql_generator_ms": 5545.57, "executor_repair_ms": 118.6} (Task: pg_003)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3691.13, "sql_generator_ms": 4806.33, "executor_repair_ms": 121.91} (Task: pg_004)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3756.36, "sql_generator_ms": 4604.25, "executor_repair_ms": 115.82} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record, m.value
+ORDER BY AVG(m.value) DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 4149.29, "sql_generator_ms": 6184.54, "executor_repair_ms": 128.96} (Task: pg_006)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4405.3, "sql_generator_ms": 3123.63, "executor_repair_ms": 120.35} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 4 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3732.76, "sql_generator_ms": 2831.73, "executor_repair_ms": 133.31} (Task: pg_008)
+- **[KPI]** Feed Efficiency: Eficiência alimentar. Relação entre a energia corrigida presente no leite e consumo de alimento (kg energia corrigida no leite / kg matéria seca) (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[Lote ID]** Lote D: 4 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4515.17, "sql_generator_ms": 3249.19, "executor_repair_ms": 120.77} (Task: pg_009)
+- **[KPI ID]** Marmitas: 107 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4265.38, "sql_generator_ms": 3192.88, "executor_repair_ms": 117.44} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3733.87, "sql_generator_ms": 4950.88, "executor_repair_ms": 114.21} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3492.96, "sql_generator_ms": 2995.49, "executor_repair_llm_ms": 2933.12, "executor_repair_attempts": 2.0, "executor_repair_ms": 5886.34} (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura,
+  AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4266.82, "sql_generator_ms": 6976.77, "executor_repair_ms": 116.08} (Task: pg_013)
+- **[KPI]** Total Feed Cost: Feed Cost (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 4208.73, "sql_generator_ms": 3190.93, "executor_repair_llm_ms": 2876.93, "executor_repair_attempts": 2.0, "executor_repair_ms": 122.24} (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4509.71, "sql_generator_ms": 5645.87, "executor_repair_llm_ms": 3395.05, "executor_repair_attempts": 2.0, "executor_repair_ms": 7011.77} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(m.id) AS quantidade
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3856.54, "sql_generator_ms": 4586.25, "executor_repair_ms": 122.46} (Task: pg_016)
+- **[ID de atributo]** gordura: 82 (Task: pg_017)
+- **[ID de atributo]** proteina: 87 (Task: pg_017)
+- **[ID de atributo]** preco: 92 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value,
+  dc.data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3209.08, "sql_generator_ms": 2477.92, "executor_repair_ms": 121.98} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT 
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3751.08, "sql_generator_ms": 2715.16, "executor_repair_ms": 128.3} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, mes
+ORDER BY mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 4354.25, "sql_generator_ms": 5266.61, "executor_repair_ms": 139.2} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT 
+  m.date_record, 
+  m.value, 
+  f.name AS farm_name, 
+  l.name AS lote_name, 
+  k.name_kpi
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4452.77, "sql_generator_ms": 8409.53, "executor_repair_ms": 116.73} (Task: pg_020)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_001)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3794.49, "sql_generator_ms": 4595.67, "executor_repair_ms": 118.82} (Task: pg_001)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3762.87, "sql_generator_ms": 4596.85, "executor_repair_ms": 110.09} (Task: pg_002)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_003)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4386.78, "sql_generator_ms": 3115.84, "executor_repair_ms": 122.21} (Task: pg_003)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3670.51, "sql_generator_ms": 4729.14, "executor_repair_ms": 110.6} (Task: pg_004)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3844.73, "sql_generator_ms": 4690.86, "executor_repair_ms": 122.02} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT 
+  m.id_kpi_mea, k.name_kpi, f.name AS farm_name, l.name AS lote_name, m.date_record, m.value
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 4219.15, "sql_generator_ms": 5507.98, "executor_repair_ms": 116.37} (Task: pg_006)
+- **[KPI ID]** Feed Cost: 107 (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4374.13, "sql_generator_ms": 3172.44, "executor_repair_ms": 131.16} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 4 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3598.62, "sql_generator_ms": 2864.17, "executor_repair_ms": 123.2} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 108 (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4479.05, "sql_generator_ms": 3145.65, "executor_repair_ms": 109.54} (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4083.19, "sql_generator_ms": 3107.19, "executor_repair_ms": 110.91} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3697.7, "sql_generator_ms": 4851.31, "executor_repair_ms": 116.73} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3705.83, "sql_generator_ms": 3407.84, "executor_repair_llm_ms": 3210.51, "executor_repair_attempts": 2.0, "executor_repair_ms": 6354.58} (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura,
+  AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4153.08, "sql_generator_ms": 6906.42, "executor_repair_ms": 123.11} (Task: pg_013)
+- **[KPI ID]** Total Feed Cost: 106 (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 4202.71, "sql_generator_ms": 3153.09, "executor_repair_llm_ms": 2873.62, "executor_repair_attempts": 2.0, "executor_repair_ms": 126.51} (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4195.48, "sql_generator_ms": 6769.82, "executor_repair_llm_ms": 3629.16, "executor_repair_attempts": 2.0, "executor_repair_ms": 7369.53} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS quantidade_medicoes
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3833.12, "sql_generator_ms": 4508.26, "executor_repair_ms": 112.74} (Task: pg_016)
+- **[KPI ID]** gordura: preco (Task: pg_017)
+- **[KPI ID]** proteina: preco (Task: pg_017)
+- **[KPI ID]** preco_leite: preco (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value,
+  dc.data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3305.53, "sql_generator_ms": 2521.2, "executor_repair_ms": 112.64} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY DATE_TRUNC('month', m.date_record)::date
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3914.55, "sql_generator_ms": 2789.1, "executor_repair_ms": 118.48} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, mes
+ORDER BY mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 4304.22, "sql_generator_ms": 5061.69, "executor_repair_llm_ms": 2809.58, "executor_repair_attempts": 2.0, "executor_repair_ms": 112.1} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT * FROM measure LIMIT 5; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4454.4, "sql_generator_ms": 5192.86, "executor_repair_ms": 120.16} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT 
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3520.45, "sql_generator_ms": 4098.99, "executor_repair_ms": 176.11} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3460.79, "sql_generator_ms": 4252.41, "executor_repair_ms": 117.27} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4018.36, "sql_generator_ms": 3776.43, "executor_repair_ms": 111.65} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3385.88, "sql_generator_ms": 4308.41, "executor_repair_ms": 112.32} (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3393.35, "sql_generator_ms": 4276.02, "executor_repair_ms": 116.99} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record, m.value
+ORDER BY AVG(m.value) DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 4055.83, "sql_generator_ms": 2959.76, "executor_repair_ms": 114.81} (Task: pg_006)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4056.11, "sql_generator_ms": 2903.09, "executor_repair_ms": 120.96} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 4 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3301.42, "sql_generator_ms": 2539.9, "executor_repair_ms": 112.75} (Task: pg_008)
+- **[KPI]** Feed Efficiency: Eficiência alimentar. Relação entre a energia corrigida presente no leite e consumo de alimento (kg energia corrigida no leite / kg matéria seca) (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[Lote ID]** Lote D: 4 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4079.53, "sql_generator_ms": 2798.12, "executor_repair_ms": 112.12} (Task: pg_009)
+- **[KPI ID]** Marmitas: 106 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record BETWEEN DATE '2026-01-01' AND DATE '2026-02-28'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3801.66, "sql_generator_ms": 2817.13, "executor_repair_llm_ms": 2579.39, "executor_repair_attempts": 1.0, "executor_repair_ms": 2769.81} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3412.04, "sql_generator_ms": 4359.04, "executor_repair_ms": 103.96} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3363.72, "sql_generator_ms": 2897.23, "executor_repair_llm_ms": 2806.15, "executor_repair_attempts": 2.0, "executor_repair_ms": 5630.85} (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  k.name_kpi AS metric,
+  AVG(m.value) AS media_gordura_proteina
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND k.name_kpi IN ('fat', 'pro')
+GROUP BY l.name, k.name_kpi
+ORDER BY l.name, k.name_kpi; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4395.69, "sql_generator_ms": 2950.72, "executor_repair_ms": 119.04} (Task: pg_013)
+- **[KPI]** Total Feed Cost: Feed Cost (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3677.19, "sql_generator_ms": 2901.17, "executor_repair_llm_ms": 2631.0, "executor_repair_attempts": 2.0, "executor_repair_ms": 104.34} (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3833.84, "sql_generator_ms": 6940.45, "executor_repair_llm_ms": 3214.23, "executor_repair_attempts": 2.0, "executor_repair_ms": 6622.56} (Task: pg_015)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS quantidade_medicoes
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3552.37, "sql_generator_ms": 4227.65, "executor_repair_ms": 119.51} (Task: pg_016)
+- **[ID de atributo]** gordura: 82 (Task: pg_017)
+- **[ID de atributo]** proteina: 87 (Task: pg_017)
+- **[ID de atributo]** preco: 92 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value,
+  dc.data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3011.48, "sql_generator_ms": 2316.67, "executor_repair_ms": 102.84} (Task: pg_017)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY DATE_TRUNC('month', m.date_record)::date
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3721.46, "sql_generator_ms": 2588.82, "executor_repair_ms": 107.79} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, DATE_TRUNC('month', m.date_record)::date
+ORDER BY l.name, mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3631.99, "sql_generator_ms": 2946.59, "executor_repair_llm_ms": 2592.9, "executor_repair_attempts": 2.0, "executor_repair_ms": 117.71} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_quality
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 3887.8, "sql_generator_ms": 4985.8, "executor_repair_ms": 117.49} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND EXTRACT(YEAR FROM m.date_record) = 2026; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3119.11, "sql_generator_ms": 4135.93, "executor_repair_ms": 110.86} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3482.2, "sql_generator_ms": 4240.2, "executor_repair_ms": 118.3} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4016.06, "sql_generator_ms": 2905.29, "executor_repair_ms": 109.83} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3378.03, "sql_generator_ms": 4298.11, "executor_repair_ms": 108.74} (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3448.71, "sql_generator_ms": 2648.22, "executor_repair_ms": 114.22} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_consumo_medio
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_consumo_medio DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3833.96, "sql_generator_ms": 2966.03, "executor_repair_ms": 106.8} (Task: pg_006)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4054.5, "sql_generator_ms": 2902.69, "executor_repair_ms": 112.13} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 4 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3397.8, "sql_generator_ms": 2649.91, "executor_repair_ms": 121.96} (Task: pg_008)
+- **[KPI]** Feed Efficiency: Eficiência alimentar. Relação entre a energia corrigida presente no leite e consumo de alimento (kg energia corrigida no leite / kg matéria seca) (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4086.13, "sql_generator_ms": 2927.68, "executor_repair_ms": 109.51} (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3725.1, "sql_generator_ms": 2813.9, "executor_repair_ms": 107.39} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3783.91, "sql_generator_ms": 4300.24, "executor_repair_ms": 117.12} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3359.12, "sql_generator_ms": 5590.71, "executor_repair_llm_ms": 2391.57, "executor_repair_attempts": 2.0, "executor_repair_ms": 4932.51} (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura,
+  AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3789.93, "sql_generator_ms": 3186.89, "executor_repair_ms": 120.19} (Task: pg_013)
+- **[KPI]** Total Feed Cost: Feed Cost (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3758.64, "sql_generator_ms": 2912.42, "executor_repair_llm_ms": 2621.96, "executor_repair_attempts": 2.0, "executor_repair_ms": 125.84} (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH filtered_measure AS (
+  SELECT
+    m.lote_id,
+    SUM(m.value) AS total_producao
+  FROM public.measure m
+  JOIN public.farm f ON f.id = m.farm_id
+  JOIN public.kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY m.lote_id
+)
+SELECT
+  fm_lote_a.total_producao - fm_lote_b.total_producao AS diferenca_producao
+FROM filtered_measure fm_lote_a
+JOIN filtered_measure fm_lote_b ON fm_lote_a.lote_id = 17 AND fm_lote_b.lote_id = 18; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3896.4, "sql_generator_ms": 5913.99, "executor_repair_llm_ms": 3250.47, "executor_repair_attempts": 2.0, "executor_repair_ms": 103.29} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS quantidade
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3485.29, "sql_generator_ms": 2536.94, "executor_repair_ms": 120.31} (Task: pg_016)
+- **[KPI ID]** gordura: preco (Task: pg_017)
+- **[KPI ID]** proteina: preco (Task: pg_017)
+- **[KPI ID]** preco: preco (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value,
+  dc.data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3008.8, "sql_generator_ms": 2344.26, "executor_repair_ms": 119.14} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT 
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3410.42, "sql_generator_ms": 4239.96, "executor_repair_ms": 104.31} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, mes
+ORDER BY l.name, mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3985.51, "sql_generator_ms": 2867.62, "executor_repair_ms": 114.12} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT * FROM measure LIMIT 5; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4049.6, "sql_generator_ms": 4909.26, "executor_repair_ms": 104.5} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3465.89, "sql_generator_ms": 2636.33, "executor_repair_ms": 114.64} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3433.37, "sql_generator_ms": 4257.87, "executor_repair_llm_ms": 2563.18, "executor_repair_attempts": 2.0, "executor_repair_ms": 104.77} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4320.36, "sql_generator_ms": 2904.98, "executor_repair_ms": 121.41} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3392.07, "sql_generator_ms": 4309.64, "executor_repair_ms": 114.59} (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3547.64, "sql_generator_ms": 4142.7, "executor_repair_ms": 116.65} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record, m.value
+ORDER BY AVG(m.value) DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3888.53, "sql_generator_ms": 5545.83, "executor_repair_ms": 116.26} (Task: pg_006)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4060.51, "sql_generator_ms": 2914.63, "executor_repair_ms": 110.97} (Task: pg_007)
+- **[KPI ID]** DEL: 107 (Task: pg_008)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3414.24, "sql_generator_ms": 2654.78, "executor_repair_ms": 112.88} (Task: pg_008)
+- **[KPI]** Feed Efficiency: Eficiência alimentar. Relação entre a energia corrigida presente no leite e consumo de alimento (kg energia corrigida no leite / kg matéria seca) (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[Lote ID]** Lote D: 20 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4071.79, "sql_generator_ms": 2918.66, "executor_repair_ms": 102.54} (Task: pg_009)
+- **[KPI ID]** Marmitas: 107 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3902.5, "sql_generator_ms": 2820.57, "executor_repair_ms": 113.73} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3394.93, "sql_generator_ms": 4367.97, "executor_repair_ms": 109.34} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3786.95, "sql_generator_ms": 4507.48, "executor_repair_llm_ms": 2874.52, "executor_repair_attempts": 2.0, "executor_repair_ms": 5778.21} (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_gordura,
+  AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_proteina
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3867.28, "sql_generator_ms": 3186.04, "executor_repair_ms": 116.02} (Task: pg_013)
+- **[KPI]** Total Feed Cost: Feed Cost (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  m.date_record AS data,
+  f.name AS fazenda,
+  l.name AS lote,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3285.66, "sql_generator_ms": 2848.3, "executor_repair_llm_ms": 2632.73, "executor_repair_attempts": 2.0, "executor_repair_ms": 108.08} (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3711.47, "sql_generator_ms": 2782.05, "executor_repair_ms": 112.63} (Task: pg_001)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 5425.7, "sql_generator_ms": 4295.0, "executor_repair_ms": 108.37} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3054.36, "sql_generator_ms": 4793.34, "executor_repair_ms": 98.76} (Task: pg_003)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3421.13, "sql_generator_ms": 4776.97, "executor_repair_ms": 96.19} (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 5472.44, "sql_generator_ms": 9623.35, "executor_repair_llm_ms": 3308.02, "executor_repair_attempts": 2.0, "executor_repair_ms": 6000.06} (Task: pg_015)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 5103.26, "sql_generator_ms": 4644.56, "executor_repair_ms": 112.34} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(m.id) AS quantidade_medicoes
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2330.13, "sql_generator_ms": 3635.71, "executor_repair_ms": 97.83} (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT 
+  m.lote_id,
+  AVG(m.value) AS media_consumo_medio
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY m.lote_id
+ORDER BY media_consumo_medio DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3840.51, "sql_generator_ms": 6596.26, "executor_repair_ms": 108.25} (Task: pg_006)
+- **[KPI ID]** gordura: fat (Task: pg_017)
+- **[KPI ID]** proteina: pro (Task: pg_017)
+- **[KPI ID]** preco: preco_leite (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (atributo)
+  atributo,
+  value,
+  data_ref
+FROM public.dado_complementar
+WHERE atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY atributo, data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 4415.99, "sql_generator_ms": 6863.66, "executor_repair_ms": 102.56} (Task: pg_017)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4001.83, "sql_generator_ms": 3223.71, "executor_repair_ms": 109.39} (Task: pg_007)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_018)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT 
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 4712.02, "sql_generator_ms": 2198.95, "executor_repair_ms": 102.67} (Task: pg_018)
+- **[KPI ID]** DEL: 107 (Task: pg_008)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3363.14, "sql_generator_ms": 4924.52, "executor_repair_ms": 109.72} (Task: pg_008)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_019)
+- **[Farm ID]** Parousia: 1 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT * FROM measure LIMIT 5; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 4662.91, "sql_generator_ms": 3711.94, "executor_repair_ms": 103.96} (Task: pg_019)
+- **[KPI]** Feed Efficiency: Eficiência alimentar. Relação entre a energia corrigida presente no leite e consumo de alimento (kg energia corrigida no leite / kg matéria seca) (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4018.68, "sql_generator_ms": 4016.05, "executor_repair_ms": 106.59} (Task: pg_009)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT * FROM measure LIMIT 5; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 5935.51, "sql_generator_ms": 2200.2, "executor_repair_ms": 111.04} (Task: pg_020)
+- **[KPI ID]** Marmitas: 106 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3753.02, "sql_generator_ms": 2731.82, "executor_repair_ms": 119.33} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3382.07, "sql_generator_ms": 4263.34, "executor_repair_ms": 108.96} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3366.81, "sql_generator_ms": 3028.93, "executor_repair_llm_ms": 2510.78, "executor_repair_attempts": 2.0, "executor_repair_ms": 4930.13} (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  k.name_kpi AS metric,
+  AVG(m.value) AS media
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, k.name_kpi
+ORDER BY l.name, k.name_kpi; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3782.33, "sql_generator_ms": 2904.38, "executor_repair_ms": 119.43} (Task: pg_013)
+- **[KPI ID]** Total Feed Cost: 106 (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  m.date_record AS data,
+  f.name AS fazenda,
+  l.name AS lote,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3288.68, "sql_generator_ms": 2965.22, "executor_repair_llm_ms": 2632.8, "executor_repair_attempts": 2.0, "executor_repair_ms": 109.51} (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 2940.18, "sql_generator_ms": 5840.97, "executor_repair_llm_ms": 4635.85, "executor_repair_attempts": 2.0, "executor_repair_ms": 8304.79} (Task: pg_015)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS quantidade
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 4182.52, "sql_generator_ms": 2866.02, "executor_repair_ms": 107.86} (Task: pg_016)
+- **[KPI ID]** gordura: fat (Task: pg_017)
+- **[KPI ID]** proteina: pro (Task: pg_017)
+- **[KPI ID]** preco: preco_leite (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value,
+  dc.data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3392.78, "sql_generator_ms": 2494.29, "executor_repair_ms": 106.19} (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2598.26, "sql_generator_ms": 3627.73, "executor_repair_llm_ms": 2712.14, "executor_repair_attempts": 2.0, "executor_repair_ms": 4973.78} (Task: pg_012)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT 
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3727.2, "sql_generator_ms": 3509.09, "executor_repair_ms": 118.38} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, mes
+ORDER BY mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3380.22, "sql_generator_ms": 3664.36, "executor_repair_llm_ms": 2610.9, "executor_repair_attempts": 2.0, "executor_repair_ms": 110.38} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT * FROM measure LIMIT 5; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 5791.45, "sql_generator_ms": 5142.55, "executor_repair_ms": 103.29} (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3817.01, "sql_generator_ms": 6036.79, "executor_repair_llm_ms": 3218.29, "executor_repair_attempts": 2.0, "executor_repair_ms": 6710.52} (Task: pg_015)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3452.11, "sql_generator_ms": 2656.71, "executor_repair_ms": 100.04} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3450.73, "sql_generator_ms": 4241.35, "executor_repair_ms": 125.22} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT * FROM measure LIMIT 5; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4033.58, "sql_generator_ms": 4180.88, "executor_repair_ms": 111.11} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3384.41, "sql_generator_ms": 4299.25, "executor_repair_ms": 102.19} (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3546.33, "sql_generator_ms": 4233.57, "executor_repair_ms": 111.52} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_consumo_medio
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_consumo_medio DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3831.23, "sql_generator_ms": 2985.07, "executor_repair_ms": 115.29} (Task: pg_006)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3991.01, "sql_generator_ms": 2898.22, "executor_repair_ms": 118.1} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 4 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3436.07, "sql_generator_ms": 2556.49, "executor_repair_ms": 106.79} (Task: pg_008)
+- **[KPI]** Feed Efficiency: Eficiência alimentar. Relação entre a energia corrigida presente no leite e consumo de alimento (kg energia corrigida no leite / kg matéria seca) (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[Lote ID]** Lote D: 4 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4063.7, "sql_generator_ms": 2912.97, "executor_repair_ms": 105.16} (Task: pg_009)
+- **[KPI ID]** Marmitas: 107 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3707.4, "sql_generator_ms": 2854.89, "executor_repair_ms": 116.09} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3386.09, "sql_generator_ms": 4349.73, "executor_repair_ms": 101.05} (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Utilizando o valor mais recente por lote, mostre o total de vaca_mastite na fazenda Parousia. || sql=SELECT SUM(src.valor) AS valor FROM (SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'vaca_mastite'
+ORDER BY l.id, m.date_record DESC) src; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3405.4, "sql_generator_ms": 4120.32, "executor_repair_ms": 116.01} (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND k.name_kpi IN ('fat', 'pro')
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4236.75, "sql_generator_ms": 2877.99, "executor_repair_ms": 120.32} (Task: pg_013)
+- **[KPI]** Total Feed Cost: Feed Cost (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  m.date_record AS data,
+  f.name AS fazenda,
+  l.name AS lote,
+  m.value AS valor
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3296.74, "sql_generator_ms": 2965.57, "executor_repair_llm_ms": 2644.53, "executor_repair_attempts": 2.0, "executor_repair_ms": 116.93} (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3806.24, "sql_generator_ms": 5101.7, "executor_repair_llm_ms": 3125.36, "executor_repair_attempts": 2.0, "executor_repair_ms": 6415.92} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(m.id) AS quantidade
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3508.94, "sql_generator_ms": 2475.81, "executor_repair_ms": 112.38} (Task: pg_016)
+- **[KPI ID]** gordura: preco (Task: pg_017)
+- **[KPI ID]** proteina: preco (Task: pg_017)
+- **[KPI ID]** preco_leite: preco (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value,
+  dc.data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 2998.93, "sql_generator_ms": 2345.15, "executor_repair_ms": 112.9} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3424.09, "sql_generator_ms": 2515.54, "executor_repair_ms": 113.17} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM public.measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, mes
+ORDER BY mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3783.37, "sql_generator_ms": 2874.15, "executor_repair_llm_ms": 2601.33, "executor_repair_attempts": 2.0, "executor_repair_ms": 111.32} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT * FROM measure LIMIT 5; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4002.86, "sql_generator_ms": 4941.99, "executor_repair_ms": 111.68} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3386.82, "sql_generator_ms": 4106.76, "executor_repair_ms": 108.43} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3447.11, "sql_generator_ms": 4230.74, "executor_repair_ms": 113.76} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4014.71, "sql_generator_ms": 2908.34, "executor_repair_ms": 118.38} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3390.0, "sql_generator_ms": 4295.71, "executor_repair_ms": 100.93} (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3440.29, "sql_generator_ms": 4110.93, "executor_repair_ms": 117.97} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record, m.value
+ORDER BY AVG(m.value) DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3862.15, "sql_generator_ms": 5556.79, "executor_repair_ms": 110.79} (Task: pg_006)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4047.98, "sql_generator_ms": 2895.68, "executor_repair_ms": 113.91} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 4 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3414.53, "sql_generator_ms": 2639.06, "executor_repair_ms": 99.35} (Task: pg_008)
+- **[KPI]** Feed Efficiency: Eficiência alimentar. Relação entre a energia corrigida presente no leite e consumo de alimento (kg energia corrigida no leite / kg matéria seca) (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[Lote ID]** Lote D: 4 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4070.36, "sql_generator_ms": 2903.67, "executor_repair_ms": 118.38} (Task: pg_009)
+- **[KPI ID]** Marmitas: 107 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3901.81, "sql_generator_ms": 2831.22, "executor_repair_ms": 118.26} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3396.93, "sql_generator_ms": 4369.73, "executor_repair_ms": 115.31} (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Utilizando o valor mais recente por lote, mostre o total de vaca_mastite na fazenda Parousia. || sql=SELECT SUM(src.valor) AS valor FROM (SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'vaca_mastite'
+ORDER BY l.id, m.date_record DESC) src; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3403.01, "sql_generator_ms": 4240.74, "executor_repair_ms": 117.32} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  k.name_kpi AS metric,
+  AVG(m.value) AS media
+FROM measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, k.name_kpi
+ORDER BY l.name, k.name_kpi; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3957.01, "sql_generator_ms": 2902.02, "executor_repair_ms": 117.76} (Task: pg_013)
+- **[KPI]** Total Feed Cost: Feed Cost (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  m.date_record AS data,
+  f.name AS fazenda,
+  l.name AS lote,
+  m.value AS valor
+FROM measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3293.12, "sql_generator_ms": 2835.67, "executor_repair_llm_ms": 2631.67, "executor_repair_attempts": 2.0, "executor_repair_ms": 120.54} (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3726.27, "sql_generator_ms": 7064.3, "executor_repair_llm_ms": 3155.64, "executor_repair_attempts": 2.0, "executor_repair_ms": 6506.34} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS quantidade
+FROM measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3492.84, "sql_generator_ms": 3950.1, "executor_repair_ms": 102.7} (Task: pg_016)
+- **[KPI ID]** gordura: preco (Task: pg_017)
+- **[KPI ID]** proteina: preco (Task: pg_017)
+- **[KPI ID]** preco: preco (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value,
+  dc.data_ref
+FROM public.dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3009.24, "sql_generator_ms": 2334.78, "executor_repair_ms": 113.16} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT 
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM measure m
+JOIN public.farm f ON f.id = m.farm_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3431.38, "sql_generator_ms": 2505.87, "executor_repair_ms": 108.87} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT 
+  m.date_record, 
+  m.value, 
+  k.name_kpi, 
+  l.name AS lote_name
+FROM measure m
+JOIN public.lote l ON l.id = m.lote_id
+JOIN public.kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3621.66, "sql_generator_ms": 4147.11, "executor_repair_ms": 115.21} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT * FROM measure LIMIT 5; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4058.01, "sql_generator_ms": 5286.24, "executor_repair_ms": 117.58} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3455.29, "sql_generator_ms": 3999.29, "executor_repair_ms": 107.17} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3455.97, "sql_generator_ms": 4122.67, "executor_repair_ms": 127.1} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4011.99, "sql_generator_ms": 2922.22, "executor_repair_ms": 118.25} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3372.7, "sql_generator_ms": 4318.72, "executor_repair_ms": 117.24} (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3472.43, "sql_generator_ms": 4244.1, "executor_repair_ms": 116.67} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record, m.value
+ORDER BY AVG(m.value) DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3874.0, "sql_generator_ms": 5572.19, "executor_repair_ms": 118.27} (Task: pg_006)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4064.17, "sql_generator_ms": 2907.03, "executor_repair_ms": 106.04} (Task: pg_007)
+- **[KPI ID]** DEL: 107 (Task: pg_008)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3418.46, "sql_generator_ms": 2549.6, "executor_repair_ms": 109.46} (Task: pg_008)
+- **[KPI]** Feed Efficiency: Eficiência alimentar. Relação entre a energia corrigida presente no leite e consumo de alimento (kg energia corrigida no leite / kg matéria seca) (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[Lote ID]** Lote D: 20 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4066.45, "sql_generator_ms": 2915.42, "executor_repair_ms": 120.22} (Task: pg_009)
+- **[KPI ID]** Marmitas: 107 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3896.19, "sql_generator_ms": 2838.43, "executor_repair_ms": 121.88} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3410.47, "sql_generator_ms": 4370.81, "executor_repair_ms": 104.54} (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Utilizando o valor mais recente por lote, mostre o total de vaca_mastite na fazenda Parousia. || sql=SELECT SUM(src.valor) AS valor FROM (SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'vaca_mastite'
+ORDER BY l.id, m.date_record DESC) src; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3429.14, "sql_generator_ms": 4143.14, "executor_repair_ms": 114.51} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  k.name_kpi AS metric,
+  AVG(m.value) AS media
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, k.name_kpi
+ORDER BY l.name, k.name_kpi; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3982.44, "sql_generator_ms": 3038.45, "executor_repair_ms": 111.82} (Task: pg_013)
+- **[KPI ID]** Total Feed Cost: 106 (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  m.date_record AS data,
+  f.name AS fazenda,
+  l.name AS lote,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3309.52, "sql_generator_ms": 2990.76, "executor_repair_llm_ms": 2730.7, "executor_repair_attempts": 2.0, "executor_repair_ms": 116.6} (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3848.76, "sql_generator_ms": 6028.07, "executor_repair_llm_ms": 3163.67, "executor_repair_attempts": 2.0, "executor_repair_ms": 6649.35} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS quantidade
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3487.1, "sql_generator_ms": 4050.39, "executor_repair_ms": 118.59} (Task: pg_016)
+- **[KPI ID]** gordura: preco (Task: pg_017)
+- **[KPI ID]** proteina: preco (Task: pg_017)
+- **[KPI ID]** preco: preco (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo,
+  dc.value,
+  dc.data_ref
+FROM dado_complementar dc
+WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 2990.2, "sql_generator_ms": 2329.48, "executor_repair_ms": 119.07} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT 
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3440.29, "sql_generator_ms": 2558.65, "executor_repair_ms": 118.31} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT 
+  m.date_record, 
+  m.value, 
+  k.name_kpi, 
+  l.name AS lote_name
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3622.76, "sql_generator_ms": 4274.87, "executor_repair_ms": 114.68} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT * FROM measure LIMIT 5; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4064.71, "sql_generator_ms": 5303.18, "executor_repair_ms": 115.54} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3429.07, "sql_generator_ms": 4122.24, "executor_repair_ms": 114.82} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3452.42, "sql_generator_ms": 4236.92, "executor_repair_ms": 100.77} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_producao DESC; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3972.08, "sql_generator_ms": 2934.86, "executor_repair_ms": 103.72} (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3325.07, "sql_generator_ms": 4310.06, "executor_repair_ms": 62.18} (Task: pg_004)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3412.42, "sql_generator_ms": 4122.87, "executor_repair_ms": 111.16} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record, m.value
+ORDER BY AVG(m.value) DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3845.77, "sql_generator_ms": 5559.59, "executor_repair_ms": 106.24} (Task: pg_006)
+- **[KPI ID]** Feed Cost: 107 (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY media_feed_cost DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4005.27, "sql_generator_ms": 2926.1, "executor_repair_ms": 103.56} (Task: pg_007)
+- **[KPI ID]** DEL: 103 (Task: pg_008)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3445.58, "sql_generator_ms": 2650.33, "executor_repair_ms": 114.32} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 108 (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_feed_efficiency DESC; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4026.71, "sql_generator_ms": 2940.49, "executor_repair_ms": 102.02} (Task: pg_009)
+- **[KPI ID]** Marmitas: 107 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3897.06, "sql_generator_ms": 2843.88, "executor_repair_ms": 117.69} (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3333.77, "sql_generator_ms": 4389.32, "executor_repair_ms": 52.84} (Task: pg_011)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Utilizando o valor mais recente por lote, mostre o total de vaca_mastite na fazenda Parousia. || sql=SELECT
+  SUM(m.value) AS total_vaca_mastite
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'vaca_mastite'
+GROUP BY l.id
+ORDER BY SUM(m.value) DESC
+LIMIT 1; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3481.83, "sql_generator_ms": 4466.74, "executor_repair_ms": 112.01} (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3948.79, "sql_generator_ms": 3018.03, "executor_repair_ms": 50.66} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3342.79, "sql_generator_ms": 2584.46, "executor_repair_ms": 56.54} (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3839.08, "sql_generator_ms": 6023.74, "executor_repair_llm_ms": 3282.55, "executor_repair_attempts": 2.0, "executor_repair_ms": 6737.0} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS quantidade
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3491.79, "sql_generator_ms": 4076.73, "executor_repair_ms": 116.33} (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 2972.54, "sql_generator_ms": 2417.7, "executor_repair_ms": 61.18} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT 
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3423.78, "sql_generator_ms": 2505.22, "executor_repair_ms": 109.2} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[Lote ID]** Lote C: 19 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, mes
+ORDER BY mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3684.63, "sql_generator_ms": 2747.28, "executor_repair_ms": 121.6} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_quality_score
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_quality_score DESC; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4005.62, "sql_generator_ms": 5122.52, "executor_repair_ms": 108.88} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3389.78, "sql_generator_ms": 4003.14, "executor_repair_ms": 102.61} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3464.4, "sql_generator_ms": 4122.59, "executor_repair_ms": 108.35} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_producao DESC; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3961.7, "sql_generator_ms": 2961.9, "executor_repair_ms": 115.86} (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3333.9, "sql_generator_ms": 4332.37, "executor_repair_ms": 56.36} (Task: pg_004)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3405.51, "sql_generator_ms": 4244.65, "executor_repair_ms": 119.1} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record, m.value
+ORDER BY AVG(m.value) DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 4375.44, "sql_generator_ms": 6004.84, "executor_repair_ms": 120.29} (Task: pg_006)
+- **[KPI ID]** Feed Cost: 107 (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY media_feed_cost DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3886.58, "sql_generator_ms": 2669.57, "executor_repair_ms": 115.59} (Task: pg_007)
+- **[KPI ID]** DEL: 103 (Task: pg_008)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3262.84, "sql_generator_ms": 2407.06, "executor_repair_ms": 106.09} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 108 (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_feed_efficiency DESC; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4025.83, "sql_generator_ms": 2925.68, "executor_repair_ms": 120.48} (Task: pg_009)
+- **[KPI ID]** Marmitas: 107 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3906.91, "sql_generator_ms": 2845.53, "executor_repair_ms": 120.13} (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3334.09, "sql_generator_ms": 4247.1, "executor_repair_ms": 52.06} (Task: pg_011)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Utilizando o valor mais recente por lote, mostre o total de vaca_mastite na fazenda Parousia. || sql=SELECT
+  SUM(m.value) AS total_vaca_mastite
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'vaca_mastite'
+GROUP BY l.id
+ORDER BY SUM(m.value) DESC
+LIMIT 1; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3483.83, "sql_generator_ms": 4479.36, "executor_repair_ms": 111.77} (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3933.7, "sql_generator_ms": 3021.38, "executor_repair_ms": 54.64} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3322.32, "sql_generator_ms": 2693.29, "executor_repair_ms": 51.29} (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH producao_lotes AS (
+  SELECT 
+    l.name AS lote, 
+    SUM(m.value) AS total_producao
+  FROM measure m
+  JOIN farm f ON f.id = m.farm_id
+  JOIN lote l ON l.id = m.lote_id
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT 
+  (SELECT total_producao FROM producao_lotes WHERE lote = 'Lote A') -
+  (SELECT total_producao FROM producao_lotes WHERE lote = 'Lote B') AS diferenca_producao; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4013.25, "sql_generator_ms": 10880.63, "executor_repair_ms": 112.37} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS quantidade
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3491.33, "sql_generator_ms": 4042.95, "executor_repair_ms": 110.28} (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 2975.22, "sql_generator_ms": 2400.3, "executor_repair_ms": 60.23} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT 
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3393.83, "sql_generator_ms": 2521.23, "executor_repair_ms": 112.94} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[Farm ID]** Parousia: 1 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, mes
+ORDER BY mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3672.29, "sql_generator_ms": 2855.93, "executor_repair_ms": 117.8} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_quality_score
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_quality_score DESC; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4010.81, "sql_generator_ms": 5019.3, "executor_repair_ms": 99.18} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3431.98, "sql_generator_ms": 4108.53, "executor_repair_ms": 109.08} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3467.76, "sql_generator_ms": 4244.26, "executor_repair_ms": 109.8} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_producao DESC; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3969.36, "sql_generator_ms": 2839.2, "executor_repair_ms": 115.24} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3374.46, "sql_generator_ms": 4321.17, "executor_repair_ms": 108.31} (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3469.77, "sql_generator_ms": 4132.88, "executor_repair_ms": 111.57} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record, m.value
+ORDER BY AVG(m.value) DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3871.53, "sql_generator_ms": 5475.5, "executor_repair_ms": 110.69} (Task: pg_006)
+- **[KPI ID]** Feed Cost: 107 (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY media_feed_cost DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4014.57, "sql_generator_ms": 2991.37, "executor_repair_ms": 114.1} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 4 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3444.67, "sql_generator_ms": 2646.09, "executor_repair_ms": 102.15} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 108 (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_feed_efficiency DESC; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4014.3, "sql_generator_ms": 2833.2, "executor_repair_ms": 119.36} (Task: pg_009)
+- **[KPI ID]** Marmitas: 107 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3886.62, "sql_generator_ms": 2836.12, "executor_repair_ms": 121.26} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3405.06, "sql_generator_ms": 4367.94, "executor_repair_ms": 107.17} (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Utilizando o valor mais recente por lote, mostre o total de vaca_mastite na fazenda Parousia. || sql=SELECT
+  SUM(m.value) AS total_vaca_mastite
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'vaca_mastite'
+GROUP BY l.id
+ORDER BY SUM(m.value) DESC
+LIMIT 1; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3482.17, "sql_generator_ms": 4463.19, "executor_repair_ms": 106.4} (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3936.5, "sql_generator_ms": 2997.53, "executor_repair_ms": 48.23} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3313.46, "sql_generator_ms": 2701.1, "executor_repair_ms": 58.52} (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH producao_lotes AS (
+  SELECT 
+    l.name AS lote, 
+    SUM(m.value) AS total_producao
+  FROM measure m
+  JOIN farm f ON f.id = m.farm_id
+  JOIN lote l ON l.id = m.lote_id
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT 
+  (SELECT total_producao FROM producao_lotes WHERE lote = 'Lote A') -
+  (SELECT total_producao FROM producao_lotes WHERE lote = 'Lote B') AS diferenca_producao; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3993.73, "sql_generator_ms": 10879.69, "executor_repair_ms": 118.55} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS quantidade
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3508.84, "sql_generator_ms": 4047.0, "executor_repair_ms": 120.76} (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 2982.86, "sql_generator_ms": 2411.0, "executor_repair_ms": 56.65} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT 
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3394.81, "sql_generator_ms": 2495.98, "executor_repair_ms": 115.59} (Task: pg_018)
+- **[KPI ID]** Producao: 104 (Task: pg_019)
+- **[Farm ID]** Parousia: 1 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, mes
+ORDER BY mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3675.21, "sql_generator_ms": 2857.81, "executor_repair_ms": 121.72} (Task: pg_019)
+- **[KPI ID]** Producao: 104 (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_quality_score
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_quality_score DESC; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4009.45, "sql_generator_ms": 5104.26, "executor_repair_ms": 108.72} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3488.07, "sql_generator_ms": 4186.71, "executor_repair_ms": 113.39} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3493.62, "sql_generator_ms": 4279.22, "executor_repair_ms": 104.1} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4033.2, "sql_generator_ms": 2960.29, "executor_repair_ms": 109.08} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3419.77, "sql_generator_ms": 4367.98, "executor_repair_ms": 117.71} (Task: pg_004)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[KPI ID]** Producao: 104 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3488.71, "sql_generator_ms": 4157.65, "executor_repair_ms": 109.06} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record, m.value
+ORDER BY AVG(m.value) DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3930.22, "sql_generator_ms": 5607.81, "executor_repair_ms": 103.43} (Task: pg_006)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4089.95, "sql_generator_ms": 2835.92, "executor_repair_ms": 118.6} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 4 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3467.94, "sql_generator_ms": 2676.27, "executor_repair_ms": 105.38} (Task: pg_008)
+- **[KPI]** Feed Efficiency: Eficiência alimentar. Relação entre a energia corrigida presente no leite e consumo de alimento (kg energia corrigida no leite / kg matéria seca) (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[Lote ID]** Lote D: 4 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4117.51, "sql_generator_ms": 2928.14, "executor_repair_ms": 116.11} (Task: pg_009)
+- **[KPI ID]** Marmitas: 107 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3938.32, "sql_generator_ms": 2867.39, "executor_repair_ms": 106.78} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3444.11, "sql_generator_ms": 4403.59, "executor_repair_ms": 112.23} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3219.46, "sql_generator_ms": 4511.34, "executor_repair_ms": 51.26} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT 
+    l.name AS lote,
+    AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_fat,
+    AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_pro
+FROM 
+    measure m
+JOIN 
+    farm f ON f.id = m.farm_id
+JOIN 
+    lote l ON l.id = m.lote_id
+JOIN 
+    kpi k ON k.id = m.id_kpi_mea
+WHERE 
+    f.name = 'Parousia'
+    AND k.name_kpi IN ('fat', 'pro')
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+GROUP BY 
+    l.name
+ORDER BY 
+    media_fat DESC, media_pro DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3968.63, "sql_generator_ms": 3058.29, "executor_repair_llm_ms": 3183.43, "executor_repair_attempts": 2.0, "executor_repair_ms": 6377.58} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3355.93, "sql_generator_ms": 2743.06, "executor_repair_ms": 62.8} (Task: pg_014)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH producao_lotes AS (
+  SELECT 
+    l.name AS lote, 
+    SUM(m.value) AS total_producao
+  FROM measure m
+  JOIN farm f ON f.id = m.farm_id
+  JOIN lote l ON l.id = m.lote_id
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT 
+  (SELECT total_producao FROM producao_lotes WHERE lote = 'Lote A') -
+  (SELECT total_producao FROM producao_lotes WHERE lote = 'Lote B') AS diferenca_producao; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4061.07, "sql_generator_ms": 11003.59, "executor_repair_ms": 104.44} (Task: pg_015)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS quantidade
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3537.1, "sql_generator_ms": 3986.9, "executor_repair_ms": 112.51} (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3022.17, "sql_generator_ms": 2453.2, "executor_repair_ms": 55.93} (Task: pg_017)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_018)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT 
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3471.12, "sql_generator_ms": 2552.36, "executor_repair_ms": 118.73} (Task: pg_018)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_019)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, mes
+ORDER BY mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3723.64, "sql_generator_ms": 2899.67, "executor_repair_ms": 119.19} (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4064.03, "sql_generator_ms": 5724.1, "executor_repair_ms": 53.37} (Task: pg_020)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_001)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3445.92, "sql_generator_ms": 4163.14, "executor_repair_ms": 114.13} (Task: pg_001)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3515.93, "sql_generator_ms": 4239.57, "executor_repair_ms": 114.06} (Task: pg_002)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_003)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4045.01, "sql_generator_ms": 2937.47, "executor_repair_ms": 112.5} (Task: pg_003)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3449.21, "sql_generator_ms": 4356.99, "executor_repair_ms": 118.41} (Task: pg_004)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3453.81, "sql_generator_ms": 4298.03, "executor_repair_ms": 106.74} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record, m.value
+ORDER BY AVG(m.value) DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3935.81, "sql_generator_ms": 5499.29, "executor_repair_ms": 111.48} (Task: pg_006)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4094.57, "sql_generator_ms": 2943.92, "executor_repair_ms": 113.8} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 4 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3479.72, "sql_generator_ms": 2680.24, "executor_repair_ms": 109.82} (Task: pg_008)
+- **[KPI]** Feed Efficiency: Eficiência alimentar. Relação entre a energia corrigida presente no leite e consumo de alimento (kg energia corrigida no leite / kg matéria seca) (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[Lote ID]** Lote D: 4 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4124.9, "sql_generator_ms": 2847.27, "executor_repair_ms": 115.15} (Task: pg_009)
+- **[KPI ID]** Marmitas: 107 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3938.98, "sql_generator_ms": 2851.08, "executor_repair_ms": 119.75} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3423.17, "sql_generator_ms": 4320.15, "executor_repair_ms": 107.24} (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Utilizando o valor mais recente por lote, mostre o total de vaca_mastite na fazenda Parousia. || sql=SELECT SUM(src.valor) AS valor FROM (SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'vaca_mastite'
+ORDER BY l.id, m.date_record DESC) src; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3444.47, "sql_generator_ms": 4269.7, "executor_repair_ms": 116.38} (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT 
+    l.name AS lote,
+    AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_fat,
+    AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_pro
+FROM 
+    measure m
+JOIN 
+    farm f ON f.id = m.farm_id
+JOIN 
+    lote l ON l.id = m.lote_id
+JOIN 
+    kpi k ON k.id = m.id_kpi_mea
+WHERE 
+    f.name = 'Parousia'
+    AND k.name_kpi IN ('fat', 'pro')
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+GROUP BY 
+    l.name
+ORDER BY 
+    media_fat DESC, media_pro DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4029.15, "sql_generator_ms": 3047.08, "executor_repair_llm_ms": 3209.41, "executor_repair_attempts": 2.0, "executor_repair_ms": 6396.14} (Task: pg_013)
+- **[KPI]** Total Feed Cost: Feed Cost (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  m.date_record AS data,
+  f.name AS fazenda,
+  l.name AS lote,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3341.8, "sql_generator_ms": 3009.38, "executor_repair_llm_ms": 2616.22, "executor_repair_attempts": 2.0, "executor_repair_ms": 105.66} (Task: pg_014)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[Farm ID]** Parousia: 1 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH producao_lotes AS (
+  SELECT 
+    l.name AS lote, 
+    SUM(m.value) AS total_producao
+  FROM measure m
+  JOIN farm f ON f.id = m.farm_id
+  JOIN lote l ON l.id = m.lote_id
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT 
+  (SELECT total_producao FROM producao_lotes WHERE lote = 'Lote A') -
+  (SELECT total_producao FROM producao_lotes WHERE lote = 'Lote B') AS diferenca_producao; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4048.15, "sql_generator_ms": 10983.55, "executor_repair_ms": 108.34} (Task: pg_015)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS quantidade
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3527.76, "sql_generator_ms": 4008.56, "executor_repair_ms": 112.15} (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3008.63, "sql_generator_ms": 2419.81, "executor_repair_ms": 60.22} (Task: pg_017)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_018)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT 
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3464.01, "sql_generator_ms": 2545.22, "executor_repair_ms": 112.75} (Task: pg_018)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_019)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, mes
+ORDER BY mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3709.22, "sql_generator_ms": 2887.04, "executor_repair_ms": 116.35} (Task: pg_019)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(eh.quality_score) AS media_quality_score
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+LEFT JOIN LATERAL (
+  SELECT (meh.payload->>'quality_score')::numeric AS quality_score
+  FROM public.measure_event_history meh
+  WHERE meh.measure_id = m.id
+  ORDER BY meh.event_at DESC
+  LIMIT 1
+) eh ON TRUE
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_quality_score DESC; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4064.68, "sql_generator_ms": 7673.07, "executor_repair_ms": 117.01} (Task: pg_020)
+- **[Lote ID]** Lote A: 17 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre os valores diários de volume produzido no Lote A entre 1 e 7 de janeiro de 2026. || sql=SELECT * FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record BETWEEN DATE '2026-01-01' AND DATE '2026-01-07'
+LIMIT 5; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3735.33, "sql_generator_ms": 3709791.07, "executor_repair_llm_ms": 2405.98, "executor_repair_attempts": 4.0, "executor_repair_ms": 106.72} (Task: pg_001)
+- **[Lote ID]** Lote A: 17 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre os valores diários de volume produzido no Lote A entre 1 e 7 de janeiro de 2026. || sql=SELECT
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record BETWEEN DATE '2026-01-01' AND DATE '2026-01-07'
+ORDER BY m.date_record; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 4124.53, "sql_generator_ms": 8582.14, "executor_repair_ms": 102.29} (Task: pg_001)
+- **[Lote ID]** Lote A: 17 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre os valores diários de volume produzido no Lote A entre 1 e 7 de janeiro de 2026. || sql=SELECT
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record BETWEEN DATE '2026-01-01' AND DATE '2026-01-07'
+ORDER BY m.date_record; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 6100.05, "sql_generator_ms": 9318.7, "executor_repair_ms": 118.23} (Task: pg_001)
+- **[lote_id]** Lote A: 17 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre os valores diários de volume produzido no Lote A entre 1 e 7 de janeiro de 2026. || sql=SELECT
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record BETWEEN DATE '2026-01-01' AND DATE '2026-01-07'
+ORDER BY m.date_record; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 8127.04, "sql_generator_ms": 9988.01, "executor_repair_ms": 100.06} (Task: pg_001)
+- **[Lote ID]** Lote B: 18 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre os valores diários de volume produzido no Lote B entre 1 e 7 de janeiro de 2026. || sql=SELECT m.date_record AS data,
+       m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote B'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record BETWEEN DATE '2026-02-01' AND DATE '2026-02-05'
+ORDER BY m.date_record; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 8607.01, "sql_generator_ms": 10438.7, "executor_repair_llm_ms": 3868.31, "executor_repair_attempts": 1.0, "executor_repair_ms": 4060.52} (Task: pg_002)
+- **[Lote ID]** Lote A: 17 (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre os valores diários de volume produzido no Lote A entre 1 e 7 de janeiro de 2026. || sql=SELECT *
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record BETWEEN DATE '2026-01-01' AND DATE '2026-01-07'
+LIMIT 5; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 6780.7, "sql_generator_ms": 3702554.16, "executor_repair_llm_ms": 6110.41, "executor_repair_attempts": 4.0, "executor_repair_ms": 116.75} (Task: pg_001)
+- **[Lote ID]** Lote B: 18 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre os valores diários de volume produzido no Lote B entre 1 e 7 de janeiro de 2026. || sql=SELECT *
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote B'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record BETWEEN DATE '2026-01-01' AND DATE '2026-01-07'
+LIMIT 5; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 4389.13, "sql_generator_ms": 12467.89, "executor_repair_llm_ms": 4924.88, "executor_repair_attempts": 4.0, "executor_repair_ms": 107.04} (Task: pg_002)
+- **[Lote ID]** Lote B: 18 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre os valores diários de volume produzido no Lote B entre 1 e 7 de janeiro de 2026. || sql=SELECT
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote B'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record BETWEEN DATE '2026-01-01' AND DATE '2026-01-07'
+ORDER BY m.date_record; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 6183.76, "sql_generator_ms": 13208.0, "executor_repair_ms": 110.21} (Task: pg_002)
+- **[Lote ID]** Lote B: 18 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre os valores diários de volume produzido no Lote B entre 1 e 7 de janeiro de 2026. || sql=SELECT *
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote B'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record BETWEEN DATE '2026-01-01' AND DATE '2026-01-07'
+LIMIT 5; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 7801.54, "sql_generator_ms": 15935.95, "executor_repair_llm_ms": 4925.15, "executor_repair_attempts": 4.0, "executor_repair_ms": 109.41} (Task: pg_002)
+- **[lote_id]** Lote B: 18 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre os valores diários de volume produzido no Lote B entre 1 e 7 de janeiro de 2026. || sql=SELECT *
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote B'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record BETWEEN DATE '2026-01-01' AND DATE '2026-01-07'
+LIMIT 5; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 9140.86, "sql_generator_ms": 20100.85, "executor_repair_llm_ms": 4928.94, "executor_repair_attempts": 4.0, "executor_repair_ms": 108.24} (Task: pg_002)
+- **[lote_id]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre os valores diários de ingestão no Lote C entre 1 e 7 de fevereiro de 2026. || sql=SELECT *
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Ingestao'
+  AND m.date_record BETWEEN DATE '2026-02-01' AND DATE '2026-02-07'
+LIMIT 5; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 5477.14, "sql_generator_ms": 9000.37, "executor_repair_llm_ms": 4963.1, "executor_repair_attempts": 4.0, "executor_repair_ms": 40924.93, "executor_empty_accepted": 1.0} (Task: pg_003)
+- **[Lote ID]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre os valores diários de ingestão no Lote C entre 1 e 7 de fevereiro de 2026. || sql=SELECT *
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Ingestao'
+  AND m.date_record BETWEEN DATE '2026-02-01' AND DATE '2026-02-07'
+LIMIT 5; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 6549.78, "sql_generator_ms": 12502.97, "executor_repair_llm_ms": 4685.31, "executor_repair_attempts": 4.0, "executor_repair_ms": 30589.92, "executor_empty_accepted": 1.0} (Task: pg_003)
+- **[lote_id]** Lote C: 19 (Task: pg_003)
+- **[kpi_id]** Ingestao: <ID do KPI de Ingestao> (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre os valores diários de ingestão no Lote C entre 1 e 7 de fevereiro de 2026. || sql=SELECT *
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Ingestao'
+  AND m.date_record BETWEEN DATE '2026-02-01' AND DATE '2026-02-07'
+LIMIT 5; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 7704.73, "sql_generator_ms": 15153.46, "executor_repair_llm_ms": 4683.94, "executor_repair_attempts": 4.0, "executor_repair_ms": 26734.36, "executor_empty_accepted": 1.0} (Task: pg_003)
+- **[Lote ID]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre os valores diários de ingestão no Lote C entre 1 e 7 de fevereiro de 2026. || sql=SELECT *
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Ingestao'
+  AND m.date_record BETWEEN DATE '2026-02-01' AND DATE '2026-02-07'
+LIMIT 5; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 8939.66, "sql_generator_ms": 17786.84, "executor_repair_llm_ms": 4679.19, "executor_repair_attempts": 4.0, "executor_repair_ms": 22876.58, "executor_empty_accepted": 1.0} (Task: pg_003)
+- **[lote_id]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre os valores diários de ingestão no Lote C entre 1 e 7 de fevereiro de 2026. || sql=SELECT *
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Ingestao'
+  AND m.date_record BETWEEN DATE '2026-02-01' AND DATE '2026-02-07'
+LIMIT 5; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 10094.16, "sql_generator_ms": 20426.13, "executor_repair_llm_ms": 4676.98, "executor_repair_attempts": 4.0, "executor_repair_ms": 19014.45, "executor_empty_accepted": 1.0} (Task: pg_003)
+- **[lote_id]** Lote E: 20 (Task: pg_004)
+- **[kpi_id]** Ingestao: <ID do KPI de Ingestao> (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre os valores diários de ingestão no Lote E entre 1 e 7 de fevereiro de 2026. || sql=SELECT * FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote E'
+  AND k.name_kpi = 'Ingestao'
+  AND m.date_record BETWEEN DATE '2026-02-01' AND DATE '2026-02-07'
+LIMIT 5; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 5443.58, "sql_generator_ms": 8926.15, "executor_repair_llm_ms": 4877.63, "executor_repair_attempts": 4.0, "executor_repair_ms": 35525.05, "executor_empty_accepted": 1.0} (Task: pg_004)
+- **[lote_id]** Lote E: 20 (Task: pg_004)
+- **[kpi_id]** Ingestao: <ID do KPI de Ingestao> (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre os valores diários de ingestão no Lote E entre 1 e 7 de fevereiro de 2026. || sql=SELECT
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND m.date_record BETWEEN DATE '2026-02-01' AND DATE '2026-02-07'
+ORDER BY m.date_record; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 4380.98, "sql_generator_ms": 10232.02, "executor_repair_llm_ms": 7556.73, "executor_repair_attempts": 4.0, "executor_repair_ms": 113.25} (Task: pg_004)
+- **[kpi_id]** Ingestao: <ID do KPI de Ingestao> (Task: pg_004)
+- **[lote_id]** Lote E: 20 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre os valores diários de ingestão no Lote E entre 1 e 7 de fevereiro de 2026. || sql=SELECT * FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote E'
+  AND k.name_kpi = 'Ingestao'
+  AND m.date_record BETWEEN DATE '2026-02-01' AND DATE '2026-02-07'
+LIMIT 5; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 7667.43, "sql_generator_ms": 10327.01, "executor_repair_llm_ms": 4683.66, "executor_repair_attempts": 4.0, "executor_repair_ms": 29598.13, "executor_empty_accepted": 1.0} (Task: pg_004)
+- **[lote_id]** Lote E: 20 (Task: pg_004)
+- **[kpi_id]** Ingestao: <ID do KPI de Ingestao> (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre os valores diários de ingestão no Lote E entre 1 e 7 de fevereiro de 2026. || sql=SELECT * FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote E'
+  AND k.name_kpi = 'Ingestao'
+  AND m.date_record BETWEEN DATE '2026-02-01' AND DATE '2026-02-07'
+LIMIT 5; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 8876.83, "sql_generator_ms": 11386.48, "executor_repair_llm_ms": 4688.88, "executor_repair_attempts": 4.0, "executor_repair_ms": 27362.45, "executor_empty_accepted": 1.0} (Task: pg_004)
+- **[lote_id]** Lote E: 20 (Task: pg_004)
+- **[kpi_id]** Ingestao: <ID do KPI de Ingestao> (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre os valores diários de ingestão no Lote E entre 1 e 7 de fevereiro de 2026. || sql=SELECT * FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote E'
+  AND k.name_kpi = 'Ingestao'
+  AND m.date_record BETWEEN DATE '2026-02-01' AND DATE '2026-02-07'
+LIMIT 5; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 10047.04, "sql_generator_ms": 12439.35, "executor_repair_llm_ms": 4683.91, "executor_repair_attempts": 4.0, "executor_repair_ms": 25117.09, "executor_empty_accepted": 1.0} (Task: pg_004)
+- **[Lote ID]** Lote A: 17 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Qual foi a média de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote A'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 5533.02, "sql_generator_ms": 7380.16, "executor_repair_llm_ms": 7371.78, "executor_repair_attempts": 4.0, "executor_repair_ms": 34343.56, "executor_empty_accepted": 1.0} (Task: pg_005)
+- **[lote_id]** Lote A: 17 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Qual foi a média de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote A'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 12226.99, "sql_generator_ms": 7378.84, "executor_repair_llm_ms": 9901.96, "executor_repair_attempts": 4.0, "executor_repair_ms": 26853.31, "executor_empty_accepted": 1.0} (Task: pg_005)
+- **[Lote ID]** Lote A: 17 (Task: pg_005)
+- **[KPI]** Volume Produzido: Producao (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Qual foi a média de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote A'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 6786.73, "sql_generator_ms": 11453.8, "executor_repair_llm_ms": 4702.13, "executor_repair_attempts": 4.0, "executor_repair_ms": 29315.77, "executor_empty_accepted": 1.0} (Task: pg_005)
+- **[Lote ID]** Lote A: 17 (Task: pg_005)
+- **[KPI]** Volume Produzido: Producao (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Qual foi a média de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote A'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 7984.03, "sql_generator_ms": 12422.17, "executor_repair_llm_ms": 4702.18, "executor_repair_attempts": 4.0, "executor_repair_ms": 27158.01, "executor_empty_accepted": 1.0} (Task: pg_005)
+- **[Lote ID]** Lote A: 17 (Task: pg_005)
+- **[KPI]** Volume Produzido: Producao (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Qual foi a média de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote A'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 9148.34, "sql_generator_ms": 13396.03, "executor_repair_llm_ms": 4699.41, "executor_repair_attempts": 4.0, "executor_repair_ms": 24999.89, "executor_empty_accepted": 1.0} (Task: pg_005)
+- **[KPI]** Volume Produzido: Producao (Task: pg_006)
+- **[Lote ID]** Lote B: 18 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual foi a média de volume produzido no Lote B em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote B'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 5567.45, "sql_generator_ms": 7370.44, "executor_repair_llm_ms": 7363.83, "executor_repair_attempts": 4.0, "executor_repair_ms": 34359.15, "executor_empty_accepted": 1.0} (Task: pg_006)
+- **[KPI]** Volume Produzido: Producao (Task: pg_006)
+- **[lote_id]** Lote B: 18 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual foi a média de volume produzido no Lote B em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote B'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 12272.96, "sql_generator_ms": 7374.89, "executor_repair_llm_ms": 9997.48, "executor_repair_attempts": 4.0, "executor_repair_ms": 27915.86, "executor_empty_accepted": 1.0} (Task: pg_006)
+- **[KPI]** Volume Produzido: Producao (Task: pg_006)
+- **[Lote ID]** Lote B: 18 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual foi a média de volume produzido no Lote B em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote B'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 6653.24, "sql_generator_ms": 9977.54, "executor_repair_llm_ms": 4697.2, "executor_repair_attempts": 4.0, "executor_repair_ms": 29177.85, "executor_empty_accepted": 1.0} (Task: pg_006)
+- **[KPI]** Volume Produzido: Producao (Task: pg_006)
+- **[Lote ID]** Lote B: 18 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual foi a média de volume produzido no Lote B em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote B'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 8008.12, "sql_generator_ms": 10987.96, "executor_repair_llm_ms": 4694.04, "executor_repair_attempts": 4.0, "executor_repair_ms": 26882.1, "executor_empty_accepted": 1.0} (Task: pg_006)
+- **[KPI]** Volume Produzido: Producao (Task: pg_006)
+- **[Lote ID]** Lote B: 18 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual foi a média de volume produzido no Lote B em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote B'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 9221.17, "sql_generator_ms": 11812.57, "executor_repair_llm_ms": 4692.09, "executor_repair_attempts": 4.0, "executor_repair_ms": 24754.8, "executor_empty_accepted": 1.0} (Task: pg_006)
+- **[Lote ID]** Lote A: 17 (Task: pg_007)
+- **[KPI]** Volume Produzido: Producao (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o total de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT
+  SUM(m.value) AS total_volume_produzido
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote A'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 5779.62, "sql_generator_ms": 7516.44, "executor_repair_llm_ms": 7505.29, "executor_repair_attempts": 4.0, "executor_repair_ms": 36487.88, "executor_empty_accepted": 1.0} (Task: pg_007)
+- **[Lote ID]** Lote A: 17 (Task: pg_007)
+- **[KPI]** Volume Produzido: Producao (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o total de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT
+  SUM(m.value) AS total_volume_produzido
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote A'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 13789.47, "sql_generator_ms": 7629.17, "executor_repair_llm_ms": 9928.72, "executor_repair_attempts": 4.0, "executor_repair_ms": 27179.77, "executor_empty_accepted": 1.0} (Task: pg_007)
+- **[Lote ID]** Lote C: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Qual foi o total de ingestão no Lote C em fevereiro de 2026? || sql=SELECT
+  SUM(m.value) AS total_ingestao
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote C'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 15255.18, "sql_generator_ms": 3968.19, "executor_repair_ms": 104.48} (Task: pg_008)
+- **[KPI]** Volume Produzido: Producao (Task: pg_007)
+- **[Lote ID]** Lote A: 17 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o total de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT
+  SUM(m.value) AS total_volume_produzido
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote A'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 6573.72, "sql_generator_ms": 10399.57, "executor_repair_llm_ms": 6093.09, "executor_repair_attempts": 4.0, "executor_repair_ms": 32710.15, "executor_empty_accepted": 1.0} (Task: pg_007)
+- **[KPI]** Volume Produzido: Producao (Task: pg_007)
+- **[Lote ID]** Lote A: 17 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o total de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT
+  SUM(m.value) AS total_volume_produzido
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote A'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 7871.12, "sql_generator_ms": 11456.05, "executor_repair_llm_ms": 6090.15, "executor_repair_attempts": 4.0, "executor_repair_ms": 30339.56, "executor_empty_accepted": 1.0} (Task: pg_007)
+- **[KPI]** Volume Produzido: Producao (Task: pg_007)
+- **[Lote ID]** Lote A: 17 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o total de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT
+  SUM(m.value) AS total_volume_produzido
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote A'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 9200.37, "sql_generator_ms": 12516.21, "executor_repair_llm_ms": 6100.55, "executor_repair_attempts": 4.0, "executor_repair_ms": 27957.68, "executor_empty_accepted": 1.0} (Task: pg_007)
+- **[Lote ID]** Lote C: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Qual foi o total de ingestão no Lote C em fevereiro de 2026? || sql=SELECT
+  SUM(m.value) AS total_ingestao
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote C'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 7115.39, "sql_generator_ms": 5750.04, "executor_repair_ms": 112.27} (Task: pg_008)
+- **[Lote ID]** Lote C: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Qual foi o total de ingestão no Lote C em fevereiro de 2026? || sql=SELECT
+  SUM(m.value) AS total_ingestao
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote C'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 6175.21, "sql_generator_ms": 7398.61, "executor_repair_llm_ms": 7740.77, "executor_repair_attempts": 4.0, "executor_repair_ms": 116.34} (Task: pg_008)
+- **[Lote ID]** Lote C: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Qual foi o total de ingestão no Lote C em fevereiro de 2026? || sql=SELECT
+  SUM(m.value) AS total_ingestao
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote C'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 7011.4, "sql_generator_ms": 6537.65, "executor_repair_ms": 116.43} (Task: pg_008)
+- **[Lote ID]** Lote C: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Qual foi o total de ingestão no Lote C em fevereiro de 2026? || sql=SELECT
+  SUM(m.value) AS total_ingestao
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote C'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 7903.12, "sql_generator_ms": 6674.16, "executor_repair_ms": 109.87} (Task: pg_008)
+- **[Lote ID]** Lote E: 20 (Task: pg_009)
+- **[KPI ID]** preco_leite: 106 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual foi o maior valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT * FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Faturamento com Leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 5852.12, "sql_generator_ms": 8422.75, "executor_repair_llm_ms": 5661.47, "executor_repair_attempts": 4.0, "executor_repair_ms": 33252.01, "executor_empty_accepted": 1.0} (Task: pg_009)
+- **[Lote ID]** Lote E: 20 (Task: pg_009)
+- **[KPI ID]** preco_leite: 106 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual foi o maior valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT * FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Faturamento com Leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 8681.77, "sql_generator_ms": 8287.79, "executor_repair_llm_ms": 5437.26, "executor_repair_attempts": 4.0, "executor_repair_ms": 34695.66, "executor_empty_accepted": 1.0} (Task: pg_009)
+- **[KPI ID]** preco_leite: 106 (Task: pg_009)
+- **[Lote ID]** Lote E: 20 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual foi o maior valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT * FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Faturamento com Leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 8502.74, "sql_generator_ms": 11370.21, "executor_repair_llm_ms": 8127.93, "executor_repair_attempts": 4.0, "executor_repair_ms": 30465.88, "executor_empty_accepted": 1.0} (Task: pg_009)
+- **[KPI ID]** preco_leite: 106 (Task: pg_009)
+- **[Lote ID]** Lote E: 20 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual foi o maior valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT * FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Faturamento com Leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 9451.29, "sql_generator_ms": 12263.47, "executor_repair_llm_ms": 8099.24, "executor_repair_attempts": 4.0, "executor_repair_ms": 28682.31, "executor_empty_accepted": 1.0} (Task: pg_009)
+- **[KPI ID]** preco_leite: 106 (Task: pg_009)
+- **[Lote ID]** Lote E: 20 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual foi o maior valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Faturamento com Leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 5; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 10353.57, "sql_generator_ms": 15027.69, "executor_repair_llm_ms": 8108.45, "executor_repair_attempts": 4.0, "executor_repair_ms": 25013.25, "executor_empty_accepted": 1.0} (Task: pg_009)
+- **[Lote ID]** Lote E: 20 (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual foi o menor valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT * FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Faturamento com Leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 6108.87, "sql_generator_ms": 8609.77, "executor_repair_llm_ms": 5752.8, "executor_repair_attempts": 4.0, "executor_repair_ms": 33457.04, "executor_empty_accepted": 1.0} (Task: pg_010)
+- **[Lote ID]** Lote A: 17 (Task: pg_011)
+- **[KPI]** Volume Produzido: Producao (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Quantos registros de volume produzido existem no Lote A em fevereiro de 2026? || sql=SELECT
+  COUNT(*) AS registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 7988.57, "sql_generator_ms": 13130.36, "executor_repair_ms": 112.4} (Task: pg_011)
+- **[Lote ID]** Lote E: 20 (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual foi o menor valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT * FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Faturamento com Leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 9815.23, "sql_generator_ms": 9363.19, "executor_repair_llm_ms": 6230.55, "executor_repair_attempts": 4.0, "executor_repair_ms": 31413.91, "executor_empty_accepted": 1.0} (Task: pg_010)
+- **[Lote ID]** Lote E: 20 (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual foi o menor valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT 
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Faturamento com Leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value ASC, m.date_record DESC
+LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 6052.46, "sql_generator_ms": 12550.39, "executor_repair_llm_ms": 6823.61, "executor_repair_attempts": 4.0, "executor_repair_ms": 29438.81, "executor_empty_accepted": 1.0} (Task: pg_010)
+- **[Lote ID]** Lote E: 20 (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual foi o menor valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT * FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Faturamento com Leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 9612.0, "sql_generator_ms": 12192.85, "executor_repair_llm_ms": 9319.1, "executor_repair_attempts": 4.0, "executor_repair_ms": 29812.64, "executor_empty_accepted": 1.0} (Task: pg_010)
+- **[Lote ID]** Lote E: 20 (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual foi o menor valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT * FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Faturamento com Leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 10530.28, "sql_generator_ms": 12870.19, "executor_repair_llm_ms": 9287.93, "executor_repair_attempts": 4.0, "executor_repair_ms": 28235.02, "executor_empty_accepted": 1.0} (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quantos registros de ingestão existem no Lote C em fevereiro de 2026? || sql=SELECT
+  COUNT(*) AS quantidade_registros,
+  m.date_record,
+  m.value
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote C'
+  AND m.date_record BETWEEN DATE '2026-02-01' AND DATE '2026-02-28'
+GROUP BY m.date_record, m.value; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 5632.75, "sql_generator_ms": 6751.23, "executor_repair_llm_ms": 7812.57, "executor_repair_attempts": 2.0, "executor_repair_ms": 17330.31} (Task: pg_012)
+- **[KPI]** Volume Produzido: Producao (Task: pg_011)
+- **[Lote ID]** Lote A: 17 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Quantos registros de volume produzido existem no Lote A em fevereiro de 2026? || sql=SELECT
+  COUNT(*) AS registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 8639.14, "sql_generator_ms": 13794.76, "executor_repair_ms": 111.22} (Task: pg_011)
+- **[KPI]** Volume Produzido: Producao (Task: pg_011)
+- **[Lote ID]** Lote A: 17 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Quantos registros de volume produzido existem no Lote A em fevereiro de 2026? || sql=SELECT
+  COUNT(*) AS registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 13584.36, "sql_generator_ms": 7968.21, "executor_repair_ms": 116.22} (Task: pg_011)
+- **[KPI]** Volume Produzido: Producao (Task: pg_011)
+- **[Lote ID]** Lote A: 17 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Quantos registros de volume produzido existem no Lote A em fevereiro de 2026? || sql=SELECT
+  COUNT(*) AS registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 8671.74, "sql_generator_ms": 6913.73, "executor_repair_ms": 71.7} (Task: pg_011)
+- **[KPI]** Volume Produzido: Producao (Task: pg_011)
+- **[Lote ID]** Lote A: 17 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Quantos registros de volume produzido existem no Lote A em fevereiro de 2026? || sql=SELECT
+  COUNT(*) AS registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 5785.88, "sql_generator_ms": 5845.55, "executor_repair_ms": 70.4} (Task: pg_011)
+- **[Lote ID]** Lote C: 19 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quantos registros de ingestão existem no Lote C em fevereiro de 2026? || sql=SELECT
+  COUNT(*) AS quantidade_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote C'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 6543.42, "sql_generator_ms": 5931.97, "executor_repair_ms": 113.93} (Task: pg_012)
+- **[Lote ID]** Lote C: 19 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quantos registros de ingestão existem no Lote C em fevereiro de 2026? || sql=SELECT
+  COUNT(*) AS quantidade_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote C'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 4251.2, "sql_generator_ms": 8535.05, "executor_repair_ms": 105.54} (Task: pg_012)
+- **[Lote ID]** Lote C: 19 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quantos registros de ingestão existem no Lote C em fevereiro de 2026? || sql=SELECT
+  COUNT(*) AS quantidade_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote C'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 7019.94, "sql_generator_ms": 7824.63, "executor_repair_ms": 113.01} (Task: pg_012)
+- **[Lote ID]** Lote C: 19 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quantos registros de ingestão existem no Lote C em fevereiro de 2026? || sql=SELECT
+  COUNT(*) AS quantidade_registros,
+  m.date_record,
+  m.value
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote C'
+  AND m.date_record BETWEEN DATE '2026-02-01' AND DATE '2026-02-28'
+GROUP BY m.date_record, m.value; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3600.43, "sql_generator_ms": 7902.06, "executor_repair_llm_ms": 5771.55, "executor_repair_attempts": 2.0, "executor_repair_ms": 12335.53} (Task: pg_012)
+- **[Lote ID]** Lote A: 17 (Task: pg_013)
+- **[Lote ID]** Lote B: 18 (Task: pg_013)
+- **[Lote ID]** Lote C: 19 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Qual foi a média de ingestão por lote em fevereiro de 2026? || sql=SELECT 
+  AVG(m.value) AS valor_medio, 
+  l.name AS lote
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Ingestão'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY valor_medio DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 8717.24, "sql_generator_ms": 9601.75, "executor_repair_llm_ms": 6156.02, "executor_repair_attempts": 4.0, "executor_repair_ms": 25050.29, "executor_empty_accepted": 1.0} (Task: pg_013)
+- **[Lote ID]** Lote A: 17 (Task: pg_013)
+- **[Lote ID]** Lote B: 18 (Task: pg_013)
+- **[Lote ID]** Lote C: 19 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Qual foi a média de ingestão por lote em fevereiro de 2026? || sql=SELECT 
+  AVG(m.value) AS valor_medio, 
+  l.name AS lote
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Ingestão'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY valor_medio DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 5408.36, "sql_generator_ms": 7904.56, "executor_repair_llm_ms": 4756.77, "executor_repair_attempts": 4.0, "executor_repair_ms": 33815.05, "executor_empty_accepted": 1.0} (Task: pg_013)
+- **[Lote ID]** Lote A: 17 (Task: pg_013)
+- **[Lote ID]** Lote B: 18 (Task: pg_013)
+- **[Lote ID]** Lote C: 19 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Qual foi a média de ingestão por lote em fevereiro de 2026? || sql=SELECT 
+  AVG(m.value) AS valor_medio, 
+  l.name AS lote
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Ingestão'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY valor_medio DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 6991.96, "sql_generator_ms": 12335.69, "executor_repair_llm_ms": 4763.02, "executor_repair_attempts": 4.0, "executor_repair_ms": 27991.8, "executor_empty_accepted": 1.0} (Task: pg_013)
+- **[Lote ID]** Lote A: 17 (Task: pg_013)
+- **[Lote ID]** Lote B: 18 (Task: pg_013)
+- **[Lote ID]** Lote C: 19 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Qual foi a média de ingestão por lote em fevereiro de 2026? || sql=SELECT 
+  AVG(m.value) AS valor_medio, 
+  l.name AS lote
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Ingestão'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY valor_medio DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 11429.73, "sql_generator_ms": 9723.02, "executor_repair_llm_ms": 7670.36, "executor_repair_attempts": 4.0, "executor_repair_ms": 27739.88, "executor_empty_accepted": 1.0} (Task: pg_013)
+- **[KPI ID]** Ingestão: 104 (Task: pg_013)
+- **[Lote ID]** Lote A: 17 (Task: pg_013)
+- **[Lote ID]** Lote B: 18 (Task: pg_013)
+- **[Lote ID]** Lote C: 19 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Qual foi a média de ingestão por lote em fevereiro de 2026? || sql=SELECT 
+  AVG(m.value) AS valor_medio, 
+  l.name AS lote
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Ingestão'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY valor_medio DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 10508.16, "sql_generator_ms": 8656.93, "executor_repair_llm_ms": 12231.94, "executor_repair_attempts": 4.0, "executor_repair_ms": 29755.76, "executor_empty_accepted": 1.0} (Task: pg_013)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_014)
+- **[Lote ID]** Lote B: 18 (Task: pg_014)
+- **[Lote ID]** Lote C: 19 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Qual foi o total de volume produzido por lote em fevereiro de 2026? || sql=SELECT 
+  l.name AS lote, 
+  SUM(m.value) AS total_volume
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY total_volume DESC; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 8908.01, "sql_generator_ms": 14836.12, "executor_repair_llm_ms": 6763.61, "executor_repair_attempts": 4.0, "executor_repair_ms": 118.0} (Task: pg_014)
+- **[KPI ID]** Producao: 104 (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_014)
+- **[Lote ID]** Lote B: 18 (Task: pg_014)
+- **[Lote ID]** Lote C: 19 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Qual foi o total de volume produzido por lote em fevereiro de 2026? || sql=SELECT 
+  m.lote_id, 
+  SUM(m.value) AS total_volume
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY m.lote_id; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 5220.78, "sql_generator_ms": 10554.71, "executor_repair_llm_ms": 6307.32, "executor_repair_attempts": 4.0, "executor_repair_ms": 112.41} (Task: pg_014)
+- **[KPI ID]** Producao: 104 (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_014)
+- **[Lote ID]** Lote B: 18 (Task: pg_014)
+- **[Lote ID]** Lote C: 19 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Qual foi o total de volume produzido por lote em fevereiro de 2026? || sql=SELECT 
+  m.lote_id, 
+  SUM(m.value) AS total_volume
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY m.lote_id; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 8617.71, "sql_generator_ms": 13890.41, "executor_repair_llm_ms": 6298.82, "executor_repair_attempts": 4.0, "executor_repair_ms": 110.04} (Task: pg_014)
+- **[KPI ID]** Producao: 104 (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_014)
+- **[Lote ID]** Lote B: 18 (Task: pg_014)
+- **[Lote ID]** Lote C: 19 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Qual foi o total de volume produzido por lote em fevereiro de 2026? || sql=SELECT 
+  m.lote_id, 
+  SUM(m.value) AS total_volume
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY m.lote_id; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 12067.69, "sql_generator_ms": 9162.09, "executor_repair_llm_ms": 10556.99, "executor_repair_attempts": 4.0, "executor_repair_ms": 112.19} (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_014)
+- **[Lote ID]** Lote B: 18 (Task: pg_014)
+- **[Lote ID]** Lote C: 19 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Qual foi o total de volume produzido por lote em fevereiro de 2026? || sql=SELECT 
+  m.lote_id, 
+  SUM(m.value) AS total_volume
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY m.lote_id; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 5307.46, "sql_generator_ms": 8706.96, "executor_repair_llm_ms": 7057.94, "executor_repair_attempts": 4.0, "executor_repair_ms": 121.04} (Task: pg_014)
+- **[KPI]** Producao: 117 (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[Lote ID]** Lote C: 19 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor mais recente de volume produzido de cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'volume_produzido'
+ORDER BY l.id, m.date_record DESC; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 5655.79, "sql_generator_ms": 9374.38, "executor_repair_llm_ms": 3222.77, "executor_repair_attempts": 4.0, "executor_repair_ms": 17824.2, "executor_empty_accepted": 1.0} (Task: pg_015)
+- **[KPI ID]** Ingestão: 104 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Qual foi o valor mais recente de ingestão de cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 7996.84, "sql_generator_ms": 7640.1, "executor_repair_ms": 116.28} (Task: pg_016)
+- **[KPI]** Volume Produzido: Producao (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[Lote ID]** Lote C: 19 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor mais recente de volume produzido de cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'volume_produzido'
+ORDER BY l.id, m.date_record DESC; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3633.97, "sql_generator_ms": 10809.96, "executor_repair_llm_ms": 4446.49, "executor_repair_attempts": 4.0, "executor_repair_ms": 23063.41, "executor_empty_accepted": 1.0} (Task: pg_015)
+- **[KPI]** Volume Produzido: Producao (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[Lote ID]** Lote C: 19 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor mais recente de volume produzido de cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'volume_produzido'
+ORDER BY l.id, m.date_record DESC; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 10050.93, "sql_generator_ms": 10143.16, "executor_repair_llm_ms": 4447.45, "executor_repair_attempts": 4.0, "executor_repair_ms": 17397.51, "executor_empty_accepted": 1.0} (Task: pg_015)
+- **[KPI]** volume_produzido: Producao (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[Lote ID]** Lote C: 19 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor mais recente de volume produzido de cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'volume_produzido'
+ORDER BY l.id, m.date_record DESC; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 8677.02, "sql_generator_ms": 8362.98, "executor_repair_llm_ms": 7722.74, "executor_repair_attempts": 4.0, "executor_repair_ms": 18572.45, "executor_empty_accepted": 1.0} (Task: pg_015)
+- **[KPI ID]** Ingestão: 104 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Qual foi o valor mais recente de ingestão de cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 10361.23, "sql_generator_ms": 6373.03, "executor_repair_ms": 114.27} (Task: pg_016)
+- **[KPI ID]** Ingestão: 104 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Qual foi o valor mais recente de ingestão de cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 8070.59, "sql_generator_ms": 6607.69, "executor_repair_ms": 108.03} (Task: pg_016)
+- **[KPI ID]** Ingestão: 104 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Qual foi o valor mais recente de ingestão de cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 6462.53, "sql_generator_ms": 5655.96, "executor_repair_ms": 89.67} (Task: pg_016)
+- **[KPI]** volume_produzido: Producao (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[Lote ID]** Lote C: 19 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor mais recente de volume produzido de cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'volume_produzido'
+ORDER BY l.id, m.date_record DESC; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 8143.9, "sql_generator_ms": 5231.71, "executor_repair_llm_ms": 7854.66, "executor_repair_attempts": 4.0, "executor_repair_ms": 19460.93, "executor_empty_accepted": 1.0} (Task: pg_015)
+- **[KPI ID]** Ingestão: 104 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Qual foi o valor mais recente de ingestão de cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3462.48, "sql_generator_ms": 4608.88, "executor_repair_ms": 115.47} (Task: pg_016)
+- **[KPI ID]** preco_leite: 106 (Task: pg_017)
+- **[Lote ID]** Lote A: 17 (Task: pg_017)
+- **[Lote ID]** Lote B: 18 (Task: pg_017)
+- **[Lote ID]** Lote C: 19 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre os valores mais recentes de venda do litro por lote. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'venda_litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 4575.48, "sql_generator_ms": 8923.72, "executor_repair_llm_ms": 3131.78, "executor_repair_attempts": 4.0, "executor_repair_ms": 16829.67, "executor_empty_accepted": 1.0} (Task: pg_017)
+- **[KPI ID]** preco_leite: 106 (Task: pg_017)
+- **[Lote ID]** Lote A: 17 (Task: pg_017)
+- **[Lote ID]** Lote B: 18 (Task: pg_017)
+- **[Lote ID]** Lote C: 19 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre os valores mais recentes de venda do litro por lote. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'venda_litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 7585.76, "sql_generator_ms": 6994.13, "executor_repair_llm_ms": 3297.08, "executor_repair_attempts": 4.0, "executor_repair_ms": 20078.15, "executor_empty_accepted": 1.0} (Task: pg_017)
+- **[KPI ID]** preco_leite: 106 (Task: pg_017)
+- **[Lote ID]** Lote A: 17 (Task: pg_017)
+- **[Lote ID]** Lote B: 18 (Task: pg_017)
+- **[Lote ID]** Lote C: 19 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre os valores mais recentes de venda do litro por lote. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'venda_litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 7940.63, "sql_generator_ms": 9094.62, "executor_repair_llm_ms": 3300.14, "executor_repair_attempts": 4.0, "executor_repair_ms": 17750.66, "executor_empty_accepted": 1.0} (Task: pg_017)
+- **[Lote ID]** Lote A: 17 (Task: pg_017)
+- **[Lote ID]** Lote B: 18 (Task: pg_017)
+- **[Lote ID]** Lote C: 19 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre os valores mais recentes de venda do litro por lote. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'venda_litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 8975.27, "sql_generator_ms": 9432.79, "executor_repair_llm_ms": 3306.59, "executor_repair_attempts": 4.0, "executor_repair_ms": 16416.43, "executor_empty_accepted": 1.0} (Task: pg_017)
+- **[Lote ID]** Lote A: 17 (Task: pg_018)
+- **[Lote ID]** Lote B: 18 (Task: pg_018)
+- **[Lote ID]** Lote C: 19 (Task: pg_018)
+- **[KPI ID]** preco_leite: 106 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre os valores mais recentes de faturamento com leite por lote. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 7880.07, "sql_generator_ms": 8530.19, "executor_repair_llm_ms": 3537.0, "executor_repair_attempts": 1.0, "executor_repair_ms": 3709.25} (Task: pg_018)
+- **[Lote ID]** Lote A: 17 (Task: pg_017)
+- **[Lote ID]** Lote B: 18 (Task: pg_017)
+- **[Lote ID]** Lote C: 19 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre os valores mais recentes de venda do litro por lote. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'venda_litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 4615.28, "sql_generator_ms": 8882.54, "executor_repair_llm_ms": 3408.97, "executor_repair_attempts": 4.0, "executor_repair_ms": 15427.0, "executor_empty_accepted": 1.0} (Task: pg_017)
+- **[KPI ID]** preco_leite: 106 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre os valores mais recentes de faturamento com leite por lote. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 8970.47, "sql_generator_ms": 6573.37, "executor_repair_llm_ms": 3611.86, "executor_repair_attempts": 1.0, "executor_repair_ms": 3775.7} (Task: pg_018)
+- **[KPI ID]** preco_leite: 106 (Task: pg_018)
+- **[Lote ID]** Lote C: 19 (Task: pg_018)
+- **[Lote ID]** Lote B: 18 (Task: pg_018)
+- **[Lote ID]** Lote A: 17 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre os valores mais recentes de faturamento com leite por lote. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'faturamento_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 5603.15, "sql_generator_ms": 9194.6, "executor_repair_llm_ms": 3589.83, "executor_repair_attempts": 4.0, "executor_repair_ms": 15698.6, "executor_empty_accepted": 1.0} (Task: pg_018)
+- **[KPI ID]** preco_leite: 106 (Task: pg_018)
+- **[Lote ID]** Lote C: 19 (Task: pg_018)
+- **[Lote ID]** Lote B: 18 (Task: pg_018)
+- **[Lote ID]** Lote A: 17 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre os valores mais recentes de faturamento com leite por lote. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'faturamento_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 9410.74, "sql_generator_ms": 7482.79, "executor_repair_llm_ms": 3657.58, "executor_repair_attempts": 4.0, "executor_repair_ms": 18044.38, "executor_empty_accepted": 1.0} (Task: pg_018)
+- **[KPI ID]** preco_leite: 106 (Task: pg_018)
+- **[Lote ID]** Lote C: 19 (Task: pg_018)
+- **[Lote ID]** Lote B: 18 (Task: pg_018)
+- **[Lote ID]** Lote A: 17 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre os valores mais recentes de faturamento com leite por lote. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'faturamento_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 10211.73, "sql_generator_ms": 8984.09, "executor_repair_llm_ms": 3664.98, "executor_repair_attempts": 4.0, "executor_repair_ms": 16647.2, "executor_empty_accepted": 1.0} (Task: pg_018)
+- **[KPI]** volume_produzido: Producao (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Quais lotes têm valor mais recente de volume produzido maior que 2400? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'volume_produzido'
+  AND m.value > 2400
+ORDER BY l.id, m.date_record DESC; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 5012.3, "sql_generator_ms": 14122.79, "executor_repair_llm_ms": 3612.13, "executor_repair_attempts": 4.0, "executor_repair_ms": 22467.33, "executor_empty_accepted": 1.0} (Task: pg_019)
+- **[KPI]** volume_produzido: Producao (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Quais lotes têm valor mais recente de volume produzido maior que 2400? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'volume_produzido'
+  AND m.value > 2400
+ORDER BY l.id, m.date_record DESC; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 4039.63, "sql_generator_ms": 6635.02, "executor_repair_llm_ms": 3688.28, "executor_repair_attempts": 4.0, "executor_repair_ms": 25720.89, "executor_empty_accepted": 1.0} (Task: pg_019)
+- **[KPI]** volume_produzido: Producao (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Quais lotes têm valor mais recente de volume produzido maior que 2400? || sql=SELECT DISTINCT ON (m.lote_id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'volume_produzido'
+  AND m.value > 2400
+ORDER BY m.lote_id, m.date_record DESC; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 4346.86, "sql_generator_ms": 12863.16, "executor_repair_llm_ms": 3824.05, "executor_repair_attempts": 4.0, "executor_repair_ms": 19903.38, "executor_empty_accepted": 1.0} (Task: pg_019)
+- **[KPI]** volume_produzido: Producao (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Quais lotes têm valor mais recente de volume produzido maior que 2400? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'volume_produzido'
+  AND m.value > 2400
+ORDER BY l.id, m.date_record DESC; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 8648.69, "sql_generator_ms": 12374.32, "executor_repair_llm_ms": 3722.41, "executor_repair_attempts": 4.0, "executor_repair_ms": 19005.36, "executor_empty_accepted": 1.0} (Task: pg_019)
+- **[KPI]** volume_produzido: Producao (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Quais lotes têm valor mais recente de volume produzido maior que 2400? || sql=SELECT DISTINCT ON (m.lote_id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'volume_produzido'
+  AND m.value > 2400
+ORDER BY m.lote_id, m.date_record DESC; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 9524.95, "sql_generator_ms": 13633.05, "executor_repair_llm_ms": 3725.83, "executor_repair_attempts": 4.0, "executor_repair_ms": 16864.81, "executor_empty_accepted": 1.0} (Task: pg_019)
+- **[KPI ID]** Ingestão: 104 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Quais lotes têm valor mais recente de ingestão maior que 30? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'ingest'
+ORDER BY l.id, m.date_record DESC; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4077.8, "sql_generator_ms": 14121.35, "executor_repair_llm_ms": 3465.9, "executor_repair_attempts": 4.0, "executor_repair_ms": 26602.72, "executor_empty_accepted": 1.0} (Task: pg_020)
+- **[solved_sql]** task_sql::pg_021: question=Quantos registros existem para cada indicador complementar? || sql=SELECT 
+  l.name AS lote,
+  COUNT(*) AS quantidade
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 5374.44, "sql_generator_ms": 11637.81, "executor_repair_ms": 106.18} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_022: question=Qual é a média de valor de cada indicador complementar? || sql=SELECT 
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 3947.34, "sql_generator_ms": 4905.12, "executor_repair_ms": 104.38} (Task: pg_022)
+- **[solved_sql]** task_sql::pg_023: question=Qual é o maior valor já registrado para cada indicador complementar? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+AND k.name_kpi = 'Receita do Leite'
+AND m.date_record >= DATE '2026-02-01'
+AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC
+LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 9929.04, "sql_generator_ms": 12195.27, "executor_repair_llm_ms": 3678.58, "executor_repair_attempts": 1.0, "executor_repair_ms": 3857.89} (Task: pg_023)
+- **[KPI ID]** Ingestão: 104 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Quais lotes têm valor mais recente de ingestão maior que 30? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'ingest'
+ORDER BY l.id, m.date_record DESC; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 5287.05, "sql_generator_ms": 8776.93, "executor_repair_llm_ms": 3293.76, "executor_repair_attempts": 4.0, "executor_repair_ms": 24722.86, "executor_empty_accepted": 1.0} (Task: pg_020)
+- **[solved_sql]** task_sql::pg_021: question=Quantos registros existem para cada indicador complementar? || sql=SELECT k.name_kpi, COUNT(*) AS quantidade_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 9109.27, "sql_generator_ms": 12533.38, "executor_repair_ms": 100.74} (Task: pg_021)
+- **[KPI ID]** Ingestão: 104 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Quais lotes têm valor mais recente de ingestão maior que 30? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'ingest'
+ORDER BY l.id, m.date_record DESC; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 7755.47, "sql_generator_ms": 12535.41, "executor_repair_llm_ms": 7349.36, "executor_repair_attempts": 4.0, "executor_repair_ms": 23546.65, "executor_empty_accepted": 1.0} (Task: pg_020)
+- **[lote_id]** Lote A: 17 (Task: pg_022)
+- **[farm_id]** Parousia: 1 (Task: pg_022)
+- **[solved_sql]** task_sql::pg_022: question=Qual é a média de valor de cada indicador complementar? || sql=SELECT 
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 4801.05, "sql_generator_ms": 7941.75, "executor_repair_ms": 121.82} (Task: pg_022)
+- **[solved_sql]** task_sql::pg_021: question=Quantos registros existem para cada indicador complementar? || sql=SELECT l.name AS lote,
+       m.date_record AS data,
+       m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 9162.72, "sql_generator_ms": 10598.7, "executor_repair_llm_ms": 7040.43, "executor_repair_attempts": 1.0, "executor_repair_ms": 7203.7} (Task: pg_021)
+- **[lote_id]** Lote A: 17 (Task: pg_023)
+- **[farm_id]** Parousia: 1 (Task: pg_023)
+- **[solved_sql]** task_sql::pg_023: question=Qual é o maior valor já registrado para cada indicador complementar? || sql=SELECT 
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+AND k.name_kpi = 'Receita do Leite'
+AND m.date_record >= DATE '2026-02-01'
+AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 9562.02, "sql_generator_ms": 12399.58, "executor_repair_llm_ms": 3858.3, "executor_repair_attempts": 1.0, "executor_repair_ms": 4035.2} (Task: pg_023)
+- **[KPI ID]** Ingestão: 104 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Quais lotes têm valor mais recente de ingestão maior que 30? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'ingest'
+ORDER BY l.id, m.date_record DESC; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 7679.57, "sql_generator_ms": 7371.14, "executor_repair_llm_ms": 3494.74, "executor_repair_attempts": 4.0, "executor_repair_ms": 26324.27, "executor_empty_accepted": 1.0} (Task: pg_020)
+- **[KPI ID]** Ingestão: 104 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Quais lotes têm valor mais recente de ingestão maior que 30? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'ingest'
+ORDER BY l.id, m.date_record DESC; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 7405.82, "sql_generator_ms": 13211.85, "executor_repair_llm_ms": 4351.55, "executor_repair_attempts": 4.0, "executor_repair_ms": 20960.47, "executor_empty_accepted": 1.0} (Task: pg_020)
+- **[solved_sql]** task_sql::pg_022: question=Qual é a média de valor de cada indicador complementar? || sql=SELECT 
+  AVG(m.value) AS valor_medio, 
+  k.name_kpi, 
+  l.name AS lote_name
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+GROUP BY k.name_kpi, l.name
+ORDER BY k.name_kpi, l.name; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 4364.3, "sql_generator_ms": 9263.81, "executor_repair_ms": 110.12} (Task: pg_022)
+- **[solved_sql]** task_sql::pg_021: question=Quantos registros existem para cada indicador complementar? || sql=SELECT 
+  k.name_kpi AS indicador,
+  l.name AS lote,
+  COUNT(*) AS quantidade
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+GROUP BY k.name_kpi, l.name
+ORDER BY k.name_kpi, l.name; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 11927.89, "sql_generator_ms": 5617.86, "executor_repair_ms": 108.63} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_021: question=Quantos registros existem para cada indicador complementar? || sql=SELECT 
+  k.name_kpi AS indicador,
+  COUNT(*) AS quantidade
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 6498.78, "sql_generator_ms": 6420.72, "executor_repair_ms": 120.36} (Task: pg_021)
+- **[lote_id]** Lote A: 17 (Task: pg_023)
+- **[farm_id]** Parousia: 1 (Task: pg_023)
+- **[solved_sql]** task_sql::pg_023: question=Qual é o maior valor já registrado para cada indicador complementar? || sql=SELECT 
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+AND k.name_kpi = 'Receita do Leite'
+AND m.date_record >= DATE '2026-02-01'
+AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 4695.56, "sql_generator_ms": 5573.42, "executor_repair_llm_ms": 6431.87, "executor_repair_attempts": 1.0, "executor_repair_ms": 6604.73} (Task: pg_023)
+- **[lote_id]** Lote A: 17 (Task: pg_022)
+- **[farm_id]** Parousia: 1 (Task: pg_022)
+- **[solved_sql]** task_sql::pg_022: question=Qual é a média de valor de cada indicador complementar? || sql=SELECT 
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 6376.7, "sql_generator_ms": 8319.0, "executor_repair_ms": 117.93} (Task: pg_022)
+- **[lote_id]** Lote A: 17 (Task: pg_022)
+- **[lote_id]** Lote B: 18 (Task: pg_022)
+- **[lote_id]** Lote C: 19 (Task: pg_022)
+- **[solved_sql]** task_sql::pg_022: question=Qual é a média de valor de cada indicador complementar? || sql=SELECT 
+  k.name_kpi, 
+  l.name AS lote_name, 
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi, l.name
+ORDER BY k.name_kpi, l.name; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 8813.96, "sql_generator_ms": 6082.31, "executor_repair_ms": 109.69} (Task: pg_022)
+- **[KPI ID]** fat: 104 (Task: pg_024)
+- **[KPI ID]** pro: 105 (Task: pg_024)
+- **[KPI ID]** preco_leite: 106 (Task: pg_024)
+- **[solved_sql]** task_sql::pg_024: question=Qual é o menor valor já registrado para cada indicador complementar? || sql=SELECT 
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+AND k.name_kpi = 'Preço do Leite'
+ORDER BY l.name, m.date_record DESC; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 5111.06, "sql_generator_ms": 4998.96, "executor_repair_llm_ms": 6505.46, "executor_repair_attempts": 2.0, "executor_repair_ms": 14455.72, "executor_empty_accepted": 1.0} (Task: pg_024)
+- **[solved_sql]** task_sql::pg_023: question=Qual é o maior valor já registrado para cada indicador complementar? || sql=SELECT 
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+AND k.name_kpi = 'Receita do Leite'
+AND m.date_record >= DATE '2026-02-01'
+AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 9086.97, "sql_generator_ms": 11234.87, "executor_repair_llm_ms": 5935.75, "executor_repair_attempts": 1.0, "executor_repair_ms": 6111.89} (Task: pg_023)
+- **[lote_id]** Lote A: 17 (Task: pg_023)
+- **[farm_id]** Parousia: 1 (Task: pg_023)
+- **[solved_sql]** task_sql::pg_023: question=Qual é o maior valor já registrado para cada indicador complementar? || sql=SELECT 
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+AND k.name_kpi = 'Receita do Leite'
+AND m.date_record >= DATE '2026-02-01'
+AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 10335.3, "sql_generator_ms": 8383.89, "executor_repair_llm_ms": 5773.23, "executor_repair_attempts": 1.0, "executor_repair_ms": 5939.44} (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 5840.3, "sql_generator_ms": 11896.26, "executor_repair_llm_ms": 5675.64, "executor_repair_attempts": 2.0, "executor_repair_ms": 15130.46} (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 6291.66, "sql_generator_ms": 9488.22, "executor_repair_llm_ms": 3887.08, "executor_repair_attempts": 2.0, "executor_repair_ms": 14213.42} (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 4588.52, "sql_generator_ms": 6865.42, "executor_repair_ms": 22737.18, "executor_repair_llm_ms": 13586.12, "executor_repair_attempts": 2.0} (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 8032.76, "sql_generator_ms": 12477.01, "executor_repair_llm_ms": 7440.87, "executor_repair_attempts": 2.0, "executor_repair_ms": 16000.62} (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 9019.79, "sql_generator_ms": 13852.8, "executor_repair_llm_ms": 7438.61, "executor_repair_attempts": 2.0, "executor_repair_ms": 13716.86} (Task: pg_024)
+- **[lote_id]** Lote A: 17 (Task: pg_026)
+- **[lote_id]** Lote B: 18 (Task: pg_026)
+- **[lote_id]** Lote C: 19 (Task: pg_026)
+- **[solved_sql]** task_sql::pg_026: question=Na data mais recente do histórico complementar, quais indicadores têm valor maior que zero? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.value > 0
+ORDER BY l.id, m.date_record DESC; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 7376.9, "sql_generator_ms": 7850.69, "executor_repair_ms": 111.02} (Task: pg_026)
+- **[solved_sql]** task_sql::pg_025: question=Mostre os valores dos indicadores complementares na data mais recente do histórico. || sql=SELECT
+  k.name_kpi AS indicador,
+  d.data_ref AS data,
+  d.value AS valor
+FROM dado_complementar d
+JOIN public.measure_event_history meh ON meh.id = d.id
+JOIN measure m ON m.id = meh.measure_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE (d.data_ref, d.id) IN (
+  SELECT data_ref, id
+  FROM dado_complementar GROUP BY data_ref, id
+  ORDER BY data_ref DESC
+  LIMIT 1
+)
+ORDER BY k.name_kpi; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 6077.68, "sql_generator_ms": 8678.42, "executor_repair_ms": 103.34} (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 8746.62, "sql_generator_ms": 7474.96, "executor_repair_ms": 14684.99, "executor_repair_llm_ms": 8038.76, "executor_repair_attempts": 2.0} (Task: pg_025)
+- **[lote_id]** Lote A: 17 (Task: pg_026)
+- **[lote_id]** Lote B: 18 (Task: pg_026)
+- **[lote_id]** Lote C: 19 (Task: pg_026)
+- **[solved_sql]** task_sql::pg_026: question=Na data mais recente do histórico complementar, quais indicadores têm valor maior que zero? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record = (
+  SELECT MAX(x.date_record)
+  FROM measure x
+)
+ORDER BY l.id, m.date_record DESC; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 6507.29, "sql_generator_ms": 7535.18, "executor_repair_ms": 118.51} (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 6347.6, "sql_generator_ms": 6483.62, "executor_repair_ms": 12874.61, "executor_repair_llm_ms": 4576.81, "executor_repair_attempts": 2.0} (Task: pg_025)
+- **[lote_id]** Lote A: 17 (Task: pg_026)
+- **[lote_id]** Lote B: 18 (Task: pg_026)
+- **[lote_id]** Lote C: 19 (Task: pg_026)
+- **[solved_sql]** task_sql::pg_026: question=Na data mais recente do histórico complementar, quais indicadores têm valor maior que zero? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.value > 0
+ORDER BY l.id, m.date_record DESC; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 4624.67, "sql_generator_ms": 6851.99, "executor_repair_ms": 113.6} (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 4799.23, "sql_generator_ms": 7432.0, "executor_repair_llm_ms": 4237.64, "executor_repair_attempts": 2.0, "executor_repair_ms": 9569.25} (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 3801.7, "sql_generator_ms": 6533.59, "executor_repair_ms": 54.8, "executor_repair_llm_ms": 4939.32, "executor_repair_attempts": 2.0} (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 5742.52, "sql_generator_ms": 4184.94, "executor_repair_llm_ms": 7082.15, "executor_repair_attempts": 2.0, "executor_repair_ms": 13435.26} (Task: pg_027)
+- **[lote_id]** Lote A: 17 (Task: pg_026)
+- **[lote_id]** Lote B: 18 (Task: pg_026)
+- **[lote_id]** Lote C: 19 (Task: pg_026)
+- **[solved_sql]** task_sql::pg_026: question=Na data mais recente do histórico complementar, quais indicadores têm valor maior que zero? || sql=WITH ranked_measure AS (
+  SELECT
+    m.lote_id,
+    k.name_kpi,
+    m.value,
+    m.date_record,
+    ROW_NUMBER() OVER (PARTITION BY m.lote_id ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  WHERE m.value > 0
+)
+SELECT
+  lote_id,
+  name_kpi,
+  value,
+  date_record
+FROM ranked_measure
+WHERE rn = 1
+ORDER BY lote_id; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 8228.15, "sql_generator_ms": 6991.06, "executor_repair_ms": 98.36} (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 2970.28, "sql_generator_ms": 3516.61, "executor_repair_llm_ms": 2603.05, "executor_repair_attempts": 2.0, "executor_repair_ms": 5040.12} (Task: pg_027)
+- **[lote_id]** Lote A: 17 (Task: pg_027)
+- **[lote_id]** Lote B: 18 (Task: pg_027)
+- **[lote_id]** Lote C: 19 (Task: pg_027)
+- **[solved_sql]** task_sql::pg_027: question=Quais são os 5 maiores valores já registrados no histórico complementar? || sql=SELECT id, atributo, data_ref, value 
+FROM dado_complementar 
+ORDER BY value DESC 
+LIMIT 5; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 2441.15, "sql_generator_ms": 3963.78, "executor_repair_llm_ms": 3453.74, "executor_repair_attempts": 2.0, "executor_repair_ms": 107.82} (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 2743.14, "sql_generator_ms": 4702.39, "executor_repair_llm_ms": 2462.39, "executor_repair_attempts": 2.0, "executor_repair_ms": 5770.82} (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2235.46, "sql_generator_ms": 2130.48, "executor_repair_llm_ms": 4446.97, "executor_repair_attempts": 2.0, "executor_repair_ms": 7559.45} (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 3489.09, "sql_generator_ms": 4452.6, "executor_repair_llm_ms": 4131.27, "executor_repair_attempts": 2.0, "executor_repair_ms": 7304.43} (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 4108.87, "sql_generator_ms": 4680.74, "executor_repair_llm_ms": 2897.2, "executor_repair_attempts": 2.0, "executor_repair_ms": 7361.43} (Task: pg_028)
+- **[KPI]** volume_produzido: Producao (Task: pg_029)
+- **[solved_sql]** task_sql::pg_029: question=Qual foi a média de volume produzido da fazenda em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 5043.29, "sql_generator_ms": 7141.99, "executor_repair_llm_ms": 3804.1, "executor_repair_attempts": 1.0, "executor_repair_ms": 3979.01} (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2017.82, "sql_generator_ms": 5653.79, "executor_repair_llm_ms": 4810.64, "executor_repair_attempts": 2.0, "executor_repair_ms": 11408.9} (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 3035.96, "sql_generator_ms": 5737.54, "executor_repair_llm_ms": 4734.79, "executor_repair_attempts": 2.0, "executor_repair_ms": 10110.63} (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 4582.71, "sql_generator_ms": 6151.32, "executor_repair_llm_ms": 6012.57, "executor_repair_attempts": 2.0, "executor_repair_ms": 12783.19} (Task: pg_028)
+- **[KPI]** volume_produzido: Producao (Task: pg_029)
+- **[solved_sql]** task_sql::pg_029: question=Qual foi a média de volume produzido da fazenda em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 6294.97, "sql_generator_ms": 7423.25, "executor_repair_llm_ms": 7522.58, "executor_repair_attempts": 4.0, "executor_repair_ms": 27573.52, "executor_empty_accepted": 1.0} (Task: pg_029)
+- **[KPI ID]** Ingestão: 104 (Task: pg_030)
+- **[solved_sql]** task_sql::pg_030: question=Qual foi o total de ingestão da fazenda em fevereiro de 2026? || sql=SELECT
+  SUM(m.value) AS total_ingestao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Ingestão'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 6798.94, "sql_generator_ms": 7640.91, "executor_repair_llm_ms": 7775.08, "executor_repair_attempts": 4.0, "executor_repair_ms": 35132.0, "executor_empty_accepted": 1.0} (Task: pg_030)
+- **[KPI]** volume_produzido: Producao (Task: pg_029)
+- **[solved_sql]** task_sql::pg_029: question=Qual foi a média de volume produzido da fazenda em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 7341.03, "sql_generator_ms": 6378.03, "executor_repair_llm_ms": 5125.63, "executor_repair_attempts": 4.0, "executor_repair_ms": 25750.26, "executor_empty_accepted": 1.0} (Task: pg_029)
+- **[KPI]** volume_produzido: Producao (Task: pg_029)
+- **[solved_sql]** task_sql::pg_029: question=Qual foi a média de volume produzido da fazenda em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 8689.93, "sql_generator_ms": 7767.96, "executor_repair_llm_ms": 5121.07, "executor_repair_attempts": 4.0, "executor_repair_ms": 23005.06, "executor_empty_accepted": 1.0} (Task: pg_029)
+- **[KPI]** volume_produzido: Producao (Task: pg_029)
+- **[solved_sql]** task_sql::pg_029: question=Qual foi a média de volume produzido da fazenda em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 6150.84, "sql_generator_ms": 8257.09, "executor_repair_llm_ms": 6696.48, "executor_repair_attempts": 4.0, "executor_repair_ms": 21721.99, "executor_empty_accepted": 1.0} (Task: pg_029)
+- **[KPI ID]** Ingestão: 104 (Task: pg_030)
+- **[solved_sql]** task_sql::pg_030: question=Qual foi o total de ingestão da fazenda em fevereiro de 2026? || sql=SELECT
+  SUM(m.value) AS total_ingestao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Ingestão'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 4404.5, "sql_generator_ms": 6676.04, "executor_repair_llm_ms": 6341.38, "executor_repair_attempts": 4.0, "executor_repair_ms": 22781.89, "executor_empty_accepted": 1.0} (Task: pg_030)
+- **[KPI ID]** Ingestão: 104 (Task: pg_030)
+- **[solved_sql]** task_sql::pg_030: question=Qual foi o total de ingestão da fazenda em fevereiro de 2026? || sql=SELECT
+  SUM(m.value) AS total_ingestao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Ingestão'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 3326.34, "sql_generator_ms": 8070.79, "executor_repair_llm_ms": 2691.22, "executor_repair_attempts": 4.0, "executor_repair_ms": 14707.57, "executor_empty_accepted": 1.0} (Task: pg_030)
+- **[KPI ID]** Ingestão: 104 (Task: pg_030)
+- **[solved_sql]** task_sql::pg_030: question=Qual foi o total de ingestão da fazenda em fevereiro de 2026? || sql=SELECT
+  SUM(m.value) AS total_ingestao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Ingestão'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 4542.26, "sql_generator_ms": 9567.81, "executor_repair_llm_ms": 2689.47, "executor_repair_attempts": 4.0, "executor_repair_ms": 11997.83, "executor_empty_accepted": 1.0} (Task: pg_030)
+- **[KPI ID]** Ingestão: 104 (Task: pg_030)
+- **[solved_sql]** task_sql::pg_030: question=Qual foi o total de ingestão da fazenda em fevereiro de 2026? || sql=SELECT
+  SUM(m.value) AS total_ingestao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Ingestão'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 7995.73, "sql_generator_ms": 4372.14, "executor_repair_llm_ms": 2480.88, "executor_repair_attempts": 4.0, "executor_repair_ms": 10165.67, "executor_empty_accepted": 1.0} (Task: pg_030)
+- **[KPI]** volume_produzido: Producao (Task: pg_001)
+- **[lote_id]** Lote A: 17 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre os valores diários de volume produzido no Lote A entre 1 e 7 de janeiro de 2026. || sql=SELECT * FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record BETWEEN DATE '2026-01-01' AND DATE '2026-01-07'
+LIMIT 5; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3705.71, "sql_generator_ms": 3722987.52, "executor_repair_llm_ms": 2497.87, "executor_repair_attempts": 4.0, "executor_repair_ms": 115.17} (Task: pg_001)
+- **[lote_id]** Lote B: 18 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre os valores diários de volume produzido no Lote B entre 1 e 7 de janeiro de 2026. || sql=SELECT *
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote B'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record BETWEEN DATE '2026-01-01' AND DATE '2026-01-07'
+LIMIT 5; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3743.44, "sql_generator_ms": 6021.35, "executor_repair_llm_ms": 2532.52, "executor_repair_attempts": 4.0, "executor_repair_ms": 106.95} (Task: pg_002)
+- **[lote_id]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre os valores diários de ingestão no Lote C entre 1 e 7 de fevereiro de 2026. || sql=SELECT
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Ingestao'
+  AND m.date_record BETWEEN DATE '2026-02-01' AND DATE '2026-02-07'
+ORDER BY m.date_record; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3749.03, "sql_generator_ms": 4642.99, "executor_repair_llm_ms": 2680.06, "executor_repair_attempts": 4.0, "executor_repair_ms": 11021.93, "executor_empty_accepted": 1.0} (Task: pg_003)
+- **[lote_id]** Lote E: 20 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre os valores diários de ingestão no Lote E entre 1 e 7 de fevereiro de 2026. || sql=SELECT * FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote E'
+  AND k.name_kpi = 'Ingestao'
+  AND m.date_record BETWEEN DATE '2026-02-01' AND DATE '2026-02-07'
+LIMIT 5; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3737.23, "sql_generator_ms": 5053.57, "executor_repair_llm_ms": 2667.59, "executor_repair_attempts": 4.0, "executor_repair_ms": 10951.35, "executor_empty_accepted": 1.0} (Task: pg_004)
+- **[lote_id]** Lote A: 17 (Task: pg_005)
+- **[KPI]** Producao: volume_produzido (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Qual foi a média de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote A'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3762.43, "sql_generator_ms": 4970.29, "executor_repair_llm_ms": 2663.99, "executor_repair_attempts": 4.0, "executor_repair_ms": 10906.8, "executor_empty_accepted": 1.0} (Task: pg_005)
+- **[KPI]** Producao: volume_produzido (Task: pg_006)
+- **[lote_id]** Lote B: 18 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual foi a média de volume produzido no Lote B em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote B'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3879.1, "sql_generator_ms": 4945.52, "executor_repair_llm_ms": 2646.87, "executor_repair_attempts": 4.0, "executor_repair_ms": 10946.49, "executor_empty_accepted": 1.0} (Task: pg_006)
+- **[lote_id]** Lote A: 17 (Task: pg_007)
+- **[KPI]** Producao: volume_produzido (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o total de volume produzido no Lote A em fevereiro de 2026? || sql=SELECT
+  SUM(m.value) AS total_volume_produzido
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote A'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3908.6, "sql_generator_ms": 5077.71, "executor_repair_llm_ms": 2570.96, "executor_repair_attempts": 4.0, "executor_repair_ms": 10898.91, "executor_empty_accepted": 1.0} (Task: pg_007)
+- **[lote_id]** Lote C: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Qual foi o total de ingestão no Lote C em fevereiro de 2026? || sql=SELECT
+  SUM(m.value) AS total_ingestao
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote C'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3467.72, "sql_generator_ms": 2467.64, "executor_repair_ms": 131.24} (Task: pg_008)
+- **[lote_id]** Lote E: 20 (Task: pg_009)
+- **[kpi_id]** preco_leite: 106 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual foi o maior valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT * FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Faturamento com Leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+LIMIT 5; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 3574.45, "sql_generator_ms": 4547.83, "executor_repair_llm_ms": 2753.15, "executor_repair_attempts": 4.0, "executor_repair_ms": 11485.06, "executor_empty_accepted": 1.0} (Task: pg_009)
+- **[lote_id]** Lote E: 20 (Task: pg_010)
+- **[kpi_id]** preco_leite: 106 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual foi o menor valor de faturamento com leite no Lote E em fevereiro de 2026? || sql=SELECT 
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote E'
+  AND k.name_kpi = 'Faturamento com Leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value ASC, m.date_record DESC
+LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3618.98, "sql_generator_ms": 6609.59, "executor_repair_llm_ms": 2708.31, "executor_repair_attempts": 4.0, "executor_repair_ms": 11045.05, "executor_empty_accepted": 1.0} (Task: pg_010)
+- **[KPI]** Producao: volume_produzido (Task: pg_011)
+- **[lote_id]** Lote A: 17 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Quantos registros de volume produzido existem no Lote A em fevereiro de 2026? || sql=SELECT
+  COUNT(*) AS registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3506.53, "sql_generator_ms": 2655.14, "executor_repair_ms": 107.61} (Task: pg_011)
+- **[lote_id]** Lote C: 19 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quantos registros de ingestão existem no Lote C em fevereiro de 2026? || sql=SELECT
+  COUNT(*) AS quantidade_registros,
+  m.date_record,
+  m.value
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE l.name = 'Lote C'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record <= DATE '2026-02-28'
+GROUP BY m.date_record, m.value; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3080.31, "sql_generator_ms": 3869.1, "executor_repair_llm_ms": 2297.84, "executor_repair_attempts": 2.0, "executor_repair_ms": 4989.32} (Task: pg_012)
+- **[lote_id]** Lote A: 17 (Task: pg_013)
+- **[lote_id]** Lote B: 18 (Task: pg_013)
+- **[lote_id]** Lote C: 19 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Qual foi a média de ingestão por lote em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Ingestão'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3930.97, "sql_generator_ms": 4456.64, "executor_repair_llm_ms": 2452.78, "executor_repair_attempts": 4.0, "executor_repair_ms": 10389.16, "executor_empty_accepted": 1.0} (Task: pg_013)
+- **[KPI]** Producao: volume_produzido (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Qual foi o total de volume produzido por lote em fevereiro de 2026? || sql=SELECT 
+  m.lote_id, 
+  SUM(m.value) AS total_volume
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY m.lote_id; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3872.77, "sql_generator_ms": 5403.33, "executor_repair_llm_ms": 2466.71, "executor_repair_attempts": 4.0, "executor_repair_ms": 9992.05, "executor_empty_accepted": 1.0} (Task: pg_014)
+- **[KPI]** Producao: volume_produzido (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor mais recente de volume produzido de cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'volume_produzido'
+ORDER BY l.id, m.date_record DESC; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3226.01, "sql_generator_ms": 3087.57, "executor_repair_llm_ms": 2332.01, "executor_repair_attempts": 4.0, "executor_repair_ms": 9458.02, "executor_empty_accepted": 1.0} (Task: pg_015)
+- **[id_kpi_mea]** Ingestão: 105 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Qual foi o valor mais recente de ingestão de cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2636.07, "sql_generator_ms": 3636.93, "executor_repair_ms": 120.03} (Task: pg_016)
+- **[kpi_id]** preco_leite: 106 (Task: pg_017)
+- **[lote_id]** Lote A: 17 (Task: pg_017)
+- **[lote_id]** Lote B: 18 (Task: pg_017)
+- **[lote_id]** Lote C: 19 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Mostre os valores mais recentes de venda do litro por lote. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'venda_litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3217.88, "sql_generator_ms": 2514.01, "executor_repair_llm_ms": 2292.39, "executor_repair_attempts": 4.0, "executor_repair_ms": 9544.18, "executor_empty_accepted": 1.0} (Task: pg_017)
+- **[calculo]** faturamento_leite: preco_leite * Producao (Task: pg_018)
+- **[lote_id]** Lote A: 17 (Task: pg_018)
+- **[lote_id]** Lote B: 18 (Task: pg_018)
+- **[lote_id]** Lote C: 19 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre os valores mais recentes de faturamento com leite por lote. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'faturamento_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2995.95, "sql_generator_ms": 2916.19, "executor_repair_llm_ms": 2309.77, "executor_repair_attempts": 4.0, "executor_repair_ms": 9564.94, "executor_empty_accepted": 1.0} (Task: pg_018)
+- **[KPI]** volume_produzido: 105 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Quais lotes têm valor mais recente de volume produzido maior que 2400? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'volume_produzido'
+  AND m.value > 2400
+ORDER BY l.id, m.date_record DESC; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3285.76, "sql_generator_ms": 4129.73, "executor_repair_llm_ms": 2393.79, "executor_repair_attempts": 4.0, "executor_repair_ms": 9903.69, "executor_empty_accepted": 1.0} (Task: pg_019)
+- **[id_kpi_mea]** Ingestão: 105 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Quais lotes têm valor mais recente de ingestão maior que 30? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'ingest'
+ORDER BY l.id, m.date_record DESC; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 3200.14, "sql_generator_ms": 5762.81, "executor_repair_llm_ms": 2281.96, "executor_repair_attempts": 4.0, "executor_repair_ms": 9408.19, "executor_empty_accepted": 1.0} (Task: pg_020)
+- **[solved_sql]** task_sql::pg_021: question=Quantos registros existem para cada indicador complementar? || sql=SELECT k.name_kpi, COUNT(*) AS quantidade_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 3355.83, "sql_generator_ms": 3078.76, "executor_repair_ms": 114.79} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_022: question=Qual é a média de valor de cada indicador complementar? || sql=SELECT 
+  AVG(m.value) AS valor_medio, 
+  k.name_kpi, 
+  l.name AS lote
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi, l.name
+ORDER BY k.name_kpi, l.name; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 3086.48, "sql_generator_ms": 2943.85, "executor_repair_llm_ms": 2045.49, "executor_repair_attempts": 4.0, "executor_repair_ms": 122.1} (Task: pg_022)
+- **[lote_id]** Lote A: 17 (Task: pg_023)
+- **[lote_id]** Lote B: 18 (Task: pg_023)
+- **[lote_id]** Lote C: 19 (Task: pg_023)
+- **[solved_sql]** task_sql::pg_023: question=Qual é o maior valor já registrado para cada indicador complementar? || sql=SELECT 
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+AND k.name_kpi = 'Receita do Leite'
+AND m.date_record >= DATE '2026-02-01'
+AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 3079.67, "sql_generator_ms": 2853.98, "executor_repair_llm_ms": 2639.38, "executor_repair_attempts": 1.0, "executor_repair_ms": 2795.2} (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 3044.2, "sql_generator_ms": 5349.64, "executor_repair_llm_ms": 2054.01, "executor_repair_attempts": 2.0, "executor_repair_ms": 4423.15} (Task: pg_024)
+- **[lote_id]** Lote A: 17 (Task: pg_025)
+- **[lote_id]** Lote B: 18 (Task: pg_025)
+- **[lote_id]** Lote C: 19 (Task: pg_025)
+- **[solved_sql]** task_sql::pg_025: question=Mostre os valores dos indicadores complementares na data mais recente do histórico. || sql=SELECT DISTINCT ON (dc.atributo)
+  dc.atributo AS indicador,
+  dc.data_ref AS data,
+  dc.value AS valor
+FROM dado_complementar dc
+JOIN public.measure_event_history meh ON meh.payload::json->>'id' = dc.id::text
+ORDER BY dc.atributo, dc.data_ref DESC; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 2873.93, "sql_generator_ms": 3630.1, "executor_repair_ms": 10848.3, "executor_repair_llm_ms": 2584.34, "executor_repair_attempts": 4.0, "executor_empty_accepted": 1.0} (Task: pg_025)
+- **[lote_id]** Lote A: 17 (Task: pg_026)
+- **[lote_id]** Lote B: 18 (Task: pg_026)
+- **[lote_id]** Lote C: 19 (Task: pg_026)
+- **[solved_sql]** task_sql::pg_026: question=Na data mais recente do histórico complementar, quais indicadores têm valor maior que zero? || sql=WITH recent_measure AS (
+  SELECT
+    m.id_kpi_mea,
+    m.lote_id,
+    m.date_record,
+    m.value,
+    ROW_NUMBER() OVER (PARTITION BY m.lote_id ORDER BY m.date_record DESC) as rn
+  FROM measure m
+)
+SELECT
+  k.name_kpi AS indicador,
+  rm.date_record AS data,
+  rm.value AS valor
+FROM recent_measure rm
+JOIN kpi k ON k.id = rm.id_kpi_mea
+WHERE rm.rn = 1 AND rm.value > 0
+ORDER BY rm.lote_id, rm.date_record DESC; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 2671.68, "sql_generator_ms": 4101.81, "executor_repair_ms": 119.73} (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 2274.32, "sql_generator_ms": 2686.36, "executor_repair_llm_ms": 2010.16, "executor_repair_attempts": 2.0, "executor_repair_ms": 4065.76} (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2273.88, "sql_generator_ms": 2655.26, "executor_repair_llm_ms": 2030.07, "executor_repair_attempts": 2.0, "executor_repair_ms": 4094.73} (Task: pg_028)
+- **[KPI]** volume_produzido: 105 (Task: pg_029)
+- **[solved_sql]** task_sql::pg_029: question=Qual foi a média de volume produzido da fazenda em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Volume Produzido'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 3731.89, "sql_generator_ms": 4004.55, "executor_repair_llm_ms": 2613.98, "executor_repair_attempts": 4.0, "executor_repair_ms": 10662.69, "executor_empty_accepted": 1.0} (Task: pg_029)
+- **[id_kpi_mea]** Ingestão: 105 (Task: pg_030)
+- **[solved_sql]** task_sql::pg_030: question=Qual foi o total de ingestão da fazenda em fevereiro de 2026? || sql=SELECT AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+AND l.name = 'Lote C'
+AND k.name_kpi = 'Consumo'
+AND m.date_record >= DATE '2026-02-01'
+AND m.date_record < DATE '2026-03-01'; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 3733.25, "sql_generator_ms": 4843.83, "executor_repair_llm_ms": 2519.11, "executor_repair_attempts": 1.0, "executor_repair_ms": 2802.39} (Task: pg_030)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_001)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3576.88, "sql_generator_ms": 4363.69, "executor_repair_ms": 108.78} (Task: pg_001)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3624.22, "sql_generator_ms": 4475.75, "executor_repair_ms": 107.73} (Task: pg_002)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_003)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4248.2, "sql_generator_ms": 3042.32, "executor_repair_ms": 116.51} (Task: pg_003)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3541.13, "sql_generator_ms": 4556.48, "executor_repair_ms": 119.02} (Task: pg_004)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS producao_total
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3641.71, "sql_generator_ms": 4535.4, "executor_repair_ms": 124.46} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[KPI ID]** consumo_medio: 105 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record, m.value
+ORDER BY AVG(m.value) DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 4068.57, "sql_generator_ms": 5989.84, "executor_repair_ms": 120.95} (Task: pg_006)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_cost
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4321.67, "sql_generator_ms": 3080.41, "executor_repair_ms": 113.57} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote D: 4 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3681.82, "sql_generator_ms": 2791.9, "executor_repair_ms": 109.6} (Task: pg_008)
+- **[KPI]** Feed Efficiency: Eficiência alimentar. Relação entre a energia corrigida presente no leite e consumo de alimento (kg energia corrigida no leite / kg matéria seca) (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[Lote ID]** Lote D: 4 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_feed_efficiency
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4315.0, "sql_generator_ms": 3043.41, "executor_repair_ms": 114.34} (Task: pg_009)
+- **[KPI ID]** Marmitas: 107 (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_marmitas
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4115.31, "sql_generator_ms": 3002.23, "executor_repair_ms": 113.91} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3601.83, "sql_generator_ms": 4678.8, "executor_repair_ms": 106.42} (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Utilizando o valor mais recente por lote, mostre o total de vaca_mastite na fazenda Parousia. || sql=SELECT SUM(src.valor) AS valor FROM (SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'vaca_mastite'
+ORDER BY l.id, m.date_record DESC) src; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3581.72, "sql_generator_ms": 4550.78, "executor_repair_ms": 106.94} (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT 
+    l.name AS lote,
+    AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_fat,
+    AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_pro
+FROM 
+    measure m
+JOIN 
+    farm f ON f.id = m.farm_id
+JOIN 
+    lote l ON l.id = m.lote_id
+JOIN 
+    kpi k ON k.id = m.id_kpi_mea
+WHERE 
+    f.name = 'Parousia'
+    AND k.name_kpi IN ('fat', 'pro')
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+GROUP BY 
+    l.name
+ORDER BY 
+    media_fat DESC, media_pro DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4228.7, "sql_generator_ms": 3192.55, "executor_repair_llm_ms": 3332.03, "executor_repair_attempts": 2.0, "executor_repair_ms": 6604.87} (Task: pg_013)
+- **[KPI]** Total Feed Cost: Feed Cost (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  m.date_record AS data,
+  f.name AS fazenda,
+  l.name AS lote,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+ORDER BY m.value DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3535.0, "sql_generator_ms": 3126.5, "executor_repair_llm_ms": 2711.82, "executor_repair_attempts": 2.0, "executor_repair_ms": 124.62} (Task: pg_014)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[Farm ID]** Parousia: 1 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH producao_lotes AS (
+  SELECT 
+    l.name AS lote, 
+    SUM(m.value) AS total_producao
+  FROM measure m
+  JOIN farm f ON f.id = m.farm_id
+  JOIN lote l ON l.id = m.lote_id
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT 
+  (SELECT total_producao FROM producao_lotes WHERE lote = 'Lote A') -
+  (SELECT total_producao FROM producao_lotes WHERE lote = 'Lote B') AS diferenca_producao; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4254.76, "sql_generator_ms": 11725.69, "executor_repair_ms": 102.29} (Task: pg_015)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_016)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS quantidade
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3708.01, "sql_generator_ms": 4351.89, "executor_repair_ms": 122.93} (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3158.19, "sql_generator_ms": 2548.43, "executor_repair_ms": 64.35} (Task: pg_017)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_018)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT 
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3610.55, "sql_generator_ms": 2619.42, "executor_repair_ms": 108.1} (Task: pg_018)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_019)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, mes
+ORDER BY mes; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3896.76, "sql_generator_ms": 2986.01, "executor_repair_ms": 102.48} (Task: pg_019)
+- **[KPI]** Producao: Controle Leiteiro (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(eh.quality_score) AS media_quality_score
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+LEFT JOIN LATERAL (
+  SELECT (meh.payload->>'quality_score')::numeric AS quality_score
+  FROM public.measure_event_history meh
+  WHERE meh.measure_id = m.id
+  ORDER BY meh.event_at DESC
+  LIMIT 1
+) eh ON TRUE
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_quality_score DESC; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4269.13, "sql_generator_ms": 8129.82, "executor_repair_ms": 115.58} (Task: pg_020)

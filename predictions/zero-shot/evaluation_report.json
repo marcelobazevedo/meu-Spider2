@@ -2,20 +2,20 @@
   "summary": {
     "mode": "zero-shot",
     "evaluation_match_mode": "relaxed",
-    "total_tasks": 30,
+    "total_tasks": 20,
     "success_rate": 1.0,
     "exact_match_accuracy": 0.0,
-    "execution_accuracy": 0.0,
-    "execution_accuracy_value_only": 0.0,
-    "execution_error_rate": 1.0,
-    "avg_levenshtein": 0.5688,
-    "valid_efficiency_score": 0.0,
+    "execution_accuracy": 0.25,
+    "execution_accuracy_value_only": 0.25,
+    "execution_error_rate": 0.1,
+    "avg_levenshtein": 0.4279,
+    "valid_efficiency_score": 0.2397,
     "success_rate_pct": 100.0,
     "exact_match_accuracy_pct": 0.0,
-    "execution_accuracy_pct": 0.0,
-    "execution_accuracy_value_only_pct": 0.0,
-    "valid_efficiency_score_pct": 0.0,
-    "avg_levenshtein_pct": 56.88,
+    "execution_accuracy_pct": 25.0,
+    "execution_accuracy_value_only_pct": 25.0,
+    "valid_efficiency_score_pct": 23.97,
+    "avg_levenshtein_pct": 42.79,
     "status_coverage_rate": 1.0,
     "agent_timeout_rate": 0.0,
     "agent_planner_timeout_rate": 0.0,
@@ -28,21 +28,21 @@
     {
       "task_id": "pg_001",
       "em": 0,
-      "ex": 0,
-      "ex_value_only": 0,
-      "lev": 0.5568,
-      "ves": 0.0,
-      "time": 0.0549,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.3853,
+      "ves": 1.0,
+      "time": 0.0488,
       "exec_error": null
     },
     {
       "task_id": "pg_002",
       "em": 0,
-      "ex": 0,
-      "ex_value_only": 0,
-      "lev": 0.5598,
-      "ves": 0.0,
-      "time": 0.0565,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.3424,
+      "ves": 1.0,
+      "time": 0.0524,
       "exec_error": null
     },
     {
@@ -50,29 +50,29 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.5714,
+      "lev": 0.4251,
       "ves": 0.0,
-      "time": 0.0564,
+      "time": 0.0538,
       "exec_error": null
     },
     {
       "task_id": "pg_004",
       "em": 0,
-      "ex": 0,
-      "ex_value_only": 0,
-      "lev": 0.5682,
-      "ves": 0.0,
-      "time": 0.0623,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.2866,
+      "ves": 0.9466,
+      "time": 0.0601,
       "exec_error": null
     },
     {
       "task_id": "pg_005",
       "em": 0,
-      "ex": 0,
-      "ex_value_only": 0,
-      "lev": 0.5292,
-      "ves": 0.0,
-      "time": 0.0475,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.4068,
+      "ves": 1.0,
+      "time": 0.0538,
       "exec_error": null
     },
     {
@@ -80,9 +80,9 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.521,
+      "lev": 0.5752,
       "ves": 0.0,
-      "time": 0.0577,
+      "time": 0.0566,
       "exec_error": null
     },
     {
@@ -90,9 +90,9 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.5258,
+      "lev": 0.4014,
       "ves": 0.0,
-      "time": 0.0575,
+      "time": 0.0529,
       "exec_error": null
     },
     {
@@ -100,9 +100,9 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.5385,
+      "lev": 0.3993,
       "ves": 0.0,
-      "time": 0.0607,
+      "time": 0.0599,
       "exec_error": null
     },
     {
@@ -110,9 +110,9 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.5621,
+      "lev": 0.4463,
       "ves": 0.0,
-      "time": 0.0466,
+      "time": 0.0567,
       "exec_error": null
     },
     {
@@ -120,19 +120,19 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.6172,
+      "lev": 0.3814,
       "ves": 0.0,
-      "time": 0.0525,
-      "exec_error": "psql:<stdin>:7: ERROR:  missing FROM-clause entry for table \"k\"\nLINE 7: AND k.name_kpi = 'preco_leite';\n            ^"
+      "time": 0.0595,
+      "exec_error": null
     },
     {
       "task_id": "pg_011",
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.5302,
+      "lev": 0.3482,
       "ves": 0.0,
-      "time": 0.0508,
+      "time": 0.051,
       "exec_error": null
     },
     {
@@ -140,19 +140,19 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.5982,
+      "lev": 0.3146,
       "ves": 0.0,
-      "time": 0.0498,
-      "exec_error": null
+      "time": 0.0514,
+      "exec_error": "psql:<stdin>:9: ERROR:  missing FROM-clause entry for table \"k\"\nLINE 7:     WHERE f.name = 'Parousia' AND k.name_kpi = 'vaca_mastite...\n                                          ^"
     },
     {
       "task_id": "pg_013",
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.6853,
+      "lev": 0.3445,
       "ves": 0.0,
-      "time": 0.0591,
+      "time": 0.0575,
       "exec_error": null
     },
     {
@@ -160,9 +160,9 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.6587,
+      "lev": 0.5781,
       "ves": 0.0,
-      "time": 0.0537,
+      "time": 0.0508,
       "exec_error": null
     },
     {
@@ -170,9 +170,9 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.599,
+      "lev": 0.5247,
       "ves": 0.0,
-      "time": 0.0537,
+      "time": 0.0561,
       "exec_error": null
     },
     {
@@ -180,9 +180,9 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.6683,
+      "lev": 0.3779,
       "ves": 0.0,
-      "time": 0.0509,
+      "time": 0.0537,
       "exec_error": null
     },
     {
@@ -190,19 +190,19 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.5905,
+      "lev": 0.4715,
       "ves": 0.0,
-      "time": 0.0593,
+      "time": 0.0521,
       "exec_error": null
     },
     {
       "task_id": "pg_018",
       "em": 0,
-      "ex": 0,
-      "ex_value_only": 0,
-      "lev": 0.6286,
-      "ves": 0.0,
-      "time": 0.0532,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.3167,
+      "ves": 0.848,
+      "time": 0.0579,
       "exec_error": null
     },
     {
@@ -210,9 +210,9 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.7019,
+      "lev": 0.6313,
       "ves": 0.0,
-      "time": 0.0594,
+      "time": 0.0609,
       "exec_error": null
     },
     {
@@ -220,110 +220,10 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.6978,
+      "lev": 0.6007,
       "ves": 0.0,
-      "time": 0.0547,
-      "exec_error": "psql:<stdin>:10: ERROR:  missing FROM-clause entry for table \"k\"\nLINE 5:     WHERE k.name_kpi = 'Ingest\u00e3o'\n                  ^"
-    },
-    {
-      "task_id": "pg_021",
-      "em": 0,
-      "ex": 0,
-      "ex_value_only": 0,
-      "lev": 0.4068,
-      "ves": 0.0,
-      "time": 0.0576,
-      "exec_error": null
-    },
-    {
-      "task_id": "pg_022",
-      "em": 0,
-      "ex": 0,
-      "ex_value_only": 0,
-      "lev": 0.3388,
-      "ves": 0.0,
-      "time": 0.0546,
-      "exec_error": null
-    },
-    {
-      "task_id": "pg_023",
-      "em": 0,
-      "ex": 0,
-      "ex_value_only": 0,
-      "lev": 0.6288,
-      "ves": 0.0,
-      "time": 0.06,
-      "exec_error": null
-    },
-    {
-      "task_id": "pg_024",
-      "em": 0,
-      "ex": 0,
-      "ex_value_only": 0,
-      "lev": 0.4016,
-      "ves": 0.0,
-      "time": 0.0582,
-      "exec_error": null
-    },
-    {
-      "task_id": "pg_025",
-      "em": 0,
-      "ex": 0,
-      "ex_value_only": 0,
-      "lev": 0.6667,
-      "ves": 0.0,
-      "time": 0.0537,
-      "exec_error": null
-    },
-    {
-      "task_id": "pg_026",
-      "em": 0,
-      "ex": 0,
-      "ex_value_only": 0,
-      "lev": 0.6546,
-      "ves": 0.0,
-      "time": 0.0541,
-      "exec_error": null
-    },
-    {
-      "task_id": "pg_027",
-      "em": 0,
-      "ex": 0,
-      "ex_value_only": 0,
-      "lev": 0.5333,
-      "ves": 0.0,
-      "time": 0.0594,
-      "exec_error": null
-    },
-    {
-      "task_id": "pg_028",
-      "em": 0,
-      "ex": 0,
-      "ex_value_only": 0,
-      "lev": 0.5338,
-      "ves": 0.0,
-      "time": 0.0538,
-      "exec_error": null
-    },
-    {
-      "task_id": "pg_029",
-      "em": 0,
-      "ex": 0,
-      "ex_value_only": 0,
-      "lev": 0.481,
-      "ves": 0.0,
-      "time": 0.0614,
-      "exec_error": null
-    },
-    {
-      "task_id": "pg_030",
-      "em": 0,
-      "ex": 0,
-      "ex_value_only": 0,
-      "lev": 0.5105,
-      "ves": 0.0,
-      "time": 0.0531,
-      "exec_error": null
+      "time": 0.0585,
+      "exec_error": "psql:<stdin>:28: ERROR:  invalid input syntax for type numeric: \"quality_score\"\nLINE 4:         meh.payload->>'quality_score'::numeric AS quality_sc...\n                              ^"
     }
   ]
 }

@@ -1,7 +1,11 @@
-SELECT MIN(m.value) AS menor_valor_faturamento
+SELECT
+  SUM(m.value) AS total_marmitas
 FROM measure m
-JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN farm f ON f.id = m.farm_id
 JOIN lote l ON l.id = m.lote_id
-WHERE l.name = 'Lote E'
-  AND m.date_record >= DATE '2026-02-01'
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
   AND m.date_record < DATE '2026-03-01';

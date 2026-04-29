@@ -1,9 +1,10 @@
-SELECT DISTINCT ON (l.id)
-  l.name AS lote,
-  m.value AS faturamento_mais_recente,
-  m.date_record AS data_registro
-FROM public.measure m
-JOIN public.lote l ON l.id = m.lote_id
-JOIN public.kpi k ON k.id = m.id_kpi_mea
-WHERE k.name_kpi = 'Faturamento com leite'
-ORDER BY l.id, m.date_record DESC;
+SELECT 
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS soma_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY mes
+ORDER BY mes;

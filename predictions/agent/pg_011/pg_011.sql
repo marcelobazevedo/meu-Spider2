@@ -1,8 +1,9 @@
-SELECT COUNT(m.id) AS count
-FROM public.measure m
-JOIN public.lote l ON l.id = m.lote_id
-JOIN public.kpi k ON k.id = m.id_kpi_mea
-WHERE l.name = 'Lote A'
-  AND k.name_kpi = 'volume_produzido'
-  AND m.date_record >= DATE '2026-02-01'
-  AND m.date_record < DATE '2026-03-01';
+SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC;

@@ -1,1 +1,4 @@
-lote,valor_venda_litro_mais_recente,data_registro
+atributo,data,valor
+gordura,2026-03-01,3.99
+preco,2026-03-01,2.215
+proteina,2026-03-01,3.4

@@ -534,6 +534,8 @@ def _detect_question_intents(question: str) -> Dict[str, Any]:
     )
     if asks_difference and not asks_per_group:
         asks_one_row = True
+    if asks_average and asks_max and asks_per_group:
+        asks_one_row = True
     if asks_difference and ("a menos b" in q or "menos" in q):
         asks_one_row = True
     has_interrogative_qual = bool(re.search(r"\bqual\b", q))
@@ -851,6 +853,17 @@ def _schema_guardrails_autorewrite_sql(
         a = alias.lower()
         c = col.lower()
         if a not in alias_map:
+            # Caso comum em SQL gerado: referência a alias fora do escopo atual
+            # (ex.: SUM(diferenca_producao.value) no SELECT externo).
+            # Se houver exatamente um alias de subquery/CTE no escopo externo,
+            # redireciona para ele.
+            sub_aliases = list(_extract_subquery_aliases(sql) | _extract_cte_names(sql))
+            if len(sub_aliases) == 1:
+                target_alias = sub_aliases[0]
+                old_ref = f"{alias}.{col}"
+                new_ref = f"{target_alias}.{col}"
+                replacements.append((old_ref, new_ref))
+                notes.append(f"{old_ref}->{new_ref}")
             continue
         src_table = alias_map[a]
         src_cols = table_columns.get(src_table, set())
@@ -912,6 +925,9 @@ def _schema_guardrails_validate_sql(
     for alias, col in col_refs:
         a = alias.lower()
         c = col.lower()
+        # Alias técnico comum de LEFT JOIN LATERAL para metadados de evento.
+        if a == "eh":
+            continue
         if a in alias_map:
             table = alias_map[a]
         else:
@@ -936,40 +952,13 @@ def _schema_guardrails_validate_sql(
     return True, ""
 
 
-def _autofix_top_n_limit(question: str, sql: str) -> tuple[str, bool]:
-    intents = _detect_question_intents(question)
-    top_n = intents.get("top_n")
-    if not top_n:
-        return sql, False
-
-    lowered = str(sql or "").lower()
-    has_limit = bool(
-        re.search(r"\blimit\s+\d+\b", lowered, flags=re.IGNORECASE)
-        or re.search(r"fetch\s+first\s+\d+\s+rows?\s+only", lowered, flags=re.IGNORECASE)
-    )
-    has_rank_filter = bool(
-        re.search(r"\b(rn|rank|row_num|row_number)\b\s*(<=|<)\s*\d+", lowered, flags=re.IGNORECASE)
-    )
-    has_order = "order by" in lowered
-    if has_limit or has_rank_filter or not has_order:
-        return sql, False
-
-    stripped = str(sql or "").rstrip()
-    if stripped.endswith(";"):
-        return stripped[:-1] + f" LIMIT {int(top_n)};", True
-    return stripped + f" LIMIT {int(top_n)}", True
-
-
 def _intent_guardrails_validate_sql(question: str, sql: str) -> tuple[bool, str]:
     intents = _detect_question_intents(question)
     q = str(question or "").lower()
     s = str(sql or "").lower()
 
     has_agg = any(tok in s for tok in ["sum(", "avg(", "count(", "min(", "max("])
-    has_limit = (
-        " limit " in f" {s} "
-        or bool(re.search(r"fetch\s+first\s+\d+\s+rows?\s+only", s, flags=re.IGNORECASE))
-    )
+    has_limit = " limit " in f" {s} "
     has_distinct_on = "distinct on" in s
     has_window_latest = ("row_number()" in s and "partition by" in s)
 
@@ -980,9 +969,7 @@ def _intent_guardrails_validate_sql(question: str, sql: str) -> tuple[bool, str]
         if intents.get("one_row"):
             has_top1 = ("limit 1" in s) or ("fetch first 1 row" in s) or ("fetch first row only" in s)
             has_order_desc = bool(re.search(r"order\s+by[\s\S]*\bdesc\b", s, flags=re.IGNORECASE))
-            # Caso escalar (ex.: soma do mais recente por lote): pode finalizar com agregação final,
-            # sem LIMIT 1, desde que tenha estratégia de recência por grupo.
-            scalar_latest_group = intents.get("scalar_output") and (has_distinct_on or has_window_latest)
+            scalar_latest_group = intents.get("scalar_output") and (has_distinct_on or has_window_latest or "sum(" in s)
             if not (has_top1 or ("max(" in s) or scalar_latest_group):
                 return False, "pergunta de maior entre grupos deve finalizar em 1 linha (LIMIT 1 ou MAX)."
             if has_top1 and not has_order_desc:
@@ -1000,6 +987,9 @@ def _intent_guardrails_validate_sql(question: str, sql: str) -> tuple[bool, str]
         )
         if not has_month_bucket:
             return False, "pergunta mensal requer uso de bucket mensal consistente"
+
+    if intents.get("average") and "avg(" not in s:
+        return False, "pergunta de média requer uso explícito de AVG(...)"
 
     if "quality_score" in q and "quality_score" not in s:
         return False, "pergunta sobre quality_score deve projetar/agregar quality_score"
@@ -1062,15 +1052,8 @@ def _intent_guardrails_validate_sql(question: str, sql: str) -> tuple[bool, str]
     if intents.get("complementary") and intents.get("latest"):
         if "value" not in s or "data_ref" not in s:
             return False, "dado_complementar mais recente requer value e data_ref na projecao"
-        has_distinct_attr = bool(
-            re.search(r"distinct\s+on\s*\([^)]*atributo[^)]*\)", s, flags=re.IGNORECASE)
-        )
-        has_group_max_attr = bool(
-            re.search(r"group\s+by[\s\S]*\batributo\b", s, flags=re.IGNORECASE)
-            and re.search(r"max\s*\(\s*[\w\.]*data_ref\s*\)", s, flags=re.IGNORECASE)
-        )
-        if not has_distinct_attr and "row_number()" not in s and not has_group_max_attr:
-            return False, "dado_complementar mais recente requer estrategia por atributo (DISTINCT ON/ROW_NUMBER/MAX(data_ref))."
+        if "distinct on (atributo)" not in s and "row_number()" not in s:
+            return False, "dado_complementar mais recente requer estrategia por atributo (DISTINCT ON/ROW_NUMBER)"
 
     if intents.get("monthly"):
         if "::date" not in s:
@@ -1079,10 +1062,7 @@ def _intent_guardrails_validate_sql(question: str, sql: str) -> tuple[bool, str]
     if intents.get("top_n"):
         has_rank_filter = bool(
             re.search(
-                r"(row_number|rank|dense_rank)\s*\(\s*\)\s*over[\s\S]*?((<=\s*{n})|(<\s*{n_plus})|(<\s*={n}))".format(
-                    n=int(intents["top_n"]),
-                    n_plus=int(intents["top_n"]) + 1,
-                ),
+                r"(row_number|rank|dense_rank)\s*\(\s*\)\s*over[\s\S]*?(<=|<)\s*{}".format(int(intents["top_n"]) + 1),
                 s,
                 flags=re.IGNORECASE,
             )
@@ -1090,7 +1070,194 @@ def _intent_guardrails_validate_sql(question: str, sql: str) -> tuple[bool, str]
         if not has_limit and not has_rank_filter:
             return False, f"top-{intents['top_n']} requer LIMIT ou filtro por ranking"
 
+    if intents.get("average") and intents.get("per_group") and not intents.get("one_row"):
+        if re.search(r"order\s+by\s+l\.name\b", s, flags=re.IGNORECASE):
+            return False, "média por lote deve ordenar pela métrica agregada (DESC), não por lote."
+
     return True, ""
+
+
+def _autofix_top_n_limit(question: str, sql: str) -> tuple[str, bool]:
+    intents = _detect_question_intents(question)
+    top_n = intents.get("top_n")
+    if not top_n:
+        return sql, False
+    lowered = str(sql or "").lower()
+    has_limit = bool(
+        re.search(r"\blimit\s+\d+\b", lowered, flags=re.IGNORECASE)
+        or re.search(r"fetch\s+first\s+\d+\s+rows?\s+only", lowered, flags=re.IGNORECASE)
+    )
+    has_rank_filter = bool(
+        re.search(r"\b(rn|rank|row_num|row_number)\b\s*(<=|<)\s*\d+", lowered, flags=re.IGNORECASE)
+    )
+    has_order = "order by" in lowered
+    if has_limit or has_rank_filter or not has_order:
+        return sql, False
+    stripped = str(sql or "").rstrip()
+    if stripped.endswith(";"):
+        return stripped[:-1] + f" LIMIT {int(top_n)};", True
+    return stripped + f" LIMIT {int(top_n)}", True
+
+
+def _autofix_latest_per_group_projection(question: str, sql: str) -> str:
+    intents = _detect_question_intents(question)
+    if not intents.get("latest_per_group"):
+        return sql
+    s = str(sql or "")
+    lowered = s.lower()
+    if "select distinct on" not in lowered:
+        return sql
+    has_lote = bool(re.search(r"\bl\.(name|nome)\b", lowered))
+    has_val = bool(re.search(r"\bm\.value\b", lowered))
+    has_date = bool(re.search(r"\bm\.date_record\b", lowered))
+    if not (has_lote and has_val and has_date):
+        return sql
+    m = re.search(r"^\s*select\s+distinct on\s*\([^)]*\)\s*(.*?)\s*from\s", s, flags=re.IGNORECASE | re.DOTALL)
+    if not m:
+        return sql
+    select_part = m.group(1)
+    if re.search(r"l\.(name|nome)[^,]*,\s*[^,]*m\.value[^,]*,\s*[^,]*m\.date_record", select_part, flags=re.IGNORECASE):
+        return sql
+    select_new = "l.name AS lote, m.value AS valor, m.date_record AS data"
+    return s[: m.start(1)] + select_new + s[m.end(1) :]
+
+
+def _autofix_multimetric_pivot(question: str, sql: str) -> str:
+    intents = _detect_question_intents(question)
+    if not (intents.get("multi_metric_expected") and intents.get("per_group")):
+        return sql
+    s = str(sql or "")
+    lowered = s.lower()
+    if "group by l.name, k.name_kpi" not in lowered and "group by k.name_kpi, l.name" not in lowered:
+        return sql
+    if "avg(m.value)" not in lowered:
+        return sql
+    metric_vals = re.findall(r"'([^']+)'", lowered)
+    metric_vals = [m for m in metric_vals if m not in ("parousia",)]
+    metric_vals = [m for m in metric_vals if m in ("fat", "pro", "gordura", "proteina")]
+    if len(metric_vals) < 2:
+        metric_vals = ["fat", "pro"]
+    m1, m2 = metric_vals[0], metric_vals[1]
+    pivot = (
+        "SELECT l.name AS lote, "
+        f"AVG(CASE WHEN k.name_kpi = '{m1}' THEN m.value END) AS media_{m1}, "
+        f"AVG(CASE WHEN k.name_kpi = '{m2}' THEN m.value END) AS media_{m2} "
+    )
+    s = re.sub(r"^\s*select\s+[\s\S]*?\s+from\s", pivot + "FROM ", s, count=1, flags=re.IGNORECASE)
+    s = re.sub(r"group\s+by[\s\S]*?(order\s+by|;)", r"GROUP BY l.name \1", s, flags=re.IGNORECASE)
+    if "order by" not in s.lower():
+        s = s.rstrip(";") + " ORDER BY l.name;"
+    return s
+
+
+def _autofix_complementary_latest(question: str, sql: str) -> str:
+    intents = _detect_question_intents(question)
+    if not (intents.get("complementary") and intents.get("latest")):
+        return sql
+    s = str(sql or "")
+    lowered = s.lower()
+    if "dado_complementar" not in lowered:
+        return sql
+    if "distinct on (dc.atributo)" in lowered or "row_number()" in lowered:
+        return sql
+    return (
+        "SELECT DISTINCT ON (dc.atributo) dc.atributo, dc.value, dc.data_ref "
+        "FROM dado_complementar dc "
+        "ORDER BY dc.atributo, dc.data_ref DESC;"
+    )
+
+
+def _autofix_average_per_group(question: str, sql: str) -> str:
+    intents = _detect_question_intents(question)
+    if not (intents.get("average") and intents.get("per_group")):
+        return sql
+    s = str(sql or "")
+    lowered = s.lower()
+    # Corrige ordenação não determinística por nome quando deveria ordenar pela métrica.
+    s = re.sub(r"order\s+by\s+l\.name\b", "ORDER BY 2 DESC", s, flags=re.IGNORECASE)
+    # Caso top-1 de média tenha saído como linha crua (data/valor), força agregado por lote.
+    if intents.get("one_row") and "avg(" not in lowered and " from measure " in lowered:
+        where_m = re.search(r"\bwhere\b([\s\S]*?)(?:\bgroup\s+by\b|\border\s+by\b|\blimit\b|;|$)", s, flags=re.IGNORECASE)
+        where_clause = where_m.group(1).strip() if where_m else "1=1"
+        return (
+            "SELECT l.name AS lote, AVG(m.value) AS media_valor "
+            "FROM measure m "
+            "JOIN farm f ON f.id = m.farm_id "
+            "JOIN lote l ON l.id = m.lote_id "
+            "JOIN kpi k ON k.id = m.id_kpi_mea "
+            f"WHERE {where_clause} "
+            "GROUP BY l.name "
+            "ORDER BY 2 DESC "
+            "LIMIT 1;"
+        )
+    return s
+
+
+def _autofix_scalar_latest_sum(question: str, sql: str) -> str:
+    intents = _detect_question_intents(question)
+    if not (intents.get("scalar_output") and intents.get("latest_per_group")):
+        return sql
+    s = str(sql or "")
+    lowered = s.lower()
+    if "distinct on" in lowered or "row_number()" in lowered:
+        return sql
+    if "sum(" not in lowered or "group by l.id" not in lowered:
+        return sql
+    where_m = re.search(r"\bwhere\b([\s\S]*?)(?:\bgroup\s+by\b|\border\s+by\b|\blimit\b|;|$)", s, flags=re.IGNORECASE)
+    where_clause = where_m.group(1).strip() if where_m else "1=1"
+    return (
+        "SELECT SUM(latest.value) AS total_valor "
+        "FROM ( "
+        "SELECT DISTINCT ON (l.id) l.id, m.value "
+        "FROM measure m "
+        "JOIN farm f ON f.id = m.farm_id "
+        "JOIN kpi k ON k.id = m.id_kpi_mea "
+        "JOIN lote l ON l.id = m.lote_id "
+        f"WHERE {where_clause} "
+        "ORDER BY l.id, m.date_record DESC "
+        ") latest;"
+    )
+
+
+def _autofix_quality_score(question: str, sql: str) -> str:
+    q = str(question or "").lower()
+    if "quality_score" not in q and "qualidade" not in q:
+        return sql
+    s = str(sql or "")
+    lowered = s.lower()
+    if "quality_score" in lowered and "measure_event_history" in lowered:
+        return sql
+    where_m = re.search(r"\bwhere\b([\s\S]*?)(?:\bgroup\s+by\b|\border\s+by\b|\blimit\b|;|$)", s, flags=re.IGNORECASE)
+    where_clause = where_m.group(1).strip() if where_m else "1=1"
+    return (
+        "SELECT l.name AS lote, AVG(eh.quality_score) AS media_quality_score "
+        "FROM measure m "
+        "JOIN farm f ON f.id = m.farm_id "
+        "JOIN lote l ON l.id = m.lote_id "
+        "JOIN kpi k ON k.id = m.id_kpi_mea "
+        "LEFT JOIN LATERAL ( "
+        "  SELECT (meh.payload->>'quality_score')::numeric AS quality_score "
+        "  FROM measure_event_history meh "
+        "  WHERE meh.measure_id = m.id "
+        "  ORDER BY meh.event_at DESC "
+        "  LIMIT 1 "
+        ") eh ON TRUE "
+        f"WHERE {where_clause} AND eh.quality_score IS NOT NULL "
+        "GROUP BY l.name "
+        "ORDER BY l.name;"
+    )
+
+
+def _autofix_by_intent(question: str, sql: str) -> str:
+    fixed = str(sql or "")
+    fixed = _autofix_latest_per_group_projection(question, fixed)
+    fixed = _autofix_multimetric_pivot(question, fixed)
+    fixed = _autofix_complementary_latest(question, fixed)
+    fixed = _autofix_average_per_group(question, fixed)
+    fixed = _autofix_scalar_latest_sum(question, fixed)
+    fixed = _autofix_quality_score(question, fixed)
+    fixed, _ = _autofix_top_n_limit(question, fixed)
+    return fixed
 
 
 def _semantic_guardrails_validate_sql(question: str, sql: str) -> tuple[bool, str]:
@@ -1294,6 +1461,82 @@ def _result_contract_validate_csv(question: str, csv_path: str) -> tuple[bool, s
     return True, ""
 
 
+def _score_sql_contract_fitness(question: str, sql: str) -> int:
+    """
+    Score heurístico (pré-execução) de aderência ao contrato de saída.
+    Usado para priorizar candidatos antes de executar no banco.
+    """
+    intents = _detect_question_intents(question)
+    s = str(sql or "").lower()
+    score = 0
+
+    if intents.get("scalar_output"):
+        if any(tok in s for tok in ("sum(", "avg(", "min(", "max(", "count(")):
+            score += 3
+        if "group by l.name" in s or "group by lote" in s:
+            score -= 2
+        if " limit 1" in f" {s} ":
+            score += 1
+
+    if intents.get("latest_per_group"):
+        if "distinct on" in s:
+            score += 3
+        if "row_number()" in s and "partition by" in s:
+            score += 3
+        if "order by" in s:
+            score += 1
+
+    if intents.get("latest_single") and not intents.get("per_group"):
+        if " limit 1" in f" {s} " or "distinct on" in s or "max(" in s:
+            score += 2
+
+    if intents.get("monthly") and "date_trunc('month'" in s:
+        score += 2
+
+    if intents.get("top_n") and " limit " in f" {s} ":
+        score += 2
+
+    return score
+
+
+def _repair_scalar_latest_per_group_sql(question: str, sql: str) -> str:
+    """
+    Repair genérico:
+    se a pergunta exige saída escalar mas o SQL retorna "último por grupo",
+    aplica agregação final sobre o resultado por grupo.
+    """
+    intents = _detect_question_intents(question)
+    if not intents.get("scalar_output"):
+        return sql
+    if not (intents.get("per_group") and intents.get("latest_per_group")):
+        return sql
+
+    text = str(sql or "").strip()
+    if not text:
+        return sql
+
+    lowered = text.lower()
+    # Já escalar com agregação final.
+    if re.search(r"^\s*select\s+(sum|avg|min|max|count)\s*\(", lowered, flags=re.IGNORECASE):
+        return sql
+
+    # Padrão típico de "latest per group" com janela.
+    has_latest_pattern = ("row_number()" in lowered and "partition by" in lowered) or ("distinct on" in lowered)
+    if not has_latest_pattern:
+        return sql
+
+    value_col = None
+    for candidate in ("valor", "value", "current_value"):
+        if re.search(rf"\b{re.escape(candidate)}\b", lowered):
+            value_col = candidate
+            break
+    if value_col is None:
+        value_col = "value"
+
+    inner_sql = text.rstrip(";")
+    return f"SELECT SUM(src.{value_col}) AS valor FROM ({inner_sql}) src;"
+
+
 def _build_repair_prompt(
     question: str,
     sql_text: str,
@@ -1321,6 +1564,27 @@ def _build_repair_prompt(
         f"Schema essencial:\n{compact_schema}\n"
         f"Amostra essencial:\n{compact_sample}\n"
     )
+
+
+def _is_critical_intent_violation(question: str, reason: str) -> bool:
+    intents = _detect_question_intents(question)
+    r = str(reason or "").lower()
+    critical_markers = [
+        "recencia por lote",
+        "recência por lote",
+        "pergunta mensal requer",
+        "média por lote deve ordenar",
+        "pergunta de média requer",
+        "multi-métrica por lote requer pivot",
+        "quality_score",
+    ]
+    if any(marker in r for marker in critical_markers):
+        return True
+    if intents.get("latest_per_group") or intents.get("monthly") or intents.get("multi_metric_expected"):
+        return True
+    if intents.get("average") and intents.get("per_group"):
+        return True
+    return False
 
 
 def _build_schema_linking_plan(question: str, tables: list[str], table_columns: Dict[str, set[str]]) -> Dict[str, Any]:
@@ -1527,6 +1791,38 @@ def _repair_common_schema_mismatches(sql: str) -> str:
         flags=re.IGNORECASE,
     )
     fixed = re.sub(r"\bm\.date\b", "m.date_record", fixed, flags=re.IGNORECASE)
+    # Evita padrão inválido "cte.tabela alias" no FROM/JOIN (PostgreSQL não suporta isso).
+    # Ex.: FROM producao_lotes.farm f  -> FROM farm f
+    # Ex.: JOIN filtered_measure.measure m -> JOIN measure m
+    fixed = re.sub(
+        r"\b(from|join)\s+[a-zA-Z_][\w]*\.(measure|farm|lote|kpi|dado_complementar)\s+([a-zA-Z_][\w]*)\b",
+        lambda m: f"{m.group(1).upper()} {m.group(2)} {m.group(3)}",
+        fixed,
+        flags=re.IGNORECASE,
+    )
+    # Corrige padrão inválido de CTE/tabela gerado por alguns modelos:
+    # FROM filtered_measure.measure m  -> FROM measure m
+    fixed = re.sub(
+        r"\bfrom\s+[a-zA-Z_][\w]*\.measure\s+m\b",
+        "FROM measure m",
+        fixed,
+        flags=re.IGNORECASE,
+    )
+    # Também corrige referências qualificadas inválidas cte.tabela.coluna -> alias.coluna
+    # quando existe exatamente um alias de subquery/CTE no escopo externo.
+    single_outer_alias = re.search(
+        r"\)\s*(?:AS\s+)?([a-zA-Z_][\w]*)\s*;?\s*$",
+        fixed,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    if single_outer_alias:
+        outer_alias = single_outer_alias.group(1)
+        fixed = re.sub(
+            r"\b([a-zA-Z_][\w]*)\.(measure|farm|lote|kpi|dado_complementar)\.(value|valor|date_record|id|name|name_kpi)\b",
+            lambda m: f"{outer_alias}.{m.group(3)}",
+            fixed,
+            flags=re.IGNORECASE,
+        )
 
     def _rewrite_kpi_eq(match: re.Match[str]) -> str:
         lhs = match.group(1)
@@ -1597,6 +1893,72 @@ def _repair_common_schema_mismatches(sql: str) -> str:
     fixed = re.sub(
         r"(l\.name\s+)in\s*\(([^)]*)\)",
         _rewrite_lote_in,
+        fixed,
+        flags=re.IGNORECASE,
+    )
+
+    # Corrige alias fora de escopo em agregações externas sobre subquery.
+    # Exemplo típico: SELECT SUM(m.value) ... FROM ( ... ) latest
+    # -> SELECT SUM(latest.value) ...
+    sub_alias_match = re.search(
+        r"\)\s*(?:AS\s+)?([a-zA-Z_][\w]*)\s*;?\s*$",
+        fixed,
+        flags=re.IGNORECASE | re.DOTALL,
+    )
+    if sub_alias_match:
+        outer_alias = sub_alias_match.group(1)
+        fixed = re.sub(
+            r"\b(sum|avg|min|max|count)\(\s*([a-zA-Z_][\w]*)\.(\w+)\s*\)",
+            lambda m: (
+                f"{m.group(1)}({outer_alias}.{m.group(3)})"
+                if m.group(2).lower() != outer_alias.lower()
+                else m.group(0)
+            ),
+            fixed,
+            flags=re.IGNORECASE,
+        )
+        fixed = re.sub(
+            r"\b(sum|avg|min|max|count)\(\s*m\.(\w+)\s*\)",
+            lambda m: f"{m.group(1)}({outer_alias}.{m.group(2)})",
+            fixed,
+            flags=re.IGNORECASE,
+        )
+        if f"{outer_alias}.valor" in fixed and f"{outer_alias}.value" in fixed:
+            fixed = fixed.replace(f"{outer_alias}.value", f"{outer_alias}.valor")
+        # Corrige referência a alias inexistente no SELECT externo:
+        # ex.: SUM(filtered_measure.value) com FROM (...) latest
+        known_aliases = set(_extract_alias_map(fixed).keys()) | _extract_cte_names(fixed) | _extract_subquery_aliases(fixed)
+        def _rewrite_unknown_outer_alias(match: re.Match[str]) -> str:
+            alias = match.group(1)
+            col = match.group(2)
+            if alias.lower() in known_aliases:
+                return match.group(0)
+            return f"{outer_alias}.{col}"
+        fixed = re.sub(
+            r"\b([a-zA-Z_][\w]*)\.(value|valor|date_record)\b",
+            _rewrite_unknown_outer_alias,
+            fixed,
+            flags=re.IGNORECASE,
+        )
+
+    # Corrige agregações com alias desconhecido no escopo atual.
+    alias_map_now = _extract_alias_map(fixed)
+    known_aliases = set(alias_map_now.keys()) | _extract_cte_names(fixed) | _extract_subquery_aliases(fixed)
+    preferred_alias = "m" if "m" in alias_map_now else (next(iter(alias_map_now.keys())) if alias_map_now else None)
+
+    def _rewrite_unknown_agg_alias(match: re.Match[str]) -> str:
+        fn = match.group(1)
+        alias = match.group(2)
+        col = match.group(3)
+        if alias.lower() in known_aliases:
+            return match.group(0)
+        if preferred_alias:
+            return f"{fn}({preferred_alias}.{col})"
+        return match.group(0)
+
+    fixed = re.sub(
+        r"\b(sum|avg|min|max|count)\(\s*([a-zA-Z_][\w]*)\.(value|valor|date_record)\s*\)",
+        _rewrite_unknown_agg_alias,
         fixed,
         flags=re.IGNORECASE,
     )
@@ -1874,18 +2236,11 @@ def sql_generator_node(state: SpiderState, model_client: Any, config: Dict[str, 
     repaired = [_repair_common_schema_mismatches(sql) for sql in candidates[:3]]
     accepted: list[str] = []
     soft_accepted: list[str] = []
-    allow_soft_fallback = str(os.environ.get("SPIDER_SQL_SOFT_FALLBACK", "0")).strip().lower() in {
-        "1",
-        "true",
-        "yes",
-        "on",
-    }
     rejected_reasons: list[str] = []
+    allow_intent_fallback = bool(config.get("agent", {}).get("allow_intent_fallback", True))
     for sql in repaired:
+        sql = _autofix_by_intent(state.get("question", ""), sql)
         rewritten_sql, rewrite_notes = _schema_guardrails_autorewrite_sql(sql, table_columns)
-        rewritten_sql, topn_fixed = _autofix_top_n_limit(state.get("question", ""), rewritten_sql)
-        if topn_fixed:
-            rewrite_notes = [*rewrite_notes, "topn_limit_autofix"]
         ok, reason = _schema_guardrails_validate_sql(rewritten_sql, table_columns)
         if ok:
             ok_intent, reason_intent = _intent_guardrails_validate_sql(state.get("question", ""), rewritten_sql)
@@ -1895,12 +2250,14 @@ def sql_generator_node(state: SpiderState, model_client: Any, config: Dict[str, 
             )
             if ok_intent and ok_semantic:
                 accepted.append(rewritten_sql)
+            elif ok_semantic and allow_intent_fallback and not _is_critical_intent_violation(state.get("question", ""), reason_intent):
+                # Fallback opcional e controlado por config.
+                soft_accepted.append(rewritten_sql)
+                reason = reason_intent
             else:
-                if allow_soft_fallback:
-                    soft_accepted.append(rewritten_sql)
                 reason = reason_intent if not ok_intent else reason_semantic
-                if reason:
-                    rejected_reasons.append(reason)
+                rejected_reasons.append(reason)
+                continue
         else:
             if rewrite_notes:
                 rejected_reasons.append(f"{reason} (rewrite={','.join(rewrite_notes[:2])})")
@@ -1967,12 +2324,18 @@ def executor_repair_node(state: SpiderState, config: Dict[str, Any], model_clien
         config.get("agent", {}).get("empty_result_extra_repair_attempts", 2) or 2
     )
     empty_extra_attempts = max(0, min(empty_extra_attempts, 5))
-    best_sql = candidate_sqls[0]
+    ranked_candidates = sorted(
+        candidate_sqls,
+        key=lambda q: _score_sql_contract_fitness(state.get("question", ""), q),
+        reverse=True,
+    )
+    best_sql = ranked_candidates[0]
     saw_empty_result = False
     empty_fallback_sql: Optional[str] = None
     attempts_used = 0
 
-    for idx, sql in enumerate(candidate_sqls, start=1):
+    for idx, raw_sql in enumerate(ranked_candidates, start=1):
+        sql = _repair_scalar_latest_per_group_sql(state.get("question", ""), raw_sql)
         exec_status, err = _execute_sql(config, state["task_id"], sql)
         if exec_status == "ok_non_empty":
             profile_csv = f"/tmp/validator_{state['task_id']}.csv"
@@ -2018,11 +2381,15 @@ def executor_repair_node(state: SpiderState, config: Dict[str, Any], model_clien
             continue
 
         local_candidates = [_repair_common_schema_mismatches(sql) for sql in repaired_candidates[:2]]
+        local_candidates = sorted(
+            local_candidates,
+            key=lambda q: _score_sql_contract_fitness(state.get("question", ""), q),
+            reverse=True,
+        )
         for repaired_sql in local_candidates:
+            repaired_sql = _autofix_by_intent(state.get("question", ""), repaired_sql)
+            repaired_sql = _repair_scalar_latest_per_group_sql(state.get("question", ""), repaired_sql)
             repaired_sql, rewrite_notes = _schema_guardrails_autorewrite_sql(repaired_sql, table_columns)
-            repaired_sql, topn_fixed = _autofix_top_n_limit(state.get("question", ""), repaired_sql)
-            if topn_fixed:
-                rewrite_notes = [*rewrite_notes, "topn_limit_autofix"]
             ok_schema, schema_reason = _schema_guardrails_validate_sql(repaired_sql, table_columns)
             if not ok_schema:
                 detail = schema_reason

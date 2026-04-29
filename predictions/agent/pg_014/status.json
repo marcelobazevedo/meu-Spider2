@@ -1,9 +1,9 @@
 {
   "task_id": "pg_014",
   "mode": "agent",
-  "started_at": "2026-04-28T22:00:46.190122+00:00",
-  "finished_at": "2026-04-28T22:01:46.187203+00:00",
-  "duration": 59.996993348000615,
+  "started_at": "2026-04-29T22:06:20.791035+00:00",
+  "finished_at": "2026-04-29T22:06:45.284560+00:00",
+  "duration": 24.493433133997314,
   "success": true,
   "error_type": null,
   "error_message": null,
@@ -11,16 +11,16 @@
   "cache_hit": false,
   "fallback_used": false,
   "validated": true,
-  "retry_count": 2,
+  "retry_count": 1,
   "fatal_error": null,
   "last_db_error": null,
-  "retry_hint": "Falha de execu\u00e7\u00e3o SQL. \u00daltimo erro: candidate_1: Resultado vazio (0 linhas).; repair_attempt_1: pergunta por grupo com agrega\u00e7\u00e3o requer GROUP BY ou estrat\u00e9gia equivalente. Revise joins, nomes de coluna e filtros.",
+  "retry_hint": "Candidato SQL aceito por fallback de inten\u00e7\u00e3o; validar ader\u00eancia sem\u00e2ntica na execu\u00e7\u00e3o/resultado.",
   "candidate_errors": [],
   "stage_metrics": {
-    "planner_ms": 3512.22,
-    "sql_generator_ms": 5095.33,
-    "executor_repair_llm_ms": 3339.09,
-    "executor_repair_attempts": 4.0,
-    "executor_repair_ms": 115.23
+    "planner_ms": 3535.0,
+    "sql_generator_ms": 3126.5,
+    "executor_repair_llm_ms": 2711.82,
+    "executor_repair_attempts": 2.0,
+    "executor_repair_ms": 124.62
   }
 }

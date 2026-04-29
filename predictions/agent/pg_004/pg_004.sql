@@ -1,11 +1,9 @@
-SELECT l.name AS lote,
-       m.date_record,
-       SUM(m.value) AS ingestao_diaria
+SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
 FROM measure m
+JOIN farm f ON f.id = m.farm_id
 JOIN lote l ON l.id = m.lote_id
 JOIN kpi k ON k.id = m.id_kpi_mea
-WHERE l.name = 'Lote E'
-  AND m.date_record >= DATE '2026-02-01'
-  AND m.date_record < DATE '2026-02-08'
-GROUP BY l.name, m.date_record
-ORDER BY l.name, m.date_record;
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC;
