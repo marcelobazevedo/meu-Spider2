@@ -1,9 +1,1 @@
-SELECT
-  SUM(m.value) AS producao_total
-FROM measure m
-JOIN farm f ON f.id = m.farm_id
-JOIN kpi k ON k.id = m.id_kpi_mea
-WHERE f.name = 'Parousia'
-  AND k.name_kpi = 'Producao'
-  AND m.date_record >= DATE '2026-01-01'
-  AND m.date_record < DATE '2027-01-01';
+SELECT k.name_kpi AS indicador, MAX(m.value) AS valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' GROUP BY k.name_kpi ORDER BY valor DESC LIMIT 1;

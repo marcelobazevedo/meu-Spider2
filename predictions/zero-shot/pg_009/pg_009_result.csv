@@ -1,7 +1,2 @@
-lote_id,lote_name,media_feed_efficiency
-17,Lote A,1.029921054840088
-18,Lote B,1.0863604491407222
-19,Lote C,0.953572462905537
-20,Lote D,0.9582624381238763
-21,Lote N,0.6763353212313219
-41,Lote E,0.9289848587729714
+name_kpi
+Receita do Leite

@@ -1,0 +1,53 @@
+{
+  "benchmark_name": "meu-spider2-postgres",
+  "database": {
+    "host": "localhost",
+    "port": 54329,
+    "dbname": "meu_spider2",
+    "user": "postgres",
+    "password_env": "PGPASSWORD",
+    "sslmode": "prefer",
+    "statement_timeout_ms": 15000
+  },
+  "docker": {
+    "container_name": "meu-spider2-postgres"
+  },
+  "evaluation": {
+    "default_timeout_seconds": 30,
+    "numeric_tolerance": 0.01,
+    "default_ignore_order": false,
+    "match_mode": "relaxed",
+    "result_only_mode": true,
+    "allow_header_mismatch": true,
+    "compare_by_index_when_header_mismatch": true
+  },
+  "model": {
+    "provider": "ollama",
+    "name": "qwen2.5-coder:14b",
+    "temperature": 0.0,
+    "timeout": 120
+  },
+  "agent": {
+    "max_steps": 8,
+    "max_retries": 5,
+    "cache_first": true,
+    "learning_mode": true,
+    "cache_write_on_hit": true,
+    "cache_similarity_threshold": 0.55,
+    "repair_attempts": 2,
+    "empty_result_extra_repair_attempts": 2,
+    "empty_result_accept_mode": "never",
+    "schema_pruning_max_tables": 5,
+    "use_few_shot_examples": true,
+    "few_shot_top_k": 2,
+    "few_shot_max_chars": 2200,
+    "use_context_files": true,
+    "context_max_chars": 4200,
+    "context_files_allowlist": [
+      "schema_reference.md",
+      "prompt_contract.md",
+      "kpi_dictionary.md",
+      "few_shot_examples.md"
+    ]
+  }
+}

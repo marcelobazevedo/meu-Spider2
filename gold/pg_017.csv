@@ -1,4 +1,9 @@
-atributo,valor_mais_recente,data_ref
-gordura,3.99,2026-03-01
-preco,2.215,2026-03-01
-proteina,3.4,2026-03-01
+name_kpi,media_valor
+Receita do Leite,3499.5468
+IoFC,2042.6343
+Consumo,1936.1219
+Producao,1579.9308
+DEL,242.0786
+Desperdicio Faturamento,198.9450
+roi,139.0539
+Sobras,106.0063

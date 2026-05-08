@@ -1,0 +1,24 @@
+{
+  "task_id": "pg_007",
+  "mode": "agent",
+  "started_at": "2026-05-07T00:32:20.222424+00:00",
+  "finished_at": "2026-05-07T00:32:39.530104+00:00",
+  "duration": 19.30760636100058,
+  "success": true,
+  "error_type": null,
+  "error_message": null,
+  "error": null,
+  "cache_hit": false,
+  "fallback_used": false,
+  "validated": true,
+  "retry_count": 1,
+  "fatal_error": null,
+  "last_db_error": null,
+  "retry_hint": "SQL rejeitado por schema guardrails: recencia por lote (DISTINCT ON) requer projecao lote, valor, data; rec\u00eancia por grupo requer DISTINCT ON ou ROW_NUMBER PARTITION BY. Use apenas colunas reais do schema.",
+  "candidate_errors": [],
+  "stage_metrics": {
+    "planner_ms": 3401.41,
+    "sql_generator_ms": 2740.83,
+    "executor_repair_ms": 144.4
+  }
+}

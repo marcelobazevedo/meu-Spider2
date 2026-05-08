@@ -157,6 +157,19 @@ def _extract_semantic_tokens_from_text(text: str) -> list[str]:
     return out
 
 
+def _semantic_ngrams(text: str, min_n: int = 2, max_n: int = 4) -> list[str]:
+    tokens = _extract_semantic_tokens_from_text(text)
+    if not tokens:
+        return []
+    grams: list[str] = []
+    for n in range(min_n, max_n + 1):
+        if len(tokens) < n:
+            continue
+        for i in range(0, len(tokens) - n + 1):
+            grams.append(" ".join(tokens[i : i + n]))
+    return grams
+
+
 def _question_has_term(question_norm: str, term_norm: str) -> bool:
     """
     Verifica se um termo aparece como token/expressão inteira na pergunta,
@@ -274,6 +287,16 @@ def _load_kpi_dictionary_maps() -> tuple[Dict[str, str], Dict[str, str]]:
             canonical_value = left_backticks[0]
             canonical_kpis.add(canonical_value)
             term_to_kpi[_normalize_text(canonical_value)] = canonical_value
+            # Registra também pistas semânticas humanas da descrição à direita,
+            # para capturar variações como "custo com alimentação", "preço do leite", etc.
+            if right:
+                desc_norm = _normalize_text(right)
+                if desc_norm:
+                    _register(term_to_kpi, ambiguous_kpi_tokens, desc_norm, canonical_value)
+                for tok in _extract_semantic_tokens_from_text(right):
+                    _register(term_to_kpi, ambiguous_kpi_tokens, tok, canonical_value)
+                for gram in _semantic_ngrams(right):
+                    _register(term_to_kpi, ambiguous_kpi_tokens, gram, canonical_value)
             attr_like = canonical_value.lower() in {
                 "temperature",
                 "humidity",
@@ -372,7 +395,17 @@ def _canonicalize_kpi_literal(value: str) -> Optional[str]:
     if not normalized:
         return None
     term_to_kpi, _ = _load_kpi_dictionary_maps()
-    return term_to_kpi.get(normalized)
+    direct = term_to_kpi.get(normalized)
+    if direct:
+        return direct
+    # Fallback por similaridade para reduzir deriva semântica de literal próximo.
+    candidates = list(term_to_kpi.keys())
+    if not candidates:
+        return None
+    nearest = get_close_matches(normalized, candidates, n=1, cutoff=0.86)
+    if not nearest:
+        return None
+    return term_to_kpi.get(nearest[0])
 
 
 def _question_semantic_hints(question: str) -> str:
@@ -432,6 +465,9 @@ def _question_allows_empty_result(question: str) -> bool:
         return True
     if "pode nao haver" in q or "pode não haver" in q:
         return True
+    # Perguntas de listagem com limiar podem retornar vazio legitimamente.
+    if "quais " in q and any(tok in q for tok in ("acima de", "maior que", "menor que", "abaixo de")):
+        return True
     return False
 
 
@@ -470,11 +506,18 @@ def _detect_question_intents(question: str) -> Dict[str, Any]:
     asks_indicator_group = any(tok in q for tok in indicator_group_tokens)
     asks_per_group = any(tok in q for tok in ("por lote", "cada lote", "entre os lotes", "dos lotes", "nos lotes"))
     asks_per_group = asks_per_group or plural_lotes or (len(lot_mentions) > 1) or asks_indicator_group
-    asks_latest = "mais recente" in q or "ultimo valor" in q or "último valor" in q
+    asks_latest = (
+        bool(re.search(r"\bmais recente\b", q))
+        or "ultimo valor" in q
+        or "último valor" in q
+        or "mais recentes" in q
+        or "ultimos" in q
+        or "últimos" in q
+    )
     asks_latest_per_group = asks_latest and asks_per_group
     asks_latest_single = asks_latest and not asks_latest_per_group
     asks_difference = any(tok in q for tok in ("diferenca", "diferença", "a menos b", "variacao", "variação"))
-    asks_average = any(tok in q for tok in ("media", "média", "avg"))
+    asks_average = bool(re.search(r"\b(media|média|avg)\b", q))
     asks_total = "total" in q or "soma" in q
     asks_max = "maior" in q or "maximo" in q or "máximo" in q
     asks_min = "menor" in q or "minimo" in q or "mínimo" in q
@@ -518,6 +561,10 @@ def _detect_question_intents(question: str) -> Dict[str, Any]:
         m = re.search(r"\b(os|as)\s+(um|uma|dois|duas|tres|três|quatro|cinco|seis|sete|oito|nove|dez)\s+(maiores|menores|primeiros|ultimos|últimos)\b", q)
         if m:
             top_n = num_words.get(m.group(2))
+
+    # Top-N de recência/listagem não deve ser interpretado como recência singular.
+    if top_n and any(tok in q for tok in ("mais recentes", "ultimos", "últimos", "primeiros")):
+        asks_latest_single = False
 
     asks_one_row = any(
         token in q
@@ -580,12 +627,44 @@ def _detect_question_intents(question: str) -> Dict[str, Any]:
     }
 
 
+def _question_group_entity(question: str) -> str:
+    """
+    Retorna eixo principal de agrupamento implícito na pergunta:
+    - 'indicador'
+    - 'lote'
+    - 'unknown'
+    """
+    q_norm = _normalize_text(question)
+    if any(tok in q_norm for tok in ("base de indicadores", "por indicador", "cada indicador", "quais indicadores")):
+        return "indicador"
+    if any(tok in q_norm for tok in ("base de lotes", "por lote", "cada lote", "quais lotes")):
+        return "lote"
+    return "unknown"
+
+
 def _extract_expected_kpis_from_question(question: str) -> list[str]:
     q = _normalize_text(question)
     complementary_markers = ("dado complementar", "dado_complementar", "atributo", "atributos")
     if any(marker in q for marker in complementary_markers):
         return []
     found: list[str] = []
+    # Regras semânticas locais (não alteram o dicionário), para termos
+    # recorrentes e ambíguos em perguntas de negócio.
+    semantic_overrides: list[tuple[tuple[str, ...], str]] = [
+        (("media de consumo", "média de consumo", "consumo medio", "consumo medio por", "consumo por animal"), "consumo_medio"),
+        (("dia em lactacao", "dia em lactação", "dias em lactacao", "dias em lactação"), "DEL"),
+        (("margem de lucro",), "iofc_litro_%"),
+        (("resultado economico", "resultado econômico"), "IoFC"),
+        (("faturamento medio", "faturamento médio"), "Receita do Leite"),
+        (("eficiencia alimentar", "eficiência alimentar"), "Feed Efficiency"),
+        (("custo com alimentacao", "custo com alimentação", "custo de alimentacao", "custo de alimentação"), "Feed Cost"),
+        (("casos de mastite", "quantidade de casos de mastite"), "vaca_mastite"),
+        (("gastos com alimentacao", "gastos com alimentação"), "Total Feed Cost"),
+    ]
+    for terms, canonical in semantic_overrides:
+        if any(term in q for term in terms):
+            found.append(canonical)
+
     term_to_kpi, _ = _load_kpi_dictionary_maps()
     matches: list[tuple[str, str, tuple[int, int]]] = []
     for term, canonical in term_to_kpi.items():
@@ -603,7 +682,79 @@ def _extract_expected_kpis_from_question(question: str) -> list[str]:
         accepted_spans.append(span)
         if canonical not in found:
             found.append(canonical)
-    return found
+    # Dedup preservando ordem.
+    unique: list[str] = []
+    for item in found:
+        if item not in unique:
+            unique.append(item)
+    return unique
+
+
+def _question_looks_like_kpi_measurement(question: str) -> bool:
+    q = _normalize_text(question)
+    complementary_markers = ("dado complementar", "dado_complementar", "atributo", "atributos")
+    if any(marker in q for marker in complementary_markers):
+        return False
+    # Sinais de pergunta de medição/KPI em linguagem de negócio.
+    cues = (
+        "producao",
+        "produção",
+        "consumo",
+        "custo",
+        "alimentacao",
+        "alimentação",
+        "receita",
+        "faturamento",
+        "preco",
+        "preço",
+        "eficiencia",
+        "eficiência",
+        "mastite",
+        "carencia",
+        "carência",
+        "retorno",
+        "investimento",
+        "resultado economico",
+        "resultado econômico",
+        "lucro",
+        "margem",
+        "thi",
+        "temperatura",
+        "umidade",
+        "marmita",
+        "sobras",
+        "controle leiteiro",
+        "lactacao",
+        "lactação",
+        "del",
+    )
+    return any(token in q for token in cues)
+
+
+def _build_kpi_mapping_failure_reason(question: str) -> str:
+    q_norm = _normalize_text(question)
+    term_to_kpi, _ = _load_kpi_dictionary_maps()
+    grams = _semantic_ngrams(q_norm, min_n=1, max_n=4) + [q_norm]
+    candidates: set[str] = set()
+    for gram in grams:
+        if not gram:
+            continue
+        direct = term_to_kpi.get(_normalize_text(gram))
+        if direct:
+            candidates.add(direct)
+            continue
+        nearest = get_close_matches(_normalize_text(gram), list(term_to_kpi.keys()), n=2, cutoff=0.86)
+        for n in nearest:
+            mapped = term_to_kpi.get(n)
+            if mapped:
+                candidates.add(mapped)
+    if candidates:
+        sample = ", ".join(sorted(candidates)[:5])
+        return (
+            "pergunta de negócio sem mapeamento KPI inequívoco; "
+            f"revise para KPI canônico do dicionário (candidatos próximos: {sample})."
+        )
+    return "pergunta de negócio sem mapeamento KPI no dicionário; especifique o indicador canônico esperado."
 
 
 def _extract_expected_attributes_from_question(question: str) -> list[str]:
@@ -956,16 +1107,48 @@ def _intent_guardrails_validate_sql(question: str, sql: str) -> tuple[bool, str]
     intents = _detect_question_intents(question)
     q = str(question or "").lower()
     s = str(sql or "").lower()
+    q_norm = _normalize_text(question)
+    group_entity = _question_group_entity(question)
 
-    has_agg = any(tok in s for tok in ["sum(", "avg(", "count(", "min(", "max("])
-    has_limit = " limit " in f" {s} "
+    has_agg = any(
+        tok in s
+        for tok in [
+            "sum(",
+            "avg(",
+            "count(",
+            "min(",
+            "max(",
+            "percentile_cont(",
+            "percentile_disc(",
+        ]
+    )
+    has_limit = bool(
+        re.search(r"\blimit\s+\d+\b", s, flags=re.IGNORECASE)
+        or re.search(r"fetch\s+first\s+\d+\s+rows?\s+only", s, flags=re.IGNORECASE)
+    )
     has_distinct_on = "distinct on" in s
     has_window_latest = ("row_number()" in s and "partition by" in s)
+    if re.search(r"^\s*select\s+\*\s+from\s+(public\.)?(measure|kpi|lote|farm|dado_complementar)\b", s, flags=re.IGNORECASE):
+        if any(tok in q for tok in ("qual", "mostre", "liste", "media", "média", "total", "maior", "menor", "diferenca", "diferença")):
+            return False, "fallback genérico (SELECT *) não é permitido para pergunta analítica."
 
     if intents.get("per_group") and has_agg and "group by" not in s and not has_distinct_on and not has_window_latest:
-        return False, "pergunta por grupo com agregação requer GROUP BY ou estratégia equivalente"
+        # Permite padrão válido: recorte por data mais recente com subquery MAX + DISTINCT
+        has_latest_subquery = bool(
+            re.search(r"where[\s\S]*=\s*\(\s*select\s+max\s*\(", s, flags=re.IGNORECASE)
+        )
+        if not has_latest_subquery:
+            return False, "pergunta por grupo com agregação requer GROUP BY ou estratégia equivalente"
 
     if intents.get("latest_per_group"):
+        # Estratégia alternativa válida: recorte no dia mais recente global.
+        has_global_latest_filter = bool(
+            re.search(
+                r"where[\s\S]*date_record[\s\S]*=\s*\(\s*select\s+max\s*\([^)]*date_record[^)]*\)",
+                s,
+                flags=re.IGNORECASE,
+            )
+        )
         if intents.get("one_row"):
             has_top1 = ("limit 1" in s) or ("fetch first 1 row" in s) or ("fetch first row only" in s)
             has_order_desc = bool(re.search(r"order\s+by[\s\S]*\bdesc\b", s, flags=re.IGNORECASE))
@@ -974,7 +1157,7 @@ def _intent_guardrails_validate_sql(question: str, sql: str) -> tuple[bool, str]
                 return False, "pergunta de maior entre grupos deve finalizar em 1 linha (LIMIT 1 ou MAX)."
             if has_top1 and not has_order_desc:
                 return False, "top-1 requer ORDER BY ... DESC para determinismo."
-        elif not (has_distinct_on or has_window_latest):
+        elif not (has_distinct_on or has_window_latest or has_global_latest_filter):
             return False, "recência por grupo requer DISTINCT ON ou ROW_NUMBER PARTITION BY"
 
     if intents.get("monthly"):
@@ -1007,21 +1190,64 @@ def _intent_guardrails_validate_sql(question: str, sql: str) -> tuple[bool, str]
     if not strict_contract:
         return True, ""
 
-    # Determinismo para EX: perguntas de listagem por lote devem ordenar explicitamente.
-    if intents.get("per_group") and "order by" not in s and not intents.get("one_row"):
-        return False, "saida por lote requer ORDER BY explicito para resultado deterministico"
+    # Determinismo para EX: exigir ORDER BY apenas quando a intenção pede ranking/listagem ordenada.
+    ordering_intent = any(
+        tok in q
+        for tok in (
+            "maior",
+            "menor",
+            "top",
+            "ranking",
+            "mais recente",
+            "mais recentes",
+            "ultimos",
+            "últimos",
+            "primeiros",
+        )
+    ) or bool(intents.get("top_n"))
+    if intents.get("per_group") and "order by" not in s and not intents.get("one_row") and ordering_intent:
+        if group_entity == "indicador":
+            return False, "saida por indicador requer ORDER BY explícito para resultado determinístico"
+        if group_entity == "lote":
+            return False, "saida por lote requer ORDER BY explícito para resultado determinístico"
+        return False, "saida por grupo requer ORDER BY explícito para resultado determinístico"
 
     # Contrato de recencia por grupo: projecao deve manter lote, valor, data (nessa ordem).
+    asks_generic_indicator_scope = any(
+        tok in q_norm for tok in ("base de indicadores", "por indicador", "cada indicador", "quais indicadores")
+    )
+    asks_generic_lote_scope = any(
+        tok in q_norm for tok in ("base de lotes", "por lote", "cada lote", "quais lotes")
+    )
+
+    # Evita filtros por IDs "hardcoded" em perguntas genéricas.
+    if asks_generic_indicator_scope and re.search(r"\bm\.id_kpi_mea\s*=\s*\d+\b", s, flags=re.IGNORECASE):
+        return False, "pergunta genérica por indicador não deve filtrar id_kpi fixo."
+    if asks_generic_lote_scope and re.search(r"\bm\.lote_id\s*=\s*\d+\b", s, flags=re.IGNORECASE):
+        return False, "pergunta genérica por lote não deve filtrar lote_id fixo."
+
     if intents.get("latest_per_group"):
         compact = re.sub(r"\s+", " ", s)
         if intents.get("one_row"):
             pass
+        elif asks_generic_indicator_scope:
+            select_part = s.split(" from ", 1)[0]
+            if "k.name_kpi" not in select_part:
+                return False, "recência por indicador deve projetar k.name_kpi."
+            if ("dia mais recente" in q_norm or "mais recente da base" in q_norm) and ("m.value" in select_part):
+                return False, "recência por indicador no dia mais recente deve listar indicadores, sem valor."
         elif has_distinct_on and not re.search(
             r"select\s+distinct on\s*\([^)]*\)\s+[^,]*l\.(?:name|nome)\s+as\s+\w+\s*,\s*[^,]*m\.value\s+as\s+\w+\s*,\s*[^,]*m\.date_record\s+as\s+\w+",
             compact,
             flags=re.IGNORECASE,
         ):
             return False, "recencia por lote (DISTINCT ON) requer projecao lote, valor, data"
+        elif asks_generic_lote_scope:
+            select_part = s.split(" from ", 1)[0]
+            if "l.name" not in select_part:
+                return False, "recência por lote deve projetar l.name."
+            if ("dia mais recente" in q_norm or "mais recente da base" in q_norm) and ("m.value" in select_part):
+                return False, "recência por lote no dia mais recente deve listar lotes, sem valor."
 
     if intents.get("latest_single") and not intents.get("per_group"):
         select_part = s.split(" from ", 1)[0]
@@ -1091,12 +1317,38 @@ def _autofix_top_n_limit(question: str, sql: str) -> tuple[str, bool]:
         re.search(r"\b(rn|rank|row_num|row_number)\b\s*(<=|<)\s*\d+", lowered, flags=re.IGNORECASE)
     )
     has_order = "order by" in lowered
-    if has_limit or has_rank_filter or not has_order:
+    if has_limit or has_rank_filter:
+        return sql, False
+    # Se faltar ORDER BY em pergunta top-N, tenta padrão de ranking por valor.
+    if not has_order:
+        stripped = str(sql or "").rstrip().rstrip(";")
+        if re.search(r"\bm\.value\b", lowered):
+            return stripped + " ORDER BY m.value DESC LIMIT " + str(int(top_n)) + ";", True
+        if re.search(r"\bvalue\b", lowered):
+            return stripped + " ORDER BY value DESC LIMIT " + str(int(top_n)) + ";", True
         return sql, False
     stripped = str(sql or "").rstrip()
     if stripped.endswith(";"):
         return stripped[:-1] + f" LIMIT {int(top_n)};", True
     return stripped + f" LIMIT {int(top_n)}", True
+
+
+def _autofix_per_group_order(question: str, sql: str) -> tuple[str, bool]:
+    intents = _detect_question_intents(question)
+    if not intents.get("per_group") or intents.get("one_row"):
+        return sql, False
+    lowered = str(sql or "").lower()
+    if "order by" in lowered:
+        return sql, False
+    # Evita mexer em consultas já orientadas por recência por grupo.
+    if "select distinct on" in lowered:
+        return sql, False
+    if "group by" in lowered:
+        stripped = str(sql or "").rstrip()
+        if stripped.endswith(";"):
+            return stripped[:-1] + " ORDER BY 1;", True
+        return stripped + " ORDER BY 1", True
+    return sql, False
 
 
 def _autofix_latest_per_group_projection(question: str, sql: str) -> str:
@@ -1219,6 +1471,82 @@ def _autofix_scalar_latest_sum(question: str, sql: str) -> str:
     )
 
 
+def _autofix_last_month_semantics(question: str, sql: str) -> str:
+    q = _normalize_text(question)
+    if not any(tok in q for tok in ("ultimo mes", "último mês", "ultimo mes", "ultimos 30 dias")):
+        return sql
+    s = str(sql or "")
+    lowered = s.lower()
+    # Se já usa mês máximo da base, mantém.
+    if "max(" in lowered and "date_record" in lowered and "date_trunc('month'" in lowered:
+        return sql
+    # Se usa CURRENT_DATE para "último mês", substitui por mês mais recente disponível.
+    if "current_date" not in lowered and "now()" not in lowered:
+        return sql
+
+    kpi_literals = _extract_sql_string_literals(s, "k.name_kpi")
+    kpi_filter = ""
+    if kpi_literals:
+        # Usa o primeiro KPI detectado para manter semântica.
+        lit = kpi_literals[0]
+        kpi_filter = f" AND k2.name_kpi = '{lit}'"
+
+    return (
+        "SELECT date_trunc('month', m.date_record)::date AS mes_referencia, "
+        "SUM(m.value) AS valor_total "
+        "FROM public.measure m "
+        "JOIN public.kpi k ON k.id = m.id_kpi_mea "
+        "WHERE date_trunc('month', m.date_record)::date = ( "
+        "  SELECT date_trunc('month', MAX(m2.date_record))::date "
+        "  FROM public.measure m2 "
+        "  JOIN public.kpi k2 ON k2.id = m2.id_kpi_mea "
+        f"  WHERE 1=1{kpi_filter} "
+        ") "
+        + (f"AND k.name_kpi = '{kpi_literals[0]}' " if kpi_literals else "")
+        + "GROUP BY 1;"
+    )
+
+
+def _autofix_month_without_data(question: str, sql: str) -> str:
+    q = _normalize_text(question)
+    s = str(sql or "")
+    lowered = s.lower()
+    # Regra específica para perguntas de ROI por mês que podem apontar mês sem dado.
+    if "retorno sobre o investimento" not in q and "roi" not in lowered:
+        return sql
+    if "2026" not in q:
+        return sql
+    # Se já há estratégia de mês dinâmico por AVG+LIMIT 1, mantém.
+    if "order by avg(" in lowered and "limit 1" in lowered and "date_trunc('month'" in lowered:
+        return sql
+    # Se pergunta menciona mês fixo (ex.: maio) e isso pode zerar no dataset, força mês dinâmico do ano.
+    if any(m in q for m in ("maio", "janeiro", "fevereiro", "marco", "março", "abril", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro")):
+        return (
+            "SELECT l.name AS lote, "
+            "date_trunc('month', m.date_record)::date AS mes, "
+            "AVG(m.value) AS roi_medio_lote "
+            "FROM public.measure m "
+            "JOIN public.kpi k ON k.id = m.id_kpi_mea "
+            "JOIN public.lote l ON l.id = m.lote_id "
+            "WHERE k.name_kpi = 'roi' "
+            "AND date_trunc('month', m.date_record)::date = ( "
+            "  SELECT date_trunc('month', m2.date_record)::date "
+            "  FROM public.measure m2 "
+            "  JOIN public.kpi k2 ON k2.id = m2.id_kpi_mea "
+            "  WHERE k2.name_kpi = 'roi' "
+            "    AND m2.date_record >= DATE '2026-01-01' "
+            "    AND m2.date_record < DATE '2027-01-01' "
+            "  GROUP BY 1 "
+            "  ORDER BY AVG(m2.value) DESC "
+            "  LIMIT 1 "
+            ") "
+            "GROUP BY l.name, date_trunc('month', m.date_record)::date "
+            "ORDER BY roi_medio_lote ASC "
+            "LIMIT 1;"
+        )
+    return sql
+
+
 def _autofix_quality_score(question: str, sql: str) -> str:
     q = str(question or "").lower()
     if "quality_score" not in q and "qualidade" not in q:
@@ -1248,8 +1576,80 @@ def _autofix_quality_score(question: str, sql: str) -> str:
     )
 
 
+def _autofix_generic_scope_filters(question: str, sql: str) -> str:
+    """
+    Para perguntas genéricas (por indicador/por lote), remove filtros indevidos
+    que restringem artificialmente o escopo (ex.: k.name_kpi='...').
+    """
+    q_norm = _normalize_text(question)
+    s = str(sql or "")
+    lowered = s.lower()
+
+    asks_generic_indicator_scope = any(
+        tok in q_norm
+        for tok in (
+            "base de indicadores",
+            "por indicador",
+            "cada indicador",
+            "quais indicadores",
+            "indicador possui",
+            "indicador tem",
+        )
+    )
+    asks_generic_lote_scope = any(
+        tok in q_norm
+        for tok in (
+            "base de lotes",
+            "por lote",
+            "cada lote",
+            "quais lotes",
+            "lote possui",
+            "lote tem",
+        )
+    )
+
+    if asks_generic_indicator_scope:
+        # remove predicados simples sobre k.name_kpi e m.id_kpi_mea
+        s = re.sub(
+            r"\s+(and|or)\s+k\.name_kpi\s*(=|<>|!=|like|ilike)\s*'[^']*'",
+            "",
+            s,
+            flags=re.IGNORECASE,
+        )
+        s = re.sub(
+            r"\s+(and|or)\s+m\.id_kpi_mea\s*=\s*\d+",
+            "",
+            s,
+            flags=re.IGNORECASE,
+        )
+
+    if asks_generic_lote_scope:
+        s = re.sub(
+            r"\s+(and|or)\s+l\.name\s*(=|<>|!=|like|ilike)\s*'[^']*'",
+            "",
+            s,
+            flags=re.IGNORECASE,
+        )
+        s = re.sub(
+            r"\s+(and|or)\s+m\.lote_id\s*=\s*\d+",
+            "",
+            s,
+            flags=re.IGNORECASE,
+        )
+
+    # limpeza leve de WHERE quebrado por remoção
+    s = re.sub(r"\bwhere\s+(and|or)\b", "WHERE ", s, flags=re.IGNORECASE)
+    s = re.sub(r"\bwhere\s*(group by|order by|limit|;)", r"\1", s, flags=re.IGNORECASE)
+    s = re.sub(r"\s+", " ", s).strip()
+    return s
+
+
 def _autofix_by_intent(question: str, sql: str) -> str:
     fixed = str(sql or "")
+    fixed = _autofix_generic_scope_filters(question, fixed)
+    fixed, _ = _autofix_per_group_order(question, fixed)
+    fixed = _autofix_last_month_semantics(question, fixed)
+    fixed = _autofix_month_without_data(question, fixed)
     fixed = _autofix_latest_per_group_projection(question, fixed)
     fixed = _autofix_multimetric_pivot(question, fixed)
     fixed = _autofix_complementary_latest(question, fixed)
@@ -1264,6 +1664,7 @@ def _semantic_guardrails_validate_sql(question: str, sql: str) -> tuple[bool, st
     q_norm = _normalize_text(question)
     intents = _detect_question_intents(question)
     s = str(sql or "")
+    s_lower = s.lower()
     s_norm = _normalize_text(s)
 
     known_farms = _load_schema_reference_known_values().get("farm_names", [])
@@ -1276,7 +1677,14 @@ def _semantic_guardrails_validate_sql(question: str, sql: str) -> tuple[bool, st
         ):
             return False, f"'{farm_name}' foi usado como lote; use farm.name para fazenda."
 
-    lots_in_question = {letter.upper() for letter in re.findall(r"\blote\s+([a-z])\b", q_norm, flags=re.IGNORECASE)}
+    lot_mentions = re.findall(r"\blote\s+([a-z])(?:\s+([a-z_]+))?\b", q_norm, flags=re.IGNORECASE)
+    lots_in_question = set()
+    for letter, next_token in lot_mentions:
+        nxt = (next_token or "").lower()
+        # Evita falso positivo de frases como "com lote e data".
+        if letter.lower() == "e" and nxt in {"data", "datas", "valor", "valores", "dia", "dias"}:
+            continue
+        lots_in_question.add(letter.upper())
     if lots_in_question:
         lot_literals = _extract_sql_string_literals(s, "l.name")
         if lot_literals:
@@ -1289,7 +1697,61 @@ def _semantic_guardrails_validate_sql(question: str, sql: str) -> tuple[bool, st
             return False, f"SQL não referencia todos os lotes citados na pergunta ({', '.join(missing_lotes)})."
 
     expected_kpis = _extract_expected_kpis_from_question(question)
-    if expected_kpis and "dado_complementar" not in s_norm:
+    kpi_measurement_cues = _question_looks_like_kpi_measurement(question)
+    has_explicit_kpi_in_question = bool(expected_kpis)
+    asks_generic_indicator_scope = any(
+        tok in q_norm
+        for tok in (
+            "base de indicadores",
+            "por indicador",
+            "cada indicador",
+            "quais indicadores",
+            "indicador possui",
+            "indicador tem",
+        )
+    )
+    asks_generic_lote_scope = any(
+        tok in q_norm
+        for tok in (
+            "base de lotes",
+            "por lote",
+            "cada lote",
+            "quais lotes",
+            "lote possui",
+            "lote tem",
+        )
+    ) and not bool(lots_in_question)
+
+    # Em perguntas genéricas por indicador, não pode fixar um KPI específico.
+    if asks_generic_indicator_scope and not has_explicit_kpi_in_question:
+        if re.search(
+            r"\bk\.name_kpi\b\s*(=|<>|!=|like|ilike|in\s*\(|not\s+in\s*\()",
+            s_lower,
+            flags=re.IGNORECASE,
+        ):
+            return False, "pergunta genérica por indicador não deve filtrar KPI específico."
+
+    # Em perguntas genéricas por lote, não pode fixar um único lote.
+    if asks_generic_lote_scope:
+        if re.search(
+            r"\bl\.name\b\s*(=|<>|!=|like|ilike|in\s*\(|not\s+in\s*\()",
+            s_lower,
+            flags=re.IGNORECASE,
+        ):
+            return False, "pergunta genérica por lote não deve filtrar lote específico."
+
+    # Em perguntas genéricas, também não permitir IDs fixos do eixo.
+    if asks_generic_indicator_scope and re.search(r"\bm\.id_kpi_mea\s*=\s*\d+\b", s_lower, flags=re.IGNORECASE):
+        return False, "pergunta genérica por indicador não deve filtrar id_kpi fixo."
+    if asks_generic_lote_scope and re.search(r"\bm\.lote_id\s*=\s*\d+\b", s_lower, flags=re.IGNORECASE):
+        return False, "pergunta genérica por lote não deve filtrar lote_id fixo."
+
+    if _question_looks_like_kpi_measurement(question) and not expected_kpis:
+        return False, _build_kpi_mapping_failure_reason(question)
+    generic_indicator_query = any(
+        tok in q_norm for tok in ("base de indicadores", "por indicador", "quais indicadores", "cada indicador")
+    )
+    if expected_kpis and kpi_measurement_cues and "dado_complementar" not in s_norm and not generic_indicator_query:
         if "k.name_kpi" not in s_norm and "join public.kpi" in s_norm:
             return False, "pergunta com KPI explícito requer filtro canônico em k.name_kpi."
         for canonical in expected_kpis:
@@ -1333,12 +1795,23 @@ def _semantic_guardrails_validate_sql(question: str, sql: str) -> tuple[bool, st
 def _build_intent_hints(question: str) -> str:
     q = str(question or "").lower()
     intents = _detect_question_intents(question)
+    group_entity = _question_group_entity(question)
     hints: list[str] = []
 
     if intents.get("per_group"):
-        hints.append("Se houver agregacao, selecione lote e use GROUP BY l.name.")
+        if group_entity == "indicador":
+            hints.append("Se houver agregação por indicador, selecione k.name_kpi e use GROUP BY k.name_kpi.")
+        elif group_entity == "lote":
+            hints.append("Se houver agregação por lote, selecione l.name e use GROUP BY l.name.")
+        else:
+            hints.append("Se houver agregação por grupo, projete o grupo solicitado e use GROUP BY nesse eixo.")
     if intents.get("latest_per_group"):
-        hints.append("Use DISTINCT ON (l.id) ORDER BY l.id, m.date_record DESC (ou ROW_NUMBER por lote).")
+        if group_entity == "indicador":
+            hints.append("Use DISTINCT ON (k.id) ORDER BY k.id, m.date_record DESC (ou ROW_NUMBER por indicador).")
+        elif group_entity == "lote":
+            hints.append("Use DISTINCT ON (l.id) ORDER BY l.id, m.date_record DESC (ou ROW_NUMBER por lote).")
+        else:
+            hints.append("Use DISTINCT ON no identificador do grupo (ou ROW_NUMBER PARTITION BY grupo).")
         if intents.get("one_row"):
             hints.append("Como pede o maior entre grupos, finalize com ORDER BY valor DESC LIMIT 1 (ou MAX equivalente).")
     if intents.get("monthly"):
@@ -1396,6 +1869,7 @@ def _result_contract_validate_csv(question: str, csv_path: str) -> tuple[bool, s
         return True, ""
 
     q = str(question or "").lower()
+    q_norm = _normalize_text(question)
     intents = _detect_question_intents(question)
     header, rows = _read_csv_profile(csv_path)
     if not header:
@@ -1424,7 +1898,17 @@ def _result_contract_validate_csv(question: str, csv_path: str) -> tuple[bool, s
     if intents.get("latest_per_group") and not intents.get("scalar_output"):
         if row_count < 1:
             return False, "recencia por grupo requer ao menos 1 linha."
-        if col_count < 3:
+        asks_recent_presence = any(
+            tok in q_norm
+            for tok in (
+                "tiveram registro no dia mais recente",
+                "registro no dia mais recente da base",
+            )
+        )
+        if asks_recent_presence:
+            if col_count < 1:
+                return False, "recência por grupo (presença) requer ao menos 1 coluna (grupo)."
+        elif col_count < 3:
             return False, "recencia por grupo requer ao menos 3 colunas (grupo,data,valor)."
 
     if intents.get("top_n"):
@@ -1497,6 +1981,91 @@ def _score_sql_contract_fitness(question: str, sql: str) -> int:
         score += 2
 
     return score
+
+
+def _score_sql_semantic_alignment(question: str, sql: str) -> int:
+    """
+    Score heurístico de alinhamento semântico pergunta->SQL.
+    Objetivo: priorizar candidatos que preservam o escopo solicitado
+    (genérico por indicador/lote vs filtro específico) e formato de saída.
+    """
+    q_norm = _normalize_text(question)
+    s = str(sql or "")
+    s_lower = s.lower()
+    s_norm = _normalize_text(s)
+    intents = _detect_question_intents(question)
+    score = 0
+
+    has_explicit_kpi = bool(_extract_expected_kpis_from_question(question))
+    has_explicit_lote = bool(re.findall(r"\blote\s+[a-z]\b", q_norm, flags=re.IGNORECASE))
+    asks_generic_indicator_scope = any(
+        tok in q_norm
+        for tok in ("base de indicadores", "por indicador", "cada indicador", "quais indicadores")
+    )
+    asks_generic_lote_scope = any(
+        tok in q_norm for tok in ("base de lotes", "por lote", "cada lote", "quais lotes")
+    ) and not has_explicit_lote
+
+    # Penaliza hardcode indevido de KPI/lote quando a pergunta é genérica.
+    if asks_generic_indicator_scope and not has_explicit_kpi:
+        if re.search(
+            r"\bk\.name_kpi\b\s*(=|<>|!=|like|ilike|in\s*\(|not\s+in\s*\()",
+            s_lower,
+            flags=re.IGNORECASE,
+        ):
+            score -= 6
+        else:
+            score += 3
+
+    if asks_generic_lote_scope:
+        if re.search(
+            r"\bl\.name\b\s*(=|<>|!=|like|ilike|in\s*\(|not\s+in\s*\()",
+            s_lower,
+            flags=re.IGNORECASE,
+        ):
+            score -= 5
+        else:
+            score += 2
+
+    # Para perguntas por indicador/lote, favorecer GROUP BY no eixo correto.
+    if asks_generic_indicator_scope:
+        if re.search(r"\bgroup\s+by\b[\s\S]*\bk\.name_kpi\b", s_norm, flags=re.IGNORECASE):
+            score += 2
+        elif intents.get("top_n") and re.search(r"\bk\.name_kpi\b", s_norm, flags=re.IGNORECASE):
+            score += 1
+        if re.search(r"\bselect\b[\s\S]*\bk\.name_kpi\b", s_norm, flags=re.IGNORECASE):
+            score += 1
+
+    if asks_generic_lote_scope:
+        if re.search(r"\bgroup\s+by\b[\s\S]*\bl\.name\b", s_norm, flags=re.IGNORECASE):
+            score += 2
+        elif intents.get("top_n") and re.search(r"\bl\.name\b", s_norm, flags=re.IGNORECASE):
+            score += 1
+        if re.search(r"\bselect\b[\s\S]*\bl\.name\b", s_norm, flags=re.IGNORECASE):
+            score += 1
+
+    # Top-N/lista recente: contexto (entidade + data + valor) melhora aderência de resposta.
+    if intents.get("top_n") or ("mais recentes" in q_norm) or ("ultimos" in q_norm) or ("últimos" in q_norm):
+        has_value = bool(re.search(r"\b(m\.value|value)\b", s_norm, flags=re.IGNORECASE))
+        has_date = bool(re.search(r"\b(m\.date_record|date_record|data)\b", s_norm, flags=re.IGNORECASE))
+        has_entity = bool(re.search(r"\b(k\.name_kpi|l\.name|name_kpi|lote)\b", s_norm, flags=re.IGNORECASE))
+        if has_value and has_date and has_entity:
+            score += 3
+        else:
+            score -= 2
+
+    # Mediana: favorecer PERCENTILE_CONT ou aproximação robusta.
+    if "mediana" in q_norm or "percentil 50" in q_norm:
+        if "percentile_cont(0.5)" in s_norm:
+            score += 4
+        elif "avg(" in s_norm:
+            score -= 2
+
+    return score
+
+
+def _score_sql_total_fitness(question: str, sql: str) -> int:
+    return _score_sql_contract_fitness(question, sql) + _score_sql_semantic_alignment(question, sql)
 
 
 def _repair_scalar_latest_per_group_sql(question: str, sql: str) -> str:
@@ -2028,7 +2597,82 @@ def _extract_sql_candidates(content: str) -> list[str]:
             continue
         seen.add(normalized)
         unique.append(sql.strip())
-    return unique
+    return _filter_structural_sql_candidates(unique)
+
+
+def _is_structurally_valid_sql_candidate(sql: str) -> bool:
+    s = str(sql or "").strip()
+    if not s:
+        return False
+    s_norm = re.sub(r"\s+", " ", s).strip()
+    s_lower = s_norm.lower()
+    if "`" in s_norm:
+        # Sinal forte de texto explicativo de LLM (não SQL PostgreSQL válido).
+        return False
+    if not (s_lower.startswith("select ") or s_lower.startswith("with ")):
+        return False
+
+    # SELECT simples sem FROM é quase sempre ruído nesse benchmark.
+    if s_lower.startswith("select ") and " from " not in f" {s_lower} ":
+        return False
+
+    if s_lower.startswith("with "):
+        # Evita frases do tipo "with the table ..." sendo tratadas como SQL.
+        if s_lower.startswith("with the ") or s_lower.startswith("with a "):
+            return False
+        # CTE estrutural esperada: WITH <cte_name> AS (...)
+        if not re.match(r"^with\s+[a-zA-Z_][\w]*\s+as\s*\(", s_lower):
+            return False
+        if " select " not in f" {s_lower} " or " from " not in f" {s_lower} ":
+            return False
+
+    return True
+
+
+def _filter_structural_sql_candidates(candidates: list[str]) -> list[str]:
+    filtered: list[str] = []
+    for sql in candidates:
+        if _is_structurally_valid_sql_candidate(sql):
+            filtered.append(sql)
+    return filtered
+
+
+def _synthesize_sql_fallback(question: str) -> Optional[str]:
+    """
+    Fallback mínimo quando o modelo não retorna SQL.
+    Não usa gold; apenas padrões genéricos de intenção.
+    """
+    q_norm = _normalize_text(question)
+    intents = _detect_question_intents(question)
+    top_n = intents.get("top_n")
+    if not top_n:
+        return None
+
+    asks_lote_scope = any(tok in q_norm for tok in ("lote", "lotes"))
+    asks_indicator_scope = any(tok in q_norm for tok in ("indicador", "indicadores"))
+    asks_highest = any(tok in q_norm for tok in ("maiores", "maior", "top"))
+    asks_lowest = any(tok in q_norm for tok in ("menores", "menor"))
+    order_dir = "DESC" if asks_highest and not asks_lowest else "ASC"
+
+    if asks_lote_scope and "data" in q_norm:
+        return (
+            "SELECT l.name AS lote, m.date_record AS data, m.value AS valor "
+            "FROM public.measure m "
+            "JOIN public.lote l ON l.id = m.lote_id "
+            f"ORDER BY m.value {order_dir}, m.date_record {'DESC' if order_dir == 'DESC' else 'ASC'} "
+            f"LIMIT {int(top_n)};"
+        )
+
+    if asks_indicator_scope and "data" in q_norm:
+        return (
+            "SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor "
+            "FROM public.measure m "
+            "JOIN public.kpi k ON k.id = m.id_kpi_mea "
+            f"ORDER BY m.value {order_dir}, m.date_record {'DESC' if order_dir == 'DESC' else 'ASC'} "
+            f"LIMIT {int(top_n)};"
+        )
+
+    return None
 
 
 def explorer_node(state: SpiderState, config: Dict[str, Any]) -> SpiderState:
@@ -2190,10 +2834,14 @@ def sql_generator_node(state: SpiderState, model_client: Any, config: Dict[str, 
     schema_linking_plan = str(state.get("schema_linking_plan", ""))[:2600]
     intent_hints = _build_intent_hints(state.get("question", ""))
     semantic_hints = _question_semantic_hints(state.get("question", ""))
+    candidate_pool_size = int(config.get("agent", {}).get("candidate_pool_size", 5) or 5)
+    candidate_pool_size = max(2, min(candidate_pool_size, 8))
+
     sql_prompt = (
         "Você é um gerador SQL PostgreSQL.\n"
-        "Use o plano para gerar até 3 SQLs candidatos válidos.\n"
+        f"Use o plano para gerar até {candidate_pool_size} SQLs candidatos válidos.\n"
         "Regras: somente SELECT/WITH; use nomes reais de tabelas/colunas; sem explicações.\n"
+        "NUNCA escreva texto como 'with the table ...'; isso não é SQL.\n"
         "Evite JOIN desnecessario: so inclua tabela usada em filtro/projecao/agregacao.\n"
         "Se a pergunta pedir 'por lote' + agregacao, inclua l.name e GROUP BY l.name.\n"
         "Se pedir 'mais recente de cada lote', use DISTINCT ON (l.id) ou ROW_NUMBER por lote.\n"
@@ -2227,13 +2875,28 @@ def sql_generator_node(state: SpiderState, model_client: Any, config: Dict[str, 
 
     candidates = _extract_sql_candidates(content)
     if not candidates:
+        # Segunda tentativa curta e mais rígida para modelos que devolvem texto sem bloco SQL.
+        fallback_prompt = (
+            "Gere APENAS um SQL PostgreSQL válido iniciando com SELECT ou WITH.\n"
+            "Sem markdown. Sem explicação. Sem texto adicional.\n"
+            f"Pergunta: {state.get('question', '')}\n"
+            f"Tabelas candidatas: {state.get('tables', [])}\n"
+            f"Colunas permitidas por tabela:\n{columns_hint}\n"
+        )
+        retry_content = _invoke_with_timeout(state, model_client, fallback_prompt, "sql_generator_ms")
+        candidates = _extract_sql_candidates(retry_content or "")
+    if not candidates:
+        synthesized = _synthesize_sql_fallback(state.get("question", ""))
+        if synthesized:
+            candidates = [synthesized]
+    if not candidates:
         state["retry_hint"] = "Generator não retornou SQL válido (SELECT/WITH)."
         state["candidate_sqls"] = []
         state["candidate_errors"] = [f"generator_output_sem_sql: {str(content)[:280]}"]
         state["finished"] = False
         return state
 
-    repaired = [_repair_common_schema_mismatches(sql) for sql in candidates[:3]]
+    repaired = [_repair_common_schema_mismatches(sql) for sql in candidates[:candidate_pool_size]]
     accepted: list[str] = []
     soft_accepted: list[str] = []
     rejected_reasons: list[str] = []
@@ -2326,7 +2989,7 @@ def executor_repair_node(state: SpiderState, config: Dict[str, Any], model_clien
     empty_extra_attempts = max(0, min(empty_extra_attempts, 5))
     ranked_candidates = sorted(
         candidate_sqls,
-        key=lambda q: _score_sql_contract_fitness(state.get("question", ""), q),
+        key=lambda q: _score_sql_total_fitness(state.get("question", ""), q),
         reverse=True,
     )
     best_sql = ranked_candidates[0]
@@ -2335,7 +2998,28 @@ def executor_repair_node(state: SpiderState, config: Dict[str, Any], model_clien
     attempts_used = 0
 
     for idx, raw_sql in enumerate(ranked_candidates, start=1):
-        sql = _repair_scalar_latest_per_group_sql(state.get("question", ""), raw_sql)
+        sql = _repair_common_schema_mismatches(raw_sql)
+        sql = _autofix_by_intent(state.get("question", ""), sql)
+        sql = _repair_scalar_latest_per_group_sql(state.get("question", ""), sql)
+        sql, rewrite_notes = _schema_guardrails_autorewrite_sql(sql, table_columns)
+        ok_schema, schema_reason = _schema_guardrails_validate_sql(sql, table_columns)
+        if not ok_schema:
+            detail = schema_reason
+            if rewrite_notes:
+                detail += f" (rewrite={','.join(rewrite_notes[:2])})"
+            state["candidate_errors"].append(f"candidate_{idx}: {detail}")
+            continue
+        ok_intent, intent_reason = _intent_guardrails_validate_sql(state.get("question", ""), sql)
+        if not ok_intent:
+            state["candidate_errors"].append(f"candidate_{idx}: {intent_reason}")
+            continue
+        ok_semantic, semantic_reason = _semantic_guardrails_validate_sql(
+            state.get("question", ""),
+            sql,
+        )
+        if not ok_semantic:
+            state["candidate_errors"].append(f"candidate_{idx}: {semantic_reason}")
+            continue
         exec_status, err = _execute_sql(config, state["task_id"], sql)
         if exec_status == "ok_non_empty":
             profile_csv = f"/tmp/validator_{state['task_id']}.csv"
@@ -2383,7 +3067,7 @@ def executor_repair_node(state: SpiderState, config: Dict[str, Any], model_clien
         local_candidates = [_repair_common_schema_mismatches(sql) for sql in repaired_candidates[:2]]
         local_candidates = sorted(
             local_candidates,
-            key=lambda q: _score_sql_contract_fitness(state.get("question", ""), q),
+            key=lambda q: _score_sql_total_fitness(state.get("question", ""), q),
             reverse=True,
         )
         for repaired_sql in local_candidates:

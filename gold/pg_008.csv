@@ -1,2 +1,39 @@
-del_mais_recente_lote_d,data_registro
-284,2026-02-28
+name_kpi,dias_com_registro
+Animais,53
+Consumo,53
+Consumo Dry Matter,53
+consumo_medio,53
+Controle Leiteiro,53
+Cow Feed Cost,53
+DEL,53
+Desperdicio Faturamento,53
+Desperdicio Faturamento por Vaca,53
+(%) Desperdicio/Lt,53
+fat,53
+Feed Cost,53
+(%) Feed Cost/Lt,53
+Feed Cost/Lt,53
+Feed Efficiency,53
+Feed Efficiency Product,53
+humidity,53
+IoFC,53
+iofc_litro_%,53
+IoFC / litro,53
+IoFC / vaca,53
+Marmitas,53
+Media_Producao,53
+Peso Marmitas,53
+preco_leite,53
+pro,53
+Producao,53
+Receita do Leite,53
+Receita do Leite/ vaca,53
+roi,53
+Sobras,53
+Sobras (%),53
+sobras_media,53
+temperature,53
+thi,53
+Total Feed Cost,53
+vaca_carencia_mastite,53
+vaca_mastite,53

@@ -1,0 +1,1 @@
+SELECT l.name FROM lote l WHERE l.id NOT IN ( SELECT DISTINCT m.lote_id FROM measure m WHERE m.id_kpi_mea = 113 AND m.value = 0 ) ORDER BY l.name;

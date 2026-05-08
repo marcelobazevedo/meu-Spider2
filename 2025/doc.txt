@@ -1,0 +1,16 @@
+deve utilizar reultado de confiança
+
+deve ser realizado teste T
+
+P < 0.05
+
+nao deve defender a técnica
+
+deve ser objetivo para o publico alvo
+
+lembrar que nao é um evento de tecnologia e ai deve focar no publico alvo do evento, sem linguagens muito técnicas da computação
+
+
+https://www.asas.org/meetings/annual-2026/abstract-and-poster-information
+
+https://docs.scipy.org/doc/scipy/reference/generated/scipy.stats.ttest_rel.html

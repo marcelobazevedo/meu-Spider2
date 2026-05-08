@@ -1,0 +1,1 @@
+SELECT l.name, MAX(m.date_record) AS last_record_date FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name;

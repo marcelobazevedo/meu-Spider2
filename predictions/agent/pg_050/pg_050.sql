@@ -1,0 +1,1 @@
+SELECT lote.name AS lote_name, COUNT(*) AS total_records FROM measure JOIN lote ON measure.lote_id = lote.id WHERE EXTRACT(YEAR FROM measure.date_record) = 2026 GROUP BY lote.name ORDER BY 1;

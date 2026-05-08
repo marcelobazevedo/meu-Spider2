@@ -1,7 +1,39 @@
-lote,producao_mais_recente,data_registro
-Lote A,0,2026-02-28
-Lote B,0,2026-02-28
-Lote C,0,2026-02-28
-Lote D,0,2026-02-28
-Lote N,0,2026-02-28
-Lote E,0,2026-02-28
+name_kpi,valor_medio
+Animais,43.8270
+Consumo,1936.1219
+Consumo Dry Matter,26.5067
+consumo_medio,39.9218
+Controle Leiteiro,33.4693
+Cow Feed Cost,29.3094
+DEL,242.0786
+Desperdicio Faturamento,198.9450
+Desperdicio Faturamento por Vaca,0.0160
+(%) Desperdicio/Lt,0.7902
+fat,0.0399
+Feed Cost,29.3094
+(%) Feed Cost/Lt,35.6748
+Feed Cost/Lt,0.7902
+Feed Efficiency,1.2250
+Feed Efficiency Product,1.3968
+humidity,84.1094
+IoFC,2042.6343
+iofc_litro_%,64.3252
+IoFC / litro,1.4248
+IoFC / vaca,44.8251
+Marmitas,42.2673
+Media_Producao,33.4693
+Peso Marmitas,49.6917
+preco_leite,2.2150
+pro,0.0340
+Producao,1579.9308
+Receita do Leite,3499.5468
+Receita do Leite/ vaca,74.1345
+roi,139.0539
+Sobras,106.0063
+Sobras (%),4.6797
+sobras_media,2.2062
+temperature,28.2377
+thi,80.5067
+Total Feed Cost,29.3094
+vaca_carencia_mastite,0.8396
+vaca_mastite,0.8333

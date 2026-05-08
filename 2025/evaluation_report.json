@@ -1,0 +1,229 @@
+{
+  "summary": {
+    "mode": "agent",
+    "evaluation_match_mode": "relaxed",
+    "evaluation_result_only_mode": true,
+    "total_tasks": 20,
+    "success_rate": 0.95,
+    "exact_match_accuracy": 0.0,
+    "execution_accuracy": 0.7,
+    "execution_accuracy_value_only": 0.7,
+    "execution_error_rate": 0.0,
+    "avg_levenshtein": 0.2532,
+    "valid_efficiency_score": 0.6826,
+    "success_rate_pct": 95.0,
+    "exact_match_accuracy_pct": 0.0,
+    "execution_accuracy_pct": 70.0,
+    "execution_accuracy_value_only_pct": 70.0,
+    "valid_efficiency_score_pct": 68.26,
+    "avg_levenshtein_pct": 25.32,
+    "status_coverage_rate": 1.0,
+    "agent_timeout_rate": 0.0,
+    "agent_planner_timeout_rate": 0.0,
+    "agent_cache_hit_rate": 0.0,
+    "agent_fallback_rate": 0.0,
+    "agent_validated_rate": 0.95,
+    "agent_fatal_error_rate": 0.05,
+    "avg_planner_ms": 3709.489,
+    "avg_sql_generator_ms": 4455.404,
+    "avg_executor_repair_llm_ms": 2777.05,
+    "avg_executor_repair_attempts": 2.1429,
+    "avg_executor_repair_ms": 537.042
+  },
+  "details": [
+    {
+      "task_id": "pg_001",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.3244,
+      "ves": 0.8364,
+      "time": 0.0612,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_002",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.1502,
+      "ves": 1.0,
+      "time": 0.0517,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_003",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.2114,
+      "ves": 1.0,
+      "time": 0.0554,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_004",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.2606,
+      "ves": 0.9973,
+      "time": 0.0516,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_005",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.0545,
+      "ves": 1.0,
+      "time": 0.0518,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_006",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.3526,
+      "ves": 0.0,
+      "time": 0.0526,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_007",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.2418,
+      "ves": 0.8933,
+      "time": 0.0592,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_008",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.291,
+      "ves": 0.0,
+      "time": 0.0592,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_009",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.2507,
+      "ves": 1.0,
+      "time": 0.0498,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_010",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.1387,
+      "ves": 1.0,
+      "time": 0.0527,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_011",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.2652,
+      "ves": 1.0,
+      "time": 0.0545,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_012",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.218,
+      "ves": 0.9868,
+      "time": 0.057,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_013",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.2762,
+      "ves": 1.0,
+      "time": 0.0527,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_014",
+      "status": "missing_prediction"
+    },
+    {
+      "task_id": "pg_015",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.4639,
+      "ves": 0.0,
+      "time": 0.0545,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_016",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.4227,
+      "ves": 0.0,
+      "time": 0.0595,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_017",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.3009,
+      "ves": 1.0,
+      "time": 0.0498,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_018",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.25,
+      "ves": 0.9815,
+      "time": 0.0518,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_019",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.2833,
+      "ves": 0.0,
+      "time": 0.0486,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_020",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.3086,
+      "ves": 0.9561,
+      "time": 0.0627,
+      "exec_error": null
+    }
+  ]
+}

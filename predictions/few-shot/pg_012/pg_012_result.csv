@@ -1,7 +1,39 @@
-lote,data,valor_vaca_mastite
-Lote A,2026-02-28,0
-Lote B,2026-02-28,0
-Lote C,2026-02-28,0
-Lote D,2026-02-28,0
-Lote N,2026-02-28,0
-Lote E,2026-02-28,0
+indicador
+Animais
+Consumo
+Consumo Dry Matter
+consumo_medio
+Controle Leiteiro
+Cow Feed Cost
+DEL
+Desperdicio Faturamento
+Desperdicio Faturamento por Vaca
+(%) Desperdicio/Lt
+fat
+Feed Cost
+(%) Feed Cost/Lt
+Feed Cost/Lt
+Feed Efficiency
+Feed Efficiency Product
+humidity
+IoFC
+iofc_litro_%
+IoFC / litro
+IoFC / vaca
+Marmitas
+Media_Producao
+Peso Marmitas
+preco_leite
+pro
+Producao
+Receita do Leite
+Receita do Leite/ vaca
+roi
+Sobras
+Sobras (%)
+sobras_media
+temperature
+thi
+Total Feed Cost
+vaca_carencia_mastite
+vaca_mastite

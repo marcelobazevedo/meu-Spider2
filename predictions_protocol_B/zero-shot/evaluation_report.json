@@ -1,0 +1,530 @@
+{
+  "summary": {
+    "mode": "zero-shot",
+    "evaluation_match_mode": "relaxed",
+    "evaluation_result_only_mode": true,
+    "total_tasks": 50,
+    "success_rate": 1.0,
+    "exact_match_accuracy": 0.0,
+    "execution_accuracy": 0.14,
+    "execution_accuracy_value_only": 0.14,
+    "execution_error_rate": 0.1,
+    "avg_levenshtein": 0.5798,
+    "valid_efficiency_score": 0.1353,
+    "success_rate_pct": 100.0,
+    "exact_match_accuracy_pct": 0.0,
+    "execution_accuracy_pct": 14.0,
+    "execution_accuracy_value_only_pct": 14.0,
+    "valid_efficiency_score_pct": 13.53,
+    "avg_levenshtein_pct": 57.98,
+    "status_coverage_rate": 1.0,
+    "agent_timeout_rate": 0.0,
+    "agent_planner_timeout_rate": 0.0,
+    "agent_cache_hit_rate": 0.0,
+    "agent_fallback_rate": 0.0,
+    "agent_validated_rate": 0.0,
+    "agent_fatal_error_rate": 0.0
+  },
+  "details": [
+    {
+      "task_id": "pg_001",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5793,
+      "ves": 0.0,
+      "time": 0.0614,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_002",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5972,
+      "ves": 0.0,
+      "time": 0.0603,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_003",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5072,
+      "ves": 0.0,
+      "time": 0.0598,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_004",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.626,
+      "ves": 0.0,
+      "time": 0.0536,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_005",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.3786,
+      "ves": 0.0,
+      "time": 0.0515,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_006",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.3957,
+      "ves": 0.0,
+      "time": 0.0556,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_007",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5369,
+      "ves": 0.0,
+      "time": 0.0562,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_008",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5695,
+      "ves": 0.0,
+      "time": 0.0479,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_009",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.5369,
+      "ves": 1.0,
+      "time": 0.0473,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_010",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.5405,
+      "ves": 0.9294,
+      "time": 0.0601,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_011",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5827,
+      "ves": 0.0,
+      "time": 0.062,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_012",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.7,
+      "ves": 0.0,
+      "time": 0.0526,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_013",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.36,
+      "ves": 0.0,
+      "time": 0.0554,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_014",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.3581,
+      "ves": 0.0,
+      "time": 0.0502,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_015",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5789,
+      "ves": 0.0,
+      "time": 0.0548,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_016",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5975,
+      "ves": 0.0,
+      "time": 0.0581,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_017",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6848,
+      "ves": 0.0,
+      "time": 0.0599,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_018",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.493,
+      "ves": 0.0,
+      "time": 0.0588,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_019",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.625,
+      "ves": 0.0,
+      "time": 0.059,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_020",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6273,
+      "ves": 0.0,
+      "time": 0.054,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_021",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5369,
+      "ves": 0.0,
+      "time": 0.0582,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_022",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.7149,
+      "ves": 0.0,
+      "time": 0.0567,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_023",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.5929,
+      "ves": 1.0,
+      "time": 0.0496,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_024",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5911,
+      "ves": 0.0,
+      "time": 0.0557,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_025",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.6816,
+      "ves": 0.9581,
+      "time": 0.0625,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_026",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.626,
+      "ves": 0.0,
+      "time": 0.0498,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_027",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6458,
+      "ves": 0.0,
+      "time": 0.0617,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_028",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.7042,
+      "ves": 0.0,
+      "time": 0.0549,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_029",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.7244,
+      "ves": 0.0,
+      "time": 0.0571,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_030",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.4403,
+      "ves": 1.0,
+      "time": 0.0488,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_031",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.4459,
+      "ves": 1.0,
+      "time": 0.0573,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_032",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.4815,
+      "ves": 0.0,
+      "time": 0.0602,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_033",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5515,
+      "ves": 0.0,
+      "time": 0.0545,
+      "exec_error": "psql:<stdin>:11: ERROR:  missing FROM-clause entry for table \"f\"\nLINE 9:     f.name = 'Parousia'\n            ^"
+    },
+    {
+      "task_id": "pg_034",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5294,
+      "ves": 0.0,
+      "time": 0.0584,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_035",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5329,
+      "ves": 0.0,
+      "time": 0.0609,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_036",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6643,
+      "ves": 0.0,
+      "time": 0.0561,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_037",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6588,
+      "ves": 0.0,
+      "time": 0.0609,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_038",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5208,
+      "ves": 0.0,
+      "time": 0.0552,
+      "exec_error": "psql:<stdin>:7: ERROR:  missing FROM-clause entry for table \"f\"\nLINE 4: WHERE f.name = 'Parousia'\n              ^"
+    },
+    {
+      "task_id": "pg_039",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.3857,
+      "ves": 0.8778,
+      "time": 0.0607,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_040",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6457,
+      "ves": 0.0,
+      "time": 0.0593,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_041",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.7066,
+      "ves": 0.0,
+      "time": 0.0567,
+      "exec_error": "psql:<stdin>:6: ERROR:  missing FROM-clause entry for table \"f\"\nLINE 4: WHERE f.name = 'Parousia'\n              ^"
+    },
+    {
+      "task_id": "pg_042",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6746,
+      "ves": 0.0,
+      "time": 0.0547,
+      "exec_error": "psql:<stdin>:6: ERROR:  missing FROM-clause entry for table \"f\"\nLINE 4: WHERE f.name = 'Parousia'\n              ^"
+    },
+    {
+      "task_id": "pg_043",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6741,
+      "ves": 0.0,
+      "time": 0.0599,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_044",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5901,
+      "ves": 0.0,
+      "time": 0.058,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_045",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.625,
+      "ves": 0.0,
+      "time": 0.058,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_046",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5706,
+      "ves": 0.0,
+      "time": 0.049,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_047",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.7177,
+      "ves": 0.0,
+      "time": 0.0509,
+      "exec_error": "psql:<stdin>:21: ERROR:  missing FROM-clause entry for table \"f\"\nLINE 11:         f.name = 'Parousia'\n                 ^"
+    },
+    {
+      "task_id": "pg_048",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6071,
+      "ves": 0.0,
+      "time": 0.0545,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_049",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6009,
+      "ves": 0.0,
+      "time": 0.0571,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_050",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6732,
+      "ves": 0.0,
+      "time": 0.0595,
+      "exec_error": null
+    }
+  ]
+}

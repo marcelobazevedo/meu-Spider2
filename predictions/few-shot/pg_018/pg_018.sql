@@ -1,10 +1,11 @@
-SELECT
-  DATE_TRUNC('month', m.date_record) AS mes,
-  SUM(m.value) AS soma_producao
+SELECT DISTINCT
+  k.name_kpi AS indicador
 FROM public.measure m
-JOIN public.farm f ON f.id = m.farm_id
 JOIN public.kpi k ON k.id = m.id_kpi_mea
-WHERE f.name = 'Parousia'
-  AND k.name_kpi = 'Producao'
-GROUP BY mes
-ORDER BY mes;
+WHERE k.name_kpi NOT IN (
+  SELECT DISTINCT k2.name_kpi
+  FROM public.measure m2
+  JOIN public.kpi k2 ON k2.id = m2.id_kpi_mea
+  WHERE m2.value = 0
+)
+ORDER BY k.name_kpi;

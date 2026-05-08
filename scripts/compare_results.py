@@ -2,6 +2,7 @@ import json
 from pathlib import Path
 import pandas as pd
 from typing import Dict, Any
+import argparse
 
 
 def _pct(summary: Dict[str, Any], raw_key: str, pct_key: str) -> float:
@@ -16,8 +17,13 @@ def _pct(summary: Dict[str, Any], raw_key: str, pct_key: str) -> float:
         return 0.0
 
 def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--predictions", default="predictions", help="Diretório raiz com subpastas zero-shot/few-shot/agent.")
+    parser.add_argument("--output", default="results_comparison.md", help="Arquivo markdown de saída.")
+    args = parser.parse_args()
+
     root = Path(__file__).parent.parent
-    predictions_dir = root / "predictions"
+    predictions_dir = (root / args.predictions).resolve() if not Path(args.predictions).is_absolute() else Path(args.predictions)
     modes = ["zero-shot", "few-shot", "agent"]
     
     all_summaries = []
@@ -61,7 +67,7 @@ def main():
     print("="*80)
     
     # Salvar comparativo em Markdown para o usuário
-    md_output = root / "results_comparison.md"
+    md_output = (root / args.output).resolve() if not Path(args.output).is_absolute() else Path(args.output)
     with open(md_output, "w", encoding="utf-8") as f:
         f.write("# Comparativo de Performance: Spider-Graph\n\n")
         try:

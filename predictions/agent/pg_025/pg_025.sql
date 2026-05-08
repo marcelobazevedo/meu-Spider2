@@ -1,0 +1,1 @@
+SELECT k.name_kpi AS indicador, COUNT(*) AS total_registros FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE EXTRACT(YEAR FROM m.date_record) = 2026 GROUP BY k.name_kpi ORDER BY 1;

@@ -1,0 +1,29 @@
+{
+  "task_id": "pg_037",
+  "mode": "agent",
+  "started_at": "2026-05-07T00:38:31.114721+00:00",
+  "finished_at": "2026-05-07T00:38:48.345915+00:00",
+  "duration": 17.23110329499832,
+  "success": true,
+  "error_type": null,
+  "error_message": null,
+  "error": null,
+  "cache_hit": false,
+  "fallback_used": false,
+  "validated": true,
+  "retry_count": 0,
+  "fatal_error": null,
+  "last_db_error": null,
+  "retry_hint": "",
+  "candidate_errors": [
+    "candidate_1: contrato de resultado: recencia por grupo requer ao menos 3 colunas (grupo,data,valor).",
+    "repair_attempt_1: psql:<stdin>:20: ERROR:  missing FROM-clause entry for table \"recent_records\"\nLINE 12:   AND recent_records.name_kpi = 'preco_leite'\n               ^"
+  ],
+  "stage_metrics": {
+    "planner_ms": 2656.17,
+    "sql_generator_ms": 3535.43,
+    "executor_repair_llm_ms": 2995.27,
+    "executor_repair_attempts": 2.0,
+    "executor_repair_ms": 6029.65
+  }
+}

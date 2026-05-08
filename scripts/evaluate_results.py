@@ -60,6 +60,7 @@ def main():
     match_mode = str(eval_cfg.get("match_mode", "strict")).strip().lower()
     if match_mode not in {"strict", "relaxed"}:
         match_mode = "strict"
+    result_only_mode = bool(eval_cfg.get("result_only_mode", False))
     default_ignore_order = bool(eval_cfg.get("default_ignore_order", False))
     # relaxed: permite tolerância de header/ordem via config, strict: comportamento clássico
     if match_mode == "relaxed":
@@ -182,15 +183,6 @@ def main():
         
         if code == 0 and gold_csv.exists():
             ignore_order = task.get("comparison_params", {}).get("ignore_order", default_ignore_order)
-            match = table_match(
-                str(pred_csv),
-                str(gold_csv),
-                ignore_order=bool(ignore_order),
-                tolerance=eval_cfg.get("numeric_tolerance", 0.01),
-                allow_header_mismatch=allow_header_mismatch_cfg,
-                compare_by_index_when_header_mismatch=compare_by_index_cfg,
-            )
-            exec_match = match
 
             value_only_match = table_match_value_only(
                 str(pred_csv),
@@ -201,6 +193,19 @@ def main():
             exec_value_only_match = value_only_match
             if value_only_match == 1:
                 exec_value_only_count += 1
+
+            if result_only_mode:
+                match = value_only_match
+            else:
+                match = table_match(
+                    str(pred_csv),
+                    str(gold_csv),
+                    ignore_order=bool(ignore_order),
+                    tolerance=eval_cfg.get("numeric_tolerance", 0.01),
+                    allow_header_mismatch=allow_header_mismatch_cfg,
+                    compare_by_index_when_header_mismatch=compare_by_index_cfg,
+                )
+            exec_match = match
 
             if match == 1:
                 exec_count += 1
@@ -229,6 +234,7 @@ def main():
     summary = {
         "mode": args.mode,
         "evaluation_match_mode": match_mode,
+        "evaluation_result_only_mode": result_only_mode,
         "total_tasks": total_tasks,
         "success_rate": round(success_count / total_tasks, 4) if total_tasks > 0 else 0,
         "exact_match_accuracy": round(em_count / total_tasks, 4) if total_tasks > 0 else 0,

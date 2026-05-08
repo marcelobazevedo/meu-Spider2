@@ -1,0 +1,26 @@
+{
+  "task_id": "pg_021",
+  "mode": "agent",
+  "started_at": "2026-05-08T02:25:44.308269+00:00",
+  "finished_at": "2026-05-08T02:26:31.354837+00:00",
+  "duration": 47.046542232998036,
+  "success": false,
+  "error_type": "RuntimeError",
+  "error_message": "Falha de execu\u00e7\u00e3o SQL: nenhum candidato v\u00e1lido foi gerado ap\u00f3s 5 tentativas.",
+  "error": null,
+  "cache_hit": false,
+  "fallback_used": false,
+  "validated": false,
+  "retry_count": 5,
+  "fatal_error": "Falha de execu\u00e7\u00e3o SQL: nenhum candidato v\u00e1lido foi gerado ap\u00f3s 5 tentativas.",
+  "last_db_error": null,
+  "retry_hint": "Generator n\u00e3o retornou SQL v\u00e1lido (SELECT/WITH).",
+  "candidate_errors": [
+    "Generator n\u00e3o retornou SQL v\u00e1lido (SELECT/WITH)."
+  ],
+  "stage_metrics": {
+    "planner_ms": 2787.45,
+    "sql_generator_ms": 2580.53,
+    "executor_repair_ms": 66.14
+  }
+}

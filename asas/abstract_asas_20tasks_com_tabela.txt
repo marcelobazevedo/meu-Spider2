@@ -1,0 +1,9 @@
+Agentic NL2SQL for Decision Support in Dairy Cattle Production: A 20-Task Benchmark
+
+This study evaluates Natural Language to SQL (NL2SQL) as a decision-support interface for dairy cattle production, comparing zero-shot, few-shot, and agentic inference under the same benchmark protocol. We implemented a Python + LangGraph pipeline with the stages of context exploration, schema linking, planning, SQL generation, execution-guided validation, and error-oriented repair. The benchmark contains 20 realistic questions linked to reference SQL and validated gold outputs.
+
+Evaluation used success rate (SR), execution accuracy (EX), execution accuracy by values (EX value), normalized Levenshtein distance, and valid efficiency score (VES). To keep the abstract concise, comparative metrics are summarized in Table 1.
+
+Results indicate that the agentic mode provides the highest functional performance on this benchmark, with superior EX, EX value, and VES, while maintaining high SR. Exact SQL-string matching remains low across modes, which reinforces the importance of execution-based criteria for practical NL2SQL assessment in this domain.
+
+We conclude that the agentic architecture is technically viable and promising for schema-sensitive and aggregation-heavy dairy analytics. Future work should expand validation to heterogeneous schemas, perform multi-run statistical analysis, and include user-centered testing in production environments to assess robustness and external validity beyond a single-domain dataset.

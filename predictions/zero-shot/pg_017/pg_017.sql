@@ -1,4 +1,9 @@
-SELECT DISTINCT ON (dc.atributo) dc.atributo, dc.data_ref, dc.value
-FROM dado_complementar dc
-WHERE dc.atributo IN ('gordura', 'proteina', 'preco')
-ORDER BY dc.atributo, dc.data_ref DESC;
+SELECT 
+    dc.atributo,
+    AVG(dc.value) AS media_valor
+FROM 
+    dado_complementar dc
+GROUP BY 
+    dc.atributo
+HAVING 
+    AVG(dc.value) > 100;

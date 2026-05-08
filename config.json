@@ -17,12 +17,13 @@
     "numeric_tolerance": 0.01,
     "default_ignore_order": false,
     "match_mode": "relaxed",
+    "result_only_mode": true,
     "allow_header_mismatch": true,
     "compare_by_index_when_header_mismatch": true
   },
   "model": {
     "provider": "ollama",
-    "name": "qwen2.5-coder:14b",
+    "name": "qwen3-coder:latest",
     "temperature": 0.0,
     "timeout": 120
   },
@@ -34,8 +35,9 @@
     "cache_write_on_hit": true,
     "cache_similarity_threshold": 0.55,
     "repair_attempts": 2,
+    "candidate_pool_size": 5,
     "empty_result_extra_repair_attempts": 2,
-    "empty_result_accept_mode": "final_retry",
+    "empty_result_accept_mode": "never",
     "schema_pruning_max_tables": 5,
     "use_few_shot_examples": true,
     "few_shot_top_k": 2,

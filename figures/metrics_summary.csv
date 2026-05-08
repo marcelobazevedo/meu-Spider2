@@ -1,0 +1,4 @@
+mode,success_rate_pct,execution_accuracy_pct,execution_accuracy_value_only_pct,avg_levenshtein_pct,valid_efficiency_score_pct
+zero-shot,100.0000,55.0000,55.0000,41.4900,53.4100
+few-shot,100.0000,45.0000,45.0000,30.8800,44.0800
+agent,95.0000,70.0000,70.0000,28.0400,67.0600

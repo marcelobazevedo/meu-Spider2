@@ -1,0 +1,1 @@
+SELECT l.name, AVG(m.value) as avg_value FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi IN ('IoFC', 'litro') GROUP BY l.name ORDER BY avg_value ASC LIMIT 1;

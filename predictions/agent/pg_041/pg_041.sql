@@ -1,0 +1,1 @@
+SELECT l.name, COUNT(m.id) AS record_count FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name HAVING COUNT(m.id) > 50 ORDER BY record_count DESC;

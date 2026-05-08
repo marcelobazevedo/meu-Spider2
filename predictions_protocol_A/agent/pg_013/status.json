@@ -1,0 +1,28 @@
+{
+  "task_id": "pg_013",
+  "mode": "agent",
+  "started_at": "2026-05-07T00:24:35.247849+00:00",
+  "finished_at": "2026-05-07T00:24:50.366486+00:00",
+  "duration": 15.118525292000413,
+  "success": true,
+  "error_type": null,
+  "error_message": null,
+  "error": null,
+  "cache_hit": false,
+  "fallback_used": false,
+  "validated": true,
+  "retry_count": 0,
+  "fatal_error": null,
+  "last_db_error": null,
+  "retry_hint": "",
+  "candidate_errors": [
+    "candidate_1: psql:<stdin>:8: ERROR:  column \"k.name_kpi\" must appear in the GROUP BY clause or be used in an aggregate function\nLINE 8: GROUP BY l.name ORDER BY l.name, k.name_kpi;\n                                         ^"
+  ],
+  "stage_metrics": {
+    "planner_ms": 3909.66,
+    "sql_generator_ms": 3358.44,
+    "executor_repair_llm_ms": 2953.99,
+    "executor_repair_attempts": 1.0,
+    "executor_repair_ms": 3143.21
+  }
+}

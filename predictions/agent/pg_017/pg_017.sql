@@ -1,0 +1,1 @@
+SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi HAVING AVG(m.value) > 100 ORDER BY k.name_kpi;

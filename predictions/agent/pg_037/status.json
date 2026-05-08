@@ -1,0 +1,24 @@
+{
+  "task_id": "pg_037",
+  "mode": "agent",
+  "started_at": "2026-05-08T02:29:54.458301+00:00",
+  "finished_at": "2026-05-08T02:30:26.559468+00:00",
+  "duration": 32.10108032700009,
+  "success": true,
+  "error_type": null,
+  "error_message": null,
+  "error": null,
+  "cache_hit": false,
+  "fallback_used": false,
+  "validated": true,
+  "retry_count": 2,
+  "fatal_error": null,
+  "last_db_error": null,
+  "retry_hint": "SQL rejeitado por schema guardrails: saida por lote requer ORDER BY expl\u00edcito para resultado determin\u00edstico. Use apenas colunas reais do schema.",
+  "candidate_errors": [],
+  "stage_metrics": {
+    "planner_ms": 2370.35,
+    "sql_generator_ms": 4187.44,
+    "executor_repair_ms": 131.18
+  }
+}

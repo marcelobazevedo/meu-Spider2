@@ -1,7 +1,229 @@
-lote,media_feed_cost
-Lote A,38.278358213363155
-Lote B,30.928911024524318
-Lote C,32.62780755566013
-Lote D,38.564020218387725
-Lote E,25.725213327715473
-Lote N,31.206320547288463
+indicador,data,valor
+Animais,2026-02-28,0
+Animais,2026-02-28,0
+Animais,2026-02-28,0
+Animais,2026-02-28,0
+Animais,2026-02-28,0
+Animais,2026-02-28,0
+Consumo,2026-02-28,0
+Consumo,2026-02-28,0
+Consumo,2026-02-28,0
+Consumo,2026-02-28,0
+Consumo,2026-02-28,0
+Consumo,2026-02-28,0
+Consumo Dry Matter,2026-02-28,24.75
+Consumo Dry Matter,2026-02-28,32.68
+Consumo Dry Matter,2026-02-28,25.14
+Consumo Dry Matter,2026-02-28,29.1
+Consumo Dry Matter,2026-02-28,22.3
+Consumo Dry Matter,2026-02-28,25.07
+consumo_medio,2026-02-28,0
+consumo_medio,2026-02-28,0
+consumo_medio,2026-02-28,0
+consumo_medio,2026-02-28,0
+consumo_medio,2026-02-28,0
+consumo_medio,2026-02-28,0
+Controle Leiteiro,2026-02-28,0
+Controle Leiteiro,2026-02-28,0
+Controle Leiteiro,2026-02-28,0
+Controle Leiteiro,2026-02-28,0
+Controle Leiteiro,2026-02-28,0
+Controle Leiteiro,2026-02-28,0
+Cow Feed Cost,2026-02-28,0
+Cow Feed Cost,2026-02-28,0
+Cow Feed Cost,2026-02-28,0
+Cow Feed Cost,2026-02-28,0
+Cow Feed Cost,2026-02-28,0
+Cow Feed Cost,2026-02-28,0
+DEL,2026-02-28,267
+DEL,2026-02-28,256
+DEL,2026-02-28,325
+DEL,2026-02-28,284
+DEL,2026-02-28,272
+DEL,2026-02-28,233
+Desperdicio Faturamento,2026-02-28,0
+Desperdicio Faturamento,2026-02-28,0
+Desperdicio Faturamento,2026-02-28,0
+Desperdicio Faturamento,2026-02-28,0
+Desperdicio Faturamento,2026-02-28,0
+Desperdicio Faturamento,2026-02-28,0
+Desperdicio Faturamento por Vaca,2026-02-28,0
+Desperdicio Faturamento por Vaca,2026-02-28,0
+Desperdicio Faturamento por Vaca,2026-02-28,0
+Desperdicio Faturamento por Vaca,2026-02-28,0
+Desperdicio Faturamento por Vaca,2026-02-28,0
+Desperdicio Faturamento por Vaca,2026-02-28,0
+(%) Desperdicio/Lt,2026-02-28,0
+(%) Desperdicio/Lt,2026-02-28,0
+(%) Desperdicio/Lt,2026-02-28,0
+(%) Desperdicio/Lt,2026-02-28,0
+(%) Desperdicio/Lt,2026-02-28,0
+(%) Desperdicio/Lt,2026-02-28,0
+fat,2026-02-28,0.0399
+fat,2026-02-28,0.0399
+fat,2026-02-28,0.0399
+fat,2026-02-28,0.0399
+fat,2026-02-28,0.0399
+fat,2026-02-28,0.0399
+Feed Cost,2026-02-28,0
+Feed Cost,2026-02-28,0
+Feed Cost,2026-02-28,0
+Feed Cost,2026-02-28,0
+Feed Cost,2026-02-28,0
+Feed Cost,2026-02-28,0
+(%) Feed Cost/Lt,2026-02-28,0
+(%) Feed Cost/Lt,2026-02-28,0
+(%) Feed Cost/Lt,2026-02-28,0
+(%) Feed Cost/Lt,2026-02-28,0
+(%) Feed Cost/Lt,2026-02-28,0
+(%) Feed Cost/Lt,2026-02-28,0
+Feed Cost/Lt,2026-02-28,0
+Feed Cost/Lt,2026-02-28,0
+Feed Cost/Lt,2026-02-28,0
+Feed Cost/Lt,2026-02-28,0
+Feed Cost/Lt,2026-02-28,0
+Feed Cost/Lt,2026-02-28,0
+Feed Efficiency,2026-02-28,0
+Feed Efficiency,2026-02-28,0
+Feed Efficiency,2026-02-28,0
+Feed Efficiency,2026-02-28,0
+Feed Efficiency,2026-02-28,0
+Feed Efficiency,2026-02-28,0
+Feed Efficiency Product,2026-02-28,0
+Feed Efficiency Product,2026-02-28,0
+Feed Efficiency Product,2026-02-28,0
+Feed Efficiency Product,2026-02-28,0
+Feed Efficiency Product,2026-02-28,0
+Feed Efficiency Product,2026-02-28,0
+humidity,2026-02-28,80.7
+humidity,2026-02-28,80.7
+humidity,2026-02-28,80.7
+humidity,2026-02-28,80.7
+humidity,2026-02-28,80.7
+humidity,2026-02-28,80.7
+IoFC,2026-02-28,0
+IoFC,2026-02-28,0
+IoFC,2026-02-28,0
+IoFC,2026-02-28,0
+IoFC,2026-02-28,0
+IoFC,2026-02-28,0
+iofc_litro_%,2026-02-28,100
+iofc_litro_%,2026-02-28,100
+iofc_litro_%,2026-02-28,100
+iofc_litro_%,2026-02-28,100
+iofc_litro_%,2026-02-28,100
+iofc_litro_%,2026-02-28,100
+IoFC / litro,2026-02-28,2.215
+IoFC / litro,2026-02-28,2.215
+IoFC / litro,2026-02-28,2.215
+IoFC / litro,2026-02-28,2.215
+IoFC / litro,2026-02-28,2.215
+IoFC / litro,2026-02-28,2.215
+IoFC / vaca,2026-02-28,0
+IoFC / vaca,2026-02-28,0
+IoFC / vaca,2026-02-28,0
+IoFC / vaca,2026-02-28,0
+IoFC / vaca,2026-02-28,0
+IoFC / vaca,2026-02-28,0
+Marmitas,2026-02-28,0
+Marmitas,2026-02-28,0
+Marmitas,2026-02-28,0
+Marmitas,2026-02-28,0
+Marmitas,2026-02-28,0
+Marmitas,2026-02-28,0
+Media_Producao,2026-02-28,0
+Media_Producao,2026-02-28,0
+Media_Producao,2026-02-28,0
+Media_Producao,2026-02-28,0
+Media_Producao,2026-02-28,0
+Media_Producao,2026-02-28,0
+Peso Marmitas,2026-02-28,38.304
+Peso Marmitas,2026-02-28,53.296
+Peso Marmitas,2026-02-28,51.396
+Peso Marmitas,2026-02-28,45.853
+Peso Marmitas,2026-02-28,62.496
+Peso Marmitas,2026-02-28,43.697
+preco_leite,2026-02-28,2.215
+preco_leite,2026-02-28,2.215
+preco_leite,2026-02-28,2.215
+preco_leite,2026-02-28,2.215
+preco_leite,2026-02-28,2.215
+preco_leite,2026-02-28,2.215
+pro,2026-02-28,0.034
+pro,2026-02-28,0.034
+pro,2026-02-28,0.034
+pro,2026-02-28,0.034
+pro,2026-02-28,0.034
+pro,2026-02-28,0.034
+Producao,2026-02-28,0
+Producao,2026-02-28,0
+Producao,2026-02-28,0
+Producao,2026-02-28,0
+Producao,2026-02-28,0
+Producao,2026-02-28,0
+Receita do Leite,2026-02-28,0
+Receita do Leite,2026-02-28,0
+Receita do Leite,2026-02-28,0
+Receita do Leite,2026-02-28,0
+Receita do Leite,2026-02-28,0
+Receita do Leite,2026-02-28,0
+Receita do Leite/ vaca,2026-02-28,0
+Receita do Leite/ vaca,2026-02-28,0
+Receita do Leite/ vaca,2026-02-28,0
+Receita do Leite/ vaca,2026-02-28,0
+Receita do Leite/ vaca,2026-02-28,0
+Receita do Leite/ vaca,2026-02-28,0
+roi,2026-02-28,0
+roi,2026-02-28,0
+roi,2026-02-28,0
+roi,2026-02-28,0
+roi,2026-02-28,0
+roi,2026-02-28,0
+Sobras,2026-02-28,0
+Sobras,2026-02-28,0
+Sobras,2026-02-28,0
+Sobras,2026-02-28,0
+Sobras,2026-02-28,0
+Sobras,2026-02-28,0
+Sobras (%),2026-02-28,0
+Sobras (%),2026-02-28,0
+Sobras (%),2026-02-28,0
+Sobras (%),2026-02-28,0
+Sobras (%),2026-02-28,0
+Sobras (%),2026-02-28,0
+sobras_media,2026-02-28,0
+sobras_media,2026-02-28,0
+sobras_media,2026-02-28,0
+sobras_media,2026-02-28,0
+sobras_media,2026-02-28,0
+sobras_media,2026-02-28,0
+temperature,2026-02-28,29.5
+temperature,2026-02-28,29.5
+temperature,2026-02-28,29.5
+temperature,2026-02-28,29.5
+temperature,2026-02-28,29.5
+temperature,2026-02-28,29.5
+thi,2026-02-28,82.223335
+thi,2026-02-28,82.223335
+thi,2026-02-28,82.223335
+thi,2026-02-28,82.223335
+thi,2026-02-28,82.223335
+thi,2026-02-28,82.223335
+Total Feed Cost,2026-02-28,0
+Total Feed Cost,2026-02-28,0
+Total Feed Cost,2026-02-28,0
+Total Feed Cost,2026-02-28,0
+Total Feed Cost,2026-02-28,0
+Total Feed Cost,2026-02-28,0
+vaca_carencia_mastite,2026-02-28,0
+vaca_carencia_mastite,2026-02-28,0
+vaca_carencia_mastite,2026-02-28,0
+vaca_carencia_mastite,2026-02-28,0
+vaca_carencia_mastite,2026-02-28,0
+vaca_carencia_mastite,2026-02-28,0
+vaca_mastite,2026-02-28,0
+vaca_mastite,2026-02-28,0
+vaca_mastite,2026-02-28,0
+vaca_mastite,2026-02-28,0
+vaca_mastite,2026-02-28,0
+vaca_mastite,2026-02-28,0

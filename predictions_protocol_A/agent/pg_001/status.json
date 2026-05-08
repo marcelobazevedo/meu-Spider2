@@ -1,0 +1,26 @@
+{
+  "task_id": "pg_001",
+  "mode": "agent",
+  "started_at": "2026-05-07T00:20:45.457972+00:00",
+  "finished_at": "2026-05-07T00:21:13.487048+00:00",
+  "duration": 28.02898157600066,
+  "success": true,
+  "error_type": null,
+  "error_message": null,
+  "error": null,
+  "cache_hit": false,
+  "fallback_used": false,
+  "validated": true,
+  "retry_count": 1,
+  "fatal_error": null,
+  "last_db_error": null,
+  "retry_hint": "Falha de execu\u00e7\u00e3o SQL. \u00daltimo erro: candidate_1: contrato de resultado: pergunta escalar requer exatamente 1 linha e 1 coluna.; candidate_2: contrato de resultado: pergunta escalar requer exatamente 1 linha e 1 coluna.. Revise joins, nomes de coluna e filtros.",
+  "candidate_errors": [],
+  "stage_metrics": {
+    "planner_ms": 3598.12,
+    "sql_generator_ms": 4098.55,
+    "executor_repair_llm_ms": 2419.41,
+    "executor_repair_attempts": 2.0,
+    "executor_repair_ms": 131.57
+  }
+}

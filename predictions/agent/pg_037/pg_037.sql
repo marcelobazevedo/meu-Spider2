@@ -1,0 +1,1 @@
+SELECT DISTINCT l.name FROM measure m JOIN lote l ON m.lote_id = l.id WHERE m.date_record = (SELECT MAX(date_record) FROM public.measure) ORDER BY l.name;

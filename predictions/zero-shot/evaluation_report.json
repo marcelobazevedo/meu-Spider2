@@ -2,20 +2,21 @@
   "summary": {
     "mode": "zero-shot",
     "evaluation_match_mode": "relaxed",
-    "total_tasks": 20,
+    "evaluation_result_only_mode": true,
+    "total_tasks": 50,
     "success_rate": 1.0,
     "exact_match_accuracy": 0.0,
-    "execution_accuracy": 0.25,
-    "execution_accuracy_value_only": 0.25,
-    "execution_error_rate": 0.1,
-    "avg_levenshtein": 0.4279,
-    "valid_efficiency_score": 0.2397,
+    "execution_accuracy": 0.18,
+    "execution_accuracy_value_only": 0.18,
+    "execution_error_rate": 0.0,
+    "avg_levenshtein": 0.5674,
+    "valid_efficiency_score": 0.1654,
     "success_rate_pct": 100.0,
     "exact_match_accuracy_pct": 0.0,
-    "execution_accuracy_pct": 25.0,
-    "execution_accuracy_value_only_pct": 25.0,
-    "valid_efficiency_score_pct": 23.97,
-    "avg_levenshtein_pct": 42.79,
+    "execution_accuracy_pct": 18.0,
+    "execution_accuracy_value_only_pct": 18.0,
+    "valid_efficiency_score_pct": 16.54,
+    "avg_levenshtein_pct": 56.74,
     "status_coverage_rate": 1.0,
     "agent_timeout_rate": 0.0,
     "agent_planner_timeout_rate": 0.0,
@@ -28,21 +29,21 @@
     {
       "task_id": "pg_001",
       "em": 0,
-      "ex": 1,
-      "ex_value_only": 1,
-      "lev": 0.3853,
-      "ves": 1.0,
-      "time": 0.0488,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5888,
+      "ves": 0.0,
+      "time": 0.0502,
       "exec_error": null
     },
     {
       "task_id": "pg_002",
       "em": 0,
-      "ex": 1,
-      "ex_value_only": 1,
-      "lev": 0.3424,
-      "ves": 1.0,
-      "time": 0.0524,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5758,
+      "ves": 0.0,
+      "time": 0.0565,
       "exec_error": null
     },
     {
@@ -50,19 +51,19 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.4251,
+      "lev": 0.4565,
       "ves": 0.0,
-      "time": 0.0538,
+      "time": 0.0579,
       "exec_error": null
     },
     {
       "task_id": "pg_004",
       "em": 0,
-      "ex": 1,
-      "ex_value_only": 1,
-      "lev": 0.2866,
-      "ves": 0.9466,
-      "time": 0.0601,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5528,
+      "ves": 0.0,
+      "time": 0.0621,
       "exec_error": null
     },
     {
@@ -70,19 +71,19 @@
       "em": 0,
       "ex": 1,
       "ex_value_only": 1,
-      "lev": 0.4068,
-      "ves": 1.0,
-      "time": 0.0538,
+      "lev": 0.5667,
+      "ves": 0.9353,
+      "time": 0.0562,
       "exec_error": null
     },
     {
       "task_id": "pg_006",
       "em": 0,
-      "ex": 0,
-      "ex_value_only": 0,
-      "lev": 0.5752,
-      "ves": 0.0,
-      "time": 0.0566,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.5638,
+      "ves": 0.9593,
+      "time": 0.0607,
       "exec_error": null
     },
     {
@@ -90,9 +91,9 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.4014,
+      "lev": 0.5772,
       "ves": 0.0,
-      "time": 0.0529,
+      "time": 0.0439,
       "exec_error": null
     },
     {
@@ -100,9 +101,9 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.3993,
+      "lev": 0.4437,
       "ves": 0.0,
-      "time": 0.0599,
+      "time": 0.0615,
       "exec_error": null
     },
     {
@@ -110,9 +111,9 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.4463,
+      "lev": 0.625,
       "ves": 0.0,
-      "time": 0.0567,
+      "time": 0.0531,
       "exec_error": null
     },
     {
@@ -120,9 +121,9 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.3814,
+      "lev": 0.6281,
       "ves": 0.0,
-      "time": 0.0595,
+      "time": 0.062,
       "exec_error": null
     },
     {
@@ -130,9 +131,9 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.3482,
+      "lev": 0.5827,
       "ves": 0.0,
-      "time": 0.051,
+      "time": 0.0614,
       "exec_error": null
     },
     {
@@ -140,19 +141,19 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.3146,
+      "lev": 0.493,
       "ves": 0.0,
-      "time": 0.0514,
-      "exec_error": "psql:<stdin>:9: ERROR:  missing FROM-clause entry for table \"k\"\nLINE 7:     WHERE f.name = 'Parousia' AND k.name_kpi = 'vaca_mastite...\n                                          ^"
+      "time": 0.0622,
+      "exec_error": null
     },
     {
       "task_id": "pg_013",
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.3445,
+      "lev": 0.4545,
       "ves": 0.0,
-      "time": 0.0575,
+      "time": 0.0513,
       "exec_error": null
     },
     {
@@ -160,9 +161,9 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.5781,
+      "lev": 0.3581,
       "ves": 0.0,
-      "time": 0.0508,
+      "time": 0.0489,
       "exec_error": null
     },
     {
@@ -170,9 +171,9 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.5247,
+      "lev": 0.5205,
       "ves": 0.0,
-      "time": 0.0561,
+      "time": 0.0558,
       "exec_error": null
     },
     {
@@ -180,9 +181,9 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.3779,
+      "lev": 0.6164,
       "ves": 0.0,
-      "time": 0.0537,
+      "time": 0.0562,
       "exec_error": null
     },
     {
@@ -190,29 +191,29 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.4715,
+      "lev": 0.5879,
       "ves": 0.0,
-      "time": 0.0521,
+      "time": 0.0528,
       "exec_error": null
     },
     {
       "task_id": "pg_018",
       "em": 0,
-      "ex": 1,
-      "ex_value_only": 1,
-      "lev": 0.3167,
-      "ves": 0.848,
-      "time": 0.0579,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.7161,
+      "ves": 0.0,
+      "time": 0.0571,
       "exec_error": null
     },
     {
       "task_id": "pg_019",
       "em": 0,
-      "ex": 0,
-      "ex_value_only": 0,
-      "lev": 0.6313,
-      "ves": 0.0,
-      "time": 0.0609,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.3742,
+      "ves": 1.0,
+      "time": 0.0603,
       "exec_error": null
     },
     {
@@ -220,10 +221,310 @@
       "em": 0,
       "ex": 0,
       "ex_value_only": 0,
-      "lev": 0.6007,
+      "lev": 0.5203,
+      "ves": 0.0,
+      "time": 0.0449,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_021",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5137,
+      "ves": 0.0,
+      "time": 0.0592,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_022",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6656,
+      "ves": 0.0,
+      "time": 0.0598,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_023",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.7494,
+      "ves": 0.0,
+      "time": 0.0483,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_024",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.7428,
+      "ves": 0.0,
+      "time": 0.0497,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_025",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5672,
+      "ves": 0.0,
+      "time": 0.0554,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_026",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6115,
+      "ves": 0.0,
+      "time": 0.0575,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_027",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6159,
+      "ves": 0.0,
+      "time": 0.0538,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_028",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5845,
+      "ves": 0.0,
+      "time": 0.0567,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_029",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6299,
+      "ves": 0.0,
+      "time": 0.0596,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_030",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.5612,
+      "ves": 0.9173,
+      "time": 0.0555,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_031",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.4459,
+      "ves": 0.6093,
+      "time": 0.0574,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_032",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.4815,
+      "ves": 0.0,
+      "time": 0.0564,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_033",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.4774,
+      "ves": 0.0,
+      "time": 0.0573,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_034",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.4967,
+      "ves": 1.0,
+      "time": 0.0592,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_035",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.5,
+      "ves": 1.0,
+      "time": 0.0534,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_036",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5944,
+      "ves": 0.0,
+      "time": 0.0586,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_037",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6605,
+      "ves": 0.0,
+      "time": 0.0581,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_038",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.4892,
+      "ves": 0.0,
+      "time": 0.0593,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_039",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.4485,
+      "ves": 0.0,
+      "time": 0.0613,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_040",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.56,
+      "ves": 0.0,
+      "time": 0.0548,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_041",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6933,
+      "ves": 0.0,
+      "time": 0.0532,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_042",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.5325,
+      "ves": 0.8505,
+      "time": 0.0624,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_043",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.7033,
+      "ves": 1.0,
+      "time": 0.0559,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_044",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5783,
+      "ves": 0.0,
+      "time": 0.0593,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_045",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.625,
+      "ves": 0.0,
+      "time": 0.0558,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_046",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5706,
+      "ves": 0.0,
+      "time": 0.0528,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_047",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5944,
+      "ves": 0.0,
+      "time": 0.0592,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_048",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.648,
+      "ves": 0.0,
+      "time": 0.0574,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_049",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6535,
+      "ves": 0.0,
+      "time": 0.0536,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_050",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5749,
       "ves": 0.0,
       "time": 0.0585,
-      "exec_error": "psql:<stdin>:28: ERROR:  invalid input syntax for type numeric: \"quality_score\"\nLINE 4:         meh.payload->>'quality_score'::numeric AS quality_sc...\n                              ^"
+      "exec_error": null
     }
   ]
 }

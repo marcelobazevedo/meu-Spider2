@@ -1,0 +1,230 @@
+{
+  "summary": {
+    "mode": "zero-shot",
+    "evaluation_match_mode": "relaxed",
+    "evaluation_result_only_mode": true,
+    "total_tasks": 20,
+    "success_rate": 1.0,
+    "exact_match_accuracy": 0.0,
+    "execution_accuracy": 0.0,
+    "execution_accuracy_value_only": 0.0,
+    "execution_error_rate": 0.15,
+    "avg_levenshtein": 0.4957,
+    "valid_efficiency_score": 0.0,
+    "success_rate_pct": 100.0,
+    "exact_match_accuracy_pct": 0.0,
+    "execution_accuracy_pct": 0.0,
+    "execution_accuracy_value_only_pct": 0.0,
+    "valid_efficiency_score_pct": 0.0,
+    "avg_levenshtein_pct": 49.57,
+    "status_coverage_rate": 1.0,
+    "agent_timeout_rate": 0.0,
+    "agent_planner_timeout_rate": 0.0,
+    "agent_cache_hit_rate": 0.0,
+    "agent_fallback_rate": 0.0,
+    "agent_validated_rate": 0.0,
+    "agent_fatal_error_rate": 0.0
+  },
+  "details": [
+    {
+      "task_id": "pg_001",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5051,
+      "ves": 0.0,
+      "time": 0.0627,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_002",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.4068,
+      "ves": 0.0,
+      "time": 0.0518,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_003",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.4251,
+      "ves": 0.0,
+      "time": 0.0512,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_004",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.2866,
+      "ves": 0.0,
+      "time": 0.0582,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_005",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6698,
+      "ves": 0.0,
+      "time": 0.053,
+      "exec_error": "psql:<stdin>:28: ERROR:  subquery uses ungrouped column \"f.id\" from outer query\nLINE 6: ...  (SELECT SUM(value) FROM measure WHERE farm_id = f.id AND d...\n                                                             ^"
+    },
+    {
+      "task_id": "pg_006",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6154,
+      "ves": 0.0,
+      "time": 0.0505,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_007",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.4392,
+      "ves": 0.0,
+      "time": 0.0629,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_008",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5631,
+      "ves": 0.0,
+      "time": 0.0544,
+      "exec_error": "psql:<stdin>:11: ERROR:  missing FROM-clause entry for table \"f\"\nLINE 9:     l.name = 'D' AND f.name = 'Parousia'\n                             ^"
+    },
+    {
+      "task_id": "pg_009",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.4601,
+      "ves": 0.0,
+      "time": 0.0466,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_010",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.395,
+      "ves": 0.0,
+      "time": 0.048,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_011",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.4185,
+      "ves": 0.0,
+      "time": 0.049,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_012",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6232,
+      "ves": 0.0,
+      "time": 0.0594,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_013",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.3341,
+      "ves": 0.0,
+      "time": 0.0566,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_014",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5983,
+      "ves": 0.0,
+      "time": 0.0571,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_015",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5247,
+      "ves": 0.0,
+      "time": 0.0482,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_016",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.1993,
+      "ves": 0.0,
+      "time": 0.0617,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_017",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6906,
+      "ves": 0.0,
+      "time": 0.056,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_018",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6362,
+      "ves": 0.0,
+      "time": 0.0564,
+      "exec_error": "psql:<stdin>:29: ERROR:  column \"l.id\" must appear in the GROUP BY clause or be used in an aggregate function\nLINE 19:     l.id AS lote,\n             ^"
+    },
+    {
+      "task_id": "pg_019",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6609,
+      "ves": 0.0,
+      "time": 0.0524,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_020",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.4629,
+      "ves": 0.0,
+      "time": 0.052,
+      "exec_error": null
+    }
+  ]
+}

@@ -198,10 +198,50 @@ def run_few_shot(
     task: Dict[str, Any],
     model: ChatOllama,
     examples: str,
+    strict_mode: bool = False,
     timeout_override: Optional[float] = None,
 ) -> str:
+    tables = resolve_task_tables(task)
     system_prompt = f"Use os exemplos abaixo para resolver a questão:\n\n{examples}"
-    human_prompt = f"QUESTÃO: {task['question']}\nTABELAS: {task.get('tables', [])}\nSubmeta apenas o SQL puro entre ```sql ... ```."
+    question_norm = str(task.get("question", "")).lower()
+    kpi_hint = ""
+    hint_map = [
+        (["media de consumo", "média de consumo", "consumo medio", "consumo por animal"], "consumo_medio"),
+        (["consumo total"], "Consumo"),
+        (["custo com alimentação", "custo de alimentação"], "Feed Cost"),
+        (["gastos com alimentação"], "Total Feed Cost"),
+        (["eficiência alimentar", "eficiencia alimentar"], "Feed Efficiency"),
+        (["dia em lactação", "dia em lactacao", "dias em lactação", "dias em lactacao"], "DEL"),
+        (["casos de mastite", "mastite"], "vaca_mastite"),
+        (["preço do leite", "preco do leite", "preço pago por litro"], "preco_leite"),
+        (["retorno sobre o investimento", "roi"], "roi"),
+        (["margem de lucro"], "iofc_litro_%"),
+        (["resultado econômico", "resultado economico"], "IoFC"),
+        (["faturamento"], "Receita do Leite"),
+        (["produção", "producao"], "Producao"),
+    ]
+    for terms, canonical in hint_map:
+        if any(t in question_norm for t in terms):
+            kpi_hint = canonical
+            break
+
+    if strict_mode:
+        system_prompt += (
+            "\n\nREGRAS OBRIGATÓRIAS (few-shot):\n"
+            "- Use somente tabelas reais: public.measure, public.farm, public.lote, public.kpi, public.dado_complementar, public.measure_event_history.\n"
+            "- Para perguntas de KPI, filtre k.name_kpi com valor canônico exato do dicionário (não use alias semântico).\n"
+            "- Não use fallback genérico (ex.: SELECT * ... LIMIT ...).\n"
+            "- Para \"mais recente\", inclua ORDER BY data DESC e LIMIT/DISTINCT ON conforme necessário.\n"
+            "- Para \"top 3\"/\"3 maiores\", inclua ORDER BY coerente e LIMIT 3.\n"
+            "- Para perguntas \"qual\" ou de diferença escalar, retorne exatamente 1 linha (e 1 métrica quando aplicável).\n"
+            "- Responda apenas SQL válido PostgreSQL entre ```sql ... ```.\n"
+        )
+    human_prompt = (
+        f"QUESTÃO: {task['question']}\n"
+        f"TABELAS: {tables}\n"
+        f"{f'SUGESTÃO DE KPI CANÔNICO (se aplicável): {kpi_hint}\\n' if kpi_hint else ''}"
+        "Submeta apenas o SQL puro entre ```sql ... ```."
+    )
     timeout_seconds = float(timeout_override or getattr(model, "timeout", 60) or 60)
     response = invoke_with_hard_timeout(
         model,
@@ -313,7 +353,7 @@ def run_single_task(
         if mode == "zero-shot":
             return run_zero_shot(task, model), None, {}
         if mode == "few-shot":
-            return run_few_shot(task, model, few_shot_examples), None, {}
+            return run_few_shot(task, model, few_shot_examples, strict_mode=False), None, {}
         if mode == "agent":
             meta: Dict[str, Any] = {}
             try:

@@ -1,0 +1,1 @@
+SELECT date_record FROM measure GROUP BY date_record ORDER BY COUNT(*) DESC LIMIT 1;

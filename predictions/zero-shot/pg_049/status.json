@@ -1,0 +1,20 @@
+{
+  "task_id": "pg_049",
+  "mode": "zero-shot",
+  "started_at": "2026-05-07T01:42:28.812265+00:00",
+  "finished_at": "2026-05-07T01:42:31.520469+00:00",
+  "duration": 2.7079628499996033,
+  "success": true,
+  "error_type": null,
+  "error_message": null,
+  "error": null,
+  "cache_hit": false,
+  "fallback_used": false,
+  "validated": false,
+  "retry_count": 0,
+  "fatal_error": null,
+  "last_db_error": null,
+  "retry_hint": null,
+  "candidate_errors": [],
+  "stage_metrics": {}
+}

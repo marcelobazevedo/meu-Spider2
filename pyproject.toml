@@ -8,6 +8,7 @@ dependencies = [
     "langchain-openai>=1.1.14",
     "langchain-postgres>=0.0.17",
     "langgraph>=1.1.8",
+    "matplotlib>=3.10.9",
     "pandas>=3.0.2",
     "psycopg[binary]>=3.3.3",
     "tabulate>=0.10.0",

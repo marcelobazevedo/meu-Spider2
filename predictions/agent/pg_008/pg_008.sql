@@ -1,11 +1,1 @@
-SELECT DISTINCT ON (l.id)
-  m.value AS metric,
-  m.date_record AS data
-FROM measure m
-JOIN farm f ON f.id = m.farm_id
-JOIN lote l ON l.id = m.lote_id
-JOIN kpi k ON k.id = m.id_kpi_mea
-WHERE f.name = 'Parousia'
-  AND l.name = 'Lote D'
-  AND k.name_kpi = 'DEL'
-ORDER BY l.id, m.date_record DESC;
+SELECT m.id_kpi_mea, COUNT(DISTINCT m.date_record) as days_count FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY m.id_kpi_mea ORDER BY 1;

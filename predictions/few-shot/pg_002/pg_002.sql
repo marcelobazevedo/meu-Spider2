@@ -1,9 +1,7 @@
 SELECT
-  SUM(m.value) AS producao_total
+  k.name_kpi AS indicador,
+  m.value AS valor
 FROM public.measure m
-JOIN public.farm f ON f.id = m.farm_id
 JOIN public.kpi k ON k.id = m.id_kpi_mea
-WHERE f.name = 'Parousia'
-  AND k.name_kpi = 'Producao'
-  AND m.date_record >= DATE '2026-01-01'
-  AND m.date_record < DATE '2026-02-01';
+ORDER BY m.value ASC
+LIMIT 1;

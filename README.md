@@ -55,6 +55,23 @@ Executar N iterações:
 ./benchmark.sh 5 agent
 ```
 
+## Protocolos A/B (recomendado para relatório)
+
+- Protocolo A (20 perguntas manuais): `tasks/benchmark_tasks_20.jsonl`
+- Protocolo B (50 perguntas sintéticas): `tasks/benchmark_tasks.jsonl`
+
+Runner dedicado:
+
+```bash
+./run_protocols.sh A
+./run_protocols.sh B
+./run_protocols.sh all
+```
+
+Saídas:
+- `predictions_protocol_A/results_comparison.md`
+- `predictions_protocol_B/results_comparison.md`
+
 Flags úteis:
 - `--skip-preflight`: pula checagens iniciais de SQL/modelo.
 - `--resume`: reaproveita tarefas já concluídas no `output-dir`.
@@ -143,8 +160,11 @@ Pontos centrais:
 - guardrails de schema/intenção/contrato de saída em `scripts/spider_graph/nodes.py`
 - repair guiado por erro de execução
 - persistência de aprendizado no banco (`agent_knowledge` e `agent_db_catalog`)
+- geração SQL em **tabelas base** (sem views)
 
 Documentação detalhada: `AGENT.MD`.
+
+Protocolo metodológico: `docs/PROTOCOL_METHOD.md`.
 
 ## Métricas
 

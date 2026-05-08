@@ -1,0 +1,530 @@
+{
+  "summary": {
+    "mode": "few-shot",
+    "evaluation_match_mode": "relaxed",
+    "evaluation_result_only_mode": true,
+    "total_tasks": 50,
+    "success_rate": 1.0,
+    "exact_match_accuracy": 0.0,
+    "execution_accuracy": 0.54,
+    "execution_accuracy_value_only": 0.54,
+    "execution_error_rate": 0.02,
+    "avg_levenshtein": 0.5635,
+    "valid_efficiency_score": 0.5275,
+    "success_rate_pct": 100.0,
+    "exact_match_accuracy_pct": 0.0,
+    "execution_accuracy_pct": 54.0,
+    "execution_accuracy_value_only_pct": 54.0,
+    "valid_efficiency_score_pct": 52.75,
+    "avg_levenshtein_pct": 56.35,
+    "status_coverage_rate": 1.0,
+    "agent_timeout_rate": 0.0,
+    "agent_planner_timeout_rate": 0.0,
+    "agent_cache_hit_rate": 0.0,
+    "agent_fallback_rate": 0.0,
+    "agent_validated_rate": 0.0,
+    "agent_fatal_error_rate": 0.0
+  },
+  "details": [
+    {
+      "task_id": "pg_001",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5739,
+      "ves": 0.0,
+      "time": 0.0639,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_002",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5886,
+      "ves": 0.0,
+      "time": 0.0589,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_003",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.535,
+      "ves": 1.0,
+      "time": 0.05,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_004",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.4568,
+      "ves": 0.9835,
+      "time": 0.0641,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_005",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.6069,
+      "ves": 0.9295,
+      "time": 0.0644,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_006",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.6115,
+      "ves": 1.0,
+      "time": 0.0553,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_007",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.4171,
+      "ves": 0.9511,
+      "time": 0.0668,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_008",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.4973,
+      "ves": 1.0,
+      "time": 0.0631,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_009",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.4,
+      "ves": 1.0,
+      "time": 0.0523,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_010",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.4686,
+      "ves": 0.9322,
+      "time": 0.062,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_011",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6444,
+      "ves": 0.0,
+      "time": 0.0559,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_012",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6077,
+      "ves": 0.0,
+      "time": 0.0581,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_013",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.3467,
+      "ves": 0.0,
+      "time": 0.0509,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_014",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.3423,
+      "ves": 0.0,
+      "time": 0.0578,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_015",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.4819,
+      "ves": 1.0,
+      "time": 0.0529,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_016",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.4536,
+      "ves": 0.0,
+      "time": 0.0583,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_017",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.6066,
+      "ves": 1.0,
+      "time": 0.0589,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_018",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5901,
+      "ves": 0.0,
+      "time": 0.0608,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_019",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.4045,
+      "ves": 1.0,
+      "time": 0.0545,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_020",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.4011,
+      "ves": 0.9547,
+      "time": 0.058,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_021",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.7051,
+      "ves": 0.0,
+      "time": 0.0652,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_022",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.5145,
+      "ves": 0.931,
+      "time": 0.0655,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_023",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.4599,
+      "ves": 1.0,
+      "time": 0.0552,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_024",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.4624,
+      "ves": 0.0,
+      "time": 0.0465,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_025",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.6256,
+      "ves": 1.0,
+      "time": 0.0586,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_026",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.7054,
+      "ves": 0.0,
+      "time": 0.0633,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_027",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.7125,
+      "ves": 0.0,
+      "time": 0.0623,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_028",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.6215,
+      "ves": 0.9908,
+      "time": 0.0623,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_029",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.6726,
+      "ves": 0.9663,
+      "time": 0.0632,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_030",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.6087,
+      "ves": 0.8846,
+      "time": 0.0598,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_031",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.6135,
+      "ves": 0.972,
+      "time": 0.0575,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_032",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.609,
+      "ves": 0.0,
+      "time": 0.0643,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_033",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.6407,
+      "ves": 0.9768,
+      "time": 0.0535,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_034",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.6377,
+      "ves": 1.0,
+      "time": 0.0593,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_035",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.64,
+      "ves": 0.956,
+      "time": 0.0631,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_036",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.7054,
+      "ves": 0.0,
+      "time": 0.0594,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_037",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6425,
+      "ves": 0.0,
+      "time": 0.0536,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_038",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.351,
+      "ves": 0.0,
+      "time": 0.0488,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_039",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.349,
+      "ves": 0.0,
+      "time": 0.0575,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_040",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.6429,
+      "ves": 0.9544,
+      "time": 0.0642,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_041",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5729,
+      "ves": 0.0,
+      "time": 0.0586,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_042",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.7259,
+      "ves": 0.0,
+      "time": 0.0643,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_043",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6889,
+      "ves": 0.0,
+      "time": 0.0611,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_044",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6714,
+      "ves": 0.0,
+      "time": 0.0586,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_045",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.6857,
+      "ves": 0.0,
+      "time": 0.0618,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_046",
+      "em": 0,
+      "ex": 0,
+      "ex_value_only": 0,
+      "lev": 0.5391,
+      "ves": 0.0,
+      "time": 0.0534,
+      "exec_error": "psql:<stdin>:4: ERROR:  column \"created_at\" does not exist\nLINE 3: ORDER BY created_at DESC\n                 ^"
+    },
+    {
+      "task_id": "pg_047",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.566,
+      "ves": 0.9945,
+      "time": 0.0603,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_048",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.6439,
+      "ves": 1.0,
+      "time": 0.0586,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_049",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.6255,
+      "ves": 1.0,
+      "time": 0.0462,
+      "exec_error": null
+    },
+    {
+      "task_id": "pg_050",
+      "em": 0,
+      "ex": 1,
+      "ex_value_only": 1,
+      "lev": 0.5019,
+      "ves": 1.0,
+      "time": 0.0508,
+      "exec_error": null
+    }
+  ]
+}

@@ -1,2 +1,39 @@
-diferenca_a_menos_b
-2734.4688
+name_kpi,valor_maximo,valor_minimo
+Animais,78.0000,0.0000
+Consumo,3275.8300,0.0000
+Consumo Dry Matter,32.6800,22.3000
+consumo_medio,64.2631,0.0000
+Controle Leiteiro,53.6652,0.0000
+Cow Feed Cost,45.4847,0.0000
+DEL,325.0000,175.0000
+Desperdicio Faturamento,915.7510,0.0000
+Desperdicio Faturamento por Vaca,0.0270,0.0000
+(%) Desperdicio/Lt,1.5644,0.0000
+fat,0.0399,0.0399
+Feed Cost,45.4847,0.0000
+(%) Feed Cost/Lt,70.6278,0.0000
+Feed Cost/Lt,1.5644,0.0000
+Feed Efficiency,1.6803,0.0000
+Feed Efficiency Product,2.5100,0.0000
+humidity,97.4000,67.3000
+IoFC,3662.2600,-2406.2900
+iofc_litro_%,100.0000,29.3722
+IoFC / litro,2.2150,0.6506
+IoFC / vaca,86.4587,-37.7331
+Marmitas,79.0000,0.0000
+Media_Producao,53.6652,0.0000
+Peso Marmitas,74.2960,35.3140
+preco_leite,2.2150,2.2150
+pro,0.0340,0.0340
+Producao,2457.7200,0.0000
+Receita do Leite,5443.8500,0.0000
+Receita do Leite/ vaca,118.8680,0.0000
+roi,277.0960,-100.0000
+Sobras,470.0000,0.0000
+Sobras (%),18.7161,0.0000
+sobras_media,11.1429,0.0000
+temperature,32.1000,21.4000
+thi,84.4314,70.3410
+Total Feed Cost,45.4847,0.0000
+vaca_carencia_mastite,10.0000,0.0000
+vaca_mastite,9.0000,0.0000

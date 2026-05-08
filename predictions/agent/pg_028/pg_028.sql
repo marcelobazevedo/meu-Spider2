@@ -1,0 +1,1 @@
+SELECT l.name, COUNT(*) AS record_count FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name;

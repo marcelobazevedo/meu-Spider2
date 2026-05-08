@@ -1,0 +1,31 @@
+{
+  "task_id": "pg_017",
+  "mode": "agent",
+  "started_at": "2026-05-07T00:34:30.727495+00:00",
+  "finished_at": "2026-05-07T00:34:49.019267+00:00",
+  "duration": 18.291675169000882,
+  "success": true,
+  "error_type": null,
+  "error_message": null,
+  "error": null,
+  "cache_hit": false,
+  "fallback_used": false,
+  "validated": true,
+  "retry_count": 0,
+  "fatal_error": null,
+  "last_db_error": null,
+  "retry_hint": "",
+  "candidate_errors": [
+    "candidate_1: Resultado vazio (0 linhas).",
+    "candidate_2: Resultado vazio (0 linhas).",
+    "candidate_3: Resultado vazio (0 linhas).",
+    "repair_attempt_1: Resultado vazio (0 linhas)."
+  ],
+  "stage_metrics": {
+    "planner_ms": 3064.6,
+    "sql_generator_ms": 5196.24,
+    "executor_repair_llm_ms": 2292.0,
+    "executor_repair_attempts": 2.0,
+    "executor_repair_ms": 4989.41
+  }
+}

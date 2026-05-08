@@ -25344,3 +25344,11185 @@ WHERE f.name = 'Parousia'
 GROUP BY l.name
 ORDER BY media_quality_score DESC; (Task: pg_020)
 - **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 4269.13, "sql_generator_ms": 8129.82, "executor_repair_ms": 115.58} (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[KPI Name]** Producao: Producao (Task: pg_001)
+- **[Lote ID]** Lote A: 17 (Task: pg_001)
+- **[Lote ID]** Lote B: 18 (Task: pg_001)
+- **[Lote ID]** Lote C: 19 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda Parousia em 2026. || sql=SELECT
+  SUM(m.value)
+FROM measure m
+JOIN farm f ON m.farm_id = f.id
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record BETWEEN '2026-01-01' AND '2026-12-31'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 33885.09, "sql_generator_ms": 38117.37, "executor_repair_ms": 155.01} (Task: pg_001)
+- **[KPI Name]** Producao: Producao (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda Parousia em janeiro de 2026. || sql=SELECT
+  SUM(m.value)
+FROM measure m
+JOIN farm f ON m.farm_id = f.id
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= '2026-01-01'
+  AND m.date_record <= '2026-01-31'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 24807.86, "sql_generator_ms": 57970.4, "executor_repair_ms": 121.43} (Task: pg_002)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[KPI Name]** Producao: Producao (Task: pg_003)
+- **[Lote ID]** Lote A: 17 (Task: pg_003)
+- **[Lote ID]** Lote B: 18 (Task: pg_003)
+- **[Lote ID]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name,
+  AVG(m.value)
+FROM measure m
+JOIN farm f ON m.farm_id = f.id
+JOIN lote l ON m.lote_id = l.id
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= '2026-02-01'
+  AND m.date_record < '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 27846.66, "sql_generator_ms": 80170.86, "executor_repair_ms": 131.97} (Task: pg_003)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[Lote ID]** Lote A: 17 (Task: pg_004)
+- **[Lote ID]** Lote B: 18 (Task: pg_004)
+- **[Lote ID]** Lote C: 19 (Task: pg_004)
+- **[KPI Name]** Producao: Producao (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON m.farm_id = f.id
+JOIN lote l ON m.lote_id = l.id
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 34241.61, "sql_generator_ms": 39952.2, "executor_repair_ms": 124.67} (Task: pg_004)
+- **[KPI Name]** Producao: Producao (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Mostre a produção total da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  SUM(m.value)
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= '2026-02-01'
+  AND m.date_record < '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 23748.31, "sql_generator_ms": 48969.81, "executor_repair_ms": 129.9} (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_006)
+- **[Lote ID]** Lote A: 17 (Task: pg_006)
+- **[Lote ID]** Lote B: 18 (Task: pg_006)
+- **[Lote ID]** Lote C: 19 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo_medio na fazenda Parousia em fevereiro de 2026? || sql=SELECT
+  l.name,
+  AVG(m.value) AS media_consumo
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'consumo_medio'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY media_consumo DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 30228.09, "sql_generator_ms": 44335.75, "executor_repair_ms": 129.91} (Task: pg_006)
+- **[Farm ID]** Parousia: 1 (Task: pg_007)
+- **[Lote ID]** Lote A: 17 (Task: pg_007)
+- **[Lote ID]** Lote B: 18 (Task: pg_007)
+- **[Lote ID]** Lote C: 19 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Mostre a media de Feed Cost por lote na fazenda Parousia em janeiro de 2026. || sql=SELECT
+  l.name,
+  AVG(m.value)
+FROM measure m
+JOIN farm f ON m.farm_id = f.id
+JOIN lote l ON m.lote_id = l.id
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Cost'
+  AND m.date_record >= '2026-01-01'
+  AND m.date_record < '2026-02-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 28016.84, "sql_generator_ms": 73132.82, "executor_repair_ms": 128.9} (Task: pg_007)
+- **[Farm ID]** Parousia: 1 (Task: pg_008)
+- **[Lote ID]** Lote A: 17 (Task: pg_008)
+- **[Lote ID]** Lote B: 18 (Task: pg_008)
+- **[Lote ID]** Lote C: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda Parousia. || sql=SELECT
+  m.date_record,
+  m.value
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY m.date_record DESC
+LIMIT 1; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 30225.76, "sql_generator_ms": 84667.44, "executor_repair_ms": 145.14} (Task: pg_008)
+- **[Farm ID]** Parousia: 1 (Task: pg_009)
+- **[Lote ID]** Lote A: 17 (Task: pg_009)
+- **[Lote ID]** Lote B: 18 (Task: pg_009)
+- **[Lote ID]** Lote C: 19 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a media de Feed Efficiency por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name,
+  AVG(m.value)
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= '2026-02-01'
+  AND m.date_record < '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 21963.93, "sql_generator_ms": 78167.53, "executor_repair_ms": 128.17} (Task: pg_009)
+- **[Farm ID]** Parousia: 1 (Task: pg_010)
+- **[Lote ID]** Lote A: 17 (Task: pg_010)
+- **[Lote ID]** Lote B: 18 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Mostre o total de Marmitas do lote C da fazenda Parousia em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value)
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= '2026-01-01'
+  AND m.date_record < '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 36106.93, "sql_generator_ms": 40664.1, "executor_repair_ms": 138.03} (Task: pg_010)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Lote ID]** Lote A: 17 (Task: pg_011)
+- **[Lote ID]** Lote B: 18 (Task: pg_011)
+- **[Lote ID]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON m.farm_id = f.id
+JOIN lote l ON m.lote_id = l.id
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 29963.89, "sql_generator_ms": 42060.93, "executor_repair_ms": 113.32} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 39420.52, "sql_generator_ms": 69701.99, "executor_repair_llm_ms": 27209.5, "executor_repair_attempts": 2.0, "executor_repair_ms": 68601.84} (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_013)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[Lote ID]** Lote A: 17 (Task: pg_013)
+- **[Lote ID]** Lote B: 18 (Task: pg_013)
+- **[Lote ID]** Lote C: 19 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura (fat) e proteina (pro) por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT l.name AS lote, AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_fat, AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_pro FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= '2026-02-01'
+  AND m.date_record < '2026-03-01'
+GROUP BY l.name ORDER BY 2 DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 60818.88, "sql_generator_ms": 73319.64, "executor_repair_ms": 122.17} (Task: pg_013)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores valores de Total Feed Cost da fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  m.value,
+  m.date_record,
+  l.name,
+  f.name
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= '2026-02-01'
+  AND m.date_record < '2026-03-01'
+ORDER BY m.value DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 48922.32, "sql_generator_ms": 73288.92, "executor_repair_ms": 120.29} (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[Lote ID]** Lote C: 19 (Task: pg_015)
+- **[Farm ID]** Parousia: 1 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda Parousia em fevereiro de 2026 (A menos B)? || sql=WITH prod_totals AS (
+  SELECT
+    l.name,
+    SUM(m.value) AS total_value
+  FROM measure m
+  JOIN farm f ON f.id = m.farm_id
+  JOIN lote l ON l.id = m.lote_id
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+    AND k.name_kpi = 'Producao'
+    AND l.name IN ('Lote A', 'Lote B')
+    AND m.date_record >= '2026-02-01'
+    AND m.date_record < '2026-03-01'
+  GROUP BY l.name
+)
+SELECT
+  (SELECT total_value FROM prod_totals WHERE name = 'Lote A') - 
+  (SELECT total_value FROM prod_totals WHERE name = 'Lote B') AS diferenca; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 52587.19, "sql_generator_ms": 162493.23, "executor_repair_ms": 109.99} (Task: pg_015)
+- **[Farm ID]** Parousia: 1 (Task: pg_016)
+- **[Lote ID]** Lote A: 17 (Task: pg_016)
+- **[Lote ID]** Lote B: 18 (Task: pg_016)
+- **[Lote ID]** Lote C: 19 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas medicoes de Producao existem por lote na fazenda Parousia? || sql=SELECT
+  l.name,
+  COUNT(m.id)
+FROM measure m
+JOIN farm f ON m.farm_id = f.id
+JOIN lote l ON m.lote_id = l.id
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 28807.01, "sql_generator_ms": 77129.88, "executor_repair_ms": 122.56} (Task: pg_016)
+- **[solved_sql]** task_sql::pg_017: question=Mostre o valor mais recente dos atributos gordura, proteina e preco da tabela dado_complementar. || sql=SELECT
+  atributo,
+  value,
+  data_ref
+FROM (
+  SELECT
+    atributo,
+    value,
+    data_ref,
+    ROW_NUMBER() OVER (PARTITION BY atributo ORDER BY data_ref DESC) as rn
+  FROM dado_complementar WHERE atributo IN ('gordura', 'proteina', 'preco')
+) t
+WHERE rn = 1
+ORDER BY atributo; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 24822.26, "sql_generator_ms": 49765.88, "executor_repair_ms": 116.33} (Task: pg_017)
+- **[Farm ID]** Parousia: 1 (Task: pg_018)
+- **[KPI Name]** Producao: Producao (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Mostre a soma mensal de Producao da fazenda Parousia. || sql=SELECT
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON m.farm_id = f.id
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+GROUP BY 1
+ORDER BY 1; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 22734.77, "sql_generator_ms": 29891.66, "executor_repair_ms": 118.73} (Task: pg_018)
+- **[KPI Name]** Producao: Producao (Task: pg_019)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[Lote ID]** Lote C: 19 (Task: pg_019)
+- **[Farm ID]** Parousia: 1 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Pela view mensal, mostre a soma de Producao por lote em fevereiro de 2026. || sql=SELECT
+  l.name,
+  DATE_TRUNC('month', m.date_record)::date AS mes,
+  SUM(m.value)
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= '2026-02-01'
+  AND m.date_record < '2026-03-01'
+GROUP BY l.name, DATE_TRUNC('month', m.date_record)::date
+ORDER BY mes, l.name; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 51602.11, "sql_generator_ms": 114730.85, "executor_repair_ms": 158.08} (Task: pg_019)
+- **[KPI Name]** Producao: Producao (Task: pg_020)
+- **[Farm ID]** Parousia: 1 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Pela view enriquecida, mostre a media de quality_score de Producao por lote na fazenda Parousia entre janeiro e fevereiro de 2026. || sql=SELECT
+  l.name,
+  AVG(eh.quality_score)
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+LEFT JOIN LATERAL (
+  SELECT (meh.payload->>'quality_score')::numeric AS quality_score
+  FROM public.measure_event_history meh
+  WHERE meh.measure_id = m.id
+  ORDER BY meh.event_at DESC
+  LIMIT 1
+) eh ON TRUE
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= '2026-01-01'
+  AND m.date_record < '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 63853.23, "sql_generator_ms": 81606.96, "executor_repair_ms": 118.44} (Task: pg_020)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[Farm ID]** Parousia: 1 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda em 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3382.66, "sql_generator_ms": 3850.09, "executor_repair_llm_ms": 2418.92, "executor_repair_attempts": 2.0, "executor_repair_ms": 116.49} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3281.06, "sql_generator_ms": 3561.24, "executor_repair_llm_ms": 2481.38, "executor_repair_attempts": 2.0, "executor_repair_ms": 111.15} (Task: pg_002)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda Parousia em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4013.51, "sql_generator_ms": 2928.55, "executor_repair_ms": 112.4} (Task: pg_003)
+- **[Farm ID]** Parousia: 1 (Task: pg_004)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda Parousia. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3378.32, "sql_generator_ms": 4328.92, "executor_repair_ms": 123.28} (Task: pg_004)
+- **[KPI ID]** roi: 107 (Task: pg_005)
+- **[Farm ID]** Parousia: 1 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Qual lote possui o menor retorno sobre o investimento no mês de maior de 2026? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS total_return
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY total_return ASC
+LIMIT 1; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3420.57, "sql_generator_ms": 2501.1, "executor_repair_ms": 115.18} (Task: pg_005)
+- **[KPI]** Consumo: consumo total de comida em kilos (kg) (Task: pg_006)
+- **[Lote ID]** Lote A: 17 (Task: pg_006)
+- **[Lote ID]** Lote B: 18 (Task: pg_006)
+- **[Lote ID]** Lote C: 19 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo na fazenda em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record
+ORDER BY valor_medio DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3632.16, "sql_generator_ms": 5196.32, "executor_repair_ms": 118.66} (Task: pg_006)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Lote ID]** Lote A: 17 (Task: pg_007)
+- **[Lote ID]** Lote B: 18 (Task: pg_007)
+- **[Lote ID]** Lote C: 19 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual o custo com alimentação médio por lote na fazenda em janeiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(m.value) AS custo_medio
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'Custo com Alimentação'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3713.48, "sql_generator_ms": 4456.84, "executor_repair_llm_ms": 2538.29, "executor_repair_attempts": 4.0, "executor_repair_ms": 10479.72, "executor_empty_accepted": 1.0} (Task: pg_007)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[KPI ID]** DEL: 104 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o DEL mais recente do lote D da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  m.value AS metric,
+  m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+  AND l.name = 'Lote D'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3192.27, "sql_generator_ms": 2619.83, "executor_repair_ms": 109.39} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 104 (Task: pg_009)
+- **[Lote ID]** Lote A: 17 (Task: pg_009)
+- **[Lote ID]** Lote B: 18 (Task: pg_009)
+- **[Lote ID]** Lote C: 19 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a eficiência alimentar média por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Eficiencia Alimentar'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 3926.02, "sql_generator_ms": 6681.31, "executor_repair_llm_ms": 2540.16, "executor_repair_attempts": 4.0, "executor_repair_ms": 10726.2, "executor_empty_accepted": 1.0} (Task: pg_009)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual o consumo total de marmitas do lote C da fazenda em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_consumo
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3840.94, "sql_generator_ms": 4969.27, "executor_repair_llm_ms": 2568.99, "executor_repair_attempts": 4.0, "executor_repair_ms": 110.85} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Lote ID]** Lote A: 17 (Task: pg_011)
+- **[Lote ID]** Lote B: 18 (Task: pg_011)
+- **[Lote ID]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preco_leite mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3237.96, "sql_generator_ms": 4151.5, "executor_repair_ms": 112.76} (Task: pg_011)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Qual  quantidade de casos de mastite na fazenda no último mês. || sql=SELECT * FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Mastite'
+AND m.date_record >= DATE_TRUNC('month', CURRENT_DATE) - INTERVAL '1 month'
+AND m.date_record < DATE_TRUNC('month', CURRENT_DATE)
+LIMIT 5; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3541.26, "sql_generator_ms": 4994.19, "executor_repair_llm_ms": 2598.22, "executor_repair_attempts": 4.0, "executor_repair_ms": 10930.12, "executor_empty_accepted": 1.0} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura e proteina por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_fat,
+  AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_pro
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND k.name_kpi IN ('fat', 'pro')
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3923.87, "sql_generator_ms": 4971.43, "executor_repair_llm_ms": 2996.03, "executor_repair_attempts": 2.0, "executor_repair_ms": 121.15} (Task: pg_013)
+- **[KPI ID]** Feed Cost: 106 (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores gastos com alimentação da fazenda em fevereiro de 2026. || sql=SELECT * FROM measure LIMIT 5; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3529.97, "sql_generator_ms": 3956.38, "executor_repair_ms": 105.26} (Task: pg_014)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda em fevereiro de 2026? || sql=SELECT 
+  SUM(CASE WHEN l.name = 'Lote A' THEN m.value ELSE 0 END) - 
+  SUM(CASE WHEN l.name = 'Lote B' THEN m.value ELSE 0 END) AS diferenca_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3877.83, "sql_generator_ms": 6113.04, "executor_repair_ms": 113.83} (Task: pg_015)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantas registros de producao de leite existem por lote na fazenda? || sql=SELECT 
+  l.name AS lote,
+  COUNT(*) AS quantidade_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3547.01, "sql_generator_ms": 2378.62, "executor_repair_ms": 115.0} (Task: pg_016)
+- **[Lote ID]** Lote A: 17 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Qual a margem de lucro média do lote A nos primeiros 3 meses de 2026? || sql=SELECT
+  AVG(m.value) AS media_margem_lucro
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Margem de Lucro'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-04-01'; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3689.6, "sql_generator_ms": 3734.13, "executor_repair_llm_ms": 2521.18, "executor_repair_attempts": 4.0, "executor_repair_ms": 10312.58, "executor_empty_accepted": 1.0} (Task: pg_017)
+- **[Lote ID]** Lote A: 17 (Task: pg_018)
+- **[Lote ID]** Lote B: 18 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Qual lote possui o maior faturamento médio no ano de 2026? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS faturamento_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY faturamento_medio DESC
+LIMIT 1; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3290.12, "sql_generator_ms": 4607.93, "executor_repair_ms": 117.44} (Task: pg_018)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Qual lote possui o melhor resultado econômico na fazenda em 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  SUM(m.value) AS total_receita
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Receita do Leite'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name, m.date_record
+ORDER BY total_receita DESC, m.date_record DESC
+LIMIT 1; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3864.62, "sql_generator_ms": 6071.34, "executor_repair_ms": 107.76} (Task: pg_019)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda em 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3398.43, "sql_generator_ms": 3883.67, "executor_repair_llm_ms": 2469.17, "executor_repair_attempts": 2.0, "executor_repair_ms": 122.98} (Task: pg_001)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3298.95, "sql_generator_ms": 3580.33, "executor_repair_llm_ms": 2488.28, "executor_repair_attempts": 2.0, "executor_repair_ms": 125.62} (Task: pg_002)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3905.61, "sql_generator_ms": 4738.86, "executor_repair_ms": 115.38} (Task: pg_003)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3235.62, "sql_generator_ms": 4192.98, "executor_repair_ms": 107.44} (Task: pg_004)
+- **[KPI ID]** roi: 107 (Task: pg_005)
+- **[Lote ID]** Lote A: 17 (Task: pg_005)
+- **[Lote ID]** Lote B: 18 (Task: pg_005)
+- **[Lote ID]** Lote C: 19 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Qual lote possui o menor retorno sobre o investimento no mês de maior de 2026? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS total_return
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY total_return ASC
+LIMIT 1; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3564.72, "sql_generator_ms": 2432.12, "executor_repair_ms": 118.87} (Task: pg_005)
+- **[KPI]** Consumo: consumo total de comida em kilos (kg) (Task: pg_006)
+- **[Lote ID]** Lote A: 17 (Task: pg_006)
+- **[Lote ID]** Lote B: 18 (Task: pg_006)
+- **[Lote ID]** Lote C: 19 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo na fazenda em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record
+ORDER BY valor_medio DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3842.01, "sql_generator_ms": 5299.6, "executor_repair_ms": 109.35} (Task: pg_006)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Lote ID]** Lote A: 17 (Task: pg_007)
+- **[Lote ID]** Lote B: 18 (Task: pg_007)
+- **[Lote ID]** Lote C: 19 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual o custo com alimentação médio por lote na fazenda em janeiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(m.value) AS custo_medio
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'Custo com Alimentação'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3726.15, "sql_generator_ms": 4457.17, "executor_repair_llm_ms": 2573.11, "executor_repair_attempts": 4.0, "executor_repair_ms": 10503.8, "executor_empty_accepted": 1.0} (Task: pg_007)
+- **[Lote ID]** Lote D: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o dia em lactação mais recente do lote D da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote D'
+  AND k.name_kpi = 'dia_em_lactacao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3124.42, "sql_generator_ms": 6273.14, "executor_repair_llm_ms": 2370.8, "executor_repair_attempts": 4.0, "executor_repair_ms": 9962.23, "executor_empty_accepted": 1.0} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 104 (Task: pg_009)
+- **[Lote ID]** Lote A: 17 (Task: pg_009)
+- **[Lote ID]** Lote B: 18 (Task: pg_009)
+- **[Lote ID]** Lote C: 19 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a eficiência alimentar média por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Eficiencia Alimentar'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4238.02, "sql_generator_ms": 7377.68, "executor_repair_llm_ms": 2859.14, "executor_repair_attempts": 4.0, "executor_repair_ms": 11141.1, "executor_empty_accepted": 1.0} (Task: pg_009)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual o consumo total de marmitas do lote C da fazenda em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_consumo
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3905.3, "sql_generator_ms": 4935.13, "executor_repair_llm_ms": 2596.7, "executor_repair_attempts": 4.0, "executor_repair_ms": 112.05} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Lote ID]** Lote A: 17 (Task: pg_011)
+- **[Lote ID]** Lote B: 18 (Task: pg_011)
+- **[Lote ID]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preço pago por litro de leite mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3291.62, "sql_generator_ms": 4219.96, "executor_repair_ms": 114.52} (Task: pg_011)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Qual a quantidade de casos de mastite na fazenda no último mês? || sql=SELECT * FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Mastite'
+AND m.date_record >= DATE_TRUNC('month', CURRENT_DATE) - INTERVAL '1 month'
+AND m.date_record < DATE_TRUNC('month', CURRENT_DATE)
+LIMIT 5; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3826.56, "sql_generator_ms": 4176.52, "executor_repair_llm_ms": 2871.08, "executor_repair_attempts": 4.0, "executor_repair_ms": 11828.16, "executor_empty_accepted": 1.0} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura e proteina por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_fat,
+  AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_pro
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND k.name_kpi IN ('fat', 'pro')
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4292.27, "sql_generator_ms": 5314.0, "executor_repair_llm_ms": 3206.74, "executor_repair_attempts": 2.0, "executor_repair_ms": 121.64} (Task: pg_013)
+- **[KPI ID]** Feed Cost: 106 (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores gastos com alimentação da fazenda em fevereiro de 2026. || sql=SELECT * FROM measure LIMIT 5; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3665.86, "sql_generator_ms": 4277.91, "executor_repair_ms": 105.68} (Task: pg_014)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda em fevereiro de 2026? || sql=SELECT 
+  SUM(CASE WHEN l.name = 'Lote A' THEN m.value ELSE 0 END) - 
+  SUM(CASE WHEN l.name = 'Lote B' THEN m.value ELSE 0 END) AS diferenca_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3906.19, "sql_generator_ms": 6238.13, "executor_repair_ms": 116.69} (Task: pg_015)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantos registros de producao de leite existem por lote na fazenda? || sql=SELECT 
+  f.name AS fazenda, 
+  l.name AS lote, 
+  COUNT(*) AS quantos_registros
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+GROUP BY f.name, l.name
+ORDER BY f.name, l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3426.83, "sql_generator_ms": 3891.65, "executor_repair_ms": 125.0} (Task: pg_016)
+- **[Lote ID]** Lote A: 17 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Qual a margem de lucro média do lote A nos primeiros 3 meses de 2026? || sql=SELECT
+  AVG(m.value) AS media_margem_lucro
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Margem de Lucro'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-04-01'; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 4120.56, "sql_generator_ms": 4145.36, "executor_repair_llm_ms": 2711.67, "executor_repair_attempts": 4.0, "executor_repair_ms": 11125.93, "executor_empty_accepted": 1.0} (Task: pg_017)
+- **[Lote ID]** Lote A: 17 (Task: pg_018)
+- **[Lote ID]** Lote B: 18 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Qual lote possui o maior faturamento médio no ano de 2026? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS faturamento_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY faturamento_medio DESC
+LIMIT 1; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3594.99, "sql_generator_ms": 5167.96, "executor_repair_ms": 120.77} (Task: pg_018)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Qual lote possui o melhor resultado econômico na fazenda em 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  SUM(m.value) AS total_receita
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Receita do Leite'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name, m.date_record
+ORDER BY total_receita DESC, m.date_record DESC
+LIMIT 1; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 4235.82, "sql_generator_ms": 6661.66, "executor_repair_ms": 131.88} (Task: pg_019)
+- **[KPI ID]** preco_leite: 106 (Task: pg_020)
+- **[Lote ID]** Lote D: 20 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Qual o preço médio do leite no lote D em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote D'
+  AND k.name_kpi = 'Preço do Leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 3868.42, "sql_generator_ms": 2798.08, "executor_repair_llm_ms": 2612.89, "executor_repair_attempts": 4.0, "executor_repair_ms": 10748.21, "executor_empty_accepted": 1.0} (Task: pg_020)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda em 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3399.82, "sql_generator_ms": 3869.61, "executor_repair_llm_ms": 2470.93, "executor_repair_attempts": 2.0, "executor_repair_ms": 104.38} (Task: pg_001)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3294.37, "sql_generator_ms": 3597.77, "executor_repair_llm_ms": 2473.62, "executor_repair_attempts": 2.0, "executor_repair_ms": 117.82} (Task: pg_002)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_003)
+- **[Lote ID]** Lote A: 17 (Task: pg_003)
+- **[Lote ID]** Lote B: 18 (Task: pg_003)
+- **[Lote ID]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3857.46, "sql_generator_ms": 4588.35, "executor_repair_ms": 115.56} (Task: pg_003)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_004)
+- **[Lote ID]** Lote A: 17 (Task: pg_004)
+- **[Lote ID]** Lote B: 18 (Task: pg_004)
+- **[Lote ID]** Lote C: 19 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3274.27, "sql_generator_ms": 4149.96, "executor_repair_ms": 114.25} (Task: pg_004)
+- **[KPI ID]** roi: 107 (Task: pg_005)
+- **[Lote ID]** Lote A: 17 (Task: pg_005)
+- **[Lote ID]** Lote B: 18 (Task: pg_005)
+- **[Lote ID]** Lote C: 19 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Qual lote possui o menor retorno sobre o investimento no mês de maior de 2026? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS total_return
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY total_return ASC
+LIMIT 1; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3470.37, "sql_generator_ms": 2505.0, "executor_repair_ms": 108.0} (Task: pg_005)
+- **[KPI]** Consumo: consumo total de comida em kilos (kg) (Task: pg_006)
+- **[Lote ID]** Lote A: 17 (Task: pg_006)
+- **[Lote ID]** Lote B: 18 (Task: pg_006)
+- **[Lote ID]** Lote C: 19 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo na fazenda em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record
+ORDER BY valor_medio DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3657.69, "sql_generator_ms": 5214.24, "executor_repair_ms": 104.78} (Task: pg_006)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Lote ID]** Lote A: 17 (Task: pg_007)
+- **[Lote ID]** Lote B: 18 (Task: pg_007)
+- **[Lote ID]** Lote C: 19 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual o custo com alimentação médio por lote na fazenda em janeiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(m.value) AS custo_medio
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'Custo com Alimentação'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3728.93, "sql_generator_ms": 4434.39, "executor_repair_llm_ms": 2543.31, "executor_repair_attempts": 4.0, "executor_repair_ms": 10501.13, "executor_empty_accepted": 1.0} (Task: pg_007)
+- **[Lote ID]** Lote D: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o dia em lactação mais recente do lote D da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote D'
+  AND k.name_kpi = 'dia_em_lactacao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3114.63, "sql_generator_ms": 6220.05, "executor_repair_llm_ms": 2472.57, "executor_repair_attempts": 4.0, "executor_repair_ms": 10115.72, "executor_empty_accepted": 1.0} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 104 (Task: pg_009)
+- **[Lote ID]** Lote A: 17 (Task: pg_009)
+- **[Lote ID]** Lote B: 18 (Task: pg_009)
+- **[Lote ID]** Lote C: 19 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a eficiência alimentar média por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Eficiencia Alimentar'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 3937.95, "sql_generator_ms": 6787.91, "executor_repair_llm_ms": 2653.76, "executor_repair_attempts": 4.0, "executor_repair_ms": 10822.65, "executor_empty_accepted": 1.0} (Task: pg_009)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual o consumo total de marmitas do lote C da fazenda em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_consumo
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3834.97, "sql_generator_ms": 5009.59, "executor_repair_llm_ms": 2567.96, "executor_repair_attempts": 4.0, "executor_repair_ms": 126.12} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Lote ID]** Lote A: 17 (Task: pg_011)
+- **[Lote ID]** Lote B: 18 (Task: pg_011)
+- **[Lote ID]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preço pago por litro de leite mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3221.89, "sql_generator_ms": 4145.79, "executor_repair_ms": 119.18} (Task: pg_011)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Qual a quantidade de casos de mastite na fazenda no último mês? || sql=SELECT * FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Mastite'
+AND m.date_record >= DATE_TRUNC('month', CURRENT_DATE) - INTERVAL '1 month'
+AND m.date_record < DATE_TRUNC('month', CURRENT_DATE)
+LIMIT 5; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3554.13, "sql_generator_ms": 3727.06, "executor_repair_llm_ms": 2705.23, "executor_repair_attempts": 4.0, "executor_repair_ms": 11039.89, "executor_empty_accepted": 1.0} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura e proteina por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_fat,
+  AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_pro
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND k.name_kpi IN ('fat', 'pro')
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3924.93, "sql_generator_ms": 4985.31, "executor_repair_llm_ms": 2988.28, "executor_repair_attempts": 2.0, "executor_repair_ms": 104.29} (Task: pg_013)
+- **[KPI ID]** Feed Cost: 106 (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores gastos com alimentação da fazenda em fevereiro de 2026. || sql=SELECT * FROM measure LIMIT 5; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3527.39, "sql_generator_ms": 3967.06, "executor_repair_ms": 113.76} (Task: pg_014)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda em fevereiro de 2026? || sql=SELECT 
+  SUM(CASE WHEN l.name = 'Lote A' THEN m.value ELSE 0 END) - 
+  SUM(CASE WHEN l.name = 'Lote B' THEN m.value ELSE 0 END) AS diferenca_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3906.42, "sql_generator_ms": 6472.21, "executor_repair_ms": 116.88} (Task: pg_015)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantos registros de producao de leite existem por lote na fazenda? || sql=SELECT 
+  f.name AS fazenda, 
+  l.name AS lote, 
+  COUNT(*) AS quantos_registros
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+GROUP BY f.name, l.name
+ORDER BY f.name, l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3471.18, "sql_generator_ms": 4007.48, "executor_repair_ms": 106.88} (Task: pg_016)
+- **[Lote ID]** Lote A: 17 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Qual a margem de lucro média do lote A nos primeiros 3 meses de 2026? || sql=SELECT
+  AVG(m.value) AS media_margem_lucro
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi = 'Margem de Lucro'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-04-01'; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3751.11, "sql_generator_ms": 3928.32, "executor_repair_llm_ms": 2447.27, "executor_repair_attempts": 4.0, "executor_repair_ms": 10410.33, "executor_empty_accepted": 1.0} (Task: pg_017)
+- **[Lote ID]** Lote A: 17 (Task: pg_018)
+- **[Lote ID]** Lote B: 18 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Qual lote possui o maior faturamento médio no ano de 2026? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS faturamento_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY faturamento_medio DESC
+LIMIT 1; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3271.7, "sql_generator_ms": 4720.3, "executor_repair_ms": 109.05} (Task: pg_018)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Qual lote possui o melhor resultado econômico na fazenda em 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  SUM(m.value) AS total_receita
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Receita do Leite'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name, m.date_record
+ORDER BY total_receita DESC, m.date_record DESC
+LIMIT 1; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3886.28, "sql_generator_ms": 5951.52, "executor_repair_ms": 114.18} (Task: pg_019)
+- **[KPI ID]** preco_leite: 106 (Task: pg_020)
+- **[Lote ID]** Lote D: 20 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Qual o preço médio do leite no lote D em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote D'
+  AND k.name_kpi = 'Preço do Leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 3635.13, "sql_generator_ms": 2681.69, "executor_repair_llm_ms": 2475.19, "executor_repair_attempts": 4.0, "executor_repair_ms": 10198.12, "executor_empty_accepted": 1.0} (Task: pg_020)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda em 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3407.1, "sql_generator_ms": 3881.79, "executor_repair_llm_ms": 2506.05, "executor_repair_attempts": 2.0, "executor_repair_ms": 122.17} (Task: pg_001)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3334.28, "sql_generator_ms": 3658.22, "executor_repair_llm_ms": 2405.83, "executor_repair_attempts": 2.0, "executor_repair_ms": 118.28} (Task: pg_002)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_003)
+- **[Lote ID]** Lote A: 17 (Task: pg_003)
+- **[Lote ID]** Lote B: 18 (Task: pg_003)
+- **[Lote ID]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3873.99, "sql_generator_ms": 4740.8, "executor_repair_ms": 105.49} (Task: pg_003)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_004)
+- **[Lote ID]** Lote A: 17 (Task: pg_004)
+- **[Lote ID]** Lote B: 18 (Task: pg_004)
+- **[Lote ID]** Lote C: 19 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3319.58, "sql_generator_ms": 4190.12, "executor_repair_ms": 120.27} (Task: pg_004)
+- **[KPI ID]** roi: 107 (Task: pg_005)
+- **[Lote ID]** Lote A: 17 (Task: pg_005)
+- **[Lote ID]** Lote B: 18 (Task: pg_005)
+- **[Lote ID]** Lote C: 19 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Qual lote possui o menor retorno sobre o investimento no mês de maior de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'roi'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+ORDER BY m.value ASC, m.date_record DESC
+LIMIT 1; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3395.39, "sql_generator_ms": 4748.81, "executor_repair_ms": 125.76} (Task: pg_005)
+- **[KPI]** Consumo: consumo total de comida em kilos (kg) (Task: pg_006)
+- **[Lote ID]** Lote A: 17 (Task: pg_006)
+- **[Lote ID]** Lote B: 18 (Task: pg_006)
+- **[Lote ID]** Lote C: 19 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo na fazenda em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record
+ORDER BY valor_medio DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3667.07, "sql_generator_ms": 5219.65, "executor_repair_ms": 121.31} (Task: pg_006)
+- **[KPI Mapping]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[KPI Mapping]** Total Feed Cost: custo total diário em R$ com alimentação para todos os animais (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual o custo com alimentação médio por lote na fazenda em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS custo_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3798.65, "sql_generator_ms": 4914.36, "executor_repair_ms": 122.39} (Task: pg_007)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o dia em lactação mais recente do lote D da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3619.53, "sql_generator_ms": 4755.6, "executor_repair_ms": 133.02} (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4179.91, "sql_generator_ms": 7520.68, "executor_repair_llm_ms": 2765.32, "executor_repair_attempts": 4.0, "executor_repair_ms": 11328.14} (Task: pg_009)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[KPI]** Consumo: consumo total de comida em kilos (kg) (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual o consumo total de marmitas do lote C da fazenda em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_consumo
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4073.63, "sql_generator_ms": 5347.25, "executor_repair_llm_ms": 2691.13, "executor_repair_attempts": 4.0, "executor_repair_ms": 123.81} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Lote ID]** Lote A: 17 (Task: pg_011)
+- **[Lote ID]** Lote B: 18 (Task: pg_011)
+- **[Lote ID]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preço pago por litro de leite mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3427.76, "sql_generator_ms": 4415.75, "executor_repair_ms": 122.36} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3755.79, "sql_generator_ms": 4042.02, "executor_repair_llm_ms": 2901.49, "executor_repair_attempts": 4.0, "executor_repair_ms": 11784.87} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura e proteina por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_fat,
+  AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_pro
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND k.name_kpi IN ('fat', 'pro')
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4225.01, "sql_generator_ms": 5351.96, "executor_repair_llm_ms": 3171.49, "executor_repair_attempts": 2.0, "executor_repair_ms": 120.93} (Task: pg_013)
+- **[KPI ID]** Feed Cost: 106 (Task: pg_014)
+- **[Farm ID]** Parousia: 1 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores gastos com alimentação da fazenda em fevereiro de 2026. || sql=SELECT * FROM measure LIMIT 5; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3734.88, "sql_generator_ms": 4070.12, "executor_repair_ms": 126.47} (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda em fevereiro de 2026? || sql=SELECT 
+  l.name AS lote,
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND l.name IN ('Lote A', 'Lote B')
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4329.04, "sql_generator_ms": 7612.42, "executor_repair_llm_ms": 3320.42, "executor_repair_attempts": 2.0, "executor_repair_ms": 116.19} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Lote ID]** Lote A: 17 (Task: pg_016)
+- **[Lote ID]** Lote B: 18 (Task: pg_016)
+- **[Lote ID]** Lote C: 19 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantos registros de producao de leite existem por lote na fazenda? || sql=SELECT 
+  f.name AS fazenda, 
+  l.name AS lote, 
+  COUNT(*) AS quantos_registros
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+GROUP BY f.name, l.name
+ORDER BY f.name, l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3556.92, "sql_generator_ms": 4074.18, "executor_repair_ms": 129.61} (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3902.34, "sql_generator_ms": 3957.0, "executor_repair_llm_ms": 2502.28, "executor_repair_attempts": 4.0, "executor_repair_ms": 10767.04} (Task: pg_017)
+- **[KPI ID]** Producao: 104 (Task: pg_018)
+- **[KPI ID]** preco_leite: 106 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Qual lote possui o maior faturamento médio no ano de 2026? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS faturamento_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY faturamento_medio DESC
+LIMIT 1; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3463.43, "sql_generator_ms": 4951.65, "executor_repair_ms": 134.65} (Task: pg_018)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[Lote ID]** Lote C: 19 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Qual lote possui o melhor resultado econômico na fazenda em 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  SUM(m.value) AS total_receita
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'Receita do Leite'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name, m.date_record
+ORDER BY total_receita DESC, m.date_record DESC
+LIMIT 1; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 4107.82, "sql_generator_ms": 6566.94, "executor_repair_ms": 134.81} (Task: pg_019)
+- **[KPI ID]** preco_leite: 106 (Task: pg_020)
+- **[Lote ID]** Lote D: 20 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Qual o preço médio do leite no lote D em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS preco_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote D'
+  AND k.name_kpi = 'preco_leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 3762.7, "sql_generator_ms": 2781.62, "executor_repair_ms": 121.16} (Task: pg_020)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda em 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3547.91, "sql_generator_ms": 4167.45, "executor_repair_llm_ms": 2581.84, "executor_repair_attempts": 2.0, "executor_repair_ms": 130.61} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3479.17, "sql_generator_ms": 3861.19, "executor_repair_llm_ms": 2550.31, "executor_repair_attempts": 2.0, "executor_repair_ms": 127.07} (Task: pg_002)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[Lote ID]** Lote A: 17 (Task: pg_003)
+- **[Lote ID]** Lote B: 18 (Task: pg_003)
+- **[Lote ID]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4050.58, "sql_generator_ms": 4901.64, "executor_repair_ms": 127.1} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3420.65, "sql_generator_ms": 4356.83, "executor_repair_ms": 125.4} (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3993.01, "sql_generator_ms": 7137.55, "executor_repair_llm_ms": 2613.35, "executor_repair_attempts": 4.0, "executor_repair_ms": 10698.56} (Task: pg_005)
+- **[KPI]** Consumo: consumo total de comida em kilos (kg) (Task: pg_006)
+- **[Lote ID]** Lote A: 17 (Task: pg_006)
+- **[Lote ID]** Lote B: 18 (Task: pg_006)
+- **[Lote ID]** Lote C: 19 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo na fazenda em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record
+ORDER BY valor_medio DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3827.05, "sql_generator_ms": 5606.33, "executor_repair_ms": 134.05} (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3829.13, "sql_generator_ms": 4833.75, "executor_repair_ms": 54.88} (Task: pg_007)
+- **[Lote ID]** Lote D: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o dia em lactação mais recente do lote D da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3511.89, "sql_generator_ms": 4581.12, "executor_repair_ms": 117.97} (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 4150.66, "sql_generator_ms": 2992.1, "executor_repair_ms": 50.68} (Task: pg_009)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[KPI]** Consumo: consumo total de comida em kilos (kg) (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual o consumo total de marmitas do lote C da fazenda em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_consumo
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4171.18, "sql_generator_ms": 5381.61, "executor_repair_llm_ms": 2676.09, "executor_repair_attempts": 4.0, "executor_repair_ms": 126.28} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Lote ID]** Lote A: 17 (Task: pg_011)
+- **[Lote ID]** Lote B: 18 (Task: pg_011)
+- **[Lote ID]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preço pago por litro de leite mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3449.69, "sql_generator_ms": 4443.44, "executor_repair_ms": 131.03} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3981.11, "sql_generator_ms": 4988.61, "executor_repair_ms": 61.31} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura e proteina por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_fat,
+  AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_pro
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND k.name_kpi IN ('fat', 'pro')
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4158.12, "sql_generator_ms": 5343.57, "executor_repair_llm_ms": 3088.71, "executor_repair_attempts": 2.0, "executor_repair_ms": 124.46} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3528.26, "sql_generator_ms": 2920.31, "executor_repair_ms": 58.97} (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda em fevereiro de 2026? || sql=SELECT 
+  l.name AS lote,
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND l.name IN ('Lote A', 'Lote B')
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4140.35, "sql_generator_ms": 7403.22, "executor_repair_llm_ms": 3086.34, "executor_repair_attempts": 2.0, "executor_repair_ms": 109.22} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Lote ID]** Lote A: 17 (Task: pg_016)
+- **[Lote ID]** Lote B: 18 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantos registros de producao de leite existem por lote na fazenda? || sql=SELECT 
+  f.name AS fazenda, 
+  l.name AS lote, 
+  COUNT(*) AS quantos_registros
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+GROUP BY f.name, l.name
+ORDER BY f.name, l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3495.83, "sql_generator_ms": 3944.81, "executor_repair_ms": 127.07} (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3680.92, "sql_generator_ms": 3843.45, "executor_repair_ms": 59.92} (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3389.41, "sql_generator_ms": 4850.13, "executor_repair_ms": 61.1} (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3872.51, "sql_generator_ms": 7129.3, "executor_repair_ms": 59.9} (Task: pg_019)
+- **[Lote ID]** Lote D: 20 (Task: pg_020)
+- **[KPI ID]** preco_leite: 106 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Qual o preço médio do leite no lote D em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS preco_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote D'
+  AND k.name_kpi = 'preco_leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 3664.73, "sql_generator_ms": 2767.2, "executor_repair_ms": 132.22} (Task: pg_020)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda em 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3459.41, "sql_generator_ms": 3958.84, "executor_repair_llm_ms": 2525.6, "executor_repair_attempts": 2.0, "executor_repair_ms": 118.26} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3367.72, "sql_generator_ms": 3661.49, "executor_repair_llm_ms": 2525.27, "executor_repair_attempts": 2.0, "executor_repair_ms": 125.45} (Task: pg_002)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[Lote ID]** Lote A: 17 (Task: pg_003)
+- **[Lote ID]** Lote B: 18 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3910.92, "sql_generator_ms": 4645.16, "executor_repair_ms": 117.66} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[Lote ID]** Lote A: 17 (Task: pg_004)
+- **[Lote ID]** Lote B: 18 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3284.51, "sql_generator_ms": 4198.42, "executor_repair_ms": 125.27} (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 4117.29, "sql_generator_ms": 7120.84, "executor_repair_llm_ms": 2632.2, "executor_repair_attempts": 4.0, "executor_repair_ms": 10859.07} (Task: pg_005)
+- **[KPI]** Consumo: consumo_medio (Task: pg_006)
+- **[Lote ID]** Lote A: 17 (Task: pg_006)
+- **[Lote ID]** Lote B: 18 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo na fazenda em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi IN ('consumo_medio', 'Consumo')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record
+ORDER BY valor_medio DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3902.7, "sql_generator_ms": 6096.28, "executor_repair_ms": 129.7} (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3711.42, "sql_generator_ms": 4734.44, "executor_repair_ms": 53.33} (Task: pg_007)
+- **[Lote ID]** Lote D: 18 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o dia em lactação mais recente do lote D da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3478.27, "sql_generator_ms": 4533.87, "executor_repair_ms": 117.28} (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 3914.31, "sql_generator_ms": 2894.16, "executor_repair_ms": 58.31} (Task: pg_009)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[KPI]** Consumo: consumo_medio (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual o consumo total de marmitas do lote C da fazenda em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_consumo
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4018.23, "sql_generator_ms": 5167.12, "executor_repair_llm_ms": 2587.33, "executor_repair_attempts": 4.0, "executor_repair_ms": 130.76} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Farm ID]** Parousia: 1 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preço pago por litro de leite mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3280.42, "sql_generator_ms": 4206.53, "executor_repair_ms": 133.74} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3965.36, "sql_generator_ms": 4944.28, "executor_repair_ms": 57.09} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura e proteina por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_fat,
+  AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_pro
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND k.name_kpi IN ('fat', 'pro')
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4237.37, "sql_generator_ms": 5445.68, "executor_repair_llm_ms": 3170.11, "executor_repair_attempts": 2.0, "executor_repair_ms": 120.39} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3731.85, "sql_generator_ms": 3057.12, "executor_repair_ms": 58.58} (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda em fevereiro de 2026? || sql=SELECT 
+  l.name AS lote,
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND l.name IN ('Lote A', 'Lote B')
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4456.35, "sql_generator_ms": 7700.25, "executor_repair_llm_ms": 3406.26, "executor_repair_attempts": 2.0, "executor_repair_ms": 135.98} (Task: pg_015)
+- **[KPI ID]** Producao: 104 (Task: pg_016)
+- **[Lote ID]** Lote A: 17 (Task: pg_016)
+- **[Lote ID]** Lote B: 18 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantos registros de producao de leite existem por lote na fazenda? || sql=SELECT 
+  f.name AS fazenda, 
+  l.name AS lote, 
+  COUNT(*) AS quantos_registros
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+GROUP BY f.name, l.name
+ORDER BY f.name, l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3573.25, "sql_generator_ms": 4295.12, "executor_repair_ms": 125.02} (Task: pg_016)
+- **[Lote ID]** Lote A: 17 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Qual a margem de lucro média do lote A nos primeiros 3 meses de 2026? || sql=SELECT
+  AVG(m.value) AS margem_lucro_media
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi LIKE 'iofc_litro_%'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-04-01'; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 4103.21, "sql_generator_ms": 4820.15, "executor_repair_ms": 135.93} (Task: pg_017)
+- **[Lote ID]** Lote A: 17 (Task: pg_018)
+- **[Lote ID]** Lote B: 18 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Qual lote possui o maior faturamento médio no ano de 2026? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS faturamento_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Receita do Leite'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY faturamento_medio DESC
+LIMIT 1; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3782.37, "sql_generator_ms": 5492.46, "executor_repair_ms": 119.67} (Task: pg_018)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Qual lote possui o melhor resultado econômico na fazenda em 2026? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS total_economic_result
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY total_economic_result DESC
+LIMIT 1; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3926.76, "sql_generator_ms": 5248.42, "executor_repair_ms": 126.57} (Task: pg_019)
+- **[KPI ID]** preco_leite: 106 (Task: pg_020)
+- **[Lote ID]** Lote D: 20 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Qual o preço médio do leite no lote D em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS preco_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote D'
+  AND k.name_kpi = 'preco_leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 3692.4, "sql_generator_ms": 2657.58, "executor_repair_ms": 127.76} (Task: pg_020)
+- **[KPI ID]** Producao: 104 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda em 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3455.22, "sql_generator_ms": 3910.43, "executor_repair_llm_ms": 2498.86, "executor_repair_attempts": 2.0, "executor_repair_ms": 120.42} (Task: pg_001)
+- **[KPI ID]** Producao: 104 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3391.5, "sql_generator_ms": 3667.01, "executor_repair_llm_ms": 2500.98, "executor_repair_attempts": 2.0, "executor_repair_ms": 130.66} (Task: pg_002)
+- **[KPI ID]** Producao: 104 (Task: pg_003)
+- **[Lote ID]** Lote A: 17 (Task: pg_003)
+- **[Lote ID]** Lote B: 18 (Task: pg_003)
+- **[Lote ID]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3953.69, "sql_generator_ms": 4715.08, "executor_repair_ms": 109.99} (Task: pg_003)
+- **[KPI ID]** Producao: 104 (Task: pg_004)
+- **[Lote ID]** Lote A: 17 (Task: pg_004)
+- **[Lote ID]** Lote B: 18 (Task: pg_004)
+- **[Lote ID]** Lote C: 19 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3480.38, "sql_generator_ms": 4313.56, "executor_repair_ms": 117.78} (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3993.26, "sql_generator_ms": 7234.81, "executor_repair_llm_ms": 2585.29, "executor_repair_attempts": 4.0, "executor_repair_ms": 10752.77} (Task: pg_005)
+- **[KPI Mapping]** Consumo: consumo_medio (Task: pg_006)
+- **[Lote ID]** Lote A: 17 (Task: pg_006)
+- **[Lote ID]** Lote B: 18 (Task: pg_006)
+- **[Lote ID]** Lote C: 19 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo na fazenda em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi IN ('consumo_medio', 'Consumo')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record
+ORDER BY valor_medio DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3841.45, "sql_generator_ms": 5980.9, "executor_repair_ms": 132.42} (Task: pg_006)
+- **[KPI]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Lote ID]** Lote A: 17 (Task: pg_007)
+- **[Lote ID]** Lote B: 18 (Task: pg_007)
+- **[Lote ID]** Lote C: 19 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual o custo com alimentação médio por lote na fazenda em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS custo_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3784.95, "sql_generator_ms": 4822.8, "executor_repair_ms": 124.21} (Task: pg_007)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o dia em lactação mais recente do lote D da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3522.61, "sql_generator_ms": 4590.18, "executor_repair_ms": 118.62} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 104 (Task: pg_009)
+- **[Lote ID]** Lote A: 17 (Task: pg_009)
+- **[Lote ID]** Lote B: 18 (Task: pg_009)
+- **[Lote ID]** Lote C: 19 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a eficiência alimentar média por lote na fazenda em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_alimentar
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 3976.77, "sql_generator_ms": 2911.84, "executor_repair_ms": 130.88} (Task: pg_009)
+- **[KPI ID]** Marmitas: 112 (Task: pg_010)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual o consumo total de marmitas do lote C da fazenda em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_consumo
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4059.92, "sql_generator_ms": 5188.41, "executor_repair_llm_ms": 2610.97, "executor_repair_attempts": 4.0, "executor_repair_ms": 132.35} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Lote ID]** Lote A: 17 (Task: pg_011)
+- **[Lote ID]** Lote B: 18 (Task: pg_011)
+- **[Lote ID]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preço pago por litro de leite mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3486.8, "sql_generator_ms": 4457.78, "executor_repair_ms": 127.82} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3754.71, "sql_generator_ms": 3897.59, "executor_repair_llm_ms": 2337.85, "executor_repair_attempts": 4.0, "executor_repair_ms": 9632.7} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura e proteina por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_fat,
+  AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_pro
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND k.name_kpi IN ('fat', 'pro')
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4135.14, "sql_generator_ms": 5189.03, "executor_repair_llm_ms": 3057.18, "executor_repair_attempts": 2.0, "executor_repair_ms": 133.56} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3537.99, "sql_generator_ms": 2973.47, "executor_repair_llm_ms": 2811.55, "executor_repair_attempts": 2.0, "executor_repair_ms": 5737.84} (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda em fevereiro de 2026? || sql=SELECT 
+  l.name AS lote,
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND l.name IN ('Lote A', 'Lote B')
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4286.4, "sql_generator_ms": 7563.42, "executor_repair_llm_ms": 3305.37, "executor_repair_attempts": 2.0, "executor_repair_ms": 132.54} (Task: pg_015)
+- **[KPI ID]** Producao: 106 (Task: pg_016)
+- **[Lote ID]** Lote A: 17 (Task: pg_016)
+- **[Lote ID]** Lote B: 18 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantos registros de producao de leite existem por lote na fazenda? || sql=SELECT 
+  f.name AS fazenda, 
+  l.name AS lote, 
+  COUNT(*) AS quantos_registros
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+GROUP BY f.name, l.name
+ORDER BY f.name, l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3505.3, "sql_generator_ms": 4035.54, "executor_repair_ms": 116.92} (Task: pg_016)
+- **[Lote ID]** Lote A: 17 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Qual a margem de lucro média do lote A nos primeiros 3 meses de 2026? || sql=SELECT
+  AVG(m.value) AS margem_lucro_media
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi LIKE 'iofc_litro_%'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-04-01'; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3938.68, "sql_generator_ms": 4597.65, "executor_repair_ms": 127.32} (Task: pg_017)
+- **[Lote ID]** Lote A: 17 (Task: pg_018)
+- **[Lote ID]** Lote B: 18 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Qual lote possui o maior faturamento médio no ano de 2026? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS faturamento_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Receita do Leite'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY faturamento_medio DESC
+LIMIT 1; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3657.63, "sql_generator_ms": 5294.99, "executor_repair_ms": 123.07} (Task: pg_018)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Qual lote possui o melhor resultado econômico na fazenda em 2026? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS total_economic_result
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY total_economic_result DESC
+LIMIT 1; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3913.61, "sql_generator_ms": 5137.58, "executor_repair_ms": 121.78} (Task: pg_019)
+- **[KPI ID]** preco_leite: 106 (Task: pg_020)
+- **[Lote ID]** Lote D: 20 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Qual o preço médio do leite no lote D em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS preco_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote D'
+  AND k.name_kpi = 'preco_leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 3596.88, "sql_generator_ms": 2709.09, "executor_repair_ms": 117.67} (Task: pg_020)
+- **[KPI ID]** Producao: 106 (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda em 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3490.13, "sql_generator_ms": 3988.88, "executor_repair_llm_ms": 2522.75, "executor_repair_attempts": 2.0, "executor_repair_ms": 123.7} (Task: pg_001)
+- **[KPI ID]** Producao: 106 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3423.43, "sql_generator_ms": 3599.3, "executor_repair_llm_ms": 2523.23, "executor_repair_attempts": 2.0, "executor_repair_ms": 120.83} (Task: pg_002)
+- **[KPI ID]** Producao: 106 (Task: pg_003)
+- **[Lote ID]** Lote A: 17 (Task: pg_003)
+- **[Lote ID]** Lote B: 18 (Task: pg_003)
+- **[Lote ID]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3969.9, "sql_generator_ms": 4812.75, "executor_repair_ms": 116.57} (Task: pg_003)
+- **[KPI ID]** Producao: 106 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3386.46, "sql_generator_ms": 4163.2, "executor_repair_ms": 121.64} (Task: pg_004)
+- **[KPI ID]** roi: 107 (Task: pg_005)
+- **[Lote ID]** Lote A: 17 (Task: pg_005)
+- **[Lote ID]** Lote B: 18 (Task: pg_005)
+- **[Lote ID]** Lote C: 19 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Qual lote possui o menor retorno sobre o investimento no mês de maio de 2026? || sql=SELECT l.name AS lote, date_trunc('month', m.date_record)::date AS mes, AVG(m.value) AS roi_medio_lote FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea JOIN lote l ON l.id = m.lote_id WHERE k.name_kpi = 'roi' AND date_trunc('month', m.date_record)::date = (   SELECT date_trunc('month', m2.date_record)::date   FROM measure m2   JOIN kpi k2 ON k2.id = m2.id_kpi_mea   WHERE k2.name_kpi = 'roi'     AND m2.date_record >= DATE '2026-01-01'     AND m2.date_record < DATE '2027-01-01'   GROUP BY 1   ORDER BY AVG(m2.value) DESC   LIMIT 1 ) GROUP BY l.name, date_trunc('month', m.date_record)::date ORDER BY roi_medio_lote ASC LIMIT 1; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3760.04, "sql_generator_ms": 5142.24, "executor_repair_ms": 122.54} (Task: pg_005)
+- **[KPI Mapping]** Consumo: consumo_medio (Task: pg_006)
+- **[Date Range]** Fevereiro de 2026: 2026-02-01 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo na fazenda em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi IN ('consumo_medio', 'Consumo')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record
+ORDER BY valor_medio DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3885.38, "sql_generator_ms": 5966.6, "executor_repair_ms": 119.07} (Task: pg_006)
+- **[KPI Mapping]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Lote ID]** Lote A: 17 (Task: pg_007)
+- **[Lote ID]** Lote B: 18 (Task: pg_007)
+- **[Lote ID]** Lote C: 19 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual o custo com alimentação médio por lote na fazenda em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS custo_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3861.49, "sql_generator_ms": 4877.02, "executor_repair_ms": 125.22} (Task: pg_007)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o dia em lactação mais recente do lote D da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3544.07, "sql_generator_ms": 4656.27, "executor_repair_ms": 128.11} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 104 (Task: pg_009)
+- **[Lote ID]** Lote A: 17 (Task: pg_009)
+- **[Lote ID]** Lote B: 18 (Task: pg_009)
+- **[Lote ID]** Lote C: 19 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a eficiência alimentar média por lote na fazenda em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_alimentar
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 3794.9, "sql_generator_ms": 2888.8, "executor_repair_ms": 117.21} (Task: pg_009)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[KPI ID]** Marmitas: 107 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual o consumo total de marmitas do lote C da fazenda em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_consumo
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4021.65, "sql_generator_ms": 5267.71, "executor_repair_llm_ms": 2677.64, "executor_repair_attempts": 4.0, "executor_repair_ms": 135.55} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Lote ID]** Lote A: 17 (Task: pg_011)
+- **[Lote ID]** Lote B: 18 (Task: pg_011)
+- **[Lote ID]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preço pago por litro de leite mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3403.6, "sql_generator_ms": 4311.86, "executor_repair_ms": 111.3} (Task: pg_011)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Qual a quantidade de casos de mastite na fazenda no último mês? || sql=SELECT date_trunc('month', m.date_record)::date AS mes_referencia, SUM(m.value) AS valor_total FROM public.measure m JOIN public.kpi k ON k.id = m.id_kpi_mea WHERE date_trunc('month', m.date_record)::date = (   SELECT date_trunc('month', MAX(m2.date_record))::date   FROM public.measure m2   JOIN public.kpi k2 ON k2.id = m2.id_kpi_mea   WHERE 1=1 AND k2.name_kpi = 'vaca_mastite' ) AND k.name_kpi = 'vaca_mastite' GROUP BY 1; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3637.61, "sql_generator_ms": 2687.76, "executor_repair_llm_ms": 2483.2, "executor_repair_attempts": 1.0, "executor_repair_ms": 2677.67} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura e proteina por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_fat,
+  AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_pro
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND k.name_kpi IN ('fat', 'pro')
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 4094.76, "sql_generator_ms": 5177.43, "executor_repair_llm_ms": 3079.59, "executor_repair_attempts": 2.0, "executor_repair_ms": 130.56} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3535.7, "sql_generator_ms": 3019.54, "executor_repair_llm_ms": 2924.64, "executor_repair_attempts": 2.0, "executor_repair_ms": 5877.2} (Task: pg_014)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda em fevereiro de 2026? || sql=SELECT 
+  l.name AS lote,
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND l.name IN ('Lote A', 'Lote B')
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4171.91, "sql_generator_ms": 7546.55, "executor_repair_llm_ms": 3385.33, "executor_repair_attempts": 2.0, "executor_repair_ms": 121.38} (Task: pg_015)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_016)
+- **[Lote ID]** Lote A: 17 (Task: pg_016)
+- **[Lote ID]** Lote B: 18 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantos registros de producao de leite existem por lote na fazenda? || sql=SELECT 
+  f.name AS fazenda, 
+  l.name AS lote, 
+  COUNT(*) AS quantos_registros
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+GROUP BY f.name, l.name
+ORDER BY f.name, l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3547.63, "sql_generator_ms": 4087.2, "executor_repair_ms": 120.63} (Task: pg_016)
+- **[Lote ID]** Lote A: 17 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Qual a margem de lucro média do lote A nos primeiros 3 meses de 2026? || sql=SELECT
+  AVG(m.value) AS margem_lucro_media
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi LIKE 'iofc_litro_%'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-04-01'; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3914.69, "sql_generator_ms": 4561.08, "executor_repair_ms": 126.55} (Task: pg_017)
+- **[Lote ID]** Lote A: 17 (Task: pg_018)
+- **[Lote ID]** Lote B: 18 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Qual lote possui o maior faturamento médio no ano de 2026? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS faturamento_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Receita do Leite'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY faturamento_medio DESC
+LIMIT 1; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3752.54, "sql_generator_ms": 5380.76, "executor_repair_ms": 122.44} (Task: pg_018)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Qual lote possui o melhor resultado econômico na fazenda em 2026? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS total_economic_result
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY total_economic_result DESC
+LIMIT 1; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 4053.48, "sql_generator_ms": 5202.37, "executor_repair_ms": 140.85} (Task: pg_019)
+- **[KPI ID]** preco_leite: 106 (Task: pg_020)
+- **[Lote ID]** Lote D: 20 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Qual o preço médio do leite no lote D em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS preco_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote D'
+  AND k.name_kpi = 'preco_leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 3735.98, "sql_generator_ms": 2731.49, "executor_repair_ms": 126.98} (Task: pg_020)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda em 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3632.41, "sql_generator_ms": 3970.55, "executor_repair_llm_ms": 2585.48, "executor_repair_attempts": 2.0, "executor_repair_ms": 119.24} (Task: pg_001)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3422.29, "sql_generator_ms": 3542.54, "executor_repair_llm_ms": 2504.78, "executor_repair_attempts": 2.0, "executor_repair_ms": 141.47} (Task: pg_002)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_003)
+- **[Lote ID]** Lote A: 17 (Task: pg_003)
+- **[Lote ID]** Lote B: 18 (Task: pg_003)
+- **[Lote ID]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3968.84, "sql_generator_ms": 4788.81, "executor_repair_ms": 126.56} (Task: pg_003)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_004)
+- **[Lote ID]** Lote A: 17 (Task: pg_004)
+- **[Lote ID]** Lote B: 18 (Task: pg_004)
+- **[Lote ID]** Lote C: 19 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3487.03, "sql_generator_ms": 4265.17, "executor_repair_ms": 117.99} (Task: pg_004)
+- **[KPI ID]** roi: 107 (Task: pg_005)
+- **[Lote ID]** Lote A: 17 (Task: pg_005)
+- **[Lote ID]** Lote B: 18 (Task: pg_005)
+- **[Lote ID]** Lote C: 19 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Qual lote possui o menor retorno sobre o investimento no mês de maio de 2026? || sql=SELECT l.name AS lote, date_trunc('month', m.date_record)::date AS mes, AVG(m.value) AS roi_medio_lote FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea JOIN lote l ON l.id = m.lote_id WHERE k.name_kpi = 'roi' AND date_trunc('month', m.date_record)::date = (   SELECT date_trunc('month', m2.date_record)::date   FROM measure m2   JOIN kpi k2 ON k2.id = m2.id_kpi_mea   WHERE k2.name_kpi = 'roi'     AND m2.date_record >= DATE '2026-01-01'     AND m2.date_record < DATE '2027-01-01'   GROUP BY 1   ORDER BY AVG(m2.value) DESC   LIMIT 1 ) GROUP BY l.name, date_trunc('month', m.date_record)::date ORDER BY roi_medio_lote ASC LIMIT 1; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3607.76, "sql_generator_ms": 4897.78, "executor_repair_ms": 123.87} (Task: pg_005)
+- **[KPI Mapping]** Consumo: consumo_medio (Task: pg_006)
+- **[Date Range]** Fevereiro de 2026: 2026-02-01 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo na fazenda em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi IN ('consumo_medio', 'Consumo')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record
+ORDER BY valor_medio DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3770.39, "sql_generator_ms": 6104.23, "executor_repair_ms": 129.66} (Task: pg_006)
+- **[KPI Mapping]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Lote ID]** Lote A: 17 (Task: pg_007)
+- **[Lote ID]** Lote B: 18 (Task: pg_007)
+- **[Lote ID]** Lote C: 19 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual o custo com alimentação médio por lote na fazenda em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS custo_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3662.07, "sql_generator_ms": 4565.27, "executor_repair_ms": 127.11} (Task: pg_007)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o dia em lactação mais recente do lote D da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3453.12, "sql_generator_ms": 4341.9, "executor_repair_ms": 122.88} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 104 (Task: pg_009)
+- **[Lote ID]** Lote A: 17 (Task: pg_009)
+- **[Lote ID]** Lote B: 18 (Task: pg_009)
+- **[Lote ID]** Lote C: 19 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a eficiência alimentar média por lote na fazenda em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_alimentar
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 3827.11, "sql_generator_ms": 2793.05, "executor_repair_ms": 128.68} (Task: pg_009)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[KPI ID]** Marmitas: 107 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual o consumo total de marmitas do lote C da fazenda em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_consumo
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4009.2, "sql_generator_ms": 5248.26, "executor_repair_llm_ms": 2661.3, "executor_repair_attempts": 4.0, "executor_repair_ms": 122.94} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Lote ID]** Lote A: 17 (Task: pg_011)
+- **[Lote ID]** Lote B: 18 (Task: pg_011)
+- **[Lote ID]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preço pago por litro de leite mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3363.81, "sql_generator_ms": 4342.94, "executor_repair_ms": 125.02} (Task: pg_011)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Qual a quantidade de casos de mastite na fazenda no último mês? || sql=SELECT date_trunc('month', m.date_record)::date AS mes_referencia, SUM(m.value) AS valor_total FROM public.measure m JOIN public.kpi k ON k.id = m.id_kpi_mea WHERE date_trunc('month', m.date_record)::date = (   SELECT date_trunc('month', MAX(m2.date_record))::date   FROM public.measure m2   JOIN public.kpi k2 ON k2.id = m2.id_kpi_mea   WHERE 1=1 AND k2.name_kpi = 'vaca_mastite' ) AND k.name_kpi = 'vaca_mastite' GROUP BY 1; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3614.86, "sql_generator_ms": 2598.76, "executor_repair_llm_ms": 2458.05, "executor_repair_attempts": 1.0, "executor_repair_ms": 2644.6} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura e proteina por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_fat,
+  AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_pro
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND k.name_kpi IN ('fat', 'pro')
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3954.28, "sql_generator_ms": 5131.16, "executor_repair_llm_ms": 3035.29, "executor_repair_attempts": 2.0, "executor_repair_ms": 115.57} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3569.03, "sql_generator_ms": 3025.59, "executor_repair_llm_ms": 2910.25, "executor_repair_attempts": 2.0, "executor_repair_ms": 5842.08} (Task: pg_014)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda em fevereiro de 2026? || sql=SELECT 
+  l.name AS lote,
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND l.name IN ('Lote A', 'Lote B')
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4126.54, "sql_generator_ms": 7523.13, "executor_repair_llm_ms": 3284.2, "executor_repair_attempts": 2.0, "executor_repair_ms": 132.31} (Task: pg_015)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_016)
+- **[Lote ID]** Lote A: 17 (Task: pg_016)
+- **[Lote ID]** Lote B: 18 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantos registros de producao de leite existem por lote na fazenda? || sql=SELECT 
+  f.name AS fazenda, 
+  l.name AS lote, 
+  COUNT(*) AS quantos_registros
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+GROUP BY f.name, l.name
+ORDER BY f.name, l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3470.21, "sql_generator_ms": 4145.75, "executor_repair_ms": 111.45} (Task: pg_016)
+- **[Lote ID]** Lote A: 17 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Qual a margem de lucro média do lote A nos primeiros 3 meses de 2026? || sql=SELECT
+  AVG(m.value) AS margem_lucro_media
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi LIKE 'iofc_litro_%'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-04-01'; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3908.88, "sql_generator_ms": 4560.06, "executor_repair_ms": 124.05} (Task: pg_017)
+- **[Lote ID]** Lote A: 17 (Task: pg_018)
+- **[Lote ID]** Lote B: 18 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Qual lote possui o maior faturamento médio no ano de 2026? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS faturamento_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Receita do Leite'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY faturamento_medio DESC
+LIMIT 1; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3750.6, "sql_generator_ms": 5286.9, "executor_repair_ms": 130.33} (Task: pg_018)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Qual lote possui o melhor resultado econômico na fazenda em 2026? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS total_economic_result
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY total_economic_result DESC
+LIMIT 1; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3936.83, "sql_generator_ms": 5204.77, "executor_repair_ms": 126.79} (Task: pg_019)
+- **[KPI ID]** preco_leite: 106 (Task: pg_020)
+- **[Lote ID]** Lote D: 20 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Qual o preço médio do leite no lote D em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS preco_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote D'
+  AND k.name_kpi = 'preco_leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 3654.52, "sql_generator_ms": 2771.46, "executor_repair_ms": 128.24} (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3650.81, "sql_generator_ms": 6919.08, "executor_repair_llm_ms": 3847.81, "executor_repair_attempts": 4.0, "executor_repair_ms": 15460.47} (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3699.56, "sql_generator_ms": 5358.94, "executor_repair_llm_ms": 2850.35, "executor_repair_attempts": 4.0, "executor_repair_ms": 11758.73} (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3971.2, "sql_generator_ms": 5054.26, "executor_repair_llm_ms": 2709.16, "executor_repair_attempts": 4.0, "executor_repair_ms": 11125.38} (Task: pg_003)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Qual foi a diferença entre as médias diárias de produção de leite dos Lotes A e B em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS avg_production
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+  AND l.name IN ('Lote A', 'Lote B')
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3926.7, "sql_generator_ms": 5159.59, "executor_repair_ms": 115.9} (Task: pg_004)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_005)
+- **[Lote ID]** Lote C: 19 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Qual foi a variação entre o maior e o menor volume diário de leite do Lote C em fevereiro de 2026? || sql=SELECT 
+  MAX(m.value) - MIN(m.value) AS variation
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote C'
+  AND k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 4308.22, "sql_generator_ms": 4636.17, "executor_repair_llm_ms": 2558.46, "executor_repair_attempts": 4.0, "executor_repair_ms": 117.76} (Task: pg_005)
+- **[Lote ID]** Lote D: 20 (Task: pg_006)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual foi o valor de leite produzido no registro mais recente do Lote D em janeiro de 2026? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote D'
+  AND k.name_kpi = 'IoFC / litro'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+ORDER BY l.id, m.date_record DESC; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3629.1, "sql_generator_ms": 2829.11, "executor_repair_ms": 124.94} (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3687.25, "sql_generator_ms": 5119.39, "executor_repair_ms": 55.07} (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3707.38, "sql_generator_ms": 5008.13, "executor_repair_ms": 61.14} (Task: pg_008)
+- **[Lote ID]** Lote E: 21 (Task: pg_009)
+- **[KPI ID]** preco_leite: 106 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual foi o faturamento médio diário com leite no Lote E em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS faturamento_medio_diario
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Receita do Leite'
+  AND l.name = 'Lote E'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 3547.19, "sql_generator_ms": 2722.46, "executor_repair_ms": 122.97} (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3466.61, "sql_generator_ms": 6189.45, "executor_repair_ms": 59.32} (Task: pg_010)
+- **[Lote ID]** Lote A: 17 (Task: pg_011)
+- **[Lote ID]** Lote B: 18 (Task: pg_011)
+- **[Lote ID]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Qual lote concentrou o maior número total de vacas com mastite em fevereiro de 2026? || sql=SELECT 
+  m.lote_id, 
+  SUM(m.value) AS total_vacas
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY m.lote_id
+ORDER BY total_vacas DESC
+LIMIT 1; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3780.93, "sql_generator_ms": 7199.82, "executor_repair_ms": 130.16} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3525.76, "sql_generator_ms": 2934.88, "executor_repair_ms": 58.07} (Task: pg_012)
+- **[Lote ID]** Lote A: 17 (Task: pg_013)
+- **[Lote ID]** Lote B: 18 (Task: pg_013)
+- **[Lote ID]** Lote C: 19 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Qual lote teve o maior total de vacas em carência por mastite em janeiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'vaca_carencia_mastite'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name, m.date_record, m.value
+ORDER BY SUM(m.value) DESC, m.date_record DESC
+LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3738.37, "sql_generator_ms": 2931.33, "executor_repair_ms": 123.14} (Task: pg_013)
+- **[KPI ID]** roi: 107 (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_014)
+- **[Lote ID]** Lote B: 18 (Task: pg_014)
+- **[Lote ID]** Lote C: 19 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Qual foi a diferença entre o melhor e o pior retorno médio sobre investimento entre os lotes em fevereiro de 2026? || sql=SELECT l.name AS lote, date_trunc('month', m.date_record)::date AS mes, AVG(m.value) AS roi_medio_lote FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea JOIN lote l ON l.id = m.lote_id WHERE k.name_kpi = 'roi' AND date_trunc('month', m.date_record)::date = (   SELECT date_trunc('month', m2.date_record)::date   FROM measure m2   JOIN kpi k2 ON k2.id = m2.id_kpi_mea   WHERE k2.name_kpi = 'roi'     AND m2.date_record >= DATE '2026-01-01'     AND m2.date_record < DATE '2027-01-01'   GROUP BY 1   ORDER BY AVG(m2.value) DESC   LIMIT 1 ) GROUP BY l.name, date_trunc('month', m.date_record)::date ORDER BY roi_medio_lote ASC LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3763.25, "sql_generator_ms": 2992.57, "executor_repair_ms": 129.67} (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[Lote ID]** Lote C: 19 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual lote apresentou o retorno médio sobre investimento mais próximo de zero em fevereiro de 2026? || sql=SELECT l.name AS lote, date_trunc('month', m.date_record)::date AS mes, AVG(m.value) AS roi_medio_lote FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea JOIN lote l ON l.id = m.lote_id WHERE k.name_kpi = 'roi' AND date_trunc('month', m.date_record)::date = (   SELECT date_trunc('month', m2.date_record)::date   FROM measure m2   JOIN kpi k2 ON k2.id = m2.id_kpi_mea   WHERE k2.name_kpi = 'roi'     AND m2.date_record >= DATE '2026-01-01'     AND m2.date_record < DATE '2027-01-01'   GROUP BY 1   ORDER BY AVG(m2.value) DESC   LIMIT 1 ) GROUP BY l.name, date_trunc('month', m.date_record)::date ORDER BY roi_medio_lote ASC LIMIT 1; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3586.41, "sql_generator_ms": 4890.95, "executor_repair_ms": 118.16} (Task: pg_015)
+- **[KPI]** Receita do Leite: preco_leite (Task: pg_016)
+- **[KPI]** Sobras: sobras (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Qual foi a diferença no valor médio que sobra da receita do leite após alimentação entre fevereiro e janeiro de 2026 na fazenda? || sql=SELECT 
+  (SELECT AVG(m.value) 
+   FROM measure m
+   JOIN kpi k ON k.id = m.id_kpi_mea
+   WHERE k.name_kpi IN ('Receita do Leite', 'IoFC / litro')
+     AND m.date_record >= DATE '2026-01-01'
+     AND m.date_record < DATE '2026-02-01') -
+  (SELECT AVG(m.value) 
+   FROM measure m
+   JOIN kpi k ON k.id = m.id_kpi_mea
+   WHERE k.name_kpi IN ('Receita do Leite', 'IoFC / litro')
+     AND m.date_record >= DATE '2026-02-01'
+     AND m.date_record < DATE '2026-03-01') AS difference; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 4850.29, "sql_generator_ms": 8392.5, "executor_repair_ms": 188.58} (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3938.85, "sql_generator_ms": 5040.38, "executor_repair_ms": 54.18} (Task: pg_017)
+- **[KPI ID]** Consumo: 105 (Task: pg_018)
+- **[Lote ID]** Lote A: 17 (Task: pg_018)
+- **[Lote ID]** Lote B: 18 (Task: pg_018)
+- **[Lote ID]** Lote C: 19 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Qual lote teve o maior consumo total de alimento em janeiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Consumo'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name, m.date_record, m.value
+ORDER BY SUM(m.value) DESC
+LIMIT 1; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3589.36, "sql_generator_ms": 5841.77, "executor_repair_ms": 131.57} (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 3782.62, "sql_generator_ms": 3081.73, "executor_repair_llm_ms": 2893.21, "executor_repair_attempts": 2.0, "executor_repair_ms": 5833.01} (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 3715.38, "sql_generator_ms": 5656.45, "executor_repair_ms": 58.41} (Task: pg_020)
+- **[KPI ID]** Feed Efficiency: 107 (Task: pg_021)
+- **[Lote ID]** Lote A: 17 (Task: pg_021)
+- **[Lote ID]** Lote B: 18 (Task: pg_021)
+- **[Lote ID]** Lote C: 19 (Task: pg_021)
+- **[solved_sql]** task_sql::pg_021: question=Qual lote teve a melhor eficiência alimentar média em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record, m.value
+ORDER BY AVG(m.value) DESC, m.date_record DESC
+LIMIT 1; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 3620.32, "sql_generator_ms": 5120.63, "executor_repair_ms": 130.37} (Task: pg_021)
+- **[lote_id]** Lote D: 18 (Task: pg_022)
+- **[solved_sql]** task_sql::pg_022: question=Qual foi a diferença entre o maior e o menor índice de temperatura e umidade no Lote D em fevereiro de 2026? || sql=SELECT
+  MAX(m.value) - MIN(m.value) AS diferenca
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote D'
+  AND k.name_kpi = 'thi'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 3953.49, "sql_generator_ms": 2723.91, "executor_repair_ms": 124.82} (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 3509.83, "sql_generator_ms": 2804.54, "executor_repair_ms": 59.86} (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 3218.68, "sql_generator_ms": 4759.05, "executor_repair_ms": 58.89} (Task: pg_024)
+- **[KPI ID]** Sobras: 106 (Task: pg_025)
+- **[Lote ID]** Lote A: 17 (Task: pg_025)
+- **[Lote ID]** Lote B: 18 (Task: pg_025)
+- **[Lote ID]** Lote C: 19 (Task: pg_025)
+- **[solved_sql]** task_sql::pg_025: question=Qual lote apresentou a maior quantidade total de comida que sobrou em janeiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Sobras'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name, m.date_record, m.value
+ORDER BY SUM(m.value) DESC
+LIMIT 1; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 3784.57, "sql_generator_ms": 4775.99, "executor_repair_ms": 124.15} (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 3402.45, "sql_generator_ms": 4741.49, "executor_repair_llm_ms": 2677.57, "executor_repair_attempts": 4.0, "executor_repair_ms": 10946.28} (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 3809.93, "sql_generator_ms": 4589.05, "executor_repair_ms": 54.16} (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 3788.21, "sql_generator_ms": 2874.91, "executor_repair_ms": 60.27} (Task: pg_028)
+- **[Lote ID]** Lote A: 17 (Task: pg_029)
+- **[KPI ID]** Controle Leiteiro: 103 (Task: pg_029)
+- **[solved_sql]** task_sql::pg_029: question=Qual foi a diferença entre o total de leite do controle leiteiro do Lote A em fevereiro e janeiro de 2026? || sql=WITH february_data AS (
+    SELECT 
+        m.value AS valor_fevereiro
+    FROM measure m
+    JOIN lote l ON l.id = m.lote_id
+    JOIN kpi k ON k.id = m.id_kpi_mea
+    WHERE l.name = 'Lote A'
+      AND k.name_kpi = 'Controle Leiteiro'
+      AND m.date_record >= DATE '2026-02-01'
+      AND m.date_record < DATE '2026-03-01'
+),
+january_data AS (
+    SELECT 
+        m.value AS valor_janeiro
+    FROM measure m
+    JOIN lote l ON l.id = m.lote_id
+    JOIN kpi k ON k.id = m.id_kpi_mea
+    WHERE l.name = 'Lote A'
+      AND k.name_kpi = 'Controle Leiteiro'
+      AND m.date_record >= DATE '2026-01-01'
+      AND m.date_record < DATE '2026-02-01'
+)
+SELECT 
+    (SELECT SUM(valor_fevereiro) FROM february_data) - 
+    (SELECT SUM(valor_janeiro) FROM january_data) AS diferenca (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 3880.66, "sql_generator_ms": 6580.21, "executor_repair_llm_ms": 3692.71, "executor_repair_attempts": 1.0, "executor_repair_ms": 3888.89} (Task: pg_029)
+- **[Lote ID]** Lote N: 20 (Task: pg_030)
+- **[solved_sql]** task_sql::pg_030: question=Qual foi o peso médio das porções de alimentação no Lote N em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS peso_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote N'
+  AND k.name_kpi = 'Peso Marmitas'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 3523.64, "sql_generator_ms": 2739.85, "executor_repair_ms": 138.29} (Task: pg_030)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value DESC 
+LIMIT 5; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2953.28, "sql_generator_ms": 5256.83, "executor_repair_ms": 118.82} (Task: pg_001)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value ASC 
+LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 2905.8, "sql_generator_ms": 3283.64, "executor_repair_ms": 130.74} (Task: pg_002)
+- **[Lote ID]** Lote A: 17 (Task: pg_003)
+- **[Farm ID]** Parousia: 1 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT 
+  k.name_kpi AS indicador,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3106.57, "sql_generator_ms": 3259.62, "executor_repair_ms": 120.21} (Task: pg_003)
+- **[KPI ID]** fat: 104 (Task: pg_004)
+- **[KPI ID]** pro: 105 (Task: pg_004)
+- **[KPI ID]** preco_leite: 106 (Task: pg_004)
+- **[Lote ID]** Lote A: 17 (Task: pg_004)
+- **[Lote ID]** Lote B: 18 (Task: pg_004)
+- **[Lote ID]** Lote C: 19 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT
+  k.name_kpi,
+  AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 2955.19, "sql_generator_ms": 3267.81, "executor_repair_llm_ms": 2106.26, "executor_repair_attempts": 2.0, "executor_repair_ms": 125.97} (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 2765.17, "sql_generator_ms": 2412.79, "executor_repair_llm_ms": 2210.05, "executor_repair_attempts": 2.0, "executor_repair_ms": 4487.9} (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 2723.4, "sql_generator_ms": 2981.36, "executor_repair_llm_ms": 2252.88, "executor_repair_attempts": 2.0, "executor_repair_ms": 4497.21} (Task: pg_006)
+- **[lote_id]** Lote A: 17 (Task: pg_007)
+- **[lote_id]** Lote B: 18 (Task: pg_007)
+- **[lote_id]** Lote C: 19 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3349.18, "sql_generator_ms": 2608.4, "executor_repair_ms": 130.42} (Task: pg_007)
+- **[KPI_ID]** DEL: 104 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Em quantos dias diferentes houve registros por indicador? || sql=SELECT
+  l.name AS lote,
+  COUNT(DISTINCT m.date_record) AS dias_diferentes
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'DEL'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3012.49, "sql_generator_ms": 3302.58, "executor_repair_ms": 127.93} (Task: pg_008)
+- **[KPI ID]** fat: 104 (Task: pg_009)
+- **[KPI ID]** pro: 105 (Task: pg_009)
+- **[KPI ID]** preco_leite: 106 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT
+  k.name_kpi AS indicador,
+  AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi
+ORDER BY avg_value DESC
+LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 2940.45, "sql_generator_ms": 2444.92, "executor_repair_ms": 107.28} (Task: pg_009)
+- **[KPI ID]** IoFC / litro: 107 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 2944.9, "sql_generator_ms": 4255.58, "executor_repair_ms": 124.94} (Task: pg_010)
+- **[lote_id]** Lote A: 17 (Task: pg_011)
+- **[lote_id]** Lote B: 18 (Task: pg_011)
+- **[lote_id]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT
+  k.name_kpi,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 2742.55, "sql_generator_ms": 3241.91, "executor_repair_ms": 114.68} (Task: pg_011)
+- **[lote_id]** Lote A: 17 (Task: pg_012)
+- **[lote_id]** Lote B: 18 (Task: pg_012)
+- **[lote_id]** Lote C: 19 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quais indicadores tiveram registro no dia mais recente da base? || sql=WITH RankedRecords AS (
+  SELECT
+    k.name_kpi AS indicador,
+    m.date_record AS data_registro,
+    l.name AS lote,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY k.name_kpi ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  JOIN lote l ON l.id = m.lote_id
+)
+SELECT
+  indicador,
+  data_registro,
+  lote,
+  valor
+FROM RankedRecords
+WHERE rn = 1
+ORDER BY indicador; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2559.69, "sql_generator_ms": 3598.95, "executor_repair_llm_ms": 2580.66, "executor_repair_attempts": 1.0, "executor_repair_ms": 2774.06} (Task: pg_012)
+- **[lote_id]** Lote A: 17 (Task: pg_013)
+- **[farm_id]** Parousia: 1 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros DESC
+LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3247.64, "sql_generator_ms": 3461.54, "executor_repair_ms": 127.82} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3193.85, "sql_generator_ms": 2409.43, "executor_repair_ms": 58.99} (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3016.99, "sql_generator_ms": 3447.46, "executor_repair_llm_ms": 2303.19, "executor_repair_attempts": 2.0, "executor_repair_ms": 4534.7} (Task: pg_015)
+- **[lote_id]** Lote A: 17 (Task: pg_016)
+- **[lote_id]** Lote B: 18 (Task: pg_016)
+- **[lote_id]** Lote C: 19 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT 
+  k.name_kpi AS indicador,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY 
+  k.name_kpi
+HAVING 
+  COUNT(m.id) > 50
+ORDER BY 
+  k.name_kpi; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2724.44, "sql_generator_ms": 2412.52, "executor_repair_llm_ms": 2207.67, "executor_repair_attempts": 2.0, "executor_repair_ms": 124.42} (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3341.21, "sql_generator_ms": 3568.09, "executor_repair_llm_ms": 2187.15, "executor_repair_attempts": 2.0, "executor_repair_ms": 4257.81} (Task: pg_017)
+- **[lote_id]** Lote A: 17 (Task: pg_018)
+- **[lote_id]** Lote B: 18 (Task: pg_018)
+- **[lote_id]** Lote C: 19 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT DISTINCT k.name_kpi
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+AND m.value <> 0
+ORDER BY k.name_kpi; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2848.94, "sql_generator_ms": 3039.05, "executor_repair_ms": 133.47} (Task: pg_018)
+- **[lote_id]** Lote A: 17 (Task: pg_019)
+- **[lote_id]** Lote B: 18 (Task: pg_019)
+- **[lote_id]** Lote C: 19 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT
+  k.name_kpi,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2744.54, "sql_generator_ms": 3082.39, "executor_repair_ms": 122.09} (Task: pg_019)
+- **[lote_id]** Lote A: 17 (Task: pg_020)
+- **[lote_id]** Lote B: 18 (Task: pg_020)
+- **[lote_id]** Lote C: 19 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.date_record) AS ultimo_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 2746.46, "sql_generator_ms": 3256.52, "executor_repair_ms": 124.08} (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 2855.37, "sql_generator_ms": 2849.48, "executor_repair_llm_ms": 2606.18, "executor_repair_attempts": 2.0, "executor_repair_ms": 5090.26} (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 3005.57, "sql_generator_ms": 2442.15, "executor_repair_ms": 61.69} (Task: pg_022)
+- **[lote_id]** Lote A: 17 (Task: pg_023)
+- **[lote_id]** Lote B: 18 (Task: pg_023)
+- **[lote_id]** Lote C: 19 (Task: pg_023)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 3195.09, "sql_generator_ms": 3525.57, "executor_repair_ms": 133.28} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 3361.98, "sql_generator_ms": 3847.53, "executor_repair_ms": 131.43} (Task: pg_024)
+- **[lote_id]** Lote A: 17 (Task: pg_025)
+- **[lote_id]** Lote B: 18 (Task: pg_025)
+- **[lote_id]** Lote C: 19 (Task: pg_025)
+- **[solved_sql]** task_sql::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 3632.06, "sql_generator_ms": 2555.52, "executor_repair_ms": 125.4} (Task: pg_025)
+- **[lote_id]** Lote A: 17 (Task: pg_026)
+- **[lote_id]** Lote B: 18 (Task: pg_026)
+- **[lote_id]** Lote C: 19 (Task: pg_026)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 3076.32, "sql_generator_ms": 3828.23, "executor_repair_ms": 125.4} (Task: pg_026)
+- **[lote_id]** Lote A: 17 (Task: pg_027)
+- **[lote_id]** Lote B: 18 (Task: pg_027)
+- **[lote_id]** Lote C: 19 (Task: pg_027)
+- **[solved_sql]** task_sql::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  MIN(m.value) AS menor_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY menor_valor ASC
+LIMIT 1; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 3075.02, "sql_generator_ms": 3772.86, "executor_repair_ms": 120.42} (Task: pg_027)
+- **[lote_id]** Lote A: 17 (Task: pg_028)
+- **[lote_id]** Lote B: 18 (Task: pg_028)
+- **[lote_id]** Lote C: 19 (Task: pg_028)
+- **[solved_sql]** task_sql::pg_028: question=Quantos registros existem por lote? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY quantidade_registros DESC; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2767.8, "sql_generator_ms": 3025.6, "executor_repair_ms": 124.96} (Task: pg_028)
+- **[lote_id]** Lote A: 17 (Task: pg_029)
+- **[lote_id]** Lote B: 18 (Task: pg_029)
+- **[lote_id]** Lote C: 19 (Task: pg_029)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 3166.04, "sql_generator_ms": 2437.87, "executor_repair_ms": 119.05} (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 2957.82, "sql_generator_ms": 2466.13, "executor_repair_ms": 51.16} (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 2930.02, "sql_generator_ms": 2479.83, "executor_repair_ms": 61.4} (Task: pg_031)
+- **[lote_id]** Lote A: 17 (Task: pg_032)
+- **[lote_id]** Lote B: 18 (Task: pg_032)
+- **[lote_id]** Lote C: 19 (Task: pg_032)
+- **[solved_sql]** task_sql::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[stage_metrics]** task_metrics::pg_032: {"planner_ms": 3027.15, "sql_generator_ms": 4028.23, "executor_repair_ms": 126.83} (Task: pg_032)
+- **[lote_id]** Lote A: 17 (Task: pg_033)
+- **[lote_id]** Lote B: 18 (Task: pg_033)
+- **[lote_id]** Lote C: 19 (Task: pg_033)
+- **[solved_sql]** task_sql::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_033)
+- **[stage_metrics]** task_metrics::pg_033: {"planner_ms": 3514.19, "sql_generator_ms": 5565.76, "executor_repair_ms": 123.55} (Task: pg_033)
+- **[lote_id]** Lote A: 17 (Task: pg_034)
+- **[lote_id]** Lote B: 18 (Task: pg_034)
+- **[lote_id]** Lote C: 19 (Task: pg_034)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor DESC
+LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 3028.76, "sql_generator_ms": 3758.35, "executor_repair_ms": 126.08} (Task: pg_034)
+- **[lote_id]** Lote A: 17 (Task: pg_035)
+- **[lote_id]** Lote B: 18 (Task: pg_035)
+- **[lote_id]** Lote C: 19 (Task: pg_035)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor ASC
+LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 3083.18, "sql_generator_ms": 3771.54, "executor_repair_ms": 117.17} (Task: pg_035)
+- **[lote_id]** Lote A: 17 (Task: pg_036)
+- **[lote_id]** Lote B: 18 (Task: pg_036)
+- **[lote_id]** Lote C: 19 (Task: pg_036)
+- **[solved_sql]** task_sql::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_036: {"planner_ms": 2897.49, "sql_generator_ms": 3106.78, "executor_repair_ms": 114.28} (Task: pg_036)
+- **[lote_id]** Lote A: 17 (Task: pg_037)
+- **[lote_id]** Lote B: 18 (Task: pg_037)
+- **[lote_id]** Lote C: 19 (Task: pg_037)
+- **[solved_sql]** task_sql::pg_037: question=Quais lotes tiveram registro no dia mais recente da base? || sql=WITH recent_records AS (
+  SELECT
+    l.id AS lote_id,
+    l.name AS lote,
+    m.date_record AS data,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY l.id ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN lote l ON l.id = m.lote_id
+  JOIN farm f ON f.id = m.farm_id
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+)
+SELECT
+  lote,
+  data,
+  valor
+FROM recent_records
+WHERE rn = 1
+ORDER BY lote; (Task: pg_037)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 2623.2, "sql_generator_ms": 3547.34, "executor_repair_llm_ms": 2906.82, "executor_repair_attempts": 2.0, "executor_repair_ms": 5963.05} (Task: pg_037)
+- **[solved_sql]** task_sql::pg_038: question=Qual o dia com maior número de registros na base de lotes? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros DESC
+LIMIT 1; (Task: pg_038)
+- **[stage_metrics]** task_metrics::pg_038: {"planner_ms": 3417.87, "sql_generator_ms": 3608.84, "executor_repair_ms": 133.14} (Task: pg_038)
+- **[KPI ID]** Animais: 104 (Task: pg_039)
+- **[solved_sql]** task_sql::pg_039: question=Qual o dia com menor número de registros na base de lotes? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros ASC
+LIMIT 1; (Task: pg_039)
+- **[stage_metrics]** task_metrics::pg_039: {"planner_ms": 3426.29, "sql_generator_ms": 3586.33, "executor_repair_ms": 126.92} (Task: pg_039)
+- **[lote_id]** Lote A: 17 (Task: pg_040)
+- **[lote_id]** Lote B: 18 (Task: pg_040)
+- **[lote_id]** Lote C: 19 (Task: pg_040)
+- **[solved_sql]** task_sql::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 3389.49, "sql_generator_ms": 4050.43, "executor_repair_ms": 130.8} (Task: pg_040)
+- **[lote_id]** Lote A: 17 (Task: pg_041)
+- **[lote_id]** Lote B: 18 (Task: pg_041)
+- **[lote_id]** Lote C: 19 (Task: pg_041)
+- **[solved_sql]** task_sql::pg_041: question=Quais lotes têm mais de 50 registros? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+HAVING COUNT(m.id) > 50
+ORDER BY l.name; (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_041: {"planner_ms": 2741.66, "sql_generator_ms": 3404.3, "executor_repair_ms": 129.31} (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_042: {"planner_ms": 3317.64, "sql_generator_ms": 3359.56, "executor_repair_llm_ms": 2625.43, "executor_repair_attempts": 2.0, "executor_repair_ms": 5347.28} (Task: pg_042)
+- **[lote_id]** Lote A: 17 (Task: pg_043)
+- **[lote_id]** Lote B: 18 (Task: pg_043)
+- **[lote_id]** Lote C: 19 (Task: pg_043)
+- **[solved_sql]** task_sql::pg_043: question=Quais lotes nunca tiveram valor zero? || sql=SELECT DISTINCT l.name AS lote_name
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'IoFC / litro'
+  AND m.value != 0
+ORDER BY l.name; (Task: pg_043)
+- **[stage_metrics]** task_metrics::pg_043: {"planner_ms": 3078.44, "sql_generator_ms": 4032.78, "executor_repair_llm_ms": 2232.78, "executor_repair_attempts": 1.0, "executor_repair_ms": 2356.25} (Task: pg_043)
+- **[lote_id]** Lote A: 17 (Task: pg_044)
+- **[lote_id]** Lote B: 18 (Task: pg_044)
+- **[lote_id]** Lote C: 19 (Task: pg_044)
+- **[solved_sql]** task_sql::pg_044: question=Para cada lote, qual foi o primeiro dia com registro? || sql=SELECT
+  l.name AS lote,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_044)
+- **[stage_metrics]** task_metrics::pg_044: {"planner_ms": 2715.52, "sql_generator_ms": 3617.55, "executor_repair_ms": 119.57} (Task: pg_044)
+- **[lote_id]** Lote A: 17 (Task: pg_045)
+- **[lote_id]** Lote B: 18 (Task: pg_045)
+- **[lote_id]** Lote C: 19 (Task: pg_045)
+- **[solved_sql]** task_sql::pg_045: question=Para cada lote, qual foi o último dia com registro? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC; (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_045: {"planner_ms": 2482.95, "sql_generator_ms": 3052.08, "executor_repair_ms": 131.81} (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_046: {"planner_ms": 3170.0, "sql_generator_ms": 4104.06, "executor_repair_ms": 61.39} (Task: pg_046)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 3194.67, "sql_generator_ms": 2604.81, "executor_repair_ms": 53.35} (Task: pg_047)
+- **[lote_id]** Lote A: 17 (Task: pg_048)
+- **[lote_id]** Lote B: 18 (Task: pg_048)
+- **[lote_id]** Lote C: 19 (Task: pg_048)
+- **[solved_sql]** task_sql::pg_048: question=Qual lote apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_048)
+- **[stage_metrics]** task_metrics::pg_048: {"planner_ms": 3231.27, "sql_generator_ms": 3879.04, "executor_repair_ms": 122.78} (Task: pg_048)
+- **[lote_id]** Lote A: 17 (Task: pg_049)
+- **[lote_id]** Lote B: 18 (Task: pg_049)
+- **[lote_id]** Lote C: 19 (Task: pg_049)
+- **[solved_sql]** task_sql::pg_049: question=Qual lote apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_049)
+- **[stage_metrics]** task_metrics::pg_049: {"planner_ms": 2979.98, "sql_generator_ms": 3942.91, "executor_repair_ms": 135.05} (Task: pg_049)
+- **[lote_id]** Lote A: 17 (Task: pg_050)
+- **[lote_id]** Lote B: 18 (Task: pg_050)
+- **[lote_id]** Lote C: 19 (Task: pg_050)
+- **[solved_sql]** task_sql::pg_050: question=Qual foi o total de registros no ano de 2026 por lote? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_050)
+- **[stage_metrics]** task_metrics::pg_050: {"planner_ms": 3667.97, "sql_generator_ms": 3764.03, "executor_repair_ms": 124.91} (Task: pg_050)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value DESC 
+LIMIT 5; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2931.55, "sql_generator_ms": 5274.09, "executor_repair_ms": 110.47} (Task: pg_001)
+- **[KPI ID]** IoFC / litro: 107 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value ASC 
+LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 2972.45, "sql_generator_ms": 3277.02, "executor_repair_ms": 126.83} (Task: pg_002)
+- **[lote_id]** Lote A: 17 (Task: pg_003)
+- **[lote_id]** Lote B: 18 (Task: pg_003)
+- **[lote_id]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT 
+  k.name_kpi AS indicador,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3077.29, "sql_generator_ms": 3316.59, "executor_repair_ms": 130.03} (Task: pg_003)
+- **[KPI ID]** fat: 104 (Task: pg_004)
+- **[KPI ID]** pro: 105 (Task: pg_004)
+- **[KPI ID]** preco_leite: 106 (Task: pg_004)
+- **[Lote ID]** Lote A: 17 (Task: pg_004)
+- **[Lote ID]** Lote B: 18 (Task: pg_004)
+- **[Lote ID]** Lote C: 19 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT
+  k.name_kpi AS metric,
+  AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3099.39, "sql_generator_ms": 3412.73, "executor_repair_ms": 122.29} (Task: pg_004)
+- **[lote_id]** Lote A: 17 (Task: pg_005)
+- **[farm_id]** Parousia: 1 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 2771.13, "sql_generator_ms": 2395.89, "executor_repair_ms": 130.66} (Task: pg_005)
+- **[KPI_ID]** Marmitas: 106 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 2763.81, "sql_generator_ms": 2295.59, "executor_repair_ms": 115.28} (Task: pg_006)
+- **[KPI ID]** fat: 104 (Task: pg_007)
+- **[KPI ID]** pro: 105 (Task: pg_007)
+- **[KPI ID]** preco_leite: 106 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3357.44, "sql_generator_ms": 2691.35, "executor_repair_ms": 121.87} (Task: pg_007)
+- **[lote_id]** Lote A: 17 (Task: pg_008)
+- **[lote_id]** Lote B: 18 (Task: pg_008)
+- **[lote_id]** Lote C: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Em quantos dias diferentes houve registros por indicador? || sql=SELECT
+  COUNT(DISTINCT m.date_record) AS dias_diferentes
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+GROUP BY m.lote_id ORDER BY 1; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3118.0, "sql_generator_ms": 3459.55, "executor_repair_ms": 130.24} (Task: pg_008)
+- **[lote_id]** Lote A: 17 (Task: pg_009)
+- **[farm_id]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT
+  k.name_kpi AS indicador,
+  AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi
+ORDER BY avg_value DESC
+LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 3027.84, "sql_generator_ms": 2450.89, "executor_repair_ms": 123.07} (Task: pg_009)
+- **[KPI ID]** IoFC / litro: 107 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3016.28, "sql_generator_ms": 4467.33, "executor_repair_ms": 115.62} (Task: pg_010)
+- **[lote_id]** Lote A: 17 (Task: pg_011)
+- **[lote_id]** Lote B: 18 (Task: pg_011)
+- **[lote_id]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT
+  k.name_kpi,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 2827.16, "sql_generator_ms": 3360.37, "executor_repair_ms": 127.48} (Task: pg_011)
+- **[lote_id]** Lote A: 17 (Task: pg_012)
+- **[farm_id]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quais indicadores tiveram registro no dia mais recente da base? || sql=WITH RankedRecords AS (
+  SELECT
+    k.name_kpi AS indicador,
+    m.date_record AS data_registro,
+    l.name AS lote,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY k.name_kpi ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  JOIN lote l ON l.id = m.lote_id
+)
+SELECT
+  indicador,
+  data_registro,
+  lote,
+  valor
+FROM RankedRecords
+WHERE rn = 1
+ORDER BY indicador; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2612.87, "sql_generator_ms": 3687.35, "executor_repair_llm_ms": 2694.16, "executor_repair_attempts": 1.0, "executor_repair_ms": 2901.35} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros DESC
+LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3305.92, "sql_generator_ms": 12570.6, "executor_repair_ms": 129.36} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3210.29, "sql_generator_ms": 2416.21, "executor_repair_ms": 55.87} (Task: pg_014)
+- **[KPI ID]** fat: 104 (Task: pg_015)
+- **[KPI ID]** pro: 105 (Task: pg_015)
+- **[KPI ID]** preco_leite: 106 (Task: pg_015)
+- **[KPI ID]** Animais: N/A (Task: pg_015)
+- **[KPI ID]** Marmitas: N/A (Task: pg_015)
+- **[KPI ID]** Sobras: N/A (Task: pg_015)
+- **[KPI ID]** Peso Marmitas: N/A (Task: pg_015)
+- **[KPI ID]** Feed Cost: N/A (Task: pg_015)
+- **[KPI ID]** Consumo: N/A (Task: pg_015)
+- **[KPI ID]** consumo_medio: N/A (Task: pg_015)
+- **[KPI ID]** sobras_media: N/A (Task: pg_015)
+- **[KPI ID]** Sobras (%): N/A (Task: pg_015)
+- **[KPI ID]** DEL: N/A (Task: pg_015)
+- **[KPI ID]** Controle Leiteiro: N/A (Task: pg_015)
+- **[KPI ID]** Producao: N/A (Task: pg_015)
+- **[KPI ID]** Media_Producao: N/A (Task: pg_015)
+- **[KPI ID]** Feed Efficiency: N/A (Task: pg_015)
+- **[KPI ID]** Feed Efficiency Product: N/A (Task: pg_015)
+- **[KPI ID]** Consumo Dry Matter: N/A (Task: pg_015)
+- **[KPI ID]** Total Feed Cost: N/A (Task: pg_015)
+- **[KPI ID]** Cow Feed Cost: N/A (Task: pg_015)
+- **[KPI ID]** (%) Desperdicio/Lt: N/A (Task: pg_015)
+- **[KPI ID]** Desperdicio Faturamento: N/A (Task: pg_015)
+- **[KPI ID]** Desperdicio Faturamento por Vaca: N/A (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT
+  k.name_kpi,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3063.36, "sql_generator_ms": 3396.85, "executor_repair_ms": 120.56} (Task: pg_015)
+- **[lote_id]** Lote A: 17 (Task: pg_016)
+- **[lote_id]** Lote B: 18 (Task: pg_016)
+- **[lote_id]** Lote C: 19 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT 
+  k.name_kpi,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY 
+  k.name_kpi
+HAVING 
+  COUNT(m.id) > 50 ORDER BY 1; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2771.24, "sql_generator_ms": 3355.93, "executor_repair_ms": 107.66} (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3290.02, "sql_generator_ms": 6087.1, "executor_repair_llm_ms": 2157.3, "executor_repair_attempts": 4.0, "executor_repair_ms": 9332.17} (Task: pg_017)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT DISTINCT k.name_kpi
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+AND m.value <> 0; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2881.71, "sql_generator_ms": 3027.31, "executor_repair_ms": 116.59} (Task: pg_018)
+- **[lote_id]** Lote A: 17 (Task: pg_019)
+- **[lote_id]** Lote B: 18 (Task: pg_019)
+- **[lote_id]** Lote C: 19 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT
+  k.name_kpi,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2797.74, "sql_generator_ms": 3211.76, "executor_repair_ms": 119.99} (Task: pg_019)
+- **[lote_id]** Lote A: 17 (Task: pg_020)
+- **[lote_id]** Lote B: 18 (Task: pg_020)
+- **[lote_id]** Lote C: 19 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.date_record) AS ultimo_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 2780.01, "sql_generator_ms": 3275.98, "executor_repair_ms": 127.33} (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 3089.81, "sql_generator_ms": 2982.12, "executor_repair_llm_ms": 1991.02, "executor_repair_attempts": 2.0, "executor_repair_ms": 4479.89} (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 3019.57, "sql_generator_ms": 2503.55, "executor_repair_ms": 55.87} (Task: pg_022)
+- **[KPI ID]** fat: 104 (Task: pg_023)
+- **[KPI ID]** pro: 105 (Task: pg_023)
+- **[KPI ID]** preco_leite: 106 (Task: pg_023)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 3215.36, "sql_generator_ms": 3528.4, "executor_repair_ms": 119.4} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 3374.65, "sql_generator_ms": 4027.95, "executor_repair_ms": 127.25} (Task: pg_024)
+- **[lote_id]** Lote A: 17 (Task: pg_025)
+- **[lote_id]** Lote B: 18 (Task: pg_025)
+- **[lote_id]** Lote C: 19 (Task: pg_025)
+- **[solved_sql]** task_sql::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 3668.92, "sql_generator_ms": 2603.57, "executor_repair_ms": 122.3} (Task: pg_025)
+- **[lote_id]** Lote A: 17 (Task: pg_026)
+- **[lote_id]** Lote B: 18 (Task: pg_026)
+- **[lote_id]** Lote C: 19 (Task: pg_026)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 3062.21, "sql_generator_ms": 3971.96, "executor_repair_ms": 126.28} (Task: pg_026)
+- **[lote_id]** Lote A: 17 (Task: pg_027)
+- **[lote_id]** Lote B: 18 (Task: pg_027)
+- **[lote_id]** Lote C: 19 (Task: pg_027)
+- **[solved_sql]** task_sql::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  MIN(m.value) AS menor_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY menor_valor ASC
+LIMIT 1; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 3146.52, "sql_generator_ms": 3943.66, "executor_repair_ms": 125.71} (Task: pg_027)
+- **[lote_id]** Lote A: 17 (Task: pg_028)
+- **[lote_id]** Lote B: 18 (Task: pg_028)
+- **[lote_id]** Lote C: 19 (Task: pg_028)
+- **[solved_sql]** task_sql::pg_028: question=Quantos registros existem por lote? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY quantidade_registros DESC; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2878.84, "sql_generator_ms": 3101.79, "executor_repair_ms": 116.62} (Task: pg_028)
+- **[lote_id]** Lote A: 17 (Task: pg_029)
+- **[lote_id]** Lote B: 18 (Task: pg_029)
+- **[lote_id]** Lote C: 19 (Task: pg_029)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 3194.38, "sql_generator_ms": 2469.07, "executor_repair_ms": 119.06} (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 2712.66, "sql_generator_ms": 3603.4, "executor_repair_ms": 64.31} (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 2692.25, "sql_generator_ms": 2538.59, "executor_repair_ms": 47.16} (Task: pg_031)
+- **[lote_id]** Lote A: 17 (Task: pg_032)
+- **[lote_id]** Lote B: 18 (Task: pg_032)
+- **[lote_id]** Lote C: 19 (Task: pg_032)
+- **[solved_sql]** task_sql::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[stage_metrics]** task_metrics::pg_032: {"planner_ms": 2989.33, "sql_generator_ms": 3755.26, "executor_repair_ms": 118.69} (Task: pg_032)
+- **[lote_id]** Lote A: 17 (Task: pg_033)
+- **[lote_id]** Lote B: 18 (Task: pg_033)
+- **[lote_id]** Lote C: 19 (Task: pg_033)
+- **[solved_sql]** task_sql::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_033)
+- **[stage_metrics]** task_metrics::pg_033: {"planner_ms": 3615.12, "sql_generator_ms": 5759.86, "executor_repair_ms": 130.32} (Task: pg_033)
+- **[lote_id]** Lote A: 17 (Task: pg_034)
+- **[lote_id]** Lote B: 18 (Task: pg_034)
+- **[lote_id]** Lote C: 19 (Task: pg_034)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor DESC
+LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 3144.76, "sql_generator_ms": 3929.53, "executor_repair_ms": 122.24} (Task: pg_034)
+- **[lote_id]** Lote A: 17 (Task: pg_035)
+- **[lote_id]** Lote B: 18 (Task: pg_035)
+- **[lote_id]** Lote C: 19 (Task: pg_035)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor ASC
+LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 3156.18, "sql_generator_ms": 3928.75, "executor_repair_ms": 131.39} (Task: pg_035)
+- **[lote_id]** Lote A: 17 (Task: pg_036)
+- **[lote_id]** Lote B: 18 (Task: pg_036)
+- **[lote_id]** Lote C: 19 (Task: pg_036)
+- **[solved_sql]** task_sql::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_036: {"planner_ms": 2816.03, "sql_generator_ms": 3091.34, "executor_repair_ms": 116.62} (Task: pg_036)
+- **[lote_id]** Lote A: 17 (Task: pg_037)
+- **[lote_id]** Lote B: 18 (Task: pg_037)
+- **[lote_id]** Lote C: 19 (Task: pg_037)
+- **[solved_sql]** task_sql::pg_037: question=Quais lotes tiveram registro no dia mais recente da base? || sql=WITH recent_records AS (
+  SELECT
+    l.id AS lote_id,
+    l.name AS lote,
+    m.date_record AS data,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY l.id ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN lote l ON l.id = m.lote_id
+  JOIN farm f ON f.id = m.farm_id
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+)
+SELECT
+  lote,
+  data,
+  valor
+FROM recent_records
+WHERE rn = 1
+ORDER BY lote; (Task: pg_037)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 2702.11, "sql_generator_ms": 3652.08, "executor_repair_llm_ms": 3050.63, "executor_repair_attempts": 2.0, "executor_repair_ms": 6099.65} (Task: pg_037)
+- **[solved_sql]** task_sql::pg_038: question=Qual o dia com maior número de registros na base de lotes? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros DESC
+LIMIT 1; (Task: pg_038)
+- **[stage_metrics]** task_metrics::pg_038: {"planner_ms": 3501.19, "sql_generator_ms": 3620.58, "executor_repair_ms": 128.66} (Task: pg_038)
+- **[KPI ID]** Animais: 104 (Task: pg_039)
+- **[solved_sql]** task_sql::pg_039: question=Qual o dia com menor número de registros na base de lotes? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros ASC
+LIMIT 1; (Task: pg_039)
+- **[stage_metrics]** task_metrics::pg_039: {"planner_ms": 3511.47, "sql_generator_ms": 3602.84, "executor_repair_ms": 129.74} (Task: pg_039)
+- **[lote_id]** Lote A: 17 (Task: pg_040)
+- **[lote_id]** Lote B: 18 (Task: pg_040)
+- **[lote_id]** Lote C: 19 (Task: pg_040)
+- **[solved_sql]** task_sql::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 3387.35, "sql_generator_ms": 4130.55, "executor_repair_ms": 122.51} (Task: pg_040)
+- **[lote_id]** Lote A: 17 (Task: pg_041)
+- **[lote_id]** Lote B: 18 (Task: pg_041)
+- **[lote_id]** Lote C: 19 (Task: pg_041)
+- **[solved_sql]** task_sql::pg_041: question=Quais lotes têm mais de 50 registros? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+HAVING COUNT(m.id) > 50
+ORDER BY l.name; (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_041: {"planner_ms": 2753.29, "sql_generator_ms": 3410.48, "executor_repair_ms": 126.24} (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_042: {"planner_ms": 3380.11, "sql_generator_ms": 3500.52, "executor_repair_llm_ms": 2602.71, "executor_repair_attempts": 4.0, "executor_repair_ms": 10423.8} (Task: pg_042)
+- **[lote_id]** Lote A: 17 (Task: pg_043)
+- **[lote_id]** Lote B: 18 (Task: pg_043)
+- **[lote_id]** Lote C: 19 (Task: pg_043)
+- **[solved_sql]** task_sql::pg_043: question=Quais lotes nunca tiveram valor zero? || sql=SELECT DISTINCT l.name AS lote_name
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'IoFC / litro'
+  AND m.value != 0; (Task: pg_043)
+- **[stage_metrics]** task_metrics::pg_043: {"planner_ms": 3094.08, "sql_generator_ms": 3981.61, "executor_repair_ms": 125.47} (Task: pg_043)
+- **[lote_id]** Lote A: 17 (Task: pg_044)
+- **[lote_id]** Lote B: 18 (Task: pg_044)
+- **[lote_id]** Lote C: 19 (Task: pg_044)
+- **[solved_sql]** task_sql::pg_044: question=Para cada lote, qual foi o primeiro dia com registro? || sql=SELECT
+  l.name AS lote,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_044)
+- **[stage_metrics]** task_metrics::pg_044: {"planner_ms": 2747.77, "sql_generator_ms": 3658.71, "executor_repair_ms": 124.38} (Task: pg_044)
+- **[lote_id]** Lote A: 17 (Task: pg_045)
+- **[lote_id]** Lote B: 18 (Task: pg_045)
+- **[lote_id]** Lote C: 19 (Task: pg_045)
+- **[solved_sql]** task_sql::pg_045: question=Para cada lote, qual foi o último dia com registro? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC; (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_045: {"planner_ms": 2557.93, "sql_generator_ms": 3134.09, "executor_repair_ms": 115.13} (Task: pg_045)
+- **[lote_id]** Lote A: 17 (Task: pg_046)
+- **[lote_id]** Lote B: 18 (Task: pg_046)
+- **[lote_id]** Lote C: 19 (Task: pg_046)
+- **[solved_sql]** task_sql::pg_046: question=Quais foram os 10 registros mais recentes da base de lotes? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC
+LIMIT 10; (Task: pg_046)
+- **[stage_metrics]** task_metrics::pg_046: {"planner_ms": 3253.82, "sql_generator_ms": 3477.45, "executor_repair_ms": 119.48} (Task: pg_046)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 3233.88, "sql_generator_ms": 2577.81, "executor_repair_ms": 53.96} (Task: pg_047)
+- **[lote_id]** Lote A: 17 (Task: pg_048)
+- **[lote_id]** Lote B: 18 (Task: pg_048)
+- **[lote_id]** Lote C: 19 (Task: pg_048)
+- **[solved_sql]** task_sql::pg_048: question=Qual lote apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_048)
+- **[stage_metrics]** task_metrics::pg_048: {"planner_ms": 3339.33, "sql_generator_ms": 4173.29, "executor_repair_ms": 127.34} (Task: pg_048)
+- **[lote_id]** Lote A: 17 (Task: pg_049)
+- **[lote_id]** Lote B: 18 (Task: pg_049)
+- **[lote_id]** Lote C: 19 (Task: pg_049)
+- **[solved_sql]** task_sql::pg_049: question=Qual lote apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_049)
+- **[stage_metrics]** task_metrics::pg_049: {"planner_ms": 3009.96, "sql_generator_ms": 3996.3, "executor_repair_ms": 128.89} (Task: pg_049)
+- **[lote_id]** Lote A: 17 (Task: pg_050)
+- **[lote_id]** Lote B: 18 (Task: pg_050)
+- **[lote_id]** Lote C: 19 (Task: pg_050)
+- **[solved_sql]** task_sql::pg_050: question=Qual foi o total de registros no ano de 2026 por lote? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_050)
+- **[stage_metrics]** task_metrics::pg_050: {"planner_ms": 3730.97, "sql_generator_ms": 3963.74, "executor_repair_ms": 139.62} (Task: pg_050)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value DESC 
+LIMIT 5; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2918.73, "sql_generator_ms": 5129.04, "executor_repair_ms": 130.59} (Task: pg_001)
+- **[KPI ID]** IoFC / litro: 106 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value ASC 
+LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 2935.77, "sql_generator_ms": 3270.98, "executor_repair_ms": 124.04} (Task: pg_002)
+- **[lote_id]** Lote A: 17 (Task: pg_003)
+- **[lote_id]** Lote B: 18 (Task: pg_003)
+- **[lote_id]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT 
+  k.name_kpi AS indicador,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3011.35, "sql_generator_ms": 3237.84, "executor_repair_ms": 129.74} (Task: pg_003)
+- **[KPI ID]** fat: 104 (Task: pg_004)
+- **[KPI ID]** pro: 105 (Task: pg_004)
+- **[KPI ID]** preco_leite: 106 (Task: pg_004)
+- **[Lote ID]** Lote A: 17 (Task: pg_004)
+- **[Lote ID]** Lote B: 18 (Task: pg_004)
+- **[Lote ID]** Lote C: 19 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT
+  k.name_kpi AS metric,
+  AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3073.3, "sql_generator_ms": 3333.74, "executor_repair_ms": 108.98} (Task: pg_004)
+- **[lote_id]** Lote A: 17 (Task: pg_005)
+- **[farm_id]** Parousia: 1 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 2756.02, "sql_generator_ms": 2450.51, "executor_repair_ms": 123.5} (Task: pg_005)
+- **[KPI_ID]** Marmitas: 106 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 2760.02, "sql_generator_ms": 2381.97, "executor_repair_ms": 135.83} (Task: pg_006)
+- **[KPI ID]** fat: 104 (Task: pg_007)
+- **[KPI ID]** pro: 105 (Task: pg_007)
+- **[KPI ID]** preco_leite: 106 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3290.33, "sql_generator_ms": 2643.55, "executor_repair_ms": 108.57} (Task: pg_007)
+- **[lote_id]** Lote A: 17 (Task: pg_008)
+- **[lote_id]** Lote B: 18 (Task: pg_008)
+- **[lote_id]** Lote C: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Em quantos dias diferentes houve registros por indicador? || sql=SELECT
+  COUNT(DISTINCT m.date_record) AS dias_diferentes
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+GROUP BY m.lote_id ORDER BY 1; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3023.55, "sql_generator_ms": 3328.93, "executor_repair_ms": 123.43} (Task: pg_008)
+- **[lote_id]** Lote A: 17 (Task: pg_009)
+- **[farm_id]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT
+  k.name_kpi AS indicador,
+  AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi
+ORDER BY avg_value DESC
+LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 2913.27, "sql_generator_ms": 2360.53, "executor_repair_ms": 131.44} (Task: pg_009)
+- **[KPI ID]** IoFC / litro: 107 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 2949.09, "sql_generator_ms": 4420.56, "executor_repair_ms": 120.12} (Task: pg_010)
+- **[lote_id]** Lote A: 17 (Task: pg_011)
+- **[lote_id]** Lote B: 18 (Task: pg_011)
+- **[lote_id]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT
+  k.name_kpi,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 2746.41, "sql_generator_ms": 3246.35, "executor_repair_ms": 131.31} (Task: pg_011)
+- **[lote_id]** Lote A: 17 (Task: pg_012)
+- **[farm_id]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quais indicadores tiveram registro no dia mais recente da base? || sql=WITH RankedRecords AS (
+  SELECT
+    k.name_kpi AS indicador,
+    m.date_record AS data_registro,
+    l.name AS lote,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY k.name_kpi ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  JOIN lote l ON l.id = m.lote_id
+)
+SELECT
+  indicador,
+  data_registro,
+  lote,
+  valor
+FROM RankedRecords
+WHERE rn = 1
+ORDER BY indicador; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2697.72, "sql_generator_ms": 3631.19, "executor_repair_llm_ms": 2652.68, "executor_repair_attempts": 1.0, "executor_repair_ms": 2854.7} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros DESC
+LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3385.85, "sql_generator_ms": 3538.78, "executor_repair_ms": 116.29} (Task: pg_013)
+- **[lote_id]** Lote A: 17 (Task: pg_014)
+- **[lote_id]** Lote B: 18 (Task: pg_014)
+- **[lote_id]** Lote C: 19 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=SELECT
+  measure.date_record,
+  COUNT(*) AS num_records
+FROM measure JOIN kpi ON kpi.id = measure.id_kpi_mea
+WHERE kpi.name_kpi = 'Animais'
+GROUP BY measure.date_record
+ORDER BY num_records ASC
+LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3060.22, "sql_generator_ms": 3426.09, "executor_repair_ms": 112.54} (Task: pg_014)
+- **[KPI ID]** fat: 104 (Task: pg_015)
+- **[KPI ID]** pro: 105 (Task: pg_015)
+- **[KPI ID]** preco_leite: 106 (Task: pg_015)
+- **[KPI ID]** Animais: N/A (Task: pg_015)
+- **[KPI ID]** Marmitas: N/A (Task: pg_015)
+- **[KPI ID]** Sobras: N/A (Task: pg_015)
+- **[KPI ID]** Peso Marmitas: N/A (Task: pg_015)
+- **[KPI ID]** Feed Cost: N/A (Task: pg_015)
+- **[KPI ID]** Consumo: N/A (Task: pg_015)
+- **[KPI ID]** consumo_medio: N/A (Task: pg_015)
+- **[KPI ID]** sobras_media: N/A (Task: pg_015)
+- **[KPI ID]** Sobras (%): N/A (Task: pg_015)
+- **[KPI ID]** DEL: N/A (Task: pg_015)
+- **[KPI ID]** Controle Leiteiro: N/A (Task: pg_015)
+- **[KPI ID]** Producao: N/A (Task: pg_015)
+- **[KPI ID]** Media_Producao: N/A (Task: pg_015)
+- **[KPI ID]** Feed Efficiency: N/A (Task: pg_015)
+- **[KPI ID]** Feed Efficiency Product: N/A (Task: pg_015)
+- **[KPI ID]** Consumo Dry Matter: N/A (Task: pg_015)
+- **[KPI ID]** Total Feed Cost: N/A (Task: pg_015)
+- **[KPI ID]** Cow Feed Cost: N/A (Task: pg_015)
+- **[KPI ID]** (%) Desperdicio/Lt: N/A (Task: pg_015)
+- **[KPI ID]** Desperdicio Faturamento: N/A (Task: pg_015)
+- **[KPI ID]** Desperdicio Faturamento por Vaca: N/A (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT
+  k.name_kpi,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3130.49, "sql_generator_ms": 3573.96, "executor_repair_ms": 127.37} (Task: pg_015)
+- **[lote_id]** Lote A: 17 (Task: pg_016)
+- **[lote_id]** Lote B: 18 (Task: pg_016)
+- **[lote_id]** Lote C: 19 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT 
+  k.name_kpi,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY 
+  k.name_kpi
+HAVING 
+  COUNT(m.id) > 50 ORDER BY 1; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2764.27, "sql_generator_ms": 3500.55, "executor_repair_ms": 126.64} (Task: pg_016)
+- **[KPI ID]** fat: 104 (Task: pg_017)
+- **[KPI ID]** pro: 105 (Task: pg_017)
+- **[KPI ID]** preco_leite: 106 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT m.id_kpi_mea, k.name_kpi, AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY m.id_kpi_mea, k.name_kpi
+HAVING AVG(m.value) > 100
+ORDER BY avg_value DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3011.7, "sql_generator_ms": 5122.12, "executor_repair_llm_ms": 2311.15, "executor_repair_attempts": 2.0, "executor_repair_ms": 4995.21} (Task: pg_017)
+- **[lote_id]** Lote A: 17 (Task: pg_018)
+- **[lote_id]** Lote B: 18 (Task: pg_018)
+- **[lote_id]** Lote C: 19 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT DISTINCT k.name_kpi
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+AND m.value <> 0; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3023.63, "sql_generator_ms": 3297.88, "executor_repair_ms": 123.68} (Task: pg_018)
+- **[lote_id]** Lote A: 17 (Task: pg_019)
+- **[lote_id]** Lote B: 18 (Task: pg_019)
+- **[lote_id]** Lote C: 19 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT
+  k.name_kpi,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2783.56, "sql_generator_ms": 3247.6, "executor_repair_ms": 119.8} (Task: pg_019)
+- **[lote_id]** Lote A: 17 (Task: pg_020)
+- **[lote_id]** Lote B: 18 (Task: pg_020)
+- **[lote_id]** Lote C: 19 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.date_record) AS ultimo_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 2779.8, "sql_generator_ms": 3280.74, "executor_repair_ms": 126.09} (Task: pg_020)
+- **[lote_id]** Lote A: 17 (Task: pg_021)
+- **[farm_id]** Parousia: 1 (Task: pg_021)
+- **[solved_sql]** task_sql::pg_021: question=Quais foram os 10 registros mais recentes da base de indicadores? || sql=SELECT DISTINCT ON (m.lote_id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+ORDER BY m.lote_id, m.date_record DESC
+LIMIT 10; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 2951.33, "sql_generator_ms": 4118.89, "executor_repair_ms": 126.49} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_022: question=Qual a mediana aproximada (percentil 50) de valor por indicador? || sql=SELECT
+  k.name_kpi,
+  percentile_cont(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana_aproximada
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 3034.44, "sql_generator_ms": 3633.24, "executor_repair_ms": 137.8} (Task: pg_022)
+- **[lote_id]** Lote A: 17 (Task: pg_023)
+- **[farm_id]** Parousia: 1 (Task: pg_023)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 3265.52, "sql_generator_ms": 3609.0, "executor_repair_ms": 127.84} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 3343.65, "sql_generator_ms": 3976.66, "executor_repair_ms": 133.54} (Task: pg_024)
+- **[lote_id]** Lote A: 17 (Task: pg_025)
+- **[lote_id]** Lote B: 18 (Task: pg_025)
+- **[lote_id]** Lote C: 19 (Task: pg_025)
+- **[solved_sql]** task_sql::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 3668.18, "sql_generator_ms": 2601.23, "executor_repair_ms": 132.97} (Task: pg_025)
+- **[lote_id]** Lote A: 17 (Task: pg_026)
+- **[lote_id]** Lote B: 18 (Task: pg_026)
+- **[lote_id]** Lote C: 19 (Task: pg_026)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 3167.06, "sql_generator_ms": 4053.37, "executor_repair_ms": 115.45} (Task: pg_026)
+- **[lote_id]** Lote A: 17 (Task: pg_027)
+- **[lote_id]** Lote B: 18 (Task: pg_027)
+- **[lote_id]** Lote C: 19 (Task: pg_027)
+- **[solved_sql]** task_sql::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  MIN(m.value) AS menor_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY menor_valor ASC
+LIMIT 1; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 3289.26, "sql_generator_ms": 3867.72, "executor_repair_ms": 126.73} (Task: pg_027)
+- **[lote_id]** Lote A: 17 (Task: pg_028)
+- **[lote_id]** Lote B: 18 (Task: pg_028)
+- **[lote_id]** Lote C: 19 (Task: pg_028)
+- **[solved_sql]** task_sql::pg_028: question=Quantos registros existem por lote? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY quantidade_registros DESC; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2816.95, "sql_generator_ms": 3127.33, "executor_repair_ms": 118.76} (Task: pg_028)
+- **[lote_id]** Lote A: 17 (Task: pg_029)
+- **[lote_id]** Lote B: 18 (Task: pg_029)
+- **[lote_id]** Lote C: 19 (Task: pg_029)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 3255.92, "sql_generator_ms": 2393.6, "executor_repair_ms": 123.46} (Task: pg_029)
+- **[lote_id]** Lote A: 17 (Task: pg_030)
+- **[lote_id]** Lote B: 18 (Task: pg_030)
+- **[lote_id]** Lote C: 19 (Task: pg_030)
+- **[solved_sql]** task_sql::pg_030: question=Quais são os 5 maiores valores registrados com lote e data? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 2950.34, "sql_generator_ms": 2453.35, "executor_repair_ms": 127.64} (Task: pg_030)
+- **[lote_id]** Lote C: 19 (Task: pg_031)
+- **[lote_id]** Lote B: 18 (Task: pg_031)
+- **[lote_id]** Lote A: 17 (Task: pg_031)
+- **[solved_sql]** task_sql::pg_031: question=Quais são os 5 menores valores registrados com lote e data? || sql=SELECT 
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_031)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 3104.55, "sql_generator_ms": 2386.95, "executor_repair_ms": 105.13} (Task: pg_031)
+- **[lote_id]** Lote A: 17 (Task: pg_032)
+- **[lote_id]** Lote B: 18 (Task: pg_032)
+- **[lote_id]** Lote C: 19 (Task: pg_032)
+- **[solved_sql]** task_sql::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[stage_metrics]** task_metrics::pg_032: {"planner_ms": 3140.2, "sql_generator_ms": 4066.21, "executor_repair_ms": 118.04} (Task: pg_032)
+- **[lote_id]** Lote A: 17 (Task: pg_033)
+- **[lote_id]** Lote B: 18 (Task: pg_033)
+- **[lote_id]** Lote C: 19 (Task: pg_033)
+- **[solved_sql]** task_sql::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_033)
+- **[stage_metrics]** task_metrics::pg_033: {"planner_ms": 3560.79, "sql_generator_ms": 5804.67, "executor_repair_ms": 131.37} (Task: pg_033)
+- **[lote_id]** Lote A: 17 (Task: pg_034)
+- **[lote_id]** Lote B: 18 (Task: pg_034)
+- **[lote_id]** Lote C: 19 (Task: pg_034)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor DESC
+LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 3202.68, "sql_generator_ms": 3943.63, "executor_repair_ms": 123.96} (Task: pg_034)
+- **[lote_id]** Lote A: 17 (Task: pg_035)
+- **[lote_id]** Lote B: 18 (Task: pg_035)
+- **[lote_id]** Lote C: 19 (Task: pg_035)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor ASC
+LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 3256.05, "sql_generator_ms": 4056.77, "executor_repair_ms": 120.37} (Task: pg_035)
+- **[lote_id]** Lote A: 17 (Task: pg_036)
+- **[lote_id]** Lote B: 18 (Task: pg_036)
+- **[lote_id]** Lote C: 19 (Task: pg_036)
+- **[solved_sql]** task_sql::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_036: {"planner_ms": 2947.19, "sql_generator_ms": 3216.78, "executor_repair_ms": 122.26} (Task: pg_036)
+- **[lote_id]** Lote A: 17 (Task: pg_037)
+- **[lote_id]** Lote B: 18 (Task: pg_037)
+- **[lote_id]** Lote C: 19 (Task: pg_037)
+- **[solved_sql]** task_sql::pg_037: question=Quais lotes tiveram registro no dia mais recente da base? || sql=WITH recent_records AS (
+  SELECT
+    l.id AS lote_id,
+    l.name AS lote,
+    m.date_record AS data,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY l.id ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN lote l ON l.id = m.lote_id
+  JOIN farm f ON f.id = m.farm_id
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+)
+SELECT
+  lote,
+  data,
+  valor
+FROM recent_records
+WHERE rn = 1
+ORDER BY lote; (Task: pg_037)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 2709.81, "sql_generator_ms": 3653.44, "executor_repair_llm_ms": 3035.73, "executor_repair_attempts": 2.0, "executor_repair_ms": 6144.32} (Task: pg_037)
+- **[solved_sql]** task_sql::pg_038: question=Qual o dia com maior número de registros na base de lotes? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros DESC
+LIMIT 1; (Task: pg_038)
+- **[stage_metrics]** task_metrics::pg_038: {"planner_ms": 3513.41, "sql_generator_ms": 3689.09, "executor_repair_ms": 138.47} (Task: pg_038)
+- **[KPI ID]** Animais: 104 (Task: pg_039)
+- **[solved_sql]** task_sql::pg_039: question=Qual o dia com menor número de registros na base de lotes? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros ASC
+LIMIT 1; (Task: pg_039)
+- **[stage_metrics]** task_metrics::pg_039: {"planner_ms": 3564.15, "sql_generator_ms": 3656.48, "executor_repair_ms": 111.51} (Task: pg_039)
+- **[lote_id]** Lote A: 17 (Task: pg_040)
+- **[lote_id]** Lote B: 18 (Task: pg_040)
+- **[lote_id]** Lote C: 19 (Task: pg_040)
+- **[solved_sql]** task_sql::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 3441.4, "sql_generator_ms": 4171.84, "executor_repair_ms": 132.79} (Task: pg_040)
+- **[lote_id]** Lote A: 17 (Task: pg_041)
+- **[lote_id]** Lote B: 18 (Task: pg_041)
+- **[lote_id]** Lote C: 19 (Task: pg_041)
+- **[solved_sql]** task_sql::pg_041: question=Quais lotes têm mais de 50 registros? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+HAVING COUNT(m.id) > 50
+ORDER BY l.name; (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_041: {"planner_ms": 2803.32, "sql_generator_ms": 3418.91, "executor_repair_ms": 106.22} (Task: pg_041)
+- **[lote_id]** Lote A: 17 (Task: pg_042)
+- **[lote_id]** Lote B: 18 (Task: pg_042)
+- **[lote_id]** Lote C: 19 (Task: pg_042)
+- **[solved_sql]** task_sql::pg_042: question=Quais lotes têm valor médio acima de 100? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+HAVING AVG(m.value) > 100
+ORDER BY l.name; (Task: pg_042)
+- **[stage_metrics]** task_metrics::pg_042: {"planner_ms": 3429.88, "sql_generator_ms": 4353.15, "executor_repair_llm_ms": 2442.54, "executor_repair_attempts": 4.0, "executor_empty_accepted": 1.0, "executor_repair_ms": 10319.85} (Task: pg_042)
+- **[lote_id]** Lote A: 17 (Task: pg_043)
+- **[lote_id]** Lote B: 18 (Task: pg_043)
+- **[lote_id]** Lote C: 19 (Task: pg_043)
+- **[solved_sql]** task_sql::pg_043: question=Quais lotes nunca tiveram valor zero? || sql=SELECT DISTINCT l.name AS lote_name
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'IoFC / litro'
+  AND m.value != 0; (Task: pg_043)
+- **[stage_metrics]** task_metrics::pg_043: {"planner_ms": 3215.12, "sql_generator_ms": 4158.47, "executor_repair_ms": 124.33} (Task: pg_043)
+- **[lote_id]** Lote A: 17 (Task: pg_044)
+- **[lote_id]** Lote B: 18 (Task: pg_044)
+- **[lote_id]** Lote C: 19 (Task: pg_044)
+- **[solved_sql]** task_sql::pg_044: question=Para cada lote, qual foi o primeiro dia com registro? || sql=SELECT
+  l.name AS lote,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_044)
+- **[stage_metrics]** task_metrics::pg_044: {"planner_ms": 2819.24, "sql_generator_ms": 3722.23, "executor_repair_ms": 133.35} (Task: pg_044)
+- **[lote_id]** Lote A: 17 (Task: pg_045)
+- **[lote_id]** Lote B: 18 (Task: pg_045)
+- **[lote_id]** Lote C: 19 (Task: pg_045)
+- **[solved_sql]** task_sql::pg_045: question=Para cada lote, qual foi o último dia com registro? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC; (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_045: {"planner_ms": 2582.82, "sql_generator_ms": 3220.53, "executor_repair_ms": 124.98} (Task: pg_045)
+- **[lote_id]** Lote A: 17 (Task: pg_046)
+- **[farm_id]** Parousia: 1 (Task: pg_046)
+- **[solved_sql]** task_sql::pg_046: question=Quais foram os 10 registros mais recentes da base de lotes? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC
+LIMIT 10; (Task: pg_046)
+- **[stage_metrics]** task_metrics::pg_046: {"planner_ms": 3263.15, "sql_generator_ms": 3559.02, "executor_repair_ms": 137.51} (Task: pg_046)
+- **[kpi_id]** fat: 104 (Task: pg_047)
+- **[kpi_id]** pro: 105 (Task: pg_047)
+- **[kpi_id]** preco_leite: 106 (Task: pg_047)
+- **[kpi_id]** Animais: 107 (Task: pg_047)
+- **[kpi_id]** Marmitas: 108 (Task: pg_047)
+- **[kpi_id]** Sobras: 109 (Task: pg_047)
+- **[kpi_id]** Peso Marmitas: 110 (Task: pg_047)
+- **[kpi_id]** Feed Cost: 111 (Task: pg_047)
+- **[kpi_id]** Consumo: 112 (Task: pg_047)
+- **[kpi_id]** consumo_medio: 113 (Task: pg_047)
+- **[kpi_id]** sobras_media: 114 (Task: pg_047)
+- **[kpi_id]** Sobras (%): 115 (Task: pg_047)
+- **[kpi_id]** DEL: 116 (Task: pg_047)
+- **[kpi_id]** Controle Leiteiro: 117 (Task: pg_047)
+- **[kpi_id]** Producao: 118 (Task: pg_047)
+- **[kpi_id]** Media_Producao: 119 (Task: pg_047)
+- **[kpi_id]** Feed Efficiency: 120 (Task: pg_047)
+- **[kpi_id]** Feed Efficiency Product: 121 (Task: pg_047)
+- **[kpi_id]** Consumo Dry Matter: 122 (Task: pg_047)
+- **[kpi_id]** Total Feed Cost: 123 (Task: pg_047)
+- **[kpi_id]** Cow Feed Cost: 124 (Task: pg_047)
+- **[kpi_id]** (%) Desperdicio/Lt: 125 (Task: pg_047)
+- **[kpi_id]** Desperdicio Faturamento: 126 (Task: pg_047)
+- **[kpi_id]** Desperdicio Faturamento por Vaca: 127 (Task: pg_047)
+- **[kpi_id]** IoFC / litro: 128 (Task: pg_047)
+- **[solved_sql]** task_sql::pg_047: question=Qual a mediana aproximada (percentil 50) de valor por lote? || sql=SELECT
+  l.name AS lote,
+  percentile_cont(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_047)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 3324.1, "sql_generator_ms": 2694.96, "executor_repair_ms": 135.88} (Task: pg_047)
+- **[lote_id]** Lote A: 17 (Task: pg_048)
+- **[lote_id]** Lote B: 18 (Task: pg_048)
+- **[lote_id]** Lote C: 19 (Task: pg_048)
+- **[solved_sql]** task_sql::pg_048: question=Qual lote apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_048)
+- **[stage_metrics]** task_metrics::pg_048: {"planner_ms": 3267.2, "sql_generator_ms": 3994.16, "executor_repair_ms": 126.12} (Task: pg_048)
+- **[lote_id]** Lote A: 17 (Task: pg_049)
+- **[lote_id]** Lote B: 18 (Task: pg_049)
+- **[lote_id]** Lote C: 19 (Task: pg_049)
+- **[solved_sql]** task_sql::pg_049: question=Qual lote apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_049)
+- **[stage_metrics]** task_metrics::pg_049: {"planner_ms": 2949.92, "sql_generator_ms": 3842.37, "executor_repair_ms": 124.52} (Task: pg_049)
+- **[lote_id]** Lote A: 17 (Task: pg_050)
+- **[lote_id]** Lote B: 18 (Task: pg_050)
+- **[lote_id]** Lote C: 19 (Task: pg_050)
+- **[solved_sql]** task_sql::pg_050: question=Qual foi o total de registros no ano de 2026 por lote? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_050)
+- **[stage_metrics]** task_metrics::pg_050: {"planner_ms": 3791.09, "sql_generator_ms": 3852.39, "executor_repair_ms": 128.76} (Task: pg_050)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value DESC 
+LIMIT 5; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2991.47, "sql_generator_ms": 5228.06, "executor_repair_ms": 121.96} (Task: pg_001)
+- **[KPI ID]** IoFC / litro: 106 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value ASC 
+LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 2999.84, "sql_generator_ms": 3338.49, "executor_repair_ms": 132.19} (Task: pg_002)
+- **[lote_id]** Lote A: 17 (Task: pg_003)
+- **[lote_id]** Lote B: 18 (Task: pg_003)
+- **[lote_id]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT 
+  k.name_kpi AS indicador,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3183.31, "sql_generator_ms": 3314.22, "executor_repair_ms": 129.05} (Task: pg_003)
+- **[KPI ID]** fat: 104 (Task: pg_004)
+- **[KPI ID]** pro: 105 (Task: pg_004)
+- **[KPI ID]** preco_leite: 106 (Task: pg_004)
+- **[Lote ID]** Lote A: 17 (Task: pg_004)
+- **[Lote ID]** Lote B: 18 (Task: pg_004)
+- **[Lote ID]** Lote C: 19 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT
+  k.name_kpi AS metric,
+  AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3184.21, "sql_generator_ms": 3341.12, "executor_repair_ms": 126.36} (Task: pg_004)
+- **[lote_id]** Lote A: 17 (Task: pg_005)
+- **[farm_id]** Parousia: 1 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 2763.08, "sql_generator_ms": 2421.6, "executor_repair_ms": 131.22} (Task: pg_005)
+- **[KPI_ID]** Marmitas: 106 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 2771.47, "sql_generator_ms": 2429.96, "executor_repair_ms": 130.11} (Task: pg_006)
+- **[KPI ID]** fat: 104 (Task: pg_007)
+- **[KPI ID]** pro: 105 (Task: pg_007)
+- **[KPI ID]** preco_leite: 106 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3358.06, "sql_generator_ms": 2746.12, "executor_repair_ms": 126.13} (Task: pg_007)
+- **[lote_id]** Lote A: 17 (Task: pg_008)
+- **[lote_id]** Lote B: 18 (Task: pg_008)
+- **[lote_id]** Lote C: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Em quantos dias diferentes houve registros por indicador? || sql=SELECT
+  COUNT(DISTINCT m.date_record) AS dias_diferentes
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+GROUP BY m.lote_id ORDER BY 1; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3053.78, "sql_generator_ms": 3483.72, "executor_repair_ms": 122.68} (Task: pg_008)
+- **[lote_id]** Lote A: 17 (Task: pg_009)
+- **[farm_id]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT
+  k.name_kpi AS indicador,
+  AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi
+ORDER BY avg_value DESC
+LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 3033.5, "sql_generator_ms": 2460.41, "executor_repair_ms": 127.17} (Task: pg_009)
+- **[KPI ID]** IoFC / litro: 107 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 2978.38, "sql_generator_ms": 4324.87, "executor_repair_ms": 129.56} (Task: pg_010)
+- **[lote_id]** Lote A: 17 (Task: pg_011)
+- **[lote_id]** Lote B: 18 (Task: pg_011)
+- **[lote_id]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT
+  k.name_kpi,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 2779.61, "sql_generator_ms": 3298.16, "executor_repair_ms": 119.67} (Task: pg_011)
+- **[lote_id]** Lote A: 17 (Task: pg_012)
+- **[farm_id]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quais indicadores tiveram registro no dia mais recente da base? || sql=WITH RankedRecords AS (
+  SELECT
+    k.name_kpi AS indicador,
+    m.date_record AS data_registro,
+    l.name AS lote,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY k.name_kpi ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  JOIN lote l ON l.id = m.lote_id
+)
+SELECT
+  indicador,
+  data_registro,
+  lote,
+  valor
+FROM RankedRecords
+WHERE rn = 1
+ORDER BY indicador; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2579.29, "sql_generator_ms": 3681.42, "executor_repair_llm_ms": 2634.79, "executor_repair_attempts": 1.0, "executor_repair_ms": 2852.95} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros DESC
+LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3269.38, "sql_generator_ms": 3457.99, "executor_repair_ms": 128.27} (Task: pg_013)
+- **[lote_id]** Lote A: 17 (Task: pg_014)
+- **[lote_id]** Lote B: 18 (Task: pg_014)
+- **[lote_id]** Lote C: 19 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=SELECT
+  measure.date_record,
+  COUNT(*) AS num_records
+FROM measure JOIN kpi ON kpi.id = measure.id_kpi_mea
+WHERE kpi.name_kpi = 'Animais'
+GROUP BY measure.date_record
+ORDER BY num_records ASC
+LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3012.38, "sql_generator_ms": 3376.64, "executor_repair_ms": 118.76} (Task: pg_014)
+- **[KPI ID]** fat: 104 (Task: pg_015)
+- **[KPI ID]** pro: 105 (Task: pg_015)
+- **[KPI ID]** preco_leite: 106 (Task: pg_015)
+- **[KPI ID]** Animais: N/A (Task: pg_015)
+- **[KPI ID]** Marmitas: N/A (Task: pg_015)
+- **[KPI ID]** Sobras: N/A (Task: pg_015)
+- **[KPI ID]** Peso Marmitas: N/A (Task: pg_015)
+- **[KPI ID]** Feed Cost: N/A (Task: pg_015)
+- **[KPI ID]** Consumo: N/A (Task: pg_015)
+- **[KPI ID]** consumo_medio: N/A (Task: pg_015)
+- **[KPI ID]** sobras_media: N/A (Task: pg_015)
+- **[KPI ID]** Sobras (%): N/A (Task: pg_015)
+- **[KPI ID]** DEL: N/A (Task: pg_015)
+- **[KPI ID]** Controle Leiteiro: N/A (Task: pg_015)
+- **[KPI ID]** Producao: N/A (Task: pg_015)
+- **[KPI ID]** Media_Producao: N/A (Task: pg_015)
+- **[KPI ID]** Feed Efficiency: N/A (Task: pg_015)
+- **[KPI ID]** Feed Efficiency Product: N/A (Task: pg_015)
+- **[KPI ID]** Consumo Dry Matter: N/A (Task: pg_015)
+- **[KPI ID]** Total Feed Cost: N/A (Task: pg_015)
+- **[KPI ID]** Cow Feed Cost: N/A (Task: pg_015)
+- **[KPI ID]** (%) Desperdicio/Lt: N/A (Task: pg_015)
+- **[KPI ID]** Desperdicio Faturamento: N/A (Task: pg_015)
+- **[KPI ID]** Desperdicio Faturamento por Vaca: N/A (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT
+  k.name_kpi,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3152.13, "sql_generator_ms": 3563.63, "executor_repair_ms": 134.23} (Task: pg_015)
+- **[lote_id]** Lote A: 17 (Task: pg_016)
+- **[lote_id]** Lote B: 18 (Task: pg_016)
+- **[lote_id]** Lote C: 19 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT 
+  k.name_kpi,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY 
+  k.name_kpi
+HAVING 
+  COUNT(m.id) > 50 ORDER BY 1; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2872.82, "sql_generator_ms": 3511.55, "executor_repair_ms": 126.27} (Task: pg_016)
+- **[KPI ID]** fat: 104 (Task: pg_017)
+- **[KPI ID]** pro: 105 (Task: pg_017)
+- **[KPI ID]** preco_leite: 106 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT m.id_kpi_mea, k.name_kpi, AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY m.id_kpi_mea, k.name_kpi
+HAVING AVG(m.value) > 100
+ORDER BY avg_value DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3152.57, "sql_generator_ms": 5141.26, "executor_repair_llm_ms": 2318.02, "executor_repair_attempts": 2.0, "executor_repair_ms": 5118.41} (Task: pg_017)
+- **[lote_id]** Lote A: 17 (Task: pg_018)
+- **[lote_id]** Lote B: 18 (Task: pg_018)
+- **[lote_id]** Lote C: 19 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT DISTINCT k.name_kpi
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+AND m.value <> 0; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2947.94, "sql_generator_ms": 3167.84, "executor_repair_ms": 118.33} (Task: pg_018)
+- **[lote_id]** Lote A: 17 (Task: pg_019)
+- **[lote_id]** Lote B: 18 (Task: pg_019)
+- **[lote_id]** Lote C: 19 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT
+  k.name_kpi,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2767.81, "sql_generator_ms": 3265.4, "executor_repair_ms": 131.63} (Task: pg_019)
+- **[lote_id]** Lote A: 17 (Task: pg_020)
+- **[lote_id]** Lote B: 18 (Task: pg_020)
+- **[lote_id]** Lote C: 19 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.date_record) AS ultimo_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 2776.53, "sql_generator_ms": 3192.29, "executor_repair_ms": 133.04} (Task: pg_020)
+- **[lote_id]** Lote A: 17 (Task: pg_021)
+- **[farm_id]** Parousia: 1 (Task: pg_021)
+- **[solved_sql]** task_sql::pg_021: question=Quais foram os 10 registros mais recentes da base de indicadores? || sql=SELECT DISTINCT ON (m.lote_id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+ORDER BY m.lote_id, m.date_record DESC
+LIMIT 10; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 2963.33, "sql_generator_ms": 4170.81, "executor_repair_ms": 120.6} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_022: question=Qual a mediana aproximada (percentil 50) de valor por indicador? || sql=SELECT
+  k.name_kpi,
+  percentile_cont(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana_aproximada
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 3065.5, "sql_generator_ms": 3724.95, "executor_repair_ms": 117.51} (Task: pg_022)
+- **[lote_id]** Lote A: 17 (Task: pg_023)
+- **[farm_id]** Parousia: 1 (Task: pg_023)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 3492.44, "sql_generator_ms": 3747.71, "executor_repair_ms": 124.8} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 3504.69, "sql_generator_ms": 4187.61, "executor_repair_ms": 124.82} (Task: pg_024)
+- **[lote_id]** Lote A: 17 (Task: pg_025)
+- **[lote_id]** Lote B: 18 (Task: pg_025)
+- **[lote_id]** Lote C: 19 (Task: pg_025)
+- **[solved_sql]** task_sql::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 3787.55, "sql_generator_ms": 2687.66, "executor_repair_ms": 133.09} (Task: pg_025)
+- **[lote_id]** Lote A: 17 (Task: pg_026)
+- **[lote_id]** Lote B: 18 (Task: pg_026)
+- **[lote_id]** Lote C: 19 (Task: pg_026)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 3328.26, "sql_generator_ms": 4135.68, "executor_repair_ms": 114.98} (Task: pg_026)
+- **[lote_id]** Lote A: 17 (Task: pg_027)
+- **[lote_id]** Lote B: 18 (Task: pg_027)
+- **[lote_id]** Lote C: 19 (Task: pg_027)
+- **[solved_sql]** task_sql::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  MIN(m.value) AS menor_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY menor_valor ASC
+LIMIT 1; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 3261.77, "sql_generator_ms": 4072.53, "executor_repair_ms": 130.37} (Task: pg_027)
+- **[lote_id]** Lote A: 17 (Task: pg_028)
+- **[lote_id]** Lote B: 18 (Task: pg_028)
+- **[lote_id]** Lote C: 19 (Task: pg_028)
+- **[solved_sql]** task_sql::pg_028: question=Quantos registros existem por lote? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY quantidade_registros DESC; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2881.87, "sql_generator_ms": 3084.26, "executor_repair_ms": 120.73} (Task: pg_028)
+- **[lote_id]** Lote A: 17 (Task: pg_029)
+- **[lote_id]** Lote B: 18 (Task: pg_029)
+- **[lote_id]** Lote C: 19 (Task: pg_029)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 3377.94, "sql_generator_ms": 2544.27, "executor_repair_ms": 130.17} (Task: pg_029)
+- **[lote_id]** Lote A: 17 (Task: pg_030)
+- **[lote_id]** Lote B: 18 (Task: pg_030)
+- **[lote_id]** Lote C: 19 (Task: pg_030)
+- **[solved_sql]** task_sql::pg_030: question=Quais são os 5 maiores valores registrados com lote e data? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 3052.85, "sql_generator_ms": 2553.43, "executor_repair_ms": 116.38} (Task: pg_030)
+- **[lote_id]** Lote C: 19 (Task: pg_031)
+- **[lote_id]** Lote B: 18 (Task: pg_031)
+- **[lote_id]** Lote A: 17 (Task: pg_031)
+- **[solved_sql]** task_sql::pg_031: question=Quais são os 5 menores valores registrados com lote e data? || sql=SELECT 
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_031)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 3116.7, "sql_generator_ms": 2584.98, "executor_repair_ms": 131.3} (Task: pg_031)
+- **[lote_id]** Lote A: 17 (Task: pg_032)
+- **[lote_id]** Lote B: 18 (Task: pg_032)
+- **[lote_id]** Lote C: 19 (Task: pg_032)
+- **[solved_sql]** task_sql::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[stage_metrics]** task_metrics::pg_032: {"planner_ms": 3191.32, "sql_generator_ms": 4096.36, "executor_repair_ms": 117.08} (Task: pg_032)
+- **[lote_id]** Lote A: 17 (Task: pg_033)
+- **[lote_id]** Lote B: 18 (Task: pg_033)
+- **[lote_id]** Lote C: 19 (Task: pg_033)
+- **[solved_sql]** task_sql::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_033)
+- **[stage_metrics]** task_metrics::pg_033: {"planner_ms": 3647.8, "sql_generator_ms": 5958.44, "executor_repair_ms": 126.26} (Task: pg_033)
+- **[lote_id]** Lote A: 17 (Task: pg_034)
+- **[lote_id]** Lote B: 18 (Task: pg_034)
+- **[lote_id]** Lote C: 19 (Task: pg_034)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor DESC
+LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 3265.4, "sql_generator_ms": 4029.29, "executor_repair_ms": 118.46} (Task: pg_034)
+- **[lote_id]** Lote A: 17 (Task: pg_035)
+- **[lote_id]** Lote B: 18 (Task: pg_035)
+- **[lote_id]** Lote C: 19 (Task: pg_035)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor ASC
+LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 3269.2, "sql_generator_ms": 4050.93, "executor_repair_ms": 120.55} (Task: pg_035)
+- **[lote_id]** Lote A: 17 (Task: pg_036)
+- **[lote_id]** Lote B: 18 (Task: pg_036)
+- **[lote_id]** Lote C: 19 (Task: pg_036)
+- **[solved_sql]** task_sql::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_036: {"planner_ms": 2923.74, "sql_generator_ms": 3202.83, "executor_repair_ms": 129.77} (Task: pg_036)
+- **[lote_id]** Lote A: 17 (Task: pg_037)
+- **[lote_id]** Lote B: 18 (Task: pg_037)
+- **[lote_id]** Lote C: 19 (Task: pg_037)
+- **[solved_sql]** task_sql::pg_037: question=Quais lotes tiveram registro no dia mais recente da base? || sql=WITH recent_records AS (
+  SELECT
+    l.id AS lote_id,
+    l.name AS lote,
+    m.date_record AS data,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY l.id ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN lote l ON l.id = m.lote_id
+  JOIN farm f ON f.id = m.farm_id
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+)
+SELECT
+  lote,
+  data,
+  valor
+FROM recent_records
+WHERE rn = 1
+ORDER BY lote; (Task: pg_037)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 2674.71, "sql_generator_ms": 3652.39, "executor_repair_llm_ms": 3036.37, "executor_repair_attempts": 2.0, "executor_repair_ms": 6196.44} (Task: pg_037)
+- **[solved_sql]** task_sql::pg_038: question=Qual o dia com maior número de registros na base de lotes? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros DESC
+LIMIT 1; (Task: pg_038)
+- **[stage_metrics]** task_metrics::pg_038: {"planner_ms": 3608.56, "sql_generator_ms": 3607.92, "executor_repair_ms": 146.64} (Task: pg_038)
+- **[KPI ID]** Animais: 104 (Task: pg_039)
+- **[solved_sql]** task_sql::pg_039: question=Qual o dia com menor número de registros na base de lotes? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros ASC
+LIMIT 1; (Task: pg_039)
+- **[stage_metrics]** task_metrics::pg_039: {"planner_ms": 3500.02, "sql_generator_ms": 3640.48, "executor_repair_ms": 123.73} (Task: pg_039)
+- **[lote_id]** Lote A: 17 (Task: pg_040)
+- **[lote_id]** Lote B: 18 (Task: pg_040)
+- **[lote_id]** Lote C: 19 (Task: pg_040)
+- **[solved_sql]** task_sql::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 3439.81, "sql_generator_ms": 4100.13, "executor_repair_ms": 130.71} (Task: pg_040)
+- **[lote_id]** Lote A: 17 (Task: pg_041)
+- **[lote_id]** Lote B: 18 (Task: pg_041)
+- **[lote_id]** Lote C: 19 (Task: pg_041)
+- **[solved_sql]** task_sql::pg_041: question=Quais lotes têm mais de 50 registros? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+HAVING COUNT(m.id) > 50
+ORDER BY l.name; (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_041: {"planner_ms": 2673.82, "sql_generator_ms": 3270.29, "executor_repair_ms": 125.01} (Task: pg_041)
+- **[lote_id]** Lote A: 17 (Task: pg_042)
+- **[lote_id]** Lote B: 18 (Task: pg_042)
+- **[lote_id]** Lote C: 19 (Task: pg_042)
+- **[solved_sql]** task_sql::pg_042: question=Quais lotes têm valor médio acima de 100? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+HAVING AVG(m.value) > 100
+ORDER BY l.name; (Task: pg_042)
+- **[stage_metrics]** task_metrics::pg_042: {"planner_ms": 3269.92, "sql_generator_ms": 4059.21, "executor_repair_llm_ms": 2378.82, "executor_repair_attempts": 4.0, "executor_empty_accepted": 1.0, "executor_repair_ms": 9858.56} (Task: pg_042)
+- **[lote_id]** Lote A: 17 (Task: pg_043)
+- **[lote_id]** Lote B: 18 (Task: pg_043)
+- **[lote_id]** Lote C: 19 (Task: pg_043)
+- **[solved_sql]** task_sql::pg_043: question=Quais lotes nunca tiveram valor zero? || sql=SELECT DISTINCT l.name AS lote_name
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'IoFC / litro'
+  AND m.value != 0; (Task: pg_043)
+- **[stage_metrics]** task_metrics::pg_043: {"planner_ms": 3025.09, "sql_generator_ms": 3997.41, "executor_repair_ms": 118.88} (Task: pg_043)
+- **[lote_id]** Lote A: 17 (Task: pg_044)
+- **[lote_id]** Lote B: 18 (Task: pg_044)
+- **[lote_id]** Lote C: 19 (Task: pg_044)
+- **[solved_sql]** task_sql::pg_044: question=Para cada lote, qual foi o primeiro dia com registro? || sql=SELECT
+  l.name AS lote,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_044)
+- **[stage_metrics]** task_metrics::pg_044: {"planner_ms": 2696.11, "sql_generator_ms": 3542.73, "executor_repair_ms": 133.09} (Task: pg_044)
+- **[lote_id]** Lote A: 17 (Task: pg_045)
+- **[lote_id]** Lote B: 18 (Task: pg_045)
+- **[lote_id]** Lote C: 19 (Task: pg_045)
+- **[solved_sql]** task_sql::pg_045: question=Para cada lote, qual foi o último dia com registro? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC; (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_045: {"planner_ms": 2464.49, "sql_generator_ms": 3096.53, "executor_repair_ms": 115.31} (Task: pg_045)
+- **[lote_id]** Lote A: 17 (Task: pg_046)
+- **[farm_id]** Parousia: 1 (Task: pg_046)
+- **[solved_sql]** task_sql::pg_046: question=Quais foram os 10 registros mais recentes da base de lotes? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC
+LIMIT 10; (Task: pg_046)
+- **[stage_metrics]** task_metrics::pg_046: {"planner_ms": 3089.59, "sql_generator_ms": 3365.12, "executor_repair_ms": 127.57} (Task: pg_046)
+- **[kpi_id]** fat: 104 (Task: pg_047)
+- **[kpi_id]** pro: 105 (Task: pg_047)
+- **[kpi_id]** preco_leite: 106 (Task: pg_047)
+- **[kpi_id]** Animais: 107 (Task: pg_047)
+- **[kpi_id]** Marmitas: 108 (Task: pg_047)
+- **[kpi_id]** Sobras: 109 (Task: pg_047)
+- **[kpi_id]** Peso Marmitas: 110 (Task: pg_047)
+- **[kpi_id]** Feed Cost: 111 (Task: pg_047)
+- **[kpi_id]** Consumo: 112 (Task: pg_047)
+- **[kpi_id]** consumo_medio: 113 (Task: pg_047)
+- **[kpi_id]** sobras_media: 114 (Task: pg_047)
+- **[kpi_id]** Sobras (%): 115 (Task: pg_047)
+- **[kpi_id]** DEL: 116 (Task: pg_047)
+- **[kpi_id]** Controle Leiteiro: 117 (Task: pg_047)
+- **[kpi_id]** Producao: 118 (Task: pg_047)
+- **[kpi_id]** Media_Producao: 119 (Task: pg_047)
+- **[kpi_id]** Feed Efficiency: 120 (Task: pg_047)
+- **[kpi_id]** Feed Efficiency Product: 121 (Task: pg_047)
+- **[kpi_id]** Consumo Dry Matter: 122 (Task: pg_047)
+- **[kpi_id]** Total Feed Cost: 123 (Task: pg_047)
+- **[kpi_id]** Cow Feed Cost: 124 (Task: pg_047)
+- **[kpi_id]** (%) Desperdicio/Lt: 125 (Task: pg_047)
+- **[kpi_id]** Desperdicio Faturamento: 126 (Task: pg_047)
+- **[kpi_id]** Desperdicio Faturamento por Vaca: 127 (Task: pg_047)
+- **[kpi_id]** IoFC / litro: 128 (Task: pg_047)
+- **[solved_sql]** task_sql::pg_047: question=Qual a mediana aproximada (percentil 50) de valor por lote? || sql=SELECT
+  l.name AS lote,
+  percentile_cont(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_047)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 3213.86, "sql_generator_ms": 2574.54, "executor_repair_ms": 131.95} (Task: pg_047)
+- **[lote_id]** Lote A: 17 (Task: pg_048)
+- **[lote_id]** Lote B: 18 (Task: pg_048)
+- **[lote_id]** Lote C: 19 (Task: pg_048)
+- **[solved_sql]** task_sql::pg_048: question=Qual lote apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_048)
+- **[stage_metrics]** task_metrics::pg_048: {"planner_ms": 3279.88, "sql_generator_ms": 4074.29, "executor_repair_ms": 114.42} (Task: pg_048)
+- **[lote_id]** Lote A: 17 (Task: pg_049)
+- **[lote_id]** Lote B: 18 (Task: pg_049)
+- **[lote_id]** Lote C: 19 (Task: pg_049)
+- **[solved_sql]** task_sql::pg_049: question=Qual lote apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_049)
+- **[stage_metrics]** task_metrics::pg_049: {"planner_ms": 2947.43, "sql_generator_ms": 3873.77, "executor_repair_ms": 130.31} (Task: pg_049)
+- **[lote_id]** Lote A: 17 (Task: pg_050)
+- **[lote_id]** Lote B: 18 (Task: pg_050)
+- **[lote_id]** Lote C: 19 (Task: pg_050)
+- **[solved_sql]** task_sql::pg_050: question=Qual foi o total de registros no ano de 2026 por lote? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_050)
+- **[stage_metrics]** task_metrics::pg_050: {"planner_ms": 3584.96, "sql_generator_ms": 3708.23, "executor_repair_ms": 105.86} (Task: pg_050)
+- **[cache_hit]** cache_hit::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value DESC 
+LIMIT 5; (Task: pg_001)
+- **[cache_hit]** cache_hit::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value ASC 
+LIMIT 1; (Task: pg_002)
+- **[cache_hit]** cache_hit::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT 
+  k.name_kpi AS indicador,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_003)
+- **[cache_hit]** cache_hit::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT
+  k.name_kpi AS metric,
+  AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_004)
+- **[cache_hit]** cache_hit::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_005)
+- **[cache_hit]** cache_hit::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_006)
+- **[cache_hit]** cache_hit::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_007)
+- **[cache_hit]** cache_hit::pg_008: question=Em quantos dias diferentes houve registros por indicador? || sql=SELECT
+  COUNT(DISTINCT m.date_record) AS dias_diferentes
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+GROUP BY m.lote_id ORDER BY 1; (Task: pg_008)
+- **[cache_hit]** cache_hit::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT
+  k.name_kpi AS indicador,
+  AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi
+ORDER BY avg_value DESC
+LIMIT 1; (Task: pg_009)
+- **[cache_hit]** cache_hit::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'; (Task: pg_010)
+- **[cache_hit]** cache_hit::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT
+  k.name_kpi,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_011)
+- **[cache_hit]** cache_hit::pg_012: question=Quais indicadores tiveram registro no dia mais recente da base? || sql=WITH RankedRecords AS (
+  SELECT
+    k.name_kpi AS indicador,
+    m.date_record AS data_registro,
+    l.name AS lote,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY k.name_kpi ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  JOIN lote l ON l.id = m.lote_id
+)
+SELECT
+  indicador,
+  data_registro,
+  lote,
+  valor
+FROM RankedRecords
+WHERE rn = 1
+ORDER BY indicador; (Task: pg_012)
+- **[cache_hit]** cache_hit::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros DESC
+LIMIT 1; (Task: pg_013)
+- **[cache_hit]** cache_hit::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=SELECT
+  measure.date_record,
+  COUNT(*) AS num_records
+FROM measure JOIN kpi ON kpi.id = measure.id_kpi_mea
+WHERE kpi.name_kpi = 'Animais'
+GROUP BY measure.date_record
+ORDER BY num_records ASC
+LIMIT 1; (Task: pg_014)
+- **[cache_hit]** cache_hit::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT
+  k.name_kpi,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_015)
+- **[cache_hit]** cache_hit::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT 
+  k.name_kpi,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY 
+  k.name_kpi
+HAVING 
+  COUNT(m.id) > 50 ORDER BY 1; (Task: pg_016)
+- **[cache_hit]** cache_hit::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT m.id_kpi_mea, k.name_kpi, AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY m.id_kpi_mea, k.name_kpi
+HAVING AVG(m.value) > 100
+ORDER BY avg_value DESC; (Task: pg_017)
+- **[cache_hit]** cache_hit::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT DISTINCT k.name_kpi
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+AND m.value <> 0; (Task: pg_018)
+- **[cache_hit]** cache_hit::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT
+  k.name_kpi,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_019)
+- **[cache_hit]** cache_hit::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.date_record) AS ultimo_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_020)
+- **[cache_hit]** cache_hit::pg_021: question=Quais foram os 10 registros mais recentes da base de indicadores? || sql=SELECT DISTINCT ON (m.lote_id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+ORDER BY m.lote_id, m.date_record DESC
+LIMIT 10; (Task: pg_021)
+- **[cache_hit]** cache_hit::pg_022: question=Qual a mediana aproximada (percentil 50) de valor por indicador? || sql=SELECT
+  k.name_kpi,
+  percentile_cont(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana_aproximada
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi; (Task: pg_022)
+- **[cache_hit]** cache_hit::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_023)
+- **[cache_hit]** cache_hit::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_024)
+- **[cache_hit]** cache_hit::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_025)
+- **[cache_hit]** cache_hit::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 1; (Task: pg_026)
+- **[cache_hit]** cache_hit::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  MIN(m.value) AS menor_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY menor_valor ASC
+LIMIT 1; (Task: pg_027)
+- **[cache_hit]** cache_hit::pg_028: question=Quantos registros existem por lote? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY quantidade_registros DESC; (Task: pg_028)
+- **[cache_hit]** cache_hit::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_029)
+- **[cache_hit]** cache_hit::pg_030: question=Quais são os 5 maiores valores registrados com lote e data? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_030)
+- **[cache_hit]** cache_hit::pg_031: question=Quais são os 5 menores valores registrados com lote e data? || sql=SELECT 
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_031)
+- **[cache_hit]** cache_hit::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[cache_hit]** cache_hit::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_033)
+- **[cache_hit]** cache_hit::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor DESC
+LIMIT 1; (Task: pg_034)
+- **[cache_hit]** cache_hit::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor ASC
+LIMIT 1; (Task: pg_035)
+- **[cache_hit]** cache_hit::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_036)
+- **[cache_hit]** cache_hit::pg_037: question=Quais lotes tiveram registro no dia mais recente da base? || sql=WITH recent_records AS (
+  SELECT
+    l.id AS lote_id,
+    l.name AS lote,
+    m.date_record AS data,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY l.id ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN lote l ON l.id = m.lote_id
+  JOIN farm f ON f.id = m.farm_id
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+)
+SELECT
+  lote,
+  data,
+  valor
+FROM recent_records
+WHERE rn = 1
+ORDER BY lote; (Task: pg_037)
+- **[cache_hit]** cache_hit::pg_038: question=Qual o dia com maior número de registros na base de lotes? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros DESC
+LIMIT 1; (Task: pg_038)
+- **[cache_hit]** cache_hit::pg_039: question=Qual o dia com menor número de registros na base de lotes? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros ASC
+LIMIT 1; (Task: pg_039)
+- **[cache_hit]** cache_hit::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_040)
+- **[cache_hit]** cache_hit::pg_041: question=Quais lotes têm mais de 50 registros? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+HAVING COUNT(m.id) > 50
+ORDER BY l.name; (Task: pg_041)
+- **[cache_hit]** cache_hit::pg_042: question=Quais lotes têm valor médio acima de 100? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+HAVING AVG(m.value) > 100
+ORDER BY l.name; (Task: pg_042)
+- **[cache_hit]** cache_hit::pg_043: question=Quais lotes nunca tiveram valor zero? || sql=SELECT DISTINCT l.name AS lote_name
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'IoFC / litro'
+  AND m.value != 0; (Task: pg_043)
+- **[cache_hit]** cache_hit::pg_044: question=Para cada lote, qual foi o primeiro dia com registro? || sql=SELECT
+  l.name AS lote,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_044)
+- **[cache_hit]** cache_hit::pg_045: question=Para cada lote, qual foi o último dia com registro? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC; (Task: pg_045)
+- **[cache_hit]** cache_hit::pg_046: question=Quais foram os 10 registros mais recentes da base de lotes? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC
+LIMIT 10; (Task: pg_046)
+- **[cache_hit]** cache_hit::pg_047: question=Qual a mediana aproximada (percentil 50) de valor por lote? || sql=SELECT
+  l.name AS lote,
+  percentile_cont(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_047)
+- **[cache_hit]** cache_hit::pg_048: question=Qual lote apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_048)
+- **[cache_hit]** cache_hit::pg_049: question=Qual lote apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_049)
+- **[cache_hit]** cache_hit::pg_050: question=Qual foi o total de registros no ano de 2026 por lote? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_050)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value DESC 
+LIMIT 5; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2907.33, "sql_generator_ms": 5167.57, "executor_repair_ms": 127.34} (Task: pg_001)
+- **[KPI_ID]** IoFC / litro: 107 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value ASC 
+LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 2906.33, "sql_generator_ms": 3224.98, "executor_repair_ms": 126.26} (Task: pg_002)
+- **[lote_id]** Lote A: 17 (Task: pg_003)
+- **[lote_id]** Lote B: 18 (Task: pg_003)
+- **[lote_id]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT 
+  k.name_kpi AS indicador,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3050.33, "sql_generator_ms": 3148.79, "executor_repair_ms": 123.44} (Task: pg_003)
+- **[lote_id]** Lote A: 17 (Task: pg_004)
+- **[farm_id]** Parousia: 1 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT
+  k.name_kpi AS metric,
+  AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3114.6, "sql_generator_ms": 3383.96, "executor_repair_ms": 127.9} (Task: pg_004)
+- **[lote_id]** Lote A: 17 (Task: pg_005)
+- **[farm_id]** Parousia: 1 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 2780.64, "sql_generator_ms": 2379.7, "executor_repair_ms": 126.23} (Task: pg_005)
+- **[lote_id]** Lote A: 17 (Task: pg_006)
+- **[lote_id]** Lote B: 18 (Task: pg_006)
+- **[lote_id]** Lote C: 19 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 2782.88, "sql_generator_ms": 2370.7, "executor_repair_ms": 129.54} (Task: pg_006)
+- **[lote_id]** Lote A: 17 (Task: pg_007)
+- **[lote_id]** Lote B: 18 (Task: pg_007)
+- **[lote_id]** Lote C: 19 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3294.35, "sql_generator_ms": 2734.42, "executor_repair_ms": 135.25} (Task: pg_007)
+- **[KPI_ID]** DEL: 104 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Em quantos dias diferentes houve registros por indicador? || sql=SELECT
+  COUNT(DISTINCT m.date_record) AS dias_diferentes
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+GROUP BY m.lote_id ORDER BY 1; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3110.18, "sql_generator_ms": 3346.02, "executor_repair_ms": 128.37} (Task: pg_008)
+- **[lote_id]** Lote A: 17 (Task: pg_009)
+- **[farm_id]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT
+  k.name_kpi AS indicador,
+  AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi
+ORDER BY avg_value DESC
+LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 2943.11, "sql_generator_ms": 2434.38, "executor_repair_ms": 120.22} (Task: pg_009)
+- **[KPI ID]** IoFC / litro: 107 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3072.81, "sql_generator_ms": 4477.19, "executor_repair_ms": 123.82} (Task: pg_010)
+- **[lote_id]** Lote A: 17 (Task: pg_011)
+- **[lote_id]** Lote B: 18 (Task: pg_011)
+- **[lote_id]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT
+  k.name_kpi,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 2778.62, "sql_generator_ms": 3111.46, "executor_repair_ms": 123.69} (Task: pg_011)
+- **[lote_id]** Lote A: 17 (Task: pg_012)
+- **[farm_id]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quais indicadores tiveram registro no dia mais recente da base? || sql=WITH RankedRecords AS (
+  SELECT
+    k.name_kpi AS indicador,
+    m.date_record AS data_registro,
+    l.name AS lote,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY k.name_kpi ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  JOIN lote l ON l.id = m.lote_id
+)
+SELECT
+  indicador,
+  data_registro,
+  lote,
+  valor
+FROM RankedRecords
+WHERE rn = 1
+ORDER BY indicador; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2592.21, "sql_generator_ms": 3625.16, "executor_repair_llm_ms": 2769.48, "executor_repair_attempts": 1.0, "executor_repair_ms": 2977.72} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros DESC
+LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3295.78, "sql_generator_ms": 3485.4, "executor_repair_ms": 122.22} (Task: pg_013)
+- **[lote_id]** Lote A: 17 (Task: pg_014)
+- **[lote_id]** Lote B: 18 (Task: pg_014)
+- **[lote_id]** Lote C: 19 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=SELECT
+  measure.date_record,
+  COUNT(*) AS num_records
+FROM measure JOIN kpi ON kpi.id = measure.id_kpi_mea
+WHERE kpi.name_kpi = 'Animais'
+GROUP BY measure.date_record
+ORDER BY num_records ASC
+LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3036.1, "sql_generator_ms": 3384.2, "executor_repair_ms": 125.17} (Task: pg_014)
+- **[KPI ID]** fat: 104 (Task: pg_015)
+- **[KPI ID]** pro: 105 (Task: pg_015)
+- **[KPI ID]** preco_leite: 106 (Task: pg_015)
+- **[KPI ID]** Animais: N/A (Task: pg_015)
+- **[KPI ID]** Marmitas: N/A (Task: pg_015)
+- **[KPI ID]** Sobras: N/A (Task: pg_015)
+- **[KPI ID]** Peso Marmitas: N/A (Task: pg_015)
+- **[KPI ID]** Feed Cost: N/A (Task: pg_015)
+- **[KPI ID]** Consumo: N/A (Task: pg_015)
+- **[KPI ID]** consumo_medio: N/A (Task: pg_015)
+- **[KPI ID]** sobras_media: N/A (Task: pg_015)
+- **[KPI ID]** Sobras (%): N/A (Task: pg_015)
+- **[KPI ID]** DEL: N/A (Task: pg_015)
+- **[KPI ID]** Controle Leiteiro: N/A (Task: pg_015)
+- **[KPI ID]** Producao: N/A (Task: pg_015)
+- **[KPI ID]** Media_Producao: N/A (Task: pg_015)
+- **[KPI ID]** Feed Efficiency: N/A (Task: pg_015)
+- **[KPI ID]** Feed Efficiency Product: N/A (Task: pg_015)
+- **[KPI ID]** Consumo Dry Matter: N/A (Task: pg_015)
+- **[KPI ID]** Total Feed Cost: N/A (Task: pg_015)
+- **[KPI ID]** Cow Feed Cost: N/A (Task: pg_015)
+- **[KPI ID]** (%) Desperdicio/Lt: N/A (Task: pg_015)
+- **[KPI ID]** Desperdicio Faturamento: N/A (Task: pg_015)
+- **[KPI ID]** Desperdicio Faturamento por Vaca: N/A (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT
+  k.name_kpi,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3108.01, "sql_generator_ms": 3523.43, "executor_repair_ms": 123.22} (Task: pg_015)
+- **[lote_id]** Lote A: 17 (Task: pg_016)
+- **[lote_id]** Lote B: 18 (Task: pg_016)
+- **[lote_id]** Lote C: 19 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT 
+  k.name_kpi,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY 
+  k.name_kpi
+HAVING 
+  COUNT(m.id) > 50 ORDER BY 1; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2737.38, "sql_generator_ms": 3426.4, "executor_repair_ms": 120.28} (Task: pg_016)
+- **[KPI ID]** fat: 104 (Task: pg_017)
+- **[KPI ID]** pro: 105 (Task: pg_017)
+- **[KPI ID]** preco_leite: 106 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT m.id_kpi_mea, k.name_kpi, AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY m.id_kpi_mea, k.name_kpi
+HAVING AVG(m.value) > 100
+ORDER BY avg_value DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3040.06, "sql_generator_ms": 5101.46, "executor_repair_llm_ms": 2277.37, "executor_repair_attempts": 2.0, "executor_repair_ms": 5036.5} (Task: pg_017)
+- **[lote_id]** Lote A: 17 (Task: pg_018)
+- **[lote_id]** Lote B: 18 (Task: pg_018)
+- **[lote_id]** Lote C: 19 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT DISTINCT k.name_kpi
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+AND m.value <> 0; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2931.78, "sql_generator_ms": 3186.39, "executor_repair_ms": 137.9} (Task: pg_018)
+- **[lote_id]** Lote A: 17 (Task: pg_019)
+- **[lote_id]** Lote B: 18 (Task: pg_019)
+- **[lote_id]** Lote C: 19 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT
+  k.name_kpi,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2792.69, "sql_generator_ms": 3169.94, "executor_repair_ms": 125.84} (Task: pg_019)
+- **[lote_id]** Lote A: 17 (Task: pg_020)
+- **[lote_id]** Lote B: 18 (Task: pg_020)
+- **[lote_id]** Lote C: 19 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.date_record) AS ultimo_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 2793.81, "sql_generator_ms": 3305.98, "executor_repair_ms": 130.27} (Task: pg_020)
+- **[lote_id]** Lote A: 17 (Task: pg_021)
+- **[farm_id]** Parousia: 1 (Task: pg_021)
+- **[solved_sql]** task_sql::pg_021: question=Quais foram os 10 registros mais recentes da base de indicadores? || sql=SELECT DISTINCT ON (m.lote_id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+ORDER BY m.lote_id, m.date_record DESC
+LIMIT 10; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 3013.36, "sql_generator_ms": 4238.49, "executor_repair_ms": 107.46} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_022: question=Qual a mediana aproximada (percentil 50) de valor por indicador? || sql=SELECT
+  k.name_kpi,
+  percentile_cont(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana_aproximada
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 3167.99, "sql_generator_ms": 3890.08, "executor_repair_ms": 119.81} (Task: pg_022)
+- **[lote_id]** Lote A: 17 (Task: pg_023)
+- **[farm_id]** Parousia: 1 (Task: pg_023)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 3361.24, "sql_generator_ms": 3748.64, "executor_repair_ms": 133.59} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 3466.22, "sql_generator_ms": 4112.11, "executor_repair_ms": 135.6} (Task: pg_024)
+- **[lote_id]** Lote A: 17 (Task: pg_025)
+- **[lote_id]** Lote B: 18 (Task: pg_025)
+- **[lote_id]** Lote C: 19 (Task: pg_025)
+- **[solved_sql]** task_sql::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 3768.7, "sql_generator_ms": 2648.66, "executor_repair_ms": 129.6} (Task: pg_025)
+- **[lote_id]** Lote A: 17 (Task: pg_026)
+- **[lote_id]** Lote B: 18 (Task: pg_026)
+- **[lote_id]** Lote C: 19 (Task: pg_026)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 3304.58, "sql_generator_ms": 4251.99, "executor_repair_ms": 133.47} (Task: pg_026)
+- **[lote_id]** Lote A: 17 (Task: pg_027)
+- **[lote_id]** Lote B: 18 (Task: pg_027)
+- **[lote_id]** Lote C: 19 (Task: pg_027)
+- **[solved_sql]** task_sql::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  MIN(m.value) AS menor_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY menor_valor ASC
+LIMIT 1; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 3297.86, "sql_generator_ms": 4115.0, "executor_repair_ms": 135.74} (Task: pg_027)
+- **[lote_id]** Lote A: 17 (Task: pg_028)
+- **[lote_id]** Lote B: 18 (Task: pg_028)
+- **[lote_id]** Lote C: 19 (Task: pg_028)
+- **[solved_sql]** task_sql::pg_028: question=Quantos registros existem por lote? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY quantidade_registros DESC; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2923.71, "sql_generator_ms": 3229.68, "executor_repair_ms": 136.18} (Task: pg_028)
+- **[lote_id]** Lote A: 17 (Task: pg_029)
+- **[lote_id]** Lote B: 18 (Task: pg_029)
+- **[lote_id]** Lote C: 19 (Task: pg_029)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 3393.24, "sql_generator_ms": 2634.95, "executor_repair_ms": 129.54} (Task: pg_029)
+- **[lote_id]** Lote A: 17 (Task: pg_030)
+- **[lote_id]** Lote B: 18 (Task: pg_030)
+- **[lote_id]** Lote C: 19 (Task: pg_030)
+- **[solved_sql]** task_sql::pg_030: question=Quais são os 5 maiores valores registrados com lote e data? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 3007.74, "sql_generator_ms": 2426.38, "executor_repair_ms": 126.4} (Task: pg_030)
+- **[lote_id]** Lote C: 19 (Task: pg_031)
+- **[lote_id]** Lote B: 18 (Task: pg_031)
+- **[lote_id]** Lote A: 17 (Task: pg_031)
+- **[solved_sql]** task_sql::pg_031: question=Quais são os 5 menores valores registrados com lote e data? || sql=SELECT 
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_031)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 3147.74, "sql_generator_ms": 2550.17, "executor_repair_ms": 128.78} (Task: pg_031)
+- **[lote_id]** Lote A: 17 (Task: pg_032)
+- **[lote_id]** Lote B: 18 (Task: pg_032)
+- **[lote_id]** Lote C: 19 (Task: pg_032)
+- **[solved_sql]** task_sql::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[stage_metrics]** task_metrics::pg_032: {"planner_ms": 3177.94, "sql_generator_ms": 4147.81, "executor_repair_ms": 132.58} (Task: pg_032)
+- **[lote_id]** Lote A: 17 (Task: pg_033)
+- **[lote_id]** Lote B: 18 (Task: pg_033)
+- **[lote_id]** Lote C: 19 (Task: pg_033)
+- **[solved_sql]** task_sql::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_033)
+- **[stage_metrics]** task_metrics::pg_033: {"planner_ms": 3694.45, "sql_generator_ms": 5979.61, "executor_repair_ms": 135.23} (Task: pg_033)
+- **[lote_id]** Lote A: 17 (Task: pg_034)
+- **[lote_id]** Lote B: 18 (Task: pg_034)
+- **[lote_id]** Lote C: 19 (Task: pg_034)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor DESC
+LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 3214.59, "sql_generator_ms": 4099.16, "executor_repair_ms": 132.0} (Task: pg_034)
+- **[lote_id]** Lote A: 17 (Task: pg_035)
+- **[lote_id]** Lote B: 18 (Task: pg_035)
+- **[lote_id]** Lote C: 19 (Task: pg_035)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor ASC
+LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 3269.21, "sql_generator_ms": 4039.99, "executor_repair_ms": 119.27} (Task: pg_035)
+- **[lote_id]** Lote A: 17 (Task: pg_036)
+- **[lote_id]** Lote B: 18 (Task: pg_036)
+- **[lote_id]** Lote C: 19 (Task: pg_036)
+- **[solved_sql]** task_sql::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_036: {"planner_ms": 2895.25, "sql_generator_ms": 3212.98, "executor_repair_ms": 123.16} (Task: pg_036)
+- **[lote_id]** Lote A: 17 (Task: pg_037)
+- **[lote_id]** Lote B: 18 (Task: pg_037)
+- **[lote_id]** Lote C: 19 (Task: pg_037)
+- **[solved_sql]** task_sql::pg_037: question=Quais lotes tiveram registro no dia mais recente da base? || sql=WITH recent_records AS (
+  SELECT
+    l.id AS lote_id,
+    l.name AS lote,
+    m.date_record AS data,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY l.id ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN lote l ON l.id = m.lote_id
+  JOIN farm f ON f.id = m.farm_id
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+)
+SELECT
+  lote,
+  data,
+  valor
+FROM recent_records
+WHERE rn = 1
+ORDER BY lote; (Task: pg_037)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 2676.65, "sql_generator_ms": 3607.17, "executor_repair_llm_ms": 3067.73, "executor_repair_attempts": 2.0, "executor_repair_ms": 6199.46} (Task: pg_037)
+- **[solved_sql]** task_sql::pg_038: question=Qual o dia com maior número de registros na base de lotes? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros DESC
+LIMIT 1; (Task: pg_038)
+- **[stage_metrics]** task_metrics::pg_038: {"planner_ms": 3649.96, "sql_generator_ms": 3633.0, "executor_repair_ms": 127.72} (Task: pg_038)
+- **[KPI ID]** Animais: 104 (Task: pg_039)
+- **[solved_sql]** task_sql::pg_039: question=Qual o dia com menor número de registros na base de lotes? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros ASC
+LIMIT 1; (Task: pg_039)
+- **[stage_metrics]** task_metrics::pg_039: {"planner_ms": 3773.56, "sql_generator_ms": 3674.61, "executor_repair_ms": 109.92} (Task: pg_039)
+- **[lote_id]** Lote A: 17 (Task: pg_040)
+- **[lote_id]** Lote B: 18 (Task: pg_040)
+- **[lote_id]** Lote C: 19 (Task: pg_040)
+- **[solved_sql]** task_sql::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 3403.04, "sql_generator_ms": 4085.43, "executor_repair_ms": 131.0} (Task: pg_040)
+- **[lote_id]** Lote A: 17 (Task: pg_041)
+- **[lote_id]** Lote B: 18 (Task: pg_041)
+- **[lote_id]** Lote C: 19 (Task: pg_041)
+- **[solved_sql]** task_sql::pg_041: question=Quais lotes têm mais de 50 registros? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+HAVING COUNT(m.id) > 50
+ORDER BY l.name; (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_041: {"planner_ms": 2729.5, "sql_generator_ms": 3369.84, "executor_repair_ms": 128.27} (Task: pg_041)
+- **[lote_id]** Lote A: 17 (Task: pg_042)
+- **[lote_id]** Lote B: 18 (Task: pg_042)
+- **[lote_id]** Lote C: 19 (Task: pg_042)
+- **[solved_sql]** task_sql::pg_042: question=Quais lotes têm valor médio acima de 100? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+HAVING AVG(m.value) > 100
+ORDER BY l.name; (Task: pg_042)
+- **[stage_metrics]** task_metrics::pg_042: {"planner_ms": 3373.73, "sql_generator_ms": 4280.18, "executor_repair_llm_ms": 2424.68, "executor_repair_attempts": 4.0, "executor_empty_accepted": 1.0, "executor_repair_ms": 10223.13} (Task: pg_042)
+- **[lote_id]** Lote A: 17 (Task: pg_043)
+- **[lote_id]** Lote B: 18 (Task: pg_043)
+- **[lote_id]** Lote C: 19 (Task: pg_043)
+- **[solved_sql]** task_sql::pg_043: question=Quais lotes nunca tiveram valor zero? || sql=SELECT DISTINCT l.name AS lote_name
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'IoFC / litro'
+  AND m.value != 0; (Task: pg_043)
+- **[stage_metrics]** task_metrics::pg_043: {"planner_ms": 3093.48, "sql_generator_ms": 4050.05, "executor_repair_ms": 120.88} (Task: pg_043)
+- **[lote_id]** Lote A: 17 (Task: pg_044)
+- **[lote_id]** Lote B: 18 (Task: pg_044)
+- **[lote_id]** Lote C: 19 (Task: pg_044)
+- **[solved_sql]** task_sql::pg_044: question=Para cada lote, qual foi o primeiro dia com registro? || sql=SELECT
+  l.name AS lote,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_044)
+- **[stage_metrics]** task_metrics::pg_044: {"planner_ms": 2775.01, "sql_generator_ms": 3662.29, "executor_repair_ms": 134.43} (Task: pg_044)
+- **[lote_id]** Lote A: 17 (Task: pg_045)
+- **[lote_id]** Lote B: 18 (Task: pg_045)
+- **[lote_id]** Lote C: 19 (Task: pg_045)
+- **[solved_sql]** task_sql::pg_045: question=Para cada lote, qual foi o último dia com registro? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC; (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_045: {"planner_ms": 2589.69, "sql_generator_ms": 3175.88, "executor_repair_ms": 131.59} (Task: pg_045)
+- **[lote_id]** Lote A: 17 (Task: pg_046)
+- **[farm_id]** Parousia: 1 (Task: pg_046)
+- **[solved_sql]** task_sql::pg_046: question=Quais foram os 10 registros mais recentes da base de lotes? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC
+LIMIT 10; (Task: pg_046)
+- **[stage_metrics]** task_metrics::pg_046: {"planner_ms": 3203.49, "sql_generator_ms": 3448.37, "executor_repair_ms": 126.36} (Task: pg_046)
+- **[kpi_id]** fat: 104 (Task: pg_047)
+- **[kpi_id]** pro: 105 (Task: pg_047)
+- **[kpi_id]** preco_leite: 106 (Task: pg_047)
+- **[kpi_id]** Animais: 107 (Task: pg_047)
+- **[kpi_id]** Marmitas: 108 (Task: pg_047)
+- **[kpi_id]** Sobras: 109 (Task: pg_047)
+- **[kpi_id]** Peso Marmitas: 110 (Task: pg_047)
+- **[kpi_id]** Feed Cost: 111 (Task: pg_047)
+- **[kpi_id]** Consumo: 112 (Task: pg_047)
+- **[kpi_id]** consumo_medio: 113 (Task: pg_047)
+- **[kpi_id]** sobras_media: 114 (Task: pg_047)
+- **[kpi_id]** Sobras (%): 115 (Task: pg_047)
+- **[kpi_id]** DEL: 116 (Task: pg_047)
+- **[kpi_id]** Controle Leiteiro: 117 (Task: pg_047)
+- **[kpi_id]** Producao: 118 (Task: pg_047)
+- **[kpi_id]** Media_Producao: 119 (Task: pg_047)
+- **[kpi_id]** Feed Efficiency: 120 (Task: pg_047)
+- **[kpi_id]** Feed Efficiency Product: 121 (Task: pg_047)
+- **[kpi_id]** Consumo Dry Matter: 122 (Task: pg_047)
+- **[kpi_id]** Total Feed Cost: 123 (Task: pg_047)
+- **[kpi_id]** Cow Feed Cost: 124 (Task: pg_047)
+- **[kpi_id]** (%) Desperdicio/Lt: 125 (Task: pg_047)
+- **[kpi_id]** Desperdicio Faturamento: 126 (Task: pg_047)
+- **[kpi_id]** Desperdicio Faturamento por Vaca: 127 (Task: pg_047)
+- **[kpi_id]** IoFC / litro: 128 (Task: pg_047)
+- **[solved_sql]** task_sql::pg_047: question=Qual a mediana aproximada (percentil 50) de valor por lote? || sql=SELECT
+  l.name AS lote,
+  percentile_cont(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_047)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 3354.89, "sql_generator_ms": 2641.18, "executor_repair_ms": 129.52} (Task: pg_047)
+- **[lote_id]** Lote A: 17 (Task: pg_048)
+- **[lote_id]** Lote B: 18 (Task: pg_048)
+- **[lote_id]** Lote C: 19 (Task: pg_048)
+- **[solved_sql]** task_sql::pg_048: question=Qual lote apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_048)
+- **[stage_metrics]** task_metrics::pg_048: {"planner_ms": 3388.57, "sql_generator_ms": 4100.99, "executor_repair_ms": 123.89} (Task: pg_048)
+- **[lote_id]** Lote A: 17 (Task: pg_049)
+- **[lote_id]** Lote B: 18 (Task: pg_049)
+- **[lote_id]** Lote C: 19 (Task: pg_049)
+- **[solved_sql]** task_sql::pg_049: question=Qual lote apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_049)
+- **[stage_metrics]** task_metrics::pg_049: {"planner_ms": 3000.77, "sql_generator_ms": 3998.95, "executor_repair_ms": 130.62} (Task: pg_049)
+- **[lote_id]** Lote A: 17 (Task: pg_050)
+- **[lote_id]** Lote B: 18 (Task: pg_050)
+- **[lote_id]** Lote C: 19 (Task: pg_050)
+- **[solved_sql]** task_sql::pg_050: question=Qual foi o total de registros no ano de 2026 por lote? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_050)
+- **[stage_metrics]** task_metrics::pg_050: {"planner_ms": 3735.32, "sql_generator_ms": 3838.57, "executor_repair_ms": 129.98} (Task: pg_050)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value DESC 
+LIMIT 5; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2909.91, "sql_generator_ms": 5207.56, "executor_repair_ms": 118.24} (Task: pg_001)
+- **[KPI ID]** IoFC / litro: 106 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value ASC 
+LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 2980.66, "sql_generator_ms": 3290.27, "executor_repair_ms": 123.99} (Task: pg_002)
+- **[lote_id]** Lote A: 17 (Task: pg_003)
+- **[lote_id]** Lote B: 18 (Task: pg_003)
+- **[lote_id]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT 
+  k.name_kpi AS indicador,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3093.64, "sql_generator_ms": 3302.53, "executor_repair_ms": 124.85} (Task: pg_003)
+- **[KPI ID]** fat: 104 (Task: pg_004)
+- **[KPI ID]** pro: 105 (Task: pg_004)
+- **[KPI ID]** preco_leite: 106 (Task: pg_004)
+- **[Lote ID]** Lote A: 17 (Task: pg_004)
+- **[Lote ID]** Lote B: 18 (Task: pg_004)
+- **[Lote ID]** Lote C: 19 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT
+  k.name_kpi AS metric,
+  AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3096.0, "sql_generator_ms": 3470.07, "executor_repair_ms": 130.09} (Task: pg_004)
+- **[lote_id]** Lote A: 17 (Task: pg_005)
+- **[farm_id]** Parousia: 1 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 2700.47, "sql_generator_ms": 2330.01, "executor_repair_ms": 134.23} (Task: pg_005)
+- **[KPI_ID]** Marmitas: 106 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 2823.04, "sql_generator_ms": 2368.31, "executor_repair_ms": 123.7} (Task: pg_006)
+- **[KPI ID]** fat: 104 (Task: pg_007)
+- **[KPI ID]** pro: 105 (Task: pg_007)
+- **[KPI ID]** preco_leite: 106 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3385.33, "sql_generator_ms": 2550.11, "executor_repair_ms": 122.87} (Task: pg_007)
+- **[lote_id]** Lote A: 17 (Task: pg_008)
+- **[lote_id]** Lote B: 18 (Task: pg_008)
+- **[lote_id]** Lote C: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Em quantos dias diferentes houve registros por indicador? || sql=SELECT
+  COUNT(DISTINCT m.date_record) AS dias_diferentes
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+GROUP BY m.lote_id ORDER BY 1; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 2986.36, "sql_generator_ms": 3185.63, "executor_repair_ms": 125.02} (Task: pg_008)
+- **[lote_id]** Lote A: 17 (Task: pg_009)
+- **[farm_id]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT
+  k.name_kpi AS indicador,
+  AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi
+ORDER BY avg_value DESC
+LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 2939.37, "sql_generator_ms": 2396.57, "executor_repair_ms": 121.81} (Task: pg_009)
+- **[KPI ID]** IoFC / litro: 107 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 2972.23, "sql_generator_ms": 4469.43, "executor_repair_ms": 124.77} (Task: pg_010)
+- **[lote_id]** Lote A: 17 (Task: pg_011)
+- **[lote_id]** Lote B: 18 (Task: pg_011)
+- **[lote_id]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT
+  k.name_kpi,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 2753.8, "sql_generator_ms": 3396.93, "executor_repair_ms": 124.62} (Task: pg_011)
+- **[lote_id]** Lote A: 17 (Task: pg_012)
+- **[farm_id]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quais indicadores tiveram registro no dia mais recente da base? || sql=WITH RankedRecords AS (
+  SELECT
+    k.name_kpi AS indicador,
+    m.date_record AS data_registro,
+    l.name AS lote,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY k.name_kpi ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  JOIN lote l ON l.id = m.lote_id
+)
+SELECT
+  indicador,
+  data_registro,
+  lote,
+  valor
+FROM RankedRecords
+WHERE rn = 1
+ORDER BY indicador; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2605.92, "sql_generator_ms": 3693.22, "executor_repair_llm_ms": 2584.49, "executor_repair_attempts": 1.0, "executor_repair_ms": 2792.21} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros DESC
+LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3221.99, "sql_generator_ms": 3384.8, "executor_repair_ms": 131.66} (Task: pg_013)
+- **[lote_id]** Lote A: 17 (Task: pg_014)
+- **[lote_id]** Lote B: 18 (Task: pg_014)
+- **[lote_id]** Lote C: 19 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=SELECT
+  measure.date_record,
+  COUNT(*) AS num_records
+FROM measure JOIN kpi ON kpi.id = measure.id_kpi_mea
+WHERE kpi.name_kpi = 'Animais'
+GROUP BY measure.date_record
+ORDER BY num_records ASC
+LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 2970.4, "sql_generator_ms": 3283.04, "executor_repair_ms": 128.91} (Task: pg_014)
+- **[KPI ID]** fat: 104 (Task: pg_015)
+- **[KPI ID]** pro: 105 (Task: pg_015)
+- **[KPI ID]** preco_leite: 106 (Task: pg_015)
+- **[KPI ID]** Animais: N/A (Task: pg_015)
+- **[KPI ID]** Marmitas: N/A (Task: pg_015)
+- **[KPI ID]** Sobras: N/A (Task: pg_015)
+- **[KPI ID]** Peso Marmitas: N/A (Task: pg_015)
+- **[KPI ID]** Feed Cost: N/A (Task: pg_015)
+- **[KPI ID]** Consumo: N/A (Task: pg_015)
+- **[KPI ID]** consumo_medio: N/A (Task: pg_015)
+- **[KPI ID]** sobras_media: N/A (Task: pg_015)
+- **[KPI ID]** Sobras (%): N/A (Task: pg_015)
+- **[KPI ID]** DEL: N/A (Task: pg_015)
+- **[KPI ID]** Controle Leiteiro: N/A (Task: pg_015)
+- **[KPI ID]** Producao: N/A (Task: pg_015)
+- **[KPI ID]** Media_Producao: N/A (Task: pg_015)
+- **[KPI ID]** Feed Efficiency: N/A (Task: pg_015)
+- **[KPI ID]** Feed Efficiency Product: N/A (Task: pg_015)
+- **[KPI ID]** Consumo Dry Matter: N/A (Task: pg_015)
+- **[KPI ID]** Total Feed Cost: N/A (Task: pg_015)
+- **[KPI ID]** Cow Feed Cost: N/A (Task: pg_015)
+- **[KPI ID]** (%) Desperdicio/Lt: N/A (Task: pg_015)
+- **[KPI ID]** Desperdicio Faturamento: N/A (Task: pg_015)
+- **[KPI ID]** Desperdicio Faturamento por Vaca: N/A (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT
+  k.name_kpi,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3061.4, "sql_generator_ms": 3449.88, "executor_repair_ms": 129.74} (Task: pg_015)
+- **[lote_id]** Lote A: 17 (Task: pg_016)
+- **[lote_id]** Lote B: 18 (Task: pg_016)
+- **[lote_id]** Lote C: 19 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT 
+  k.name_kpi,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY 
+  k.name_kpi
+HAVING 
+  COUNT(m.id) > 50 ORDER BY 1; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2787.11, "sql_generator_ms": 3480.23, "executor_repair_ms": 119.07} (Task: pg_016)
+- **[KPI ID]** fat: 104 (Task: pg_017)
+- **[KPI ID]** pro: 105 (Task: pg_017)
+- **[KPI ID]** preco_leite: 106 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT m.id_kpi_mea, k.name_kpi, AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY m.id_kpi_mea, k.name_kpi
+HAVING AVG(m.value) > 100
+ORDER BY avg_value DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 2959.57, "sql_generator_ms": 4876.49, "executor_repair_llm_ms": 2271.66, "executor_repair_attempts": 2.0, "executor_repair_ms": 4999.44} (Task: pg_017)
+- **[lote_id]** Lote A: 17 (Task: pg_018)
+- **[lote_id]** Lote B: 18 (Task: pg_018)
+- **[lote_id]** Lote C: 19 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT k.name_kpi
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+AND m.value <> 0
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2887.02, "sql_generator_ms": 3123.52, "executor_repair_ms": 125.09} (Task: pg_018)
+- **[lote_id]** Lote A: 17 (Task: pg_019)
+- **[lote_id]** Lote B: 18 (Task: pg_019)
+- **[lote_id]** Lote C: 19 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT
+  k.name_kpi,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2752.82, "sql_generator_ms": 3212.71, "executor_repair_ms": 123.18} (Task: pg_019)
+- **[lote_id]** Lote A: 17 (Task: pg_020)
+- **[lote_id]** Lote B: 18 (Task: pg_020)
+- **[lote_id]** Lote C: 19 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.date_record) AS ultimo_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 2734.41, "sql_generator_ms": 3120.09, "executor_repair_ms": 123.79} (Task: pg_020)
+- **[lote_id]** Lote A: 17 (Task: pg_021)
+- **[farm_id]** Parousia: 1 (Task: pg_021)
+- **[solved_sql]** task_sql::pg_021: question=Quais foram os 10 registros mais recentes da base de indicadores? || sql=SELECT DISTINCT ON (m.lote_id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+ORDER BY m.lote_id, m.date_record DESC
+LIMIT 10; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 2910.13, "sql_generator_ms": 4069.33, "executor_repair_ms": 126.86} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_022: question=Qual a mediana aproximada (percentil 50) de valor por indicador? || sql=SELECT
+  k.name_kpi,
+  percentile_cont(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana_aproximada
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 2989.84, "sql_generator_ms": 3664.1, "executor_repair_ms": 105.3} (Task: pg_022)
+- **[lote_id]** Lote A: 17 (Task: pg_023)
+- **[farm_id]** Parousia: 1 (Task: pg_023)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 3263.82, "sql_generator_ms": 3691.63, "executor_repair_ms": 134.32} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 3346.59, "sql_generator_ms": 3973.37, "executor_repair_ms": 134.43} (Task: pg_024)
+- **[lote_id]** Lote A: 17 (Task: pg_025)
+- **[lote_id]** Lote B: 18 (Task: pg_025)
+- **[lote_id]** Lote C: 19 (Task: pg_025)
+- **[solved_sql]** task_sql::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 3542.2, "sql_generator_ms": 2651.64, "executor_repair_ms": 125.76} (Task: pg_025)
+- **[lote_id]** Lote A: 17 (Task: pg_026)
+- **[lote_id]** Lote B: 18 (Task: pg_026)
+- **[lote_id]** Lote C: 19 (Task: pg_026)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 3134.95, "sql_generator_ms": 3863.06, "executor_repair_ms": 133.01} (Task: pg_026)
+- **[lote_id]** Lote A: 17 (Task: pg_027)
+- **[lote_id]** Lote B: 18 (Task: pg_027)
+- **[lote_id]** Lote C: 19 (Task: pg_027)
+- **[solved_sql]** task_sql::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  MIN(m.value) AS menor_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY menor_valor ASC
+LIMIT 1; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 3160.82, "sql_generator_ms": 3962.98, "executor_repair_ms": 119.84} (Task: pg_027)
+- **[lote_id]** Lote A: 17 (Task: pg_028)
+- **[lote_id]** Lote B: 18 (Task: pg_028)
+- **[lote_id]** Lote C: 19 (Task: pg_028)
+- **[solved_sql]** task_sql::pg_028: question=Quantos registros existem por lote? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY quantidade_registros DESC; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2832.8, "sql_generator_ms": 3029.75, "executor_repair_ms": 127.23} (Task: pg_028)
+- **[lote_id]** Lote A: 17 (Task: pg_029)
+- **[lote_id]** Lote B: 18 (Task: pg_029)
+- **[lote_id]** Lote C: 19 (Task: pg_029)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 3322.84, "sql_generator_ms": 2434.68, "executor_repair_ms": 125.24} (Task: pg_029)
+- **[lote_id]** Lote A: 17 (Task: pg_030)
+- **[lote_id]** Lote B: 18 (Task: pg_030)
+- **[lote_id]** Lote C: 19 (Task: pg_030)
+- **[solved_sql]** task_sql::pg_030: question=Quais são os 5 maiores valores registrados com lote e data? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 2922.62, "sql_generator_ms": 2380.1, "executor_repair_ms": 117.59} (Task: pg_030)
+- **[lote_id]** Lote C: 19 (Task: pg_031)
+- **[lote_id]** Lote B: 18 (Task: pg_031)
+- **[lote_id]** Lote A: 17 (Task: pg_031)
+- **[solved_sql]** task_sql::pg_031: question=Quais são os 5 menores valores registrados com lote e data? || sql=SELECT 
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_031)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 2988.49, "sql_generator_ms": 2496.24, "executor_repair_ms": 127.89} (Task: pg_031)
+- **[lote_id]** Lote A: 17 (Task: pg_032)
+- **[lote_id]** Lote B: 18 (Task: pg_032)
+- **[lote_id]** Lote C: 19 (Task: pg_032)
+- **[solved_sql]** task_sql::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[stage_metrics]** task_metrics::pg_032: {"planner_ms": 3066.85, "sql_generator_ms": 4037.4, "executor_repair_ms": 125.13} (Task: pg_032)
+- **[lote_id]** Lote A: 17 (Task: pg_033)
+- **[lote_id]** Lote B: 18 (Task: pg_033)
+- **[lote_id]** Lote C: 19 (Task: pg_033)
+- **[solved_sql]** task_sql::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT 
+  l.name AS lote,
+  COUNT(DISTINCT m.date_record) AS dias_diferentes
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_033)
+- **[stage_metrics]** task_metrics::pg_033: {"planner_ms": 3548.16, "sql_generator_ms": 5632.83, "executor_repair_ms": 123.86} (Task: pg_033)
+- **[lote_id]** Lote A: 17 (Task: pg_034)
+- **[lote_id]** Lote B: 18 (Task: pg_034)
+- **[lote_id]** Lote C: 19 (Task: pg_034)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor DESC
+LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 3087.48, "sql_generator_ms": 3958.91, "executor_repair_ms": 131.31} (Task: pg_034)
+- **[lote_id]** Lote A: 17 (Task: pg_035)
+- **[lote_id]** Lote B: 18 (Task: pg_035)
+- **[lote_id]** Lote C: 19 (Task: pg_035)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor ASC
+LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 3115.95, "sql_generator_ms": 3904.98, "executor_repair_ms": 138.89} (Task: pg_035)
+- **[lote_id]** Lote A: 17 (Task: pg_036)
+- **[lote_id]** Lote B: 18 (Task: pg_036)
+- **[lote_id]** Lote C: 19 (Task: pg_036)
+- **[solved_sql]** task_sql::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_036: {"planner_ms": 2890.48, "sql_generator_ms": 3084.81, "executor_repair_ms": 133.86} (Task: pg_036)
+- **[lote_id]** Lote A: 17 (Task: pg_037)
+- **[lote_id]** Lote B: 18 (Task: pg_037)
+- **[lote_id]** Lote C: 19 (Task: pg_037)
+- **[solved_sql]** task_sql::pg_037: question=Quais lotes tiveram registro no dia mais recente da base? || sql=WITH recent_records AS (
+  SELECT
+    l.id AS lote_id,
+    l.name AS lote,
+    m.date_record AS data,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY l.id ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN lote l ON l.id = m.lote_id
+  JOIN farm f ON f.id = m.farm_id
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+)
+SELECT
+  lote,
+  data,
+  valor
+FROM recent_records
+WHERE rn = 1
+ORDER BY lote; (Task: pg_037)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 2596.87, "sql_generator_ms": 3572.2, "executor_repair_llm_ms": 2904.89, "executor_repair_attempts": 2.0, "executor_repair_ms": 5895.46} (Task: pg_037)
+- **[solved_sql]** task_sql::pg_038: question=Qual o dia com maior número de registros na base de lotes? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros DESC
+LIMIT 1; (Task: pg_038)
+- **[stage_metrics]** task_metrics::pg_038: {"planner_ms": 3427.67, "sql_generator_ms": 3459.13, "executor_repair_ms": 126.82} (Task: pg_038)
+- **[KPI ID]** Animais: 104 (Task: pg_039)
+- **[solved_sql]** task_sql::pg_039: question=Qual o dia com menor número de registros na base de lotes? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros ASC
+LIMIT 1; (Task: pg_039)
+- **[stage_metrics]** task_metrics::pg_039: {"planner_ms": 3354.38, "sql_generator_ms": 3580.1, "executor_repair_ms": 126.22} (Task: pg_039)
+- **[lote_id]** Lote A: 17 (Task: pg_040)
+- **[lote_id]** Lote B: 18 (Task: pg_040)
+- **[lote_id]** Lote C: 19 (Task: pg_040)
+- **[solved_sql]** task_sql::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 3329.0, "sql_generator_ms": 3947.78, "executor_repair_ms": 127.13} (Task: pg_040)
+- **[lote_id]** Lote A: 17 (Task: pg_041)
+- **[lote_id]** Lote B: 18 (Task: pg_041)
+- **[lote_id]** Lote C: 19 (Task: pg_041)
+- **[solved_sql]** task_sql::pg_041: question=Quais lotes têm mais de 50 registros? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+HAVING COUNT(m.id) > 50
+ORDER BY l.name; (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_041: {"planner_ms": 2757.03, "sql_generator_ms": 3252.85, "executor_repair_ms": 122.39} (Task: pg_041)
+- **[lote_id]** Lote A: 17 (Task: pg_042)
+- **[lote_id]** Lote B: 18 (Task: pg_042)
+- **[lote_id]** Lote C: 19 (Task: pg_042)
+- **[solved_sql]** task_sql::pg_042: question=Quais lotes têm valor médio acima de 100? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+HAVING AVG(m.value) > 100
+ORDER BY l.name; (Task: pg_042)
+- **[stage_metrics]** task_metrics::pg_042: {"planner_ms": 3297.29, "sql_generator_ms": 4019.08, "executor_repair_llm_ms": 2413.1, "executor_repair_attempts": 4.0, "executor_empty_accepted": 1.0, "executor_repair_ms": 9974.81} (Task: pg_042)
+- **[lote_id]** Lote A: 17 (Task: pg_043)
+- **[lote_id]** Lote B: 18 (Task: pg_043)
+- **[lote_id]** Lote C: 19 (Task: pg_043)
+- **[solved_sql]** task_sql::pg_043: question=Quais lotes nunca tiveram valor zero? || sql=SELECT DISTINCT l.name AS lote_name
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'IoFC / litro'
+  AND m.value != 0; (Task: pg_043)
+- **[stage_metrics]** task_metrics::pg_043: {"planner_ms": 3039.72, "sql_generator_ms": 3981.48, "executor_repair_ms": 118.59} (Task: pg_043)
+- **[lote_id]** Lote A: 17 (Task: pg_044)
+- **[lote_id]** Lote B: 18 (Task: pg_044)
+- **[lote_id]** Lote C: 19 (Task: pg_044)
+- **[solved_sql]** task_sql::pg_044: question=Para cada lote, qual foi o primeiro dia com registro? || sql=SELECT
+  l.name AS lote,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_044)
+- **[stage_metrics]** task_metrics::pg_044: {"planner_ms": 2657.64, "sql_generator_ms": 3478.37, "executor_repair_ms": 128.21} (Task: pg_044)
+- **[lote_id]** Lote A: 17 (Task: pg_045)
+- **[lote_id]** Lote B: 18 (Task: pg_045)
+- **[lote_id]** Lote C: 19 (Task: pg_045)
+- **[solved_sql]** task_sql::pg_045: question=Para cada lote, qual foi o último dia com registro? || sql=SELECT l.name AS lote, MAX(m.date_record) AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_045: {"planner_ms": 2434.59, "sql_generator_ms": 2986.85, "executor_repair_ms": 123.55} (Task: pg_045)
+- **[lote_id]** Lote A: 17 (Task: pg_046)
+- **[farm_id]** Parousia: 1 (Task: pg_046)
+- **[solved_sql]** task_sql::pg_046: question=Quais foram os 10 registros mais recentes da base de lotes? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC
+LIMIT 10; (Task: pg_046)
+- **[stage_metrics]** task_metrics::pg_046: {"planner_ms": 3180.99, "sql_generator_ms": 3420.24, "executor_repair_ms": 123.2} (Task: pg_046)
+- **[kpi_id]** fat: 104 (Task: pg_047)
+- **[kpi_id]** pro: 105 (Task: pg_047)
+- **[kpi_id]** preco_leite: 106 (Task: pg_047)
+- **[kpi_id]** Animais: 107 (Task: pg_047)
+- **[kpi_id]** Marmitas: 108 (Task: pg_047)
+- **[kpi_id]** Sobras: 109 (Task: pg_047)
+- **[kpi_id]** Peso Marmitas: 110 (Task: pg_047)
+- **[kpi_id]** Feed Cost: 111 (Task: pg_047)
+- **[kpi_id]** Consumo: 112 (Task: pg_047)
+- **[kpi_id]** consumo_medio: 113 (Task: pg_047)
+- **[kpi_id]** sobras_media: 114 (Task: pg_047)
+- **[kpi_id]** Sobras (%): 115 (Task: pg_047)
+- **[kpi_id]** DEL: 116 (Task: pg_047)
+- **[kpi_id]** Controle Leiteiro: 117 (Task: pg_047)
+- **[kpi_id]** Producao: 118 (Task: pg_047)
+- **[kpi_id]** Media_Producao: 119 (Task: pg_047)
+- **[kpi_id]** Feed Efficiency: 120 (Task: pg_047)
+- **[kpi_id]** Feed Efficiency Product: 121 (Task: pg_047)
+- **[kpi_id]** Consumo Dry Matter: 122 (Task: pg_047)
+- **[kpi_id]** Total Feed Cost: 123 (Task: pg_047)
+- **[kpi_id]** Cow Feed Cost: 124 (Task: pg_047)
+- **[kpi_id]** (%) Desperdicio/Lt: 125 (Task: pg_047)
+- **[kpi_id]** Desperdicio Faturamento: 126 (Task: pg_047)
+- **[kpi_id]** Desperdicio Faturamento por Vaca: 127 (Task: pg_047)
+- **[solved_sql]** task_sql::pg_047: question=Qual a mediana aproximada (percentil 50) de valor por lote? || sql=SELECT
+  l.name AS lote,
+  percentile_cont(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_047)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 3173.77, "sql_generator_ms": 2499.73, "executor_repair_ms": 130.46} (Task: pg_047)
+- **[lote_id]** Lote A: 17 (Task: pg_048)
+- **[lote_id]** Lote B: 18 (Task: pg_048)
+- **[lote_id]** Lote C: 19 (Task: pg_048)
+- **[solved_sql]** task_sql::pg_048: question=Qual lote apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_048)
+- **[stage_metrics]** task_metrics::pg_048: {"planner_ms": 3198.1, "sql_generator_ms": 3896.38, "executor_repair_ms": 124.06} (Task: pg_048)
+- **[lote_id]** Lote A: 17 (Task: pg_049)
+- **[lote_id]** Lote B: 18 (Task: pg_049)
+- **[lote_id]** Lote C: 19 (Task: pg_049)
+- **[solved_sql]** task_sql::pg_049: question=Qual lote apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_049)
+- **[stage_metrics]** task_metrics::pg_049: {"planner_ms": 2908.14, "sql_generator_ms": 3653.98, "executor_repair_ms": 118.04} (Task: pg_049)
+- **[lote_id]** Lote A: 17 (Task: pg_050)
+- **[lote_id]** Lote B: 18 (Task: pg_050)
+- **[lote_id]** Lote C: 19 (Task: pg_050)
+- **[solved_sql]** task_sql::pg_050: question=Qual foi o total de registros no ano de 2026 por lote? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_050)
+- **[stage_metrics]** task_metrics::pg_050: {"planner_ms": 3525.13, "sql_generator_ms": 3635.18, "executor_repair_ms": 128.78} (Task: pg_050)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value DESC 
+LIMIT 5; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2955.82, "sql_generator_ms": 5011.37, "executor_repair_ms": 127.79} (Task: pg_001)
+- **[KPI ID]** IoFC / litro: 106 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value ASC 
+LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 2876.43, "sql_generator_ms": 3143.98, "executor_repair_ms": 124.43} (Task: pg_002)
+- **[lote_id]** Lote A: 17 (Task: pg_003)
+- **[lote_id]** Lote B: 18 (Task: pg_003)
+- **[lote_id]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT 
+  k.name_kpi AS indicador,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 2995.43, "sql_generator_ms": 3194.74, "executor_repair_ms": 118.05} (Task: pg_003)
+- **[KPI ID]** fat: 104 (Task: pg_004)
+- **[KPI ID]** pro: 105 (Task: pg_004)
+- **[KPI ID]** preco_leite: 106 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT
+  k.name_kpi AS indicador,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3290.57, "sql_generator_ms": 2543.84, "executor_repair_llm_ms": 2127.89, "executor_repair_attempts": 2.0, "executor_repair_ms": 118.79} (Task: pg_004)
+- **[lote_id]** Lote A: 17 (Task: pg_005)
+- **[lote_id]** Lote B: 18 (Task: pg_005)
+- **[lote_id]** Lote C: 19 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 2683.56, "sql_generator_ms": 2334.91, "executor_repair_ms": 114.63} (Task: pg_005)
+- **[KPI ID]** Marmitas: 106 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 2748.62, "sql_generator_ms": 2404.59, "executor_repair_ms": 114.67} (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3223.58, "sql_generator_ms": 4064.96, "executor_repair_ms": 4940.59, "executor_repair_llm_ms": 2381.48, "executor_repair_attempts": 2.0} (Task: pg_007)
+- **[lote_id]** Lote A: 17 (Task: pg_008)
+- **[lote_id]** Lote B: 18 (Task: pg_008)
+- **[lote_id]** Lote C: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Em quantos dias diferentes houve registros por indicador? || sql=SELECT
+  COUNT(DISTINCT m.date_record) AS dias_diferentes,
+  k.name_kpi AS indicador
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 2939.46, "sql_generator_ms": 3294.87, "executor_repair_llm_ms": 1977.88, "executor_repair_attempts": 1.0, "executor_repair_ms": 2228.52} (Task: pg_008)
+- **[KPI ID]** fat: 104 (Task: pg_009)
+- **[KPI ID]** pro: 105 (Task: pg_009)
+- **[KPI ID]** preco_leite: 106 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT
+  k.name_kpi AS indicador,
+  AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi
+ORDER BY avg_value DESC
+LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 2903.6, "sql_generator_ms": 2359.34, "executor_repair_ms": 120.45} (Task: pg_009)
+- **[KPI ID]** IoFC / litro: 107 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 2905.21, "sql_generator_ms": 4317.1, "executor_repair_ms": 118.92} (Task: pg_010)
+- **[lote_id]** Lote A: 17 (Task: pg_011)
+- **[lote_id]** Lote B: 18 (Task: pg_011)
+- **[lote_id]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT
+  k.name_kpi,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 2730.39, "sql_generator_ms": 3149.92, "executor_repair_ms": 128.86} (Task: pg_011)
+- **[lote_id]** Lote A: 17 (Task: pg_012)
+- **[farm_id]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quais indicadores tiveram registro no dia mais recente da base? || sql=WITH RankedRecords AS (
+  SELECT
+    k.name_kpi AS indicador,
+    m.date_record AS data_registro,
+    l.name AS lote,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY k.name_kpi ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  JOIN lote l ON l.id = m.lote_id
+)
+SELECT
+  indicador,
+  data_registro,
+  lote,
+  valor
+FROM RankedRecords
+WHERE rn = 1
+ORDER BY indicador; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2552.35, "sql_generator_ms": 3549.95, "executor_repair_llm_ms": 2601.1, "executor_repair_attempts": 1.0, "executor_repair_ms": 2807.62} (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3144.73, "sql_generator_ms": 2343.99, "executor_repair_llm_ms": 2161.06, "executor_repair_attempts": 2.0, "executor_repair_ms": 4555.6} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 2961.22, "sql_generator_ms": 3463.84, "executor_repair_llm_ms": 2224.09, "executor_repair_attempts": 2.0, "executor_repair_ms": 4623.17} (Task: pg_014)
+- **[KPI ID]** fat: 104 (Task: pg_015)
+- **[KPI ID]** pro: 105 (Task: pg_015)
+- **[KPI ID]** preco_leite: 106 (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Farm ID]** Parousia: 1 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT
+  k.name_kpi,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3128.72, "sql_generator_ms": 3586.07, "executor_repair_ms": 104.88} (Task: pg_015)
+- **[lote_id]** Lote A: 17 (Task: pg_016)
+- **[lote_id]** Lote B: 18 (Task: pg_016)
+- **[lote_id]** Lote C: 19 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT 
+  k.name_kpi,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY 
+  k.name_kpi
+HAVING 
+  COUNT(m.id) > 50 ORDER BY 1; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2761.63, "sql_generator_ms": 3358.28, "executor_repair_ms": 126.7} (Task: pg_016)
+- **[lote_id]** Lote A: 17 (Task: pg_017)
+- **[farm_id]** Parousia: 1 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT m.id_kpi_mea, k.name_kpi, AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY m.id_kpi_mea, k.name_kpi
+HAVING AVG(m.value) > 100
+ORDER BY avg_value DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3039.32, "sql_generator_ms": 4990.19, "executor_repair_llm_ms": 2287.78, "executor_repair_attempts": 2.0, "executor_repair_ms": 5014.48} (Task: pg_017)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT k.name_kpi
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+AND m.value <> 0
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2962.28, "sql_generator_ms": 3214.43, "executor_repair_ms": 113.03} (Task: pg_018)
+- **[lote_id]** Lote A: 17 (Task: pg_019)
+- **[lote_id]** Lote B: 18 (Task: pg_019)
+- **[lote_id]** Lote C: 19 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT
+  k.name_kpi,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2777.0, "sql_generator_ms": 3317.76, "executor_repair_ms": 125.59} (Task: pg_019)
+- **[lote_id]** Lote A: 17 (Task: pg_020)
+- **[lote_id]** Lote B: 18 (Task: pg_020)
+- **[lote_id]** Lote C: 19 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.date_record) AS ultimo_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 2806.24, "sql_generator_ms": 3323.24, "executor_repair_ms": 123.72} (Task: pg_020)
+- **[lote_id]** Lote A: 17 (Task: pg_021)
+- **[farm_id]** Parousia: 1 (Task: pg_021)
+- **[solved_sql]** task_sql::pg_021: question=Quais foram os 10 registros mais recentes da base de indicadores? || sql=SELECT DISTINCT ON (m.lote_id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor,
+  k.name_kpi AS indicador
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+ORDER BY m.lote_id, m.date_record DESC
+LIMIT 10; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 3039.43, "sql_generator_ms": 4381.09, "executor_repair_llm_ms": 2488.74, "executor_repair_attempts": 1.0, "executor_repair_ms": 2697.58} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_022: question=Qual a mediana aproximada (percentil 50) de valor por indicador? || sql=SELECT
+  k.name_kpi,
+  percentile_cont(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana_aproximada
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 3049.74, "sql_generator_ms": 3790.88, "executor_repair_ms": 125.12} (Task: pg_022)
+- **[lote_id]** Lote A: 17 (Task: pg_023)
+- **[lote_id]** Lote B: 18 (Task: pg_023)
+- **[lote_id]** Lote C: 19 (Task: pg_023)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 3298.03, "sql_generator_ms": 3707.67, "executor_repair_ms": 120.04} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 3425.74, "sql_generator_ms": 4073.67, "executor_repair_ms": 131.66} (Task: pg_024)
+- **[lote_id]** Lote A: 17 (Task: pg_025)
+- **[lote_id]** Lote B: 18 (Task: pg_025)
+- **[lote_id]** Lote C: 19 (Task: pg_025)
+- **[solved_sql]** task_sql::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 3704.46, "sql_generator_ms": 2596.15, "executor_repair_ms": 130.14} (Task: pg_025)
+- **[lote_id]** Lote A: 17 (Task: pg_026)
+- **[lote_id]** Lote B: 18 (Task: pg_026)
+- **[lote_id]** Lote C: 19 (Task: pg_026)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 3158.55, "sql_generator_ms": 4040.43, "executor_repair_ms": 127.64} (Task: pg_026)
+- **[lote_id]** Lote A: 17 (Task: pg_027)
+- **[lote_id]** Lote B: 18 (Task: pg_027)
+- **[lote_id]** Lote C: 19 (Task: pg_027)
+- **[solved_sql]** task_sql::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  MIN(m.value) AS menor_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY menor_valor ASC
+LIMIT 1; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 3164.12, "sql_generator_ms": 3926.65, "executor_repair_ms": 139.39} (Task: pg_027)
+- **[lote_id]** Lote A: 17 (Task: pg_028)
+- **[lote_id]** Lote B: 18 (Task: pg_028)
+- **[lote_id]** Lote C: 19 (Task: pg_028)
+- **[solved_sql]** task_sql::pg_028: question=Quantos registros existem por lote? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY quantidade_registros DESC; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2841.15, "sql_generator_ms": 3114.82, "executor_repair_ms": 125.01} (Task: pg_028)
+- **[lote_id]** Lote A: 17 (Task: pg_029)
+- **[lote_id]** Lote B: 18 (Task: pg_029)
+- **[lote_id]** Lote C: 19 (Task: pg_029)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 3295.39, "sql_generator_ms": 2540.39, "executor_repair_ms": 147.65} (Task: pg_029)
+- **[lote_id]** Lote A: 17 (Task: pg_030)
+- **[lote_id]** Lote B: 18 (Task: pg_030)
+- **[lote_id]** Lote C: 19 (Task: pg_030)
+- **[solved_sql]** task_sql::pg_030: question=Quais são os 5 maiores valores registrados com lote e data? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 2971.31, "sql_generator_ms": 2531.73, "executor_repair_ms": 121.66} (Task: pg_030)
+- **[lote_id]** Lote A: 17 (Task: pg_031)
+- **[lote_id]** Lote B: 18 (Task: pg_031)
+- **[lote_id]** Lote C: 19 (Task: pg_031)
+- **[solved_sql]** task_sql::pg_031: question=Quais são os 5 menores valores registrados com lote e data? || sql=SELECT 
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_031)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 3016.14, "sql_generator_ms": 2507.82, "executor_repair_ms": 128.37} (Task: pg_031)
+- **[lote_id]** Lote A: 17 (Task: pg_032)
+- **[lote_id]** Lote B: 18 (Task: pg_032)
+- **[lote_id]** Lote C: 19 (Task: pg_032)
+- **[solved_sql]** task_sql::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[stage_metrics]** task_metrics::pg_032: {"planner_ms": 3156.22, "sql_generator_ms": 4024.37, "executor_repair_ms": 130.94} (Task: pg_032)
+- **[lote_id]** Lote A: 17 (Task: pg_033)
+- **[lote_id]** Lote B: 18 (Task: pg_033)
+- **[lote_id]** Lote C: 19 (Task: pg_033)
+- **[solved_sql]** task_sql::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT 
+  l.name AS lote,
+  COUNT(DISTINCT m.date_record) AS dias_diferentes
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_033)
+- **[stage_metrics]** task_metrics::pg_033: {"planner_ms": 3569.03, "sql_generator_ms": 5933.06, "executor_repair_ms": 136.62} (Task: pg_033)
+- **[lote_id]** Lote A: 17 (Task: pg_034)
+- **[lote_id]** Lote B: 18 (Task: pg_034)
+- **[lote_id]** Lote C: 19 (Task: pg_034)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor DESC
+LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 3190.43, "sql_generator_ms": 4003.96, "executor_repair_ms": 112.42} (Task: pg_034)
+- **[lote_id]** Lote A: 17 (Task: pg_035)
+- **[lote_id]** Lote B: 18 (Task: pg_035)
+- **[lote_id]** Lote C: 19 (Task: pg_035)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor ASC
+LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 3226.61, "sql_generator_ms": 3980.26, "executor_repair_ms": 128.91} (Task: pg_035)
+- **[lote_id]** Lote A: 17 (Task: pg_036)
+- **[lote_id]** Lote B: 18 (Task: pg_036)
+- **[lote_id]** Lote C: 19 (Task: pg_036)
+- **[solved_sql]** task_sql::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_036: {"planner_ms": 2892.09, "sql_generator_ms": 3172.09, "executor_repair_ms": 123.32} (Task: pg_036)
+- **[lote_id]** Lote A: 17 (Task: pg_037)
+- **[lote_id]** Lote B: 18 (Task: pg_037)
+- **[lote_id]** Lote C: 19 (Task: pg_037)
+- **[solved_sql]** task_sql::pg_037: question=Quais lotes tiveram registro no dia mais recente da base? || sql=WITH recent_records AS (
+  SELECT
+    l.id AS lote_id,
+    l.name AS lote,
+    m.date_record AS data,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY l.id ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN lote l ON l.id = m.lote_id
+  JOIN farm f ON f.id = m.farm_id
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+)
+SELECT
+  lote,
+  data,
+  valor
+FROM recent_records
+WHERE rn = 1
+ORDER BY lote; (Task: pg_037)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 2707.09, "sql_generator_ms": 3612.59, "executor_repair_llm_ms": 3064.56, "executor_repair_attempts": 2.0, "executor_repair_ms": 6158.47} (Task: pg_037)
+- **[stage_metrics]** task_metrics::pg_038: {"planner_ms": 3412.51, "sql_generator_ms": 3651.83, "executor_repair_llm_ms": 2415.29, "executor_repair_attempts": 2.0, "executor_repair_ms": 4922.51} (Task: pg_038)
+- **[solved_sql]** task_sql::pg_039: question=Qual o dia com menor número de registros na base de lotes? || sql=SELECT
+  m.date_record AS data,
+  l.name AS lote,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record, l.name
+ORDER BY num_registros ASC, m.date_record ASC
+LIMIT 1; (Task: pg_039)
+- **[stage_metrics]** task_metrics::pg_039: {"planner_ms": 3074.74, "sql_generator_ms": 2392.05, "executor_repair_llm_ms": 2356.45, "executor_repair_attempts": 1.0, "executor_repair_ms": 2546.96} (Task: pg_039)
+- **[lote_id]** Lote A: 17 (Task: pg_040)
+- **[lote_id]** Lote B: 18 (Task: pg_040)
+- **[lote_id]** Lote C: 19 (Task: pg_040)
+- **[solved_sql]** task_sql::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 3258.76, "sql_generator_ms": 3972.71, "executor_repair_ms": 126.17} (Task: pg_040)
+- **[lote_id]** Lote A: 17 (Task: pg_041)
+- **[lote_id]** Lote B: 18 (Task: pg_041)
+- **[lote_id]** Lote C: 19 (Task: pg_041)
+- **[solved_sql]** task_sql::pg_041: question=Quais lotes têm mais de 50 registros? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+HAVING COUNT(m.id) > 50
+ORDER BY l.name; (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_041: {"planner_ms": 2636.2, "sql_generator_ms": 3172.4, "executor_repair_ms": 121.96} (Task: pg_041)
+- **[lote_id]** Lote A: 17 (Task: pg_042)
+- **[lote_id]** Lote B: 18 (Task: pg_042)
+- **[lote_id]** Lote C: 19 (Task: pg_042)
+- **[solved_sql]** task_sql::pg_042: question=Quais lotes têm valor médio acima de 100? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+HAVING AVG(m.value) > 100
+ORDER BY l.name; (Task: pg_042)
+- **[stage_metrics]** task_metrics::pg_042: {"planner_ms": 3231.1, "sql_generator_ms": 4051.73, "executor_repair_llm_ms": 2361.23, "executor_repair_attempts": 4.0, "executor_empty_accepted": 1.0, "executor_repair_ms": 9964.8} (Task: pg_042)
+- **[lote_id]** Lote A: 17 (Task: pg_043)
+- **[lote_id]** Lote B: 18 (Task: pg_043)
+- **[lote_id]** Lote C: 19 (Task: pg_043)
+- **[solved_sql]** task_sql::pg_043: question=Quais lotes nunca tiveram valor zero? || sql=SELECT DISTINCT l.name AS lote_name
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'IoFC / litro'
+  AND m.value != 0; (Task: pg_043)
+- **[stage_metrics]** task_metrics::pg_043: {"planner_ms": 3054.01, "sql_generator_ms": 4065.59, "executor_repair_ms": 135.06} (Task: pg_043)
+- **[lote_id]** Lote A: 17 (Task: pg_044)
+- **[lote_id]** Lote B: 18 (Task: pg_044)
+- **[lote_id]** Lote C: 19 (Task: pg_044)
+- **[solved_sql]** task_sql::pg_044: question=Para cada lote, qual foi o primeiro dia com registro? || sql=SELECT
+  l.name AS lote,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_044)
+- **[stage_metrics]** task_metrics::pg_044: {"planner_ms": 2750.14, "sql_generator_ms": 3640.77, "executor_repair_ms": 122.37} (Task: pg_044)
+- **[lote_id]** Lote A: 17 (Task: pg_045)
+- **[lote_id]** Lote B: 18 (Task: pg_045)
+- **[lote_id]** Lote C: 19 (Task: pg_045)
+- **[solved_sql]** task_sql::pg_045: question=Para cada lote, qual foi o último dia com registro? || sql=SELECT l.name AS lote, MAX(m.date_record) AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_045: {"planner_ms": 2504.68, "sql_generator_ms": 3076.55, "executor_repair_ms": 132.15} (Task: pg_045)
+- **[lote_id]** Lote A: 17 (Task: pg_046)
+- **[lote_id]** Lote B: 18 (Task: pg_046)
+- **[lote_id]** Lote C: 19 (Task: pg_046)
+- **[solved_sql]** task_sql::pg_046: question=Quais foram os 10 registros mais recentes da base de lotes? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC
+LIMIT 10; (Task: pg_046)
+- **[stage_metrics]** task_metrics::pg_046: {"planner_ms": 3122.16, "sql_generator_ms": 3401.02, "executor_repair_ms": 126.72} (Task: pg_046)
+- **[KPI ID]** fat: 104 (Task: pg_047)
+- **[KPI ID]** pro: 105 (Task: pg_047)
+- **[KPI ID]** preco_leite: 106 (Task: pg_047)
+- **[KPI ID]** Animais: N/A (Task: pg_047)
+- **[KPI ID]** Marmitas: N/A (Task: pg_047)
+- **[KPI ID]** Sobras: N/A (Task: pg_047)
+- **[KPI ID]** Peso Marmitas: N/A (Task: pg_047)
+- **[KPI ID]** Feed Cost: N/A (Task: pg_047)
+- **[KPI ID]** Consumo: N/A (Task: pg_047)
+- **[KPI ID]** consumo_medio: N/A (Task: pg_047)
+- **[KPI ID]** sobras_media: N/A (Task: pg_047)
+- **[KPI ID]** Sobras (%): N/A (Task: pg_047)
+- **[KPI ID]** DEL: N/A (Task: pg_047)
+- **[KPI ID]** Controle Leiteiro: N/A (Task: pg_047)
+- **[KPI ID]** Producao: N/A (Task: pg_047)
+- **[KPI ID]** Media_Producao: N/A (Task: pg_047)
+- **[KPI ID]** Feed Efficiency: N/A (Task: pg_047)
+- **[KPI ID]** Feed Efficiency Product: N/A (Task: pg_047)
+- **[KPI ID]** Consumo Dry Matter: N/A (Task: pg_047)
+- **[KPI ID]** Total Feed Cost: N/A (Task: pg_047)
+- **[KPI ID]** Cow Feed Cost: N/A (Task: pg_047)
+- **[KPI ID]** (%) Desperdicio/Lt: N/A (Task: pg_047)
+- **[KPI ID]** Desperdicio Faturamento: N/A (Task: pg_047)
+- **[KPI ID]** Desperdicio Faturamento por Vaca: N/A (Task: pg_047)
+- **[KPI ID]** IoFC / litro: N/A (Task: pg_047)
+- **[solved_sql]** task_sql::pg_047: question=Qual a mediana aproximada (percentil 50) de valor por lote? || sql=SELECT
+  l.name AS lote,
+  percentile_cont(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_047)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 3270.11, "sql_generator_ms": 2590.42, "executor_repair_ms": 128.22} (Task: pg_047)
+- **[lote_id]** Lote A: 17 (Task: pg_048)
+- **[lote_id]** Lote B: 18 (Task: pg_048)
+- **[lote_id]** Lote C: 19 (Task: pg_048)
+- **[solved_sql]** task_sql::pg_048: question=Qual lote apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_048)
+- **[stage_metrics]** task_metrics::pg_048: {"planner_ms": 3301.93, "sql_generator_ms": 4051.49, "executor_repair_ms": 133.63} (Task: pg_048)
+- **[lote_id]** Lote A: 17 (Task: pg_049)
+- **[lote_id]** Lote B: 18 (Task: pg_049)
+- **[lote_id]** Lote C: 19 (Task: pg_049)
+- **[solved_sql]** task_sql::pg_049: question=Qual lote apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_049)
+- **[stage_metrics]** task_metrics::pg_049: {"planner_ms": 2957.04, "sql_generator_ms": 3921.5, "executor_repair_ms": 124.72} (Task: pg_049)
+- **[lote_id]** Lote A: 17 (Task: pg_050)
+- **[lote_id]** Lote B: 18 (Task: pg_050)
+- **[lote_id]** Lote C: 19 (Task: pg_050)
+- **[solved_sql]** task_sql::pg_050: question=Qual foi o total de registros no ano de 2026 por lote? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_050)
+- **[stage_metrics]** task_metrics::pg_050: {"planner_ms": 3623.18, "sql_generator_ms": 3755.09, "executor_repair_ms": 124.44} (Task: pg_050)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value DESC 
+LIMIT 5; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2922.3, "sql_generator_ms": 5251.95, "executor_repair_llm_ms": 2229.33, "executor_repair_attempts": 2.0, "executor_repair_ms": 4578.01} (Task: pg_001)
+- **[KPI ID]** IoFC / litro: 106 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value ASC 
+LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 2880.0, "sql_generator_ms": 3186.13, "executor_repair_llm_ms": 2078.33, "executor_repair_attempts": 2.0, "executor_repair_ms": 4346.15} (Task: pg_002)
+- **[lote_id]** Lote A: 17 (Task: pg_003)
+- **[lote_id]** Lote B: 18 (Task: pg_003)
+- **[lote_id]** Lote C: 19 (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT 
+  k.name_kpi AS indicador,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3047.49, "sql_generator_ms": 3229.28, "executor_repair_llm_ms": 2079.49, "executor_repair_attempts": 2.0, "executor_repair_ms": 4409.21} (Task: pg_003)
+- **[KPI ID]** fat: 104 (Task: pg_004)
+- **[KPI ID]** pro: 105 (Task: pg_004)
+- **[KPI ID]** preco_leite: 106 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT
+  k.name_kpi AS indicador,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3161.29, "sql_generator_ms": 2380.55, "executor_repair_llm_ms": 2135.86, "executor_repair_attempts": 2.0, "executor_repair_ms": 4578.75} (Task: pg_004)
+- **[lote_id]** Lote A: 17 (Task: pg_005)
+- **[lote_id]** Lote B: 18 (Task: pg_005)
+- **[lote_id]** Lote C: 19 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 2795.41, "sql_generator_ms": 2403.75, "executor_repair_llm_ms": 2240.77, "executor_repair_attempts": 2.0, "executor_repair_ms": 4642.82} (Task: pg_005)
+- **[KPI ID]** Marmitas: 106 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 2770.49, "sql_generator_ms": 2451.13, "executor_repair_llm_ms": 2182.32, "executor_repair_attempts": 2.0, "executor_repair_ms": 4584.36} (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3373.07, "sql_generator_ms": 4428.93, "executor_repair_ms": 5159.05, "executor_repair_llm_ms": 2463.3, "executor_repair_attempts": 2.0} (Task: pg_007)
+- **[lote_id]** Lote A: 17 (Task: pg_008)
+- **[lote_id]** Lote B: 18 (Task: pg_008)
+- **[lote_id]** Lote C: 19 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Em quantos dias diferentes houve registros por indicador? || sql=SELECT
+  COUNT(DISTINCT m.date_record) AS dias_diferentes,
+  k.name_kpi AS indicador
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3064.18, "sql_generator_ms": 3488.32, "executor_repair_llm_ms": 2255.74, "executor_repair_attempts": 2.0, "executor_repair_ms": 4766.2} (Task: pg_008)
+- **[KPI ID]** fat: 104 (Task: pg_009)
+- **[KPI ID]** pro: 105 (Task: pg_009)
+- **[KPI ID]** preco_leite: 106 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT
+  k.name_kpi AS indicador,
+  AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi
+ORDER BY avg_value DESC
+LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 3024.89, "sql_generator_ms": 2466.01, "executor_repair_llm_ms": 2383.87, "executor_repair_attempts": 2.0, "executor_repair_ms": 4692.05} (Task: pg_009)
+- **[KPI ID]** IoFC / litro: 107 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3118.95, "sql_generator_ms": 4631.0, "executor_repair_llm_ms": 2083.03, "executor_repair_attempts": 2.0, "executor_repair_ms": 4380.27} (Task: pg_010)
+- **[lote_id]** Lote A: 17 (Task: pg_011)
+- **[lote_id]** Lote B: 18 (Task: pg_011)
+- **[lote_id]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT
+  k.name_kpi,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 2949.08, "sql_generator_ms": 3452.66, "executor_repair_llm_ms": 2123.78, "executor_repair_attempts": 2.0, "executor_repair_ms": 4638.55} (Task: pg_011)
+- **[lote_id]** Lote A: 17 (Task: pg_012)
+- **[farm_id]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quais indicadores tiveram registro no dia mais recente da base? || sql=WITH RankedRecords AS (
+  SELECT
+    k.name_kpi AS indicador,
+    m.date_record AS data_registro,
+    l.name AS lote,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY k.name_kpi ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  JOIN lote l ON l.id = m.lote_id
+)
+SELECT
+  indicador,
+  data_registro,
+  lote,
+  valor
+FROM RankedRecords
+WHERE rn = 1
+ORDER BY indicador; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2682.96, "sql_generator_ms": 3771.81, "executor_repair_llm_ms": 2722.13, "executor_repair_attempts": 2.0, "executor_repair_ms": 5712.04} (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3295.91, "sql_generator_ms": 2420.3, "executor_repair_llm_ms": 2208.77, "executor_repair_attempts": 2.0, "executor_repair_ms": 4618.64} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3136.6, "sql_generator_ms": 3529.17, "executor_repair_llm_ms": 2061.17, "executor_repair_attempts": 2.0, "executor_repair_ms": 4465.84} (Task: pg_014)
+- **[KPI ID]** fat: 104 (Task: pg_015)
+- **[KPI ID]** pro: 105 (Task: pg_015)
+- **[KPI ID]** preco_leite: 106 (Task: pg_015)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Farm ID]** Parousia: 1 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT
+  k.name_kpi,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3195.94, "sql_generator_ms": 3489.37, "executor_repair_llm_ms": 2137.89, "executor_repair_attempts": 2.0, "executor_repair_ms": 4456.0} (Task: pg_015)
+- **[lote_id]** Lote A: 17 (Task: pg_016)
+- **[lote_id]** Lote B: 18 (Task: pg_016)
+- **[lote_id]** Lote C: 19 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT 
+  k.name_kpi,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY 
+  k.name_kpi
+HAVING 
+  COUNT(m.id) > 50 ORDER BY 1; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2758.63, "sql_generator_ms": 3389.32, "executor_repair_llm_ms": 2109.52, "executor_repair_attempts": 2.0, "executor_repair_ms": 4573.27} (Task: pg_016)
+- **[lote_id]** Lote A: 17 (Task: pg_017)
+- **[farm_id]** Parousia: 1 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT m.id_kpi_mea, k.name_kpi, AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY m.id_kpi_mea, k.name_kpi
+HAVING AVG(m.value) > 100
+ORDER BY avg_value DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3038.3, "sql_generator_ms": 5097.16, "executor_repair_llm_ms": 2233.84, "executor_repair_attempts": 4.0, "executor_repair_ms": 9771.4} (Task: pg_017)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT k.name_kpi
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+AND m.value <> 0
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2911.2, "sql_generator_ms": 3193.92, "executor_repair_llm_ms": 2378.78, "executor_repair_attempts": 2.0, "executor_repair_ms": 5155.39} (Task: pg_018)
+- **[lote_id]** Lote A: 17 (Task: pg_019)
+- **[lote_id]** Lote B: 18 (Task: pg_019)
+- **[lote_id]** Lote C: 19 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT
+  k.name_kpi,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2833.01, "sql_generator_ms": 3284.67, "executor_repair_llm_ms": 2132.19, "executor_repair_attempts": 2.0, "executor_repair_ms": 4636.15} (Task: pg_019)
+- **[lote_id]** Lote A: 17 (Task: pg_020)
+- **[lote_id]** Lote B: 18 (Task: pg_020)
+- **[lote_id]** Lote C: 19 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.date_record) AS ultimo_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 2807.64, "sql_generator_ms": 3427.35, "executor_repair_llm_ms": 2154.19, "executor_repair_attempts": 2.0, "executor_repair_ms": 4558.57} (Task: pg_020)
+- **[lote_id]** Lote A: 17 (Task: pg_021)
+- **[farm_id]** Parousia: 1 (Task: pg_021)
+- **[solved_sql]** task_sql::pg_021: question=Quais foram os 10 registros mais recentes da base de indicadores? || sql=SELECT DISTINCT ON (m.lote_id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor,
+  k.name_kpi AS indicador
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+ORDER BY m.lote_id, m.date_record DESC
+LIMIT 10; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 3120.41, "sql_generator_ms": 4305.61, "executor_repair_llm_ms": 2581.68, "executor_repair_attempts": 2.0, "executor_repair_ms": 5341.12} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_022: question=Qual a mediana aproximada (percentil 50) de valor por indicador? || sql=SELECT
+  k.name_kpi,
+  percentile_cont(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana_aproximada
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 3053.59, "sql_generator_ms": 3756.39, "executor_repair_llm_ms": 2297.66, "executor_repair_attempts": 2.0, "executor_repair_ms": 4817.5} (Task: pg_022)
+- **[lote_id]** Lote A: 17 (Task: pg_023)
+- **[lote_id]** Lote B: 18 (Task: pg_023)
+- **[lote_id]** Lote C: 19 (Task: pg_023)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 3297.83, "sql_generator_ms": 3607.2, "executor_repair_llm_ms": 2174.35, "executor_repair_attempts": 2.0, "executor_repair_ms": 4618.96} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 3340.87, "sql_generator_ms": 4134.1, "executor_repair_llm_ms": 2131.5, "executor_repair_attempts": 2.0, "executor_repair_ms": 4680.66} (Task: pg_024)
+- **[lote_id]** Lote A: 17 (Task: pg_025)
+- **[lote_id]** Lote B: 18 (Task: pg_025)
+- **[lote_id]** Lote C: 19 (Task: pg_025)
+- **[solved_sql]** task_sql::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 3745.16, "sql_generator_ms": 2655.65, "executor_repair_llm_ms": 2431.2, "executor_repair_attempts": 2.0, "executor_repair_ms": 5124.03} (Task: pg_025)
+- **[lote_id]** Lote A: 17 (Task: pg_026)
+- **[lote_id]** Lote B: 18 (Task: pg_026)
+- **[lote_id]** Lote C: 19 (Task: pg_026)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 3123.16, "sql_generator_ms": 3931.58, "executor_repair_llm_ms": 2375.74, "executor_repair_attempts": 2.0, "executor_repair_ms": 5075.04} (Task: pg_026)
+- **[lote_id]** Lote A: 17 (Task: pg_027)
+- **[lote_id]** Lote B: 18 (Task: pg_027)
+- **[lote_id]** Lote C: 19 (Task: pg_027)
+- **[solved_sql]** task_sql::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  MIN(m.value) AS menor_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY menor_valor ASC
+LIMIT 1; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 3237.91, "sql_generator_ms": 3882.98, "executor_repair_llm_ms": 2319.77, "executor_repair_attempts": 2.0, "executor_repair_ms": 4854.71} (Task: pg_027)
+- **[lote_id]** Lote A: 17 (Task: pg_028)
+- **[lote_id]** Lote B: 18 (Task: pg_028)
+- **[lote_id]** Lote C: 19 (Task: pg_028)
+- **[solved_sql]** task_sql::pg_028: question=Quantos registros existem por lote? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY quantidade_registros DESC; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2820.18, "sql_generator_ms": 3023.62, "executor_repair_llm_ms": 2079.74, "executor_repair_attempts": 2.0, "executor_repair_ms": 4389.75} (Task: pg_028)
+- **[lote_id]** Lote A: 17 (Task: pg_029)
+- **[lote_id]** Lote B: 18 (Task: pg_029)
+- **[lote_id]** Lote C: 19 (Task: pg_029)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 3235.52, "sql_generator_ms": 2508.05, "executor_repair_llm_ms": 2296.4, "executor_repair_attempts": 2.0, "executor_repair_ms": 4790.98} (Task: pg_029)
+- **[lote_id]** Lote A: 17 (Task: pg_030)
+- **[lote_id]** Lote B: 18 (Task: pg_030)
+- **[lote_id]** Lote C: 19 (Task: pg_030)
+- **[solved_sql]** task_sql::pg_030: question=Quais são os 5 maiores valores registrados com lote e data? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 2969.87, "sql_generator_ms": 2458.03, "executor_repair_llm_ms": 2282.12, "executor_repair_attempts": 2.0, "executor_repair_ms": 4795.6} (Task: pg_030)
+- **[lote_id]** Lote A: 17 (Task: pg_031)
+- **[lote_id]** Lote B: 18 (Task: pg_031)
+- **[lote_id]** Lote C: 19 (Task: pg_031)
+- **[solved_sql]** task_sql::pg_031: question=Quais são os 5 menores valores registrados com lote e data? || sql=SELECT 
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_031)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 2972.51, "sql_generator_ms": 2514.75, "executor_repair_llm_ms": 2317.67, "executor_repair_attempts": 2.0, "executor_repair_ms": 4837.4} (Task: pg_031)
+- **[lote_id]** Lote A: 17 (Task: pg_032)
+- **[lote_id]** Lote B: 18 (Task: pg_032)
+- **[lote_id]** Lote C: 19 (Task: pg_032)
+- **[solved_sql]** task_sql::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[stage_metrics]** task_metrics::pg_032: {"planner_ms": 3031.32, "sql_generator_ms": 4004.09, "executor_repair_llm_ms": 2329.43, "executor_repair_attempts": 2.0, "executor_repair_ms": 4873.44} (Task: pg_032)
+- **[lote_id]** Lote A: 17 (Task: pg_033)
+- **[lote_id]** Lote B: 18 (Task: pg_033)
+- **[lote_id]** Lote C: 19 (Task: pg_033)
+- **[solved_sql]** task_sql::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT 
+  l.name AS lote,
+  COUNT(DISTINCT m.date_record) AS dias_diferentes
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_033)
+- **[stage_metrics]** task_metrics::pg_033: {"planner_ms": 3481.36, "sql_generator_ms": 5684.37, "executor_repair_llm_ms": 2323.1, "executor_repair_attempts": 2.0, "executor_repair_ms": 4812.63} (Task: pg_033)
+- **[lote_id]** Lote A: 17 (Task: pg_034)
+- **[lote_id]** Lote B: 18 (Task: pg_034)
+- **[lote_id]** Lote C: 19 (Task: pg_034)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor DESC
+LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 3095.55, "sql_generator_ms": 3868.6, "executor_repair_llm_ms": 2186.75, "executor_repair_attempts": 2.0, "executor_repair_ms": 4723.4} (Task: pg_034)
+- **[lote_id]** Lote A: 17 (Task: pg_035)
+- **[lote_id]** Lote B: 18 (Task: pg_035)
+- **[lote_id]** Lote C: 19 (Task: pg_035)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor ASC
+LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 3171.9, "sql_generator_ms": 3840.48, "executor_repair_llm_ms": 2262.21, "executor_repair_attempts": 2.0, "executor_repair_ms": 4797.98} (Task: pg_035)
+- **[lote_id]** Lote A: 17 (Task: pg_036)
+- **[lote_id]** Lote B: 18 (Task: pg_036)
+- **[lote_id]** Lote C: 19 (Task: pg_036)
+- **[solved_sql]** task_sql::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_036: {"planner_ms": 2838.21, "sql_generator_ms": 3147.81, "executor_repair_llm_ms": 2125.53, "executor_repair_attempts": 2.0, "executor_repair_ms": 4390.3} (Task: pg_036)
+- **[lote_id]** Lote A: 17 (Task: pg_037)
+- **[lote_id]** Lote B: 18 (Task: pg_037)
+- **[lote_id]** Lote C: 19 (Task: pg_037)
+- **[solved_sql]** task_sql::pg_037: question=Quais lotes tiveram registro no dia mais recente da base? || sql=WITH recent_records AS (
+  SELECT
+    l.id AS lote_id,
+    l.name AS lote,
+    m.date_record AS data,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY l.id ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN lote l ON l.id = m.lote_id
+  JOIN farm f ON f.id = m.farm_id
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+)
+SELECT
+  lote,
+  data,
+  valor
+FROM recent_records
+WHERE rn = 1
+ORDER BY lote; (Task: pg_037)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 2623.17, "sql_generator_ms": 3654.29, "executor_repair_llm_ms": 3054.05, "executor_repair_attempts": 2.0, "executor_repair_ms": 6156.39} (Task: pg_037)
+- **[stage_metrics]** task_metrics::pg_038: {"planner_ms": 3412.67, "sql_generator_ms": 3716.1, "executor_repair_llm_ms": 2543.7, "executor_repair_attempts": 2.0, "executor_repair_ms": 5098.34} (Task: pg_038)
+- **[solved_sql]** task_sql::pg_039: question=Qual o dia com menor número de registros na base de lotes? || sql=SELECT
+  m.date_record AS data,
+  l.name AS lote,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record, l.name
+ORDER BY num_registros ASC, m.date_record ASC
+LIMIT 1; (Task: pg_039)
+- **[stage_metrics]** task_metrics::pg_039: {"planner_ms": 3138.3, "sql_generator_ms": 2462.76, "executor_repair_llm_ms": 2445.49, "executor_repair_attempts": 2.0, "executor_repair_ms": 5125.52} (Task: pg_039)
+- **[lote_id]** Lote A: 17 (Task: pg_040)
+- **[lote_id]** Lote B: 18 (Task: pg_040)
+- **[lote_id]** Lote C: 19 (Task: pg_040)
+- **[solved_sql]** task_sql::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 3409.12, "sql_generator_ms": 4056.99, "executor_repair_llm_ms": 2394.26, "executor_repair_attempts": 2.0, "executor_repair_ms": 5013.93} (Task: pg_040)
+- **[lote_id]** Lote A: 17 (Task: pg_041)
+- **[lote_id]** Lote B: 18 (Task: pg_041)
+- **[lote_id]** Lote C: 19 (Task: pg_041)
+- **[solved_sql]** task_sql::pg_041: question=Quais lotes têm mais de 50 registros? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+HAVING COUNT(m.id) > 50
+ORDER BY l.name; (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_041: {"planner_ms": 2697.33, "sql_generator_ms": 3319.02, "executor_repair_llm_ms": 2117.24, "executor_repair_attempts": 2.0, "executor_repair_ms": 4556.58} (Task: pg_041)
+- **[lote_id]** Lote A: 17 (Task: pg_042)
+- **[lote_id]** Lote B: 18 (Task: pg_042)
+- **[lote_id]** Lote C: 19 (Task: pg_042)
+- **[solved_sql]** task_sql::pg_042: question=Quais lotes têm valor médio acima de 100? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+HAVING AVG(m.value) > 100
+ORDER BY l.name; (Task: pg_042)
+- **[stage_metrics]** task_metrics::pg_042: {"planner_ms": 3282.06, "sql_generator_ms": 4035.21, "executor_repair_llm_ms": 2330.84, "executor_repair_attempts": 4.0, "executor_empty_accepted": 1.0, "executor_repair_ms": 9880.43} (Task: pg_042)
+- **[lote_id]** Lote A: 17 (Task: pg_043)
+- **[lote_id]** Lote B: 18 (Task: pg_043)
+- **[lote_id]** Lote C: 19 (Task: pg_043)
+- **[solved_sql]** task_sql::pg_043: question=Quais lotes nunca tiveram valor zero? || sql=SELECT DISTINCT l.name AS lote_name
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'IoFC / litro'
+  AND m.value != 0; (Task: pg_043)
+- **[stage_metrics]** task_metrics::pg_043: {"planner_ms": 3041.47, "sql_generator_ms": 3922.65, "executor_repair_llm_ms": 2470.79, "executor_repair_attempts": 2.0, "executor_repair_ms": 5149.69} (Task: pg_043)
+- **[lote_id]** Lote A: 17 (Task: pg_044)
+- **[lote_id]** Lote B: 18 (Task: pg_044)
+- **[lote_id]** Lote C: 19 (Task: pg_044)
+- **[solved_sql]** task_sql::pg_044: question=Para cada lote, qual foi o primeiro dia com registro? || sql=SELECT
+  l.name AS lote,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_044)
+- **[stage_metrics]** task_metrics::pg_044: {"planner_ms": 2738.72, "sql_generator_ms": 3608.5, "executor_repair_llm_ms": 2049.6, "executor_repair_attempts": 2.0, "executor_repair_ms": 4473.63} (Task: pg_044)
+- **[lote_id]** Lote A: 17 (Task: pg_045)
+- **[lote_id]** Lote B: 18 (Task: pg_045)
+- **[lote_id]** Lote C: 19 (Task: pg_045)
+- **[solved_sql]** task_sql::pg_045: question=Para cada lote, qual foi o último dia com registro? || sql=SELECT l.name AS lote, MAX(m.date_record) AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_045: {"planner_ms": 2480.84, "sql_generator_ms": 3042.1, "executor_repair_llm_ms": 2053.28, "executor_repair_attempts": 2.0, "executor_repair_ms": 4388.2} (Task: pg_045)
+- **[lote_id]** Lote A: 17 (Task: pg_046)
+- **[lote_id]** Lote B: 18 (Task: pg_046)
+- **[lote_id]** Lote C: 19 (Task: pg_046)
+- **[solved_sql]** task_sql::pg_046: question=Quais foram os 10 registros mais recentes da base de lotes? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC
+LIMIT 10; (Task: pg_046)
+- **[stage_metrics]** task_metrics::pg_046: {"planner_ms": 3115.66, "sql_generator_ms": 3375.81, "executor_repair_llm_ms": 2180.98, "executor_repair_attempts": 2.0, "executor_repair_ms": 4468.66} (Task: pg_046)
+- **[KPI ID]** fat: 104 (Task: pg_047)
+- **[KPI ID]** pro: 105 (Task: pg_047)
+- **[KPI ID]** preco_leite: 106 (Task: pg_047)
+- **[KPI ID]** Animais: N/A (Task: pg_047)
+- **[KPI ID]** Marmitas: N/A (Task: pg_047)
+- **[KPI ID]** Sobras: N/A (Task: pg_047)
+- **[KPI ID]** Peso Marmitas: N/A (Task: pg_047)
+- **[KPI ID]** Feed Cost: N/A (Task: pg_047)
+- **[KPI ID]** Consumo: N/A (Task: pg_047)
+- **[KPI ID]** consumo_medio: N/A (Task: pg_047)
+- **[KPI ID]** sobras_media: N/A (Task: pg_047)
+- **[KPI ID]** Sobras (%): N/A (Task: pg_047)
+- **[KPI ID]** DEL: N/A (Task: pg_047)
+- **[KPI ID]** Controle Leiteiro: N/A (Task: pg_047)
+- **[KPI ID]** Producao: N/A (Task: pg_047)
+- **[KPI ID]** Media_Producao: N/A (Task: pg_047)
+- **[KPI ID]** Feed Efficiency: N/A (Task: pg_047)
+- **[KPI ID]** Feed Efficiency Product: N/A (Task: pg_047)
+- **[KPI ID]** Consumo Dry Matter: N/A (Task: pg_047)
+- **[KPI ID]** Total Feed Cost: N/A (Task: pg_047)
+- **[KPI ID]** Cow Feed Cost: N/A (Task: pg_047)
+- **[KPI ID]** (%) Desperdicio/Lt: N/A (Task: pg_047)
+- **[KPI ID]** Desperdicio Faturamento: N/A (Task: pg_047)
+- **[KPI ID]** Desperdicio Faturamento por Vaca: N/A (Task: pg_047)
+- **[KPI ID]** IoFC / litro: N/A (Task: pg_047)
+- **[solved_sql]** task_sql::pg_047: question=Qual a mediana aproximada (percentil 50) de valor por lote? || sql=SELECT
+  l.name AS lote,
+  percentile_cont(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_047)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 3247.32, "sql_generator_ms": 2613.8, "executor_repair_llm_ms": 2413.35, "executor_repair_attempts": 2.0, "executor_repair_ms": 4957.13} (Task: pg_047)
+- **[lote_id]** Lote A: 17 (Task: pg_048)
+- **[lote_id]** Lote B: 18 (Task: pg_048)
+- **[lote_id]** Lote C: 19 (Task: pg_048)
+- **[solved_sql]** task_sql::pg_048: question=Qual lote apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_048)
+- **[stage_metrics]** task_metrics::pg_048: {"planner_ms": 3351.02, "sql_generator_ms": 3938.84, "executor_repair_llm_ms": 2090.33, "executor_repair_attempts": 2.0, "executor_repair_ms": 4540.04} (Task: pg_048)
+- **[lote_id]** Lote A: 17 (Task: pg_049)
+- **[lote_id]** Lote B: 18 (Task: pg_049)
+- **[lote_id]** Lote C: 19 (Task: pg_049)
+- **[solved_sql]** task_sql::pg_049: question=Qual lote apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_049)
+- **[stage_metrics]** task_metrics::pg_049: {"planner_ms": 2961.84, "sql_generator_ms": 3891.75, "executor_repair_llm_ms": 2164.26, "executor_repair_attempts": 2.0, "executor_repair_ms": 4670.19} (Task: pg_049)
+- **[lote_id]** Lote A: 17 (Task: pg_050)
+- **[lote_id]** Lote B: 18 (Task: pg_050)
+- **[lote_id]** Lote C: 19 (Task: pg_050)
+- **[solved_sql]** task_sql::pg_050: question=Qual foi o total de registros no ano de 2026 por lote? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_050)
+- **[stage_metrics]** task_metrics::pg_050: {"planner_ms": 3656.72, "sql_generator_ms": 3730.48, "executor_repair_llm_ms": 2331.39, "executor_repair_attempts": 2.0, "executor_repair_ms": 5078.91} (Task: pg_050)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_001)
+- **[Date Range]** 2026-01-01: DATE '2026-01-01' (Task: pg_001)
+- **[Date Range]** 2027-01-01: DATE '2027-01-01' (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Mostre a produção total da fazenda em 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3598.12, "sql_generator_ms": 4098.55, "executor_repair_llm_ms": 2419.41, "executor_repair_attempts": 2.0, "executor_repair_ms": 131.57} (Task: pg_001)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_002)
+- **[Date Range]** 2026-01-01: DATE '2026-01-01' (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Mostre a produção total da fazenda em janeiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3459.97, "sql_generator_ms": 3690.4, "executor_repair_llm_ms": 2524.68, "executor_repair_attempts": 2.0, "executor_repair_ms": 126.09} (Task: pg_002)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_003)
+- **[Date Range]** 2026-02-01: DATE '2026-02-01' (Task: pg_003)
+- **[solved_sql]** task_sql::pg_003: question=Mostre a media de producao por lote na fazenda em fevereiro de 2026. || sql=SELECT 
+  l.name AS lote,
+  AVG(m.value) AS media_producao
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 4031.83, "sql_generator_ms": 4770.45, "executor_repair_ms": 126.32} (Task: pg_003)
+- **[KPI Mapping]** Producao: Controle Leiteiro (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Mostre a producao mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+ORDER BY l.id, m.date_record DESC; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3374.96, "sql_generator_ms": 4331.63, "executor_repair_ms": 126.89} (Task: pg_004)
+- **[kpi_id]** roi: 107 (Task: pg_005)
+- **[lote_id]** Lote A: 17 (Task: pg_005)
+- **[lote_id]** Lote B: 18 (Task: pg_005)
+- **[lote_id]** Lote C: 19 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Qual lote possui o menor retorno sobre o investimento no mês de maio de 2026? || sql=SELECT l.name AS lote, date_trunc('month', m.date_record)::date AS mes, AVG(m.value) AS roi_medio_lote FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea JOIN lote l ON l.id = m.lote_id WHERE k.name_kpi = 'roi' AND date_trunc('month', m.date_record)::date = (   SELECT date_trunc('month', m2.date_record)::date   FROM measure m2   JOIN kpi k2 ON k2.id = m2.id_kpi_mea   WHERE k2.name_kpi = 'roi'     AND m2.date_record >= DATE '2026-01-01'     AND m2.date_record < DATE '2027-01-01'   GROUP BY 1   ORDER BY AVG(m2.value) DESC   LIMIT 1 ) GROUP BY l.name, date_trunc('month', m.date_record)::date ORDER BY roi_medio_lote ASC LIMIT 1; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3798.08, "sql_generator_ms": 5195.34, "executor_repair_ms": 130.52} (Task: pg_005)
+- **[KPI]** Consumo: consumo_medio (Task: pg_006)
+- **[Date Range Start]** Fevereiro de 2026: 2026-02-01 (Task: pg_006)
+- **[Date Range End]** Fevereiro de 2026: 2026-03-01 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Qual lote teve a maior media de consumo na fazenda em fevereiro de 2026? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi IN ('consumo_medio', 'Consumo')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record
+ORDER BY valor_medio DESC, m.date_record DESC
+LIMIT 1; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3930.7, "sql_generator_ms": 6109.76, "executor_repair_ms": 127.18} (Task: pg_006)
+- **[KPI Mapping]** Feed Cost: custo médio diário em R$ com alimentação para cada animal (Task: pg_007)
+- **[Lote ID]** Lote A: 17 (Task: pg_007)
+- **[Lote ID]** Lote B: 18 (Task: pg_007)
+- **[Lote ID]** Lote C: 19 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual o custo com alimentação médio por lote na fazenda em janeiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS custo_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Feed Cost'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-02-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3915.92, "sql_generator_ms": 4784.76, "executor_repair_ms": 128.99} (Task: pg_007)
+- **[Lote ID]** Lote D: 20 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Mostre o dia em lactação mais recente do lote D da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote D'
+  AND k.name_kpi = 'DEL'
+ORDER BY l.id, m.date_record DESC; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3535.66, "sql_generator_ms": 4679.4, "executor_repair_ms": 124.33} (Task: pg_008)
+- **[KPI ID]** Feed Efficiency: 103 (Task: pg_009)
+- **[Lote ID]** Lote A: 17 (Task: pg_009)
+- **[Lote ID]** Lote B: 18 (Task: pg_009)
+- **[Lote ID]** Lote C: 19 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Mostre a eficiência alimentar média por lote na fazenda em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_alimentar
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Feed Efficiency'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name
+ORDER BY 2 DESC; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 3892.52, "sql_generator_ms": 2940.96, "executor_repair_ms": 112.73} (Task: pg_009)
+- **[Lote ID]** Lote C: 19 (Task: pg_010)
+- **[KPI ID]** Marmitas: 112 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual o consumo total de marmitas do lote C da fazenda em janeiro e fevereiro de 2026. || sql=SELECT
+  SUM(m.value) AS total_consumo
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE f.name = 'Parousia'
+  AND l.name = 'Lote C'
+  AND k.name_kpi = 'Marmitas'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 4183.99, "sql_generator_ms": 5400.52, "executor_repair_llm_ms": 2661.76, "executor_repair_attempts": 4.0, "executor_repair_ms": 122.03} (Task: pg_010)
+- **[KPI ID]** preco_leite: 106 (Task: pg_011)
+- **[Lote ID]** Lote A: 17 (Task: pg_011)
+- **[Lote ID]** Lote B: 18 (Task: pg_011)
+- **[Lote ID]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Mostre o preço pago por litro de leite mais recente de cada lote da fazenda. || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'preco_leite'
+ORDER BY l.id, m.date_record DESC; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 3436.7, "sql_generator_ms": 4469.09, "executor_repair_ms": 130.05} (Task: pg_011)
+- **[KPI ID]** vaca_mastite: 107 (Task: pg_012)
+- **[Farm ID]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Qual a quantidade de casos de mastite na fazenda no último mês? || sql=SELECT date_trunc('month', m.date_record)::date AS mes_referencia, SUM(m.value) AS valor_total FROM public.measure m JOIN public.kpi k ON k.id = m.id_kpi_mea WHERE date_trunc('month', m.date_record)::date = (   SELECT date_trunc('month', MAX(m2.date_record))::date   FROM public.measure m2   JOIN public.kpi k2 ON k2.id = m2.id_kpi_mea   WHERE 1=1 AND k2.name_kpi = 'vaca_mastite' ) AND k.name_kpi = 'vaca_mastite' GROUP BY 1; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 3660.42, "sql_generator_ms": 2727.14, "executor_repair_llm_ms": 2479.18, "executor_repair_attempts": 1.0, "executor_repair_ms": 2682.93} (Task: pg_012)
+- **[KPI ID]** fat: 104 (Task: pg_013)
+- **[KPI ID]** pro: 105 (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Mostre as medias de gordura e proteina por lote na fazenda em fevereiro de 2026. || sql=SELECT l.name AS lote, AVG(CASE WHEN k.name_kpi = 'fat' THEN m.value END) AS media_fat, AVG(CASE WHEN k.name_kpi = 'pro' THEN m.value END) AS media_pro 
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi IN ('fat', 'pro')
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name ORDER BY 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3909.66, "sql_generator_ms": 3358.44, "executor_repair_llm_ms": 2953.99, "executor_repair_attempts": 1.0, "executor_repair_ms": 3143.21} (Task: pg_013)
+- **[KPI ID]** Total Feed Cost: 106 (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_014)
+- **[Lote ID]** Lote B: 18 (Task: pg_014)
+- **[Lote ID]** Lote C: 19 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Liste os 3 maiores gastos com alimentação da fazenda em fevereiro de 2026. || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  SUM(m.value) AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Total Feed Cost'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'
+GROUP BY l.name, m.date_record
+ORDER BY valor DESC
+LIMIT 3; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3811.08, "sql_generator_ms": 2965.45, "executor_repair_ms": 131.63} (Task: pg_014)
+- **[Lote ID]** Lote A: 17 (Task: pg_015)
+- **[Lote ID]** Lote B: 18 (Task: pg_015)
+- **[KPI ID]** Producao: 106 (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual a diferenca da producao total entre Lote A e Lote B na fazenda em fevereiro de 2026? || sql=WITH lote_producao AS (
+  SELECT 
+    l.name AS lote,
+    SUM(m.value) AS total_producao
+  FROM measure m
+  JOIN farm f ON f.id = m.farm_id
+  JOIN lote l ON l.id = m.lote_id
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  WHERE k.name_kpi = 'Producao'
+    AND m.date_record >= DATE '2026-02-01'
+    AND m.date_record < DATE '2026-03-01'
+  GROUP BY l.name
+)
+SELECT 
+  (SELECT total_producao FROM lote_producao WHERE lote = 'Lote A') - 
+  (SELECT total_producao FROM lote_producao WHERE lote = 'Lote B') AS diferenca_producao ORDER BY 1; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4232.16, "sql_generator_ms": 7564.17, "executor_repair_llm_ms": 2926.18, "executor_repair_attempts": 2.0, "executor_repair_ms": 115.49} (Task: pg_015)
+- **[KPI ID]** Producao: 106 (Task: pg_016)
+- **[Lote ID]** Lote A: 17 (Task: pg_016)
+- **[Lote ID]** Lote B: 18 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quantos registros de producao de leite existem por lote na fazenda? || sql=SELECT 
+  f.name AS fazenda, 
+  l.name AS lote, 
+  COUNT(*) AS quantos_registros
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Producao'
+GROUP BY f.name, l.name
+ORDER BY f.name, l.name; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3601.5, "sql_generator_ms": 4232.38, "executor_repair_ms": 136.96} (Task: pg_016)
+- **[Lote ID]** Lote A: 17 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Qual a margem de lucro média do lote A nos primeiros 3 meses de 2026? || sql=SELECT
+  AVG(m.value) AS margem_lucro_media
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote A'
+  AND k.name_kpi LIKE 'iofc_litro_%'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2026-04-01'; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3984.34, "sql_generator_ms": 4847.87, "executor_repair_ms": 132.31} (Task: pg_017)
+- **[Lote ID]** Lote A: 17 (Task: pg_018)
+- **[Lote ID]** Lote B: 18 (Task: pg_018)
+- **[Lote ID]** Lote C: 19 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Qual lote possui o maior faturamento médio no ano de 2026? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS faturamento_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Receita do Leite'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY faturamento_medio DESC
+LIMIT 1; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 3820.85, "sql_generator_ms": 5530.17, "executor_repair_ms": 134.19} (Task: pg_018)
+- **[Lote ID]** Lote A: 17 (Task: pg_019)
+- **[Lote ID]** Lote B: 18 (Task: pg_019)
+- **[Lote ID]** Lote C: 19 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Qual lote possui o melhor resultado econômico na fazenda em 2026? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS total_economic_result
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC'
+  AND m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY total_economic_result DESC
+LIMIT 1; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 4040.46, "sql_generator_ms": 5542.03, "executor_repair_ms": 135.8} (Task: pg_019)
+- **[KPI ID]** preco_leite: 106 (Task: pg_020)
+- **[Lote ID]** Lote D: 20 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Qual o preço médio do leite no lote D em fevereiro de 2026? || sql=SELECT
+  AVG(m.value) AS preco_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE l.name = 'Lote D'
+  AND k.name_kpi = 'preco_leite'
+  AND m.date_record >= DATE '2026-02-01'
+  AND m.date_record < DATE '2026-03-01'; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 3704.22, "sql_generator_ms": 2851.59, "executor_repair_ms": 121.44} (Task: pg_020)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value DESC 
+LIMIT 5; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2952.9, "sql_generator_ms": 5705.29, "executor_repair_ms": 133.01} (Task: pg_001)
+- **[KPI ID]** IoFC / litro: 107 (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, m.value 
+FROM measure m 
+JOIN kpi k ON k.id = m.id_kpi_mea 
+WHERE k.name_kpi = 'IoFC / litro' 
+ORDER BY m.value ASC 
+LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3086.61, "sql_generator_ms": 3365.09, "executor_repair_ms": 110.31} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT 
+  k.name_kpi AS indicador,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 3168.67, "sql_generator_ms": 3412.59, "executor_repair_ms": 135.09} (Task: pg_003)
+- **[KPI ID]** fat: 104 (Task: pg_004)
+- **[KPI ID]** pro: 105 (Task: pg_004)
+- **[KPI ID]** preco_leite: 106 (Task: pg_004)
+- **[KPI ID]** Animais: 107 (Task: pg_004)
+- **[KPI ID]** Marmitas: 108 (Task: pg_004)
+- **[KPI ID]** Sobras: 109 (Task: pg_004)
+- **[KPI ID]** Peso Marmitas: 110 (Task: pg_004)
+- **[KPI ID]** Feed Cost: 111 (Task: pg_004)
+- **[KPI ID]** Consumo: 112 (Task: pg_004)
+- **[KPI ID]** consumo_medio: 113 (Task: pg_004)
+- **[KPI ID]** sobras_media: 114 (Task: pg_004)
+- **[KPI ID]** Sobras (%): 115 (Task: pg_004)
+- **[KPI ID]** DEL: 116 (Task: pg_004)
+- **[KPI ID]** Controle Leiteiro: 117 (Task: pg_004)
+- **[KPI ID]** Producao: 118 (Task: pg_004)
+- **[KPI ID]** Media_Producao: 119 (Task: pg_004)
+- **[KPI ID]** Feed Efficiency: 120 (Task: pg_004)
+- **[KPI ID]** Feed Efficiency Product: 121 (Task: pg_004)
+- **[KPI ID]** Consumo Dry Matter: 122 (Task: pg_004)
+- **[KPI ID]** Total Feed Cost: 123 (Task: pg_004)
+- **[KPI ID]** Cow Feed Cost: 124 (Task: pg_004)
+- **[KPI ID]** (%) Desperdicio/Lt: 125 (Task: pg_004)
+- **[KPI ID]** Desperdicio Faturamento: 126 (Task: pg_004)
+- **[KPI ID]** Desperdicio Faturamento por Vaca: 127 (Task: pg_004)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT
+  k.name_kpi AS metric,
+  AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 3176.48, "sql_generator_ms": 3528.41, "executor_repair_ms": 124.25} (Task: pg_004)
+- **[lote_id]** Lote A: 17 (Task: pg_005)
+- **[lote_id]** Lote B: 18 (Task: pg_005)
+- **[lote_id]** Lote C: 19 (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 2872.41, "sql_generator_ms": 2434.98, "executor_repair_ms": 122.23} (Task: pg_005)
+- **[KPI_ID]** Marmitas: 106 (Task: pg_006)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 2885.56, "sql_generator_ms": 2496.74, "executor_repair_ms": 132.62} (Task: pg_006)
+- **[KPI ID]** fat: 104 (Task: pg_007)
+- **[KPI ID]** pro: 105 (Task: pg_007)
+- **[KPI ID]** preco_leite: 106 (Task: pg_007)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 3401.41, "sql_generator_ms": 2740.83, "executor_repair_ms": 144.4} (Task: pg_007)
+- **[KPI_ID]** DEL: 104 (Task: pg_008)
+- **[solved_sql]** task_sql::pg_008: question=Em quantos dias diferentes houve registros por indicador? || sql=SELECT
+  COUNT(DISTINCT m.date_record) AS dias_diferentes
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+GROUP BY m.lote_id ORDER BY 1; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 3102.36, "sql_generator_ms": 3429.91, "executor_repair_ms": 124.77} (Task: pg_008)
+- **[lote_id]** Lote A: 17 (Task: pg_009)
+- **[farm_id]** Parousia: 1 (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT
+  k.name_kpi AS indicador,
+  AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi
+ORDER BY avg_value DESC
+LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 2986.41, "sql_generator_ms": 2498.93, "executor_repair_ms": 138.47} (Task: pg_009)
+- **[KPI ID]** IoFC / litro: 107 (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3058.96, "sql_generator_ms": 4548.88, "executor_repair_ms": 129.92} (Task: pg_010)
+- **[Lote ID]** Lote A: 17 (Task: pg_011)
+- **[Lote ID]** Lote B: 18 (Task: pg_011)
+- **[Lote ID]** Lote C: 19 (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT
+  k.name_kpi,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 2818.07, "sql_generator_ms": 3288.02, "executor_repair_ms": 119.65} (Task: pg_011)
+- **[lote_id]** Lote A: 17 (Task: pg_012)
+- **[farm_id]** Parousia: 1 (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quais indicadores tiveram registro no dia mais recente da base? || sql=WITH RankedRecords AS (
+  SELECT
+    k.name_kpi AS indicador,
+    m.date_record AS data_registro,
+    l.name AS lote,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY k.name_kpi ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  JOIN lote l ON l.id = m.lote_id
+)
+SELECT
+  indicador,
+  data_registro,
+  lote,
+  valor
+FROM RankedRecords
+WHERE rn = 1
+ORDER BY indicador; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2631.06, "sql_generator_ms": 3722.26, "executor_repair_llm_ms": 2681.96, "executor_repair_attempts": 1.0, "executor_repair_ms": 2884.12} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros DESC
+LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 3326.97, "sql_generator_ms": 3442.3, "executor_repair_ms": 120.98} (Task: pg_013)
+- **[lote_id]** Lote A: 17 (Task: pg_014)
+- **[lote_id]** Lote B: 18 (Task: pg_014)
+- **[lote_id]** Lote C: 19 (Task: pg_014)
+- **[solved_sql]** task_sql::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=SELECT
+  measure.date_record,
+  COUNT(*) AS num_records
+FROM measure JOIN kpi ON kpi.id = measure.id_kpi_mea
+WHERE kpi.name_kpi = 'Animais'
+GROUP BY measure.date_record
+ORDER BY num_records ASC
+LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 3051.53, "sql_generator_ms": 3451.56, "executor_repair_ms": 125.69} (Task: pg_014)
+- **[KPI ID]** fat: 104 (Task: pg_015)
+- **[KPI ID]** pro: 105 (Task: pg_015)
+- **[KPI ID]** preco_leite: 106 (Task: pg_015)
+- **[KPI ID]** Animais: N/A (Task: pg_015)
+- **[KPI ID]** Marmitas: N/A (Task: pg_015)
+- **[KPI ID]** Sobras: N/A (Task: pg_015)
+- **[KPI ID]** Peso Marmitas: N/A (Task: pg_015)
+- **[KPI ID]** Feed Cost: N/A (Task: pg_015)
+- **[KPI ID]** Consumo: N/A (Task: pg_015)
+- **[KPI ID]** consumo_medio: N/A (Task: pg_015)
+- **[KPI ID]** sobras_media: N/A (Task: pg_015)
+- **[KPI ID]** Sobras (%): N/A (Task: pg_015)
+- **[KPI ID]** DEL: N/A (Task: pg_015)
+- **[KPI ID]** Controle Leiteiro: N/A (Task: pg_015)
+- **[KPI ID]** Producao: N/A (Task: pg_015)
+- **[KPI ID]** Media_Producao: N/A (Task: pg_015)
+- **[KPI ID]** Feed Efficiency: N/A (Task: pg_015)
+- **[KPI ID]** Feed Efficiency Product: N/A (Task: pg_015)
+- **[KPI ID]** Consumo Dry Matter: N/A (Task: pg_015)
+- **[KPI ID]** Total Feed Cost: N/A (Task: pg_015)
+- **[KPI ID]** Cow Feed Cost: N/A (Task: pg_015)
+- **[KPI ID]** (%) Desperdicio/Lt: N/A (Task: pg_015)
+- **[KPI ID]** Desperdicio Faturamento: N/A (Task: pg_015)
+- **[KPI ID]** Desperdicio Faturamento por Vaca: N/A (Task: pg_015)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT
+  k.name_kpi,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 3156.58, "sql_generator_ms": 3637.55, "executor_repair_ms": 106.75} (Task: pg_015)
+- **[lote_id]** Lote A: 17 (Task: pg_016)
+- **[lote_id]** Lote B: 18 (Task: pg_016)
+- **[lote_id]** Lote C: 19 (Task: pg_016)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT 
+  k.name_kpi,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY 
+  k.name_kpi
+HAVING 
+  COUNT(m.id) > 50 ORDER BY 1; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2825.68, "sql_generator_ms": 3505.08, "executor_repair_ms": 145.19} (Task: pg_016)
+- **[KPI ID]** fat: 104 (Task: pg_017)
+- **[KPI ID]** pro: 105 (Task: pg_017)
+- **[KPI ID]** preco_leite: 106 (Task: pg_017)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT m.id_kpi_mea, k.name_kpi, AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY m.id_kpi_mea, k.name_kpi
+HAVING AVG(m.value) > 100
+ORDER BY avg_value DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3064.6, "sql_generator_ms": 5196.24, "executor_repair_llm_ms": 2292.0, "executor_repair_attempts": 2.0, "executor_repair_ms": 4989.41} (Task: pg_017)
+- **[lote_id]** Lote A: 17 (Task: pg_018)
+- **[lote_id]** Lote B: 18 (Task: pg_018)
+- **[lote_id]** Lote C: 19 (Task: pg_018)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT k.name_kpi
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+AND m.value <> 0
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2974.91, "sql_generator_ms": 3243.41, "executor_repair_ms": 136.19} (Task: pg_018)
+- **[lote_id]** Lote A: 17 (Task: pg_019)
+- **[lote_id]** Lote B: 18 (Task: pg_019)
+- **[lote_id]** Lote C: 19 (Task: pg_019)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT
+  k.name_kpi,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2828.89, "sql_generator_ms": 3360.03, "executor_repair_ms": 121.69} (Task: pg_019)
+- **[lote_id]** Lote A: 17 (Task: pg_020)
+- **[lote_id]** Lote B: 18 (Task: pg_020)
+- **[lote_id]** Lote C: 19 (Task: pg_020)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.date_record) AS ultimo_dia_registro
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 2866.63, "sql_generator_ms": 3421.74, "executor_repair_ms": 125.11} (Task: pg_020)
+- **[lote_id]** Lote A: 17 (Task: pg_021)
+- **[farm_id]** Parousia: 1 (Task: pg_021)
+- **[solved_sql]** task_sql::pg_021: question=Quais foram os 10 registros mais recentes da base de indicadores? || sql=SELECT DISTINCT ON (m.lote_id)
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+ORDER BY m.lote_id, m.date_record DESC
+LIMIT 10; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 3044.94, "sql_generator_ms": 4298.89, "executor_repair_ms": 112.37} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_022: question=Qual a mediana aproximada (percentil 50) de valor por indicador? || sql=SELECT
+  k.name_kpi,
+  percentile_cont(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana_aproximada
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 3117.21, "sql_generator_ms": 3766.21, "executor_repair_ms": 130.92} (Task: pg_022)
+- **[lote_id]** Lote A: 17 (Task: pg_023)
+- **[farm_id]** Parousia: 1 (Task: pg_023)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 3359.29, "sql_generator_ms": 3679.66, "executor_repair_ms": 132.69} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 3431.45, "sql_generator_ms": 4092.14, "executor_repair_ms": 142.75} (Task: pg_024)
+- **[lote_id]** Lote A: 17 (Task: pg_025)
+- **[lote_id]** Lote B: 18 (Task: pg_025)
+- **[lote_id]** Lote C: 19 (Task: pg_025)
+- **[solved_sql]** task_sql::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 3673.03, "sql_generator_ms": 2640.69, "executor_repair_ms": 105.86} (Task: pg_025)
+- **[lote_id]** Lote A: 17 (Task: pg_026)
+- **[lote_id]** Lote B: 18 (Task: pg_026)
+- **[lote_id]** Lote C: 19 (Task: pg_026)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY m.value DESC, m.date_record DESC
+LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 3160.83, "sql_generator_ms": 4047.81, "executor_repair_ms": 137.41} (Task: pg_026)
+- **[lote_id]** Lote A: 17 (Task: pg_027)
+- **[lote_id]** Lote B: 18 (Task: pg_027)
+- **[lote_id]** Lote C: 19 (Task: pg_027)
+- **[solved_sql]** task_sql::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT
+  l.name AS lote,
+  MIN(m.value) AS menor_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY menor_valor ASC
+LIMIT 1; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 3223.82, "sql_generator_ms": 3803.5, "executor_repair_ms": 116.43} (Task: pg_027)
+- **[lote_id]** Lote A: 17 (Task: pg_028)
+- **[lote_id]** Lote B: 18 (Task: pg_028)
+- **[lote_id]** Lote C: 19 (Task: pg_028)
+- **[solved_sql]** task_sql::pg_028: question=Quantos registros existem por lote? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY quantidade_registros DESC; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2839.19, "sql_generator_ms": 3174.8, "executor_repair_ms": 132.66} (Task: pg_028)
+- **[lote_id]** Lote A: 17 (Task: pg_029)
+- **[lote_id]** Lote B: 18 (Task: pg_029)
+- **[lote_id]** Lote C: 19 (Task: pg_029)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 3287.57, "sql_generator_ms": 2498.67, "executor_repair_ms": 118.18} (Task: pg_029)
+- **[lote_id]** Lote A: 17 (Task: pg_030)
+- **[lote_id]** Lote B: 18 (Task: pg_030)
+- **[lote_id]** Lote C: 19 (Task: pg_030)
+- **[solved_sql]** task_sql::pg_030: question=Quais são os 5 maiores valores registrados com lote e data? || sql=SELECT
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 2989.3, "sql_generator_ms": 2508.68, "executor_repair_ms": 125.19} (Task: pg_030)
+- **[lote_id]** Lote C: 19 (Task: pg_031)
+- **[lote_id]** Lote B: 18 (Task: pg_031)
+- **[lote_id]** Lote A: 17 (Task: pg_031)
+- **[solved_sql]** task_sql::pg_031: question=Quais são os 5 menores valores registrados com lote e data? || sql=SELECT 
+  l.name AS lote,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_031)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 3021.26, "sql_generator_ms": 2554.22, "executor_repair_ms": 117.07} (Task: pg_031)
+- **[lote_id]** Lote A: 17 (Task: pg_032)
+- **[lote_id]** Lote B: 18 (Task: pg_032)
+- **[lote_id]** Lote C: 19 (Task: pg_032)
+- **[solved_sql]** task_sql::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[stage_metrics]** task_metrics::pg_032: {"planner_ms": 3133.14, "sql_generator_ms": 4114.8, "executor_repair_ms": 128.34} (Task: pg_032)
+- **[lote_id]** Lote A: 17 (Task: pg_033)
+- **[lote_id]** Lote B: 18 (Task: pg_033)
+- **[lote_id]** Lote C: 19 (Task: pg_033)
+- **[solved_sql]** task_sql::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT 
+  l.name AS lote,
+  COUNT(DISTINCT m.date_record) AS dias_diferentes
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'DEL'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_033)
+- **[stage_metrics]** task_metrics::pg_033: {"planner_ms": 3579.37, "sql_generator_ms": 5791.94, "executor_repair_ms": 130.97} (Task: pg_033)
+- **[lote_id]** Lote A: 17 (Task: pg_034)
+- **[lote_id]** Lote B: 18 (Task: pg_034)
+- **[lote_id]** Lote C: 19 (Task: pg_034)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor DESC
+LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 3148.84, "sql_generator_ms": 3928.14, "executor_repair_ms": 122.98} (Task: pg_034)
+- **[lote_id]** Lote A: 17 (Task: pg_035)
+- **[lote_id]** Lote B: 18 (Task: pg_035)
+- **[lote_id]** Lote C: 19 (Task: pg_035)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY media_valor ASC
+LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 3210.01, "sql_generator_ms": 3959.59, "executor_repair_ms": 130.76} (Task: pg_035)
+- **[lote_id]** Lote A: 17 (Task: pg_036)
+- **[lote_id]** Lote B: 18 (Task: pg_036)
+- **[lote_id]** Lote C: 19 (Task: pg_036)
+- **[solved_sql]** task_sql::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS soma_total_valores
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_036: {"planner_ms": 2858.18, "sql_generator_ms": 3171.34, "executor_repair_ms": 126.53} (Task: pg_036)
+- **[lote_id]** Lote A: 17 (Task: pg_037)
+- **[lote_id]** Lote B: 18 (Task: pg_037)
+- **[lote_id]** Lote C: 19 (Task: pg_037)
+- **[solved_sql]** task_sql::pg_037: question=Quais lotes tiveram registro no dia mais recente da base? || sql=WITH recent_records AS (
+  SELECT
+    l.id AS lote_id,
+    l.name AS lote,
+    m.date_record AS data,
+    m.value AS valor,
+    ROW_NUMBER() OVER (PARTITION BY l.id ORDER BY m.date_record DESC) as rn
+  FROM measure m
+  JOIN lote l ON l.id = m.lote_id
+  JOIN farm f ON f.id = m.farm_id
+  JOIN kpi k ON k.id = m.id_kpi_mea
+  WHERE f.name = 'Parousia'
+  AND k.name_kpi = 'preco_leite'
+)
+SELECT
+  lote,
+  data,
+  valor
+FROM recent_records
+WHERE rn = 1
+ORDER BY lote; (Task: pg_037)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 2656.17, "sql_generator_ms": 3535.43, "executor_repair_llm_ms": 2995.27, "executor_repair_attempts": 2.0, "executor_repair_ms": 6029.65} (Task: pg_037)
+- **[solved_sql]** task_sql::pg_038: question=Qual o dia com maior número de registros na base de lotes? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros DESC
+LIMIT 1; (Task: pg_038)
+- **[stage_metrics]** task_metrics::pg_038: {"planner_ms": 3440.05, "sql_generator_ms": 3599.55, "executor_repair_ms": 128.78} (Task: pg_038)
+- **[KPI ID]** Animais: 104 (Task: pg_039)
+- **[solved_sql]** task_sql::pg_039: question=Qual o dia com menor número de registros na base de lotes? || sql=SELECT
+  m.date_record AS data,
+  COUNT(*) AS num_registros
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY num_registros ASC
+LIMIT 1; (Task: pg_039)
+- **[stage_metrics]** task_metrics::pg_039: {"planner_ms": 3455.57, "sql_generator_ms": 3577.12, "executor_repair_ms": 134.91} (Task: pg_039)
+- **[lote_id]** Lote A: 17 (Task: pg_040)
+- **[lote_id]** Lote B: 18 (Task: pg_040)
+- **[lote_id]** Lote C: 19 (Task: pg_040)
+- **[solved_sql]** task_sql::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 3395.45, "sql_generator_ms": 4089.46, "executor_repair_ms": 130.66} (Task: pg_040)
+- **[lote_id]** Lote A: 17 (Task: pg_041)
+- **[lote_id]** Lote B: 18 (Task: pg_041)
+- **[lote_id]** Lote C: 19 (Task: pg_041)
+- **[solved_sql]** task_sql::pg_041: question=Quais lotes têm mais de 50 registros? || sql=SELECT 
+  l.name AS lote,
+  COUNT(m.id) AS count_records
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+HAVING COUNT(m.id) > 50
+ORDER BY l.name; (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_041: {"planner_ms": 2761.36, "sql_generator_ms": 3385.04, "executor_repair_ms": 133.86} (Task: pg_041)
+- **[lote_id]** Lote A: 17 (Task: pg_042)
+- **[lote_id]** Lote B: 18 (Task: pg_042)
+- **[lote_id]** Lote C: 19 (Task: pg_042)
+- **[solved_sql]** task_sql::pg_042: question=Quais lotes têm valor médio acima de 100? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+HAVING AVG(m.value) > 100
+ORDER BY l.name; (Task: pg_042)
+- **[stage_metrics]** task_metrics::pg_042: {"planner_ms": 3362.87, "sql_generator_ms": 4212.99, "executor_repair_llm_ms": 2474.11, "executor_repair_attempts": 4.0, "executor_empty_accepted": 1.0, "executor_repair_ms": 10293.45} (Task: pg_042)
+- **[lote_id]** Lote A: 17 (Task: pg_043)
+- **[lote_id]** Lote B: 18 (Task: pg_043)
+- **[lote_id]** Lote C: 19 (Task: pg_043)
+- **[solved_sql]** task_sql::pg_043: question=Quais lotes nunca tiveram valor zero? || sql=SELECT DISTINCT l.name AS lote_name
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'IoFC / litro'
+  AND m.value != 0; (Task: pg_043)
+- **[stage_metrics]** task_metrics::pg_043: {"planner_ms": 3074.37, "sql_generator_ms": 4103.16, "executor_repair_ms": 125.27} (Task: pg_043)
+- **[lote_id]** Lote A: 17 (Task: pg_044)
+- **[lote_id]** Lote B: 18 (Task: pg_044)
+- **[lote_id]** Lote C: 19 (Task: pg_044)
+- **[solved_sql]** task_sql::pg_044: question=Para cada lote, qual foi o primeiro dia com registro? || sql=SELECT
+  l.name AS lote,
+  MIN(m.date_record) AS primeiro_dia_registro
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_044)
+- **[stage_metrics]** task_metrics::pg_044: {"planner_ms": 2723.1, "sql_generator_ms": 3695.6, "executor_repair_ms": 125.68} (Task: pg_044)
+- **[lote_id]** Lote A: 17 (Task: pg_045)
+- **[lote_id]** Lote B: 18 (Task: pg_045)
+- **[lote_id]** Lote C: 19 (Task: pg_045)
+- **[solved_sql]** task_sql::pg_045: question=Para cada lote, qual foi o último dia com registro? || sql=SELECT l.name AS lote, MAX(m.date_record) AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_045: {"planner_ms": 2556.66, "sql_generator_ms": 3141.33, "executor_repair_ms": 124.35} (Task: pg_045)
+- **[lote_id]** Lote A: 17 (Task: pg_046)
+- **[farm_id]** Parousia: 1 (Task: pg_046)
+- **[solved_sql]** task_sql::pg_046: question=Quais foram os 10 registros mais recentes da base de lotes? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+ORDER BY l.id, m.date_record DESC
+LIMIT 10; (Task: pg_046)
+- **[stage_metrics]** task_metrics::pg_046: {"planner_ms": 3180.71, "sql_generator_ms": 3502.66, "executor_repair_ms": 127.15} (Task: pg_046)
+- **[kpi_id]** fat: 104 (Task: pg_047)
+- **[kpi_id]** pro: 105 (Task: pg_047)
+- **[kpi_id]** preco_leite: 106 (Task: pg_047)
+- **[kpi_id]** Animais: 107 (Task: pg_047)
+- **[kpi_id]** Marmitas: 108 (Task: pg_047)
+- **[kpi_id]** Sobras: 109 (Task: pg_047)
+- **[kpi_id]** Peso Marmitas: 110 (Task: pg_047)
+- **[kpi_id]** Feed Cost: 111 (Task: pg_047)
+- **[kpi_id]** Consumo: 112 (Task: pg_047)
+- **[kpi_id]** consumo_medio: 113 (Task: pg_047)
+- **[kpi_id]** sobras_media: 114 (Task: pg_047)
+- **[kpi_id]** Sobras (%): 115 (Task: pg_047)
+- **[kpi_id]** DEL: 116 (Task: pg_047)
+- **[kpi_id]** Controle Leiteiro: 117 (Task: pg_047)
+- **[kpi_id]** Producao: 118 (Task: pg_047)
+- **[kpi_id]** Media_Producao: 119 (Task: pg_047)
+- **[kpi_id]** Feed Efficiency: 120 (Task: pg_047)
+- **[kpi_id]** Feed Efficiency Product: 121 (Task: pg_047)
+- **[kpi_id]** Consumo Dry Matter: 122 (Task: pg_047)
+- **[kpi_id]** Total Feed Cost: 123 (Task: pg_047)
+- **[kpi_id]** Cow Feed Cost: 124 (Task: pg_047)
+- **[kpi_id]** (%) Desperdicio/Lt: 125 (Task: pg_047)
+- **[kpi_id]** Desperdicio Faturamento: 126 (Task: pg_047)
+- **[kpi_id]** Desperdicio Faturamento por Vaca: 127 (Task: pg_047)
+- **[solved_sql]** task_sql::pg_047: question=Qual a mediana aproximada (percentil 50) de valor por lote? || sql=SELECT
+  l.name AS lote,
+  percentile_cont(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_047)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 3356.16, "sql_generator_ms": 2641.26, "executor_repair_ms": 135.48} (Task: pg_047)
+- **[lote_id]** Lote A: 17 (Task: pg_048)
+- **[lote_id]** Lote B: 18 (Task: pg_048)
+- **[lote_id]** Lote C: 19 (Task: pg_048)
+- **[solved_sql]** task_sql::pg_048: question=Qual lote apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_048)
+- **[stage_metrics]** task_metrics::pg_048: {"planner_ms": 3339.29, "sql_generator_ms": 4140.51, "executor_repair_ms": 139.64} (Task: pg_048)
+- **[lote_id]** Lote A: 17 (Task: pg_049)
+- **[lote_id]** Lote B: 18 (Task: pg_049)
+- **[lote_id]** Lote C: 19 (Task: pg_049)
+- **[solved_sql]** task_sql::pg_049: question=Qual lote apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_049)
+- **[stage_metrics]** task_metrics::pg_049: {"planner_ms": 3013.21, "sql_generator_ms": 3932.05, "executor_repair_ms": 134.52} (Task: pg_049)
+- **[lote_id]** Lote A: 17 (Task: pg_050)
+- **[lote_id]** Lote B: 18 (Task: pg_050)
+- **[lote_id]** Lote C: 19 (Task: pg_050)
+- **[solved_sql]** task_sql::pg_050: question=Qual foi o total de registros no ano de 2026 por lote? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_050)
+- **[stage_metrics]** task_metrics::pg_050: {"planner_ms": 3675.68, "sql_generator_ms": 3852.56, "executor_repair_ms": 124.2} (Task: pg_050)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) AS valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC / litro%'
+GROUP BY k.name_kpi
+ORDER BY valor DESC
+LIMIT 1; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2677.34, "sql_generator_ms": 4076.24, "executor_repair_ms": 126.21} (Task: pg_001)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT
+  k.name_kpi AS indicador,
+  MIN(m.value) AS valor_minimo
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 2684.37, "sql_generator_ms": 3219.58, "executor_repair_ms": 133.54} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS quantidade_registros
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 2452.64, "sql_generator_ms": 3057.8, "executor_repair_ms": 122.99} (Task: pg_003)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT k.name_kpi, AVG(m.value) AS valor_medio
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 2877.92, "sql_generator_ms": 3043.24, "executor_repair_llm_ms": 3930.16, "executor_repair_attempts": 1.0, "executor_repair_ms": 4064.44} (Task: pg_004)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT
+  k.name_kpi AS indicador,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3005.78, "sql_generator_ms": 3306.31, "executor_repair_ms": 131.51} (Task: pg_005)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 2731.35, "sql_generator_ms": 3097.36, "executor_repair_ms": 134.32} (Task: pg_006)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 2721.81, "sql_generator_ms": 4516.07, "executor_repair_ms": 118.83} (Task: pg_007)
+- **[solved_sql]** task_sql::pg_008: question=Em quantos dias diferentes houve registros por indicador? || sql=SELECT k.name_kpi, COUNT(DISTINCT m.date_record) AS dias_diferentes 
+FROM measure m 
+JOIN kpi k ON m.id_kpi_mea = k.id 
+GROUP BY k.name_kpi 
+ORDER BY k.name_kpi; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 2822.87, "sql_generator_ms": 3928.09, "executor_repair_llm_ms": 4070.55, "executor_repair_attempts": 1.0, "executor_repair_ms": 4219.93} (Task: pg_008)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY k.name_kpi ORDER BY media_valor DESC LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 2707.95, "sql_generator_ms": 4574.66, "executor_repair_ms": 122.06, "executor_repair_llm_ms": 3973.77, "executor_repair_attempts": 2.0} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT k.name_kpi, AVG(m.value) as avg_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY k.name_kpi ORDER BY avg_value ASC LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 2701.8, "sql_generator_ms": 4336.55, "executor_repair_ms": 135.43, "executor_repair_llm_ms": 4190.33, "executor_repair_attempts": 2.0} (Task: pg_010)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT k.name_kpi AS indicador, SUM(m.value) AS soma_total FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 2790.01, "sql_generator_ms": 3909.51, "executor_repair_ms": 126.31} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2666.34, "sql_generator_ms": 4333.56, "executor_repair_ms": 60.63} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT m.date_record, COUNT(*) AS registro_count FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%Animais%' GROUP BY m.date_record ORDER BY registro_count DESC LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 2631.51, "sql_generator_ms": 4365.15, "executor_repair_ms": 134.43} (Task: pg_013)
+- **[solved_sql]** task_sql::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=WITH animais_kpi AS (
+  SELECT id FROM kpi WHERE name_kpi = 'Animais'
+)
+SELECT
+  m.date_record AS data,
+  COUNT(*) AS registro_count
+FROM measure m
+JOIN animais_kpi ak ON m.id_kpi_mea = ak.id
+GROUP BY m.date_record
+ORDER BY registro_count ASC
+LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 2741.18, "sql_generator_ms": 4264.23, "executor_repair_llm_ms": 3955.5, "executor_repair_attempts": 1.0, "executor_repair_ms": 4144.94} (Task: pg_014)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT k.name_kpi, MAX(m.value) AS valor_maximo, MIN(m.value) AS valor_minimo FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 2947.72, "sql_generator_ms": 4082.18, "executor_repair_llm_ms": 3792.69, "executor_repair_attempts": 1.0, "executor_repair_ms": 3937.81} (Task: pg_015)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT 
+    k.name_kpi,
+    COUNT(*) AS record_count
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+HAVING COUNT(*) > 50
+ORDER BY record_count DESC; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2612.37, "sql_generator_ms": 3209.08, "executor_repair_ms": 131.94} (Task: pg_016)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi HAVING AVG(m.value) > 100 ORDER BY k.name_kpi; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 2888.72, "sql_generator_ms": 4872.83, "executor_repair_ms": 125.55} (Task: pg_017)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT k.name_kpi AS indicador FROM kpi k LEFT JOIN measure m ON k.id = m.id_kpi_mea AND m.value = 0 WHERE m.id_kpi_mea IS NULL ORDER BY k.name_kpi; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2655.03, "sql_generator_ms": 5333.77, "executor_repair_ms": 133.24} (Task: pg_018)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT k.name_kpi, MIN(m.date_record) AS first_day
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2611.96, "sql_generator_ms": 3558.9, "executor_repair_ms": 145.34} (Task: pg_019)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT k.name_kpi, MAX(m.date_record) AS last_record_date FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 2574.96, "sql_generator_ms": 3821.94, "executor_repair_ms": 112.69} (Task: pg_020)
+- **[solved_sql]** task_sql::pg_021: question=Quais foram os 10 registros mais recentes da base de indicadores? || sql=SELECT
+  m.date_record AS data,
+  k.name_kpi AS indicador,
+  l.name AS lote,
+  f.name AS fazenda,
+  m.value AS valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+JOIN lote l ON m.lote_id = l.id
+JOIN farm f ON m.farm_id = f.id
+ORDER BY m.date_record DESC
+LIMIT 10; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 3107.2, "sql_generator_ms": 4331.03, "executor_repair_ms": 128.55} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_022: question=Qual a mediana aproximada (percentil 50) de valor por indicador? || sql=SELECT
+  PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'IoFC / litro'; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 2814.03, "sql_generator_ms": 5497.31, "executor_repair_ms": 127.18} (Task: pg_022)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY amplitude DESC LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 2649.93, "sql_generator_ms": 4447.55, "executor_repair_ms": 129.41} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi, MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 2664.56, "sql_generator_ms": 3843.48, "executor_repair_ms": 133.28} (Task: pg_024)
+- **[solved_sql]** task_sql::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 2784.77, "sql_generator_ms": 4624.82, "executor_repair_llm_ms": 4281.53, "executor_repair_attempts": 2.0, "executor_repair_ms": 7314.87} (Task: pg_025)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT l.name AS lote, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' ORDER BY m.value DESC LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 2813.84, "sql_generator_ms": 4811.15, "executor_repair_ms": 116.06} (Task: pg_026)
+- **[solved_sql]** task_sql::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT l.name FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' ORDER BY m.value ASC LIMIT 1; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 2769.48, "sql_generator_ms": 4964.27, "executor_repair_ms": 137.0} (Task: pg_027)
+- **[solved_sql]** task_sql::pg_028: question=Quantos registros existem por lote? || sql=SELECT l.name, COUNT(*) as record_count
+FROM measure m
+JOIN lote l ON m.lote_id = l.id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2571.25, "sql_generator_ms": 3504.94, "executor_repair_llm_ms": 4423.32, "executor_repair_attempts": 2.0, "executor_repair_ms": 7300.38} (Task: pg_028)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT l.name AS lote, AVG(m.value) AS valor_medio FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 2788.61, "sql_generator_ms": 4612.06, "executor_repair_ms": 123.41} (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 2863.93, "sql_generator_ms": 2778.2, "executor_repair_ms": 57.94} (Task: pg_030)
+- **[solved_sql]** task_sql::pg_031: question=Quais são os 5 menores valores registrados com lote e data? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'Marmitas' ORDER BY m.value ASC LIMIT 5; (Task: pg_031)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 2809.91, "sql_generator_ms": 4292.71, "executor_repair_ms": 117.92} (Task: pg_031)
+- **[solved_sql]** task_sql::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id) l.name AS lote, m.value AS valor, m.date_record AS data FROM measure m JOIN farm f ON f.id = m.farm_id JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[stage_metrics]** task_metrics::pg_032: {"planner_ms": 2658.86, "sql_generator_ms": 4514.98, "executor_repair_ms": 124.13} (Task: pg_032)
+- **[solved_sql]** task_sql::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT l.name, COUNT(DISTINCT m.date_record) AS dias_registrados
+FROM measure m
+JOIN lote l ON m.lote_id = l.id
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'DEL'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_033)
+- **[stage_metrics]** task_metrics::pg_033: {"planner_ms": 2743.22, "sql_generator_ms": 5602.51, "executor_repair_llm_ms": 4049.06, "executor_repair_attempts": 1.0, "executor_repair_ms": 4226.14} (Task: pg_033)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT l.name, AVG(m.value) as avg_value FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY avg_value DESC LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 2893.92, "sql_generator_ms": 4674.54, "executor_repair_ms": 115.03} (Task: pg_034)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT l.name, AVG(m.value) AS media_valor FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY media_valor ASC LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 2882.51, "sql_generator_ms": 4400.13, "executor_repair_ms": 128.96} (Task: pg_035)
+- **[solved_sql]** task_sql::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT l.name AS lote, SUM(m.value) AS total_valor 
+FROM measure m 
+JOIN lote l ON l.id = m.lote_id 
+GROUP BY l.name 
+ORDER BY l.name; (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_036: {"planner_ms": 2631.31, "sql_generator_ms": 2785.85, "executor_repair_llm_ms": 3761.31, "executor_repair_attempts": 1.0, "executor_repair_ms": 3946.63} (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 2511.81, "sql_generator_ms": 4473.04, "executor_repair_ms": 55.7} (Task: pg_037)
+- **[solved_sql]** task_sql::pg_038: question=Qual o dia com maior número de registros na base de lotes? || sql=SELECT m.date_record FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'Animais' GROUP BY m.date_record ORDER BY COUNT(*) DESC LIMIT 1; (Task: pg_038)
+- **[stage_metrics]** task_metrics::pg_038: {"planner_ms": 2697.27, "sql_generator_ms": 4495.01, "executor_repair_ms": 120.34} (Task: pg_038)
+- **[solved_sql]** task_sql::pg_039: question=Qual o dia com menor número de registros na base de lotes? || sql=SELECT
+  m.date_record AS dia
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY COUNT(m.id) ASC
+LIMIT 1; (Task: pg_039)
+- **[stage_metrics]** task_metrics::pg_039: {"planner_ms": 2850.58, "sql_generator_ms": 4267.35, "executor_repair_ms": 123.36} (Task: pg_039)
+- **[solved_sql]** task_sql::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT l.name AS lote, MAX(m.value) AS max_value, MIN(m.value) AS min_value FROM measure m JOIN farm f ON f.id = m.farm_id JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 2795.37, "sql_generator_ms": 4382.1, "executor_repair_ms": 125.31} (Task: pg_040)
+- **[solved_sql]** task_sql::pg_041: question=Quais lotes têm mais de 50 registros? || sql=SELECT l.name, COUNT(m.id) AS record_count FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name HAVING COUNT(m.id) > 50 ORDER BY l.name; (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_041: {"planner_ms": 2564.71, "sql_generator_ms": 3837.26, "executor_repair_ms": 126.81} (Task: pg_041)
+- **[solved_sql]** task_sql::pg_042: question=Quais lotes têm valor médio acima de 100? || sql=SELECT l.name, AVG(m.value) AS valor_medio FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id JOIN lote l ON m.lote_id = l.id WHERE k.name_kpi = 'IoFC / litro' AND m.value IS NOT NULL GROUP BY l.name HAVING AVG(m.value) > 100 ORDER BY valor_medio DESC; (Task: pg_042)
+- **[stage_metrics]** task_metrics::pg_042: {"planner_ms": 2952.09, "sql_generator_ms": 4641.78, "executor_repair_llm_ms": 3429.44, "executor_repair_attempts": 4.0, "executor_empty_accepted": 1.0, "executor_repair_ms": 22087.1} (Task: pg_042)
+- **[stage_metrics]** task_metrics::pg_043: {"planner_ms": 2592.19, "sql_generator_ms": 5049.91, "executor_repair_ms": 61.01} (Task: pg_043)
+- **[solved_sql]** task_sql::pg_044: question=Para cada lote, qual foi o primeiro dia com registro? || sql=SELECT l.name, MIN(m.date_record) as first_day FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name; (Task: pg_044)
+- **[stage_metrics]** task_metrics::pg_044: {"planner_ms": 2579.34, "sql_generator_ms": 3811.92, "executor_repair_ms": 123.8} (Task: pg_044)
+- **[solved_sql]** task_sql::pg_045: question=Para cada lote, qual foi o último dia com registro? || sql=SELECT l.name, MAX(m.date_record) AS last_day FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name; (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_045: {"planner_ms": 2588.68, "sql_generator_ms": 3724.89, "executor_repair_ms": 129.91} (Task: pg_045)
+- **[solved_sql]** task_sql::pg_046: question=Quais foram os 10 registros mais recentes da base de lotes? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+ORDER BY l.id, m.date_record DESC
+LIMIT 10; (Task: pg_046)
+- **[stage_metrics]** task_metrics::pg_046: {"planner_ms": 2860.7, "sql_generator_ms": 3409.71, "executor_repair_ms": 133.28} (Task: pg_046)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 2848.06, "sql_generator_ms": 3253.23, "executor_repair_ms": 57.8} (Task: pg_047)
+- **[solved_sql]** task_sql::pg_048: question=Qual lote apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT l.name AS lote, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'Producao' GROUP BY l.name ORDER BY amplitude DESC LIMIT 1; (Task: pg_048)
+- **[stage_metrics]** task_metrics::pg_048: {"planner_ms": 2868.36, "sql_generator_ms": 4215.0, "executor_repair_ms": 122.48} (Task: pg_048)
+- **[solved_sql]** task_sql::pg_049: question=Qual lote apresenta a menor amplitude (máximo menos mínimo)? || sql=WITH amplitude_by_lote AS (
+  SELECT 
+    l.name AS lote_name, 
+    MAX(m.value) - MIN(m.value) AS amplitude 
+  FROM measure m 
+  JOIN kpi k ON m.id_kpi_mea = k.id 
+  JOIN lote l ON m.lote_id = l.id 
+  WHERE k.name_kpi = 'Producao' 
+  GROUP BY l.name
+) 
+SELECT 
+  lote_name, 
+  amplitude 
+FROM amplitude_by_lote 
+ORDER BY amplitude ASC 
+LIMIT 1; (Task: pg_049)
+- **[stage_metrics]** task_metrics::pg_049: {"planner_ms": 2871.8, "sql_generator_ms": 5480.87, "executor_repair_llm_ms": 4158.22, "executor_repair_attempts": 1.0, "executor_repair_ms": 4343.89} (Task: pg_049)
+- **[solved_sql]** task_sql::pg_050: question=Qual foi o total de registros no ano de 2026 por lote? || sql=SELECT 
+  l.name,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_050)
+- **[stage_metrics]** task_metrics::pg_050: {"planner_ms": 2769.16, "sql_generator_ms": 3514.45, "executor_repair_ms": 126.27} (Task: pg_050)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) AS valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+GROUP BY k.name_kpi
+ORDER BY valor DESC
+LIMIT 1; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2774.62, "sql_generator_ms": 4255.41, "executor_repair_ms": 114.19} (Task: pg_001)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, MIN(m.value) as min_value
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+GROUP BY k.name_kpi
+ORDER BY min_value ASC
+LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 2704.46, "sql_generator_ms": 4582.36, "executor_repair_ms": 154.43} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS quantidade_registros
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 2450.11, "sql_generator_ms": 3060.67, "executor_repair_ms": 120.51} (Task: pg_003)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT k.name_kpi, AVG(m.value) AS valor_medio
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 2927.28, "sql_generator_ms": 3107.49, "executor_repair_llm_ms": 3928.7, "executor_repair_attempts": 1.0, "executor_repair_ms": 4059.46} (Task: pg_004)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT
+  k.name_kpi AS indicador,
+  m.date_record AS data,
+  m.value AS valor
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value DESC
+LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 2994.14, "sql_generator_ms": 3346.86, "executor_repair_ms": 126.11} (Task: pg_005)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT
+  m.value AS valor,
+  k.name_kpi AS indicador,
+  m.date_record AS data
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'Marmitas'
+ORDER BY m.value ASC
+LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 2767.38, "sql_generator_ms": 3098.7, "executor_repair_ms": 128.93} (Task: pg_006)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 2724.18, "sql_generator_ms": 4460.36, "executor_repair_ms": 121.94} (Task: pg_007)
+- **[solved_sql]** task_sql::pg_008: question=Em quantos dias diferentes houve registros por indicador? || sql=SELECT k.name_kpi, COUNT(DISTINCT m.date_record) AS dias_diferentes 
+FROM measure m 
+JOIN kpi k ON m.id_kpi_mea = k.id 
+GROUP BY k.name_kpi 
+ORDER BY k.name_kpi; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 2784.59, "sql_generator_ms": 3815.42, "executor_repair_llm_ms": 4067.24, "executor_repair_attempts": 1.0, "executor_repair_ms": 4198.92} (Task: pg_008)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY media_valor DESC LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 2862.48, "sql_generator_ms": 4320.04, "executor_repair_ms": 125.8} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT k.name_kpi, AVG(m.value) AS media_valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+GROUP BY k.name_kpi
+ORDER BY AVG(m.value) ASC
+LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 2827.42, "sql_generator_ms": 4543.86, "executor_repair_ms": 126.38} (Task: pg_010)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT k.name_kpi AS indicador, SUM(m.value) AS soma_total FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 2786.94, "sql_generator_ms": 3888.94, "executor_repair_ms": 130.97} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2543.58, "sql_generator_ms": 4713.52, "executor_repair_ms": 58.5, "executor_repair_llm_ms": 3207.87, "executor_repair_attempts": 2.0} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT date_record
+FROM measure
+GROUP BY date_record
+ORDER BY COUNT(*) DESC
+LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 2699.95, "sql_generator_ms": 3162.89, "executor_repair_ms": 131.88} (Task: pg_013)
+- **[solved_sql]** task_sql::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=WITH animais_kpi AS (
+  SELECT id FROM kpi WHERE name_kpi = 'Animais'
+)
+SELECT
+  m.date_record AS data,
+  COUNT(*) AS registro_count
+FROM measure m
+JOIN animais_kpi ak ON m.id_kpi_mea = ak.id
+GROUP BY m.date_record
+ORDER BY registro_count ASC
+LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 2766.19, "sql_generator_ms": 4223.83, "executor_repair_llm_ms": 3917.89, "executor_repair_attempts": 1.0, "executor_repair_ms": 4110.73} (Task: pg_014)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT k.name_kpi, MAX(m.value) AS valor_maximo, MIN(m.value) AS valor_minimo FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 2968.07, "sql_generator_ms": 4002.07, "executor_repair_llm_ms": 3763.98, "executor_repair_attempts": 1.0, "executor_repair_ms": 3902.04} (Task: pg_015)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT 
+    k.name_kpi,
+    COUNT(*) AS record_count
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+HAVING COUNT(*) > 50
+ORDER BY record_count DESC; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2619.61, "sql_generator_ms": 3294.73, "executor_repair_ms": 128.16} (Task: pg_016)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi HAVING AVG(m.value) > 100 ORDER BY k.name_kpi; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 2926.4, "sql_generator_ms": 4888.43, "executor_repair_ms": 122.19} (Task: pg_017)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT k.name_kpi AS indicador FROM kpi k LEFT JOIN measure m ON k.id = m.id_kpi_mea AND m.value = 0 WHERE m.id_kpi_mea IS NULL ORDER BY k.name_kpi; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2714.21, "sql_generator_ms": 5380.17, "executor_repair_ms": 125.01} (Task: pg_018)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT k.name_kpi, MIN(m.date_record) AS first_day
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2581.57, "sql_generator_ms": 3563.89, "executor_repair_ms": 127.53} (Task: pg_019)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT k.name_kpi, MAX(m.date_record) AS last_record_date FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 2565.8, "sql_generator_ms": 3796.84, "executor_repair_ms": 135.14} (Task: pg_020)
+- **[solved_sql]** task_sql::pg_021: question=Quais foram os 10 registros mais recentes da base de indicadores? || sql=SELECT
+  m.date_record AS data,
+  k.name_kpi AS indicador,
+  l.name AS lote,
+  f.name AS fazenda,
+  m.value AS valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+JOIN lote l ON m.lote_id = l.id
+JOIN farm f ON m.farm_id = f.id
+ORDER BY m.date_record DESC
+LIMIT 10; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 3132.58, "sql_generator_ms": 4422.67, "executor_repair_ms": 124.83} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_022: question=Qual a mediana aproximada (percentil 50) de valor por indicador? || sql=SELECT
+  PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'IoFC / litro'; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 2835.32, "sql_generator_ms": 5354.62, "executor_repair_ms": 114.88} (Task: pg_022)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY amplitude DESC LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 2656.96, "sql_generator_ms": 4519.94, "executor_repair_ms": 134.13} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi, MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 2617.99, "sql_generator_ms": 3843.43, "executor_repair_ms": 128.0} (Task: pg_024)
+- **[solved_sql]** task_sql::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 2801.63, "sql_generator_ms": 4675.68, "executor_repair_llm_ms": 4278.94, "executor_repair_attempts": 2.0, "executor_repair_ms": 7292.37} (Task: pg_025)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT l.name AS lote, m.value AS valor
+FROM measure m
+JOIN lote l ON m.lote_id = l.id
+WHERE m.id_kpi_mea = 113
+ORDER BY m.value DESC
+LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 2883.36, "sql_generator_ms": 4783.67, "executor_repair_ms": 126.94} (Task: pg_026)
+- **[solved_sql]** task_sql::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT l.name FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' ORDER BY m.value ASC LIMIT 1; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 2773.44, "sql_generator_ms": 4965.53, "executor_repair_ms": 128.06} (Task: pg_027)
+- **[solved_sql]** task_sql::pg_028: question=Quantos registros existem por lote? || sql=SELECT l.name, COUNT(*) as record_count
+FROM measure m
+JOIN lote l ON m.lote_id = l.id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2557.77, "sql_generator_ms": 3552.5, "executor_repair_llm_ms": 4367.0, "executor_repair_attempts": 2.0, "executor_repair_ms": 7233.23} (Task: pg_028)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi IN ('IoFC', 'litro')
+  AND m.value IS NOT NULL
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 3052.19, "sql_generator_ms": 3405.39, "executor_repair_ms": 114.85} (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 2842.22, "sql_generator_ms": 2651.32, "executor_repair_ms": 57.04} (Task: pg_030)
+- **[solved_sql]** task_sql::pg_031: question=Quais são os 5 menores valores registrados com lote e data? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'Marmitas' ORDER BY m.value ASC LIMIT 5; (Task: pg_031)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 2763.88, "sql_generator_ms": 4230.25, "executor_repair_ms": 122.98} (Task: pg_031)
+- **[solved_sql]** task_sql::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id) l.name AS lote, m.value AS valor, m.date_record AS data FROM measure m JOIN farm f ON f.id = m.farm_id JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[stage_metrics]** task_metrics::pg_032: {"planner_ms": 2696.11, "sql_generator_ms": 4578.27, "executor_repair_ms": 123.21} (Task: pg_032)
+- **[solved_sql]** task_sql::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT l.name, COUNT(DISTINCT m.date_record) AS dias_registrados
+FROM measure m
+JOIN lote l ON m.lote_id = l.id
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'DEL'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_033)
+- **[stage_metrics]** task_metrics::pg_033: {"planner_ms": 2739.69, "sql_generator_ms": 5691.82, "executor_repair_llm_ms": 4187.21, "executor_repair_attempts": 1.0, "executor_repair_ms": 4355.08} (Task: pg_033)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT l.name, AVG(m.value) as avg_value FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY avg_value DESC LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 2899.88, "sql_generator_ms": 4621.03, "executor_repair_ms": 128.17} (Task: pg_034)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT l.name, AVG(m.value) as avg_value FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi IN ('IoFC', 'litro') GROUP BY l.name ORDER BY avg_value ASC LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 2829.07, "sql_generator_ms": 4513.27, "executor_repair_ms": 123.57} (Task: pg_035)
+- **[solved_sql]** task_sql::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT l.name AS lote, SUM(m.value) AS total_valor 
+FROM measure m 
+JOIN lote l ON l.id = m.lote_id 
+GROUP BY l.name 
+ORDER BY l.name; (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_036: {"planner_ms": 2619.53, "sql_generator_ms": 2790.17, "executor_repair_llm_ms": 3732.81, "executor_repair_attempts": 1.0, "executor_repair_ms": 3929.43} (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 2474.09, "sql_generator_ms": 4491.95, "executor_repair_ms": 62.25} (Task: pg_037)
+- **[solved_sql]** task_sql::pg_038: question=Qual o dia com maior número de registros na base de lotes? || sql=SELECT date_record
+FROM measure
+GROUP BY date_record
+ORDER BY COUNT(*) DESC
+LIMIT 1; (Task: pg_038)
+- **[stage_metrics]** task_metrics::pg_038: {"planner_ms": 2832.8, "sql_generator_ms": 3142.95, "executor_repair_ms": 128.21} (Task: pg_038)
+- **[solved_sql]** task_sql::pg_039: question=Qual o dia com menor número de registros na base de lotes? || sql=SELECT
+  m.date_record AS dia
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY COUNT(m.id) ASC
+LIMIT 1; (Task: pg_039)
+- **[stage_metrics]** task_metrics::pg_039: {"planner_ms": 2827.06, "sql_generator_ms": 4272.33, "executor_repair_ms": 134.18} (Task: pg_039)
+- **[solved_sql]** task_sql::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT l.name AS lote, MAX(m.value) AS max_value, MIN(m.value) AS min_value FROM measure m JOIN farm f ON f.id = m.farm_id JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 2769.73, "sql_generator_ms": 4360.95, "executor_repair_ms": 128.21} (Task: pg_040)
+- **[solved_sql]** task_sql::pg_041: question=Quais lotes têm mais de 50 registros? || sql=SELECT l.name, COUNT(m.id) AS record_count FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name HAVING COUNT(m.id) > 50 ORDER BY l.name; (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_041: {"planner_ms": 2561.75, "sql_generator_ms": 3803.12, "executor_repair_ms": 121.38} (Task: pg_041)
+- **[solved_sql]** task_sql::pg_042: question=Quais lotes têm valor médio acima de 100? || sql=SELECT l.name, AVG(m.value) AS valor_medio 
+FROM measure m 
+JOIN lote l ON m.lote_id = l.id 
+WHERE m.value IS NOT NULL 
+GROUP BY l.name 
+HAVING AVG(m.value) > 100 
+ORDER BY valor_medio DESC; (Task: pg_042)
+- **[stage_metrics]** task_metrics::pg_042: {"planner_ms": 2909.49, "sql_generator_ms": 4680.6, "executor_repair_llm_ms": 8202.25, "executor_repair_attempts": 1.0, "executor_repair_ms": 8410.8} (Task: pg_042)
+- **[solved_sql]** task_sql::pg_043: question=Quais lotes nunca tiveram valor zero? || sql=SELECT DISTINCT l.name
+FROM lote l
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM measure m
+    WHERE m.lote_id = l.id
+      AND m.id_kpi_mea = 113
+      AND m.value = 0
+)
+ORDER BY l.name; (Task: pg_043)
+- **[stage_metrics]** task_metrics::pg_043: {"planner_ms": 2823.8, "sql_generator_ms": 4580.03, "executor_repair_ms": 125.14} (Task: pg_043)
+- **[solved_sql]** task_sql::pg_044: question=Para cada lote, qual foi o primeiro dia com registro? || sql=SELECT l.name, MIN(m.date_record) as first_day FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name; (Task: pg_044)
+- **[stage_metrics]** task_metrics::pg_044: {"planner_ms": 2467.85, "sql_generator_ms": 3734.34, "executor_repair_ms": 131.2} (Task: pg_044)
+- **[solved_sql]** task_sql::pg_045: question=Para cada lote, qual foi o último dia com registro? || sql=SELECT l.name, MAX(m.date_record) AS last_day FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name; (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_045: {"planner_ms": 2568.71, "sql_generator_ms": 3723.74, "executor_repair_ms": 130.73} (Task: pg_045)
+- **[solved_sql]** task_sql::pg_046: question=Quais foram os 10 registros mais recentes da base de lotes? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+ORDER BY l.id, m.date_record DESC
+LIMIT 10; (Task: pg_046)
+- **[stage_metrics]** task_metrics::pg_046: {"planner_ms": 2763.35, "sql_generator_ms": 3317.52, "executor_repair_ms": 131.88} (Task: pg_046)
+- **[solved_sql]** task_sql::pg_047: question=Qual a mediana aproximada (percentil 50) de valor por lote? || sql=SELECT lote_id, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY value) AS median_value
+FROM measure
+GROUP BY lote_id; (Task: pg_047)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 2866.75, "sql_generator_ms": 3547.16, "executor_repair_llm_ms": 3214.94, "executor_repair_attempts": 1.0, "executor_repair_ms": 3407.96} (Task: pg_047)
+- **[solved_sql]** task_sql::pg_048: question=Qual lote apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT l.name AS lote, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'Producao' GROUP BY l.name ORDER BY amplitude DESC LIMIT 1; (Task: pg_048)
+- **[stage_metrics]** task_metrics::pg_048: {"planner_ms": 2820.88, "sql_generator_ms": 4149.52, "executor_repair_ms": 138.26} (Task: pg_048)
+- **[solved_sql]** task_sql::pg_049: question=Qual lote apresenta a menor amplitude (máximo menos mínimo)? || sql=WITH amplitude_by_lote AS (
+  SELECT 
+    l.name AS lote_name, 
+    MAX(m.value) - MIN(m.value) AS amplitude 
+  FROM measure m 
+  JOIN kpi k ON m.id_kpi_mea = k.id 
+  JOIN lote l ON m.lote_id = l.id 
+  WHERE k.name_kpi = 'Producao' 
+  GROUP BY l.name
+) 
+SELECT 
+  lote_name, 
+  amplitude 
+FROM amplitude_by_lote 
+ORDER BY amplitude ASC 
+LIMIT 1; (Task: pg_049)
+- **[stage_metrics]** task_metrics::pg_049: {"planner_ms": 2807.72, "sql_generator_ms": 5424.6, "executor_repair_llm_ms": 4081.65, "executor_repair_attempts": 1.0, "executor_repair_ms": 4286.41} (Task: pg_049)
+- **[solved_sql]** task_sql::pg_050: question=Qual foi o total de registros no ano de 2026 por lote? || sql=SELECT 
+  l.name,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_050)
+- **[stage_metrics]** task_metrics::pg_050: {"planner_ms": 2763.07, "sql_generator_ms": 3503.72, "executor_repair_ms": 135.78} (Task: pg_050)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) AS valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+GROUP BY k.name_kpi
+ORDER BY valor DESC
+LIMIT 1; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2738.33, "sql_generator_ms": 4227.87, "executor_repair_ms": 118.49} (Task: pg_001)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, MIN(m.value) as min_value
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+GROUP BY k.name_kpi
+ORDER BY min_value ASC
+LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 2657.42, "sql_generator_ms": 4466.8, "executor_repair_ms": 125.1} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS quantidade_registros
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 2425.06, "sql_generator_ms": 3008.39, "executor_repair_ms": 125.38} (Task: pg_003)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT k.name_kpi, AVG(m.value) AS valor_medio
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 2874.74, "sql_generator_ms": 3042.15, "executor_repair_llm_ms": 3824.89, "executor_repair_attempts": 1.0, "executor_repair_ms": 3979.9} (Task: pg_004)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value DESC, m.date_record DESC LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 2776.07, "sql_generator_ms": 2482.87, "executor_repair_ms": 121.86} (Task: pg_005)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value ASC, m.date_record ASC LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 2754.76, "sql_generator_ms": 2480.65, "executor_repair_ms": 123.47} (Task: pg_006)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 2684.79, "sql_generator_ms": 4369.85, "executor_repair_ms": 133.29} (Task: pg_007)
+- **[solved_sql]** task_sql::pg_008: question=Em quantos dias diferentes houve registros por indicador? || sql=SELECT k.name_kpi, COUNT(DISTINCT m.date_record) AS dias_diferentes 
+FROM measure m 
+JOIN kpi k ON m.id_kpi_mea = k.id 
+GROUP BY k.name_kpi 
+ORDER BY k.name_kpi; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 2764.99, "sql_generator_ms": 3745.52, "executor_repair_llm_ms": 3947.2, "executor_repair_attempts": 1.0, "executor_repair_ms": 4087.33} (Task: pg_008)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY media_valor DESC LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 2845.2, "sql_generator_ms": 4239.91, "executor_repair_ms": 121.87} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT k.name_kpi, AVG(m.value) AS media_valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+GROUP BY k.name_kpi
+ORDER BY AVG(m.value) ASC
+LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 2758.08, "sql_generator_ms": 4384.78, "executor_repair_ms": 125.21} (Task: pg_010)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT k.name_kpi AS indicador, SUM(m.value) AS soma_total FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 2726.96, "sql_generator_ms": 3765.96, "executor_repair_ms": 122.15} (Task: pg_011)
+- **[solved_sql]** task_sql::pg_012: question=Quais indicadores tiveram registro no dia mais recente da base? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record = (SELECT MAX(date_record) FROM public.measure)
+ORDER BY l.name; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2548.99, "sql_generator_ms": 5001.75, "executor_repair_llm_ms": 4699.42, "executor_repair_attempts": 1.0, "executor_repair_ms": 4884.78} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT date_record
+FROM measure
+GROUP BY date_record
+ORDER BY COUNT(*) DESC
+LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 2694.27, "sql_generator_ms": 3106.83, "executor_repair_ms": 117.49} (Task: pg_013)
+- **[solved_sql]** task_sql::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=WITH animais_kpi AS (
+  SELECT id FROM kpi WHERE name_kpi = 'Animais'
+)
+SELECT
+  m.date_record AS data,
+  COUNT(*) AS registro_count
+FROM measure m
+JOIN animais_kpi ak ON m.id_kpi_mea = ak.id
+GROUP BY m.date_record
+ORDER BY registro_count ASC
+LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 2710.02, "sql_generator_ms": 4170.55, "executor_repair_llm_ms": 3851.58, "executor_repair_attempts": 1.0, "executor_repair_ms": 4053.21} (Task: pg_014)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT k.name_kpi, MAX(m.value) AS valor_maximo, MIN(m.value) AS valor_minimo FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 2846.89, "sql_generator_ms": 3960.64, "executor_repair_llm_ms": 3723.94, "executor_repair_attempts": 1.0, "executor_repair_ms": 3861.3} (Task: pg_015)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT 
+    k.name_kpi,
+    COUNT(*) AS record_count
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+HAVING COUNT(*) > 50
+ORDER BY record_count DESC; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2561.6, "sql_generator_ms": 3159.89, "executor_repair_ms": 135.74} (Task: pg_016)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi HAVING AVG(m.value) > 100 ORDER BY k.name_kpi; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 2808.62, "sql_generator_ms": 4710.98, "executor_repair_ms": 126.42} (Task: pg_017)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT k.name_kpi AS indicador FROM kpi k LEFT JOIN measure m ON k.id = m.id_kpi_mea AND m.value = 0 WHERE m.id_kpi_mea IS NULL ORDER BY k.name_kpi; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2700.84, "sql_generator_ms": 5148.07, "executor_repair_ms": 123.75} (Task: pg_018)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT k.name_kpi, MIN(m.date_record) AS first_day
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2544.88, "sql_generator_ms": 3431.45, "executor_repair_ms": 116.24} (Task: pg_019)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT k.name_kpi, MAX(m.date_record) AS last_record_date FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 2522.02, "sql_generator_ms": 3684.5, "executor_repair_ms": 134.86} (Task: pg_020)
+- **[solved_sql]** task_sql::pg_021: question=Quais foram os 10 registros mais recentes da base de indicadores? || sql=SELECT
+  m.date_record AS data,
+  k.name_kpi AS indicador,
+  l.name AS lote,
+  f.name AS fazenda,
+  m.value AS valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+JOIN lote l ON m.lote_id = l.id
+JOIN farm f ON m.farm_id = f.id
+ORDER BY m.date_record DESC
+LIMIT 10; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 3094.3, "sql_generator_ms": 4276.88, "executor_repair_ms": 128.46} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_022: question=Qual a mediana aproximada (percentil 50) de valor por indicador? || sql=SELECT
+  PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'IoFC / litro'; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 2845.93, "sql_generator_ms": 5275.11, "executor_repair_ms": 121.03} (Task: pg_022)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY amplitude DESC LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 2601.3, "sql_generator_ms": 4309.54, "executor_repair_ms": 128.97} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi, MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 2619.19, "sql_generator_ms": 3742.82, "executor_repair_ms": 127.48} (Task: pg_024)
+- **[solved_sql]** task_sql::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 2752.96, "sql_generator_ms": 4498.51, "executor_repair_llm_ms": 4159.16, "executor_repair_attempts": 2.0, "executor_repair_ms": 7146.7} (Task: pg_025)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT l.name AS lote, m.value AS valor
+FROM measure m
+JOIN lote l ON m.lote_id = l.id
+WHERE m.id_kpi_mea = 113
+ORDER BY m.value DESC
+LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 2768.56, "sql_generator_ms": 4537.14, "executor_repair_ms": 123.86} (Task: pg_026)
+- **[solved_sql]** task_sql::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT l.name FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' ORDER BY m.value ASC LIMIT 1; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 2766.43, "sql_generator_ms": 4885.8, "executor_repair_ms": 116.84} (Task: pg_027)
+- **[solved_sql]** task_sql::pg_028: question=Quantos registros existem por lote? || sql=SELECT l.name, COUNT(*) as record_count
+FROM measure m
+JOIN lote l ON m.lote_id = l.id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2464.17, "sql_generator_ms": 3424.2, "executor_repair_llm_ms": 4258.71, "executor_repair_attempts": 2.0, "executor_repair_ms": 7035.28} (Task: pg_028)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi IN ('IoFC', 'litro')
+  AND m.value IS NOT NULL
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 2977.57, "sql_generator_ms": 3348.25, "executor_repair_ms": 151.0} (Task: pg_029)
+- **[solved_sql]** task_sql::pg_030: question=Quais são os 5 maiores valores registrados com lote e data? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id ORDER BY m.value DESC, m.date_record DESC LIMIT 5; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 2707.65, "sql_generator_ms": 2603.81, "executor_repair_ms": 121.25} (Task: pg_030)
+- **[solved_sql]** task_sql::pg_031: question=Quais são os 5 menores valores registrados com lote e data? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'Marmitas' ORDER BY m.value ASC LIMIT 5; (Task: pg_031)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 2774.7, "sql_generator_ms": 4148.2, "executor_repair_ms": 128.1} (Task: pg_031)
+- **[solved_sql]** task_sql::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id) l.name AS lote, m.value AS valor, m.date_record AS data FROM measure m JOIN farm f ON f.id = m.farm_id JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[stage_metrics]** task_metrics::pg_032: {"planner_ms": 2658.27, "sql_generator_ms": 4370.96, "executor_repair_ms": 122.55} (Task: pg_032)
+- **[solved_sql]** task_sql::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT l.name, COUNT(DISTINCT m.date_record) AS dias_registrados
+FROM measure m
+JOIN lote l ON m.lote_id = l.id
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'DEL'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_033)
+- **[stage_metrics]** task_metrics::pg_033: {"planner_ms": 2724.85, "sql_generator_ms": 5490.06, "executor_repair_llm_ms": 3975.06, "executor_repair_attempts": 1.0, "executor_repair_ms": 4160.74} (Task: pg_033)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT l.name, AVG(m.value) as avg_value FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY avg_value DESC LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 2827.98, "sql_generator_ms": 4548.37, "executor_repair_ms": 135.85} (Task: pg_034)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT l.name, AVG(m.value) as avg_value FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi IN ('IoFC', 'litro') GROUP BY l.name ORDER BY avg_value ASC LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 2793.6, "sql_generator_ms": 4320.05, "executor_repair_ms": 119.69} (Task: pg_035)
+- **[solved_sql]** task_sql::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT l.name AS lote, SUM(m.value) AS total_valor 
+FROM measure m 
+JOIN lote l ON l.id = m.lote_id 
+GROUP BY l.name 
+ORDER BY l.name; (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_036: {"planner_ms": 2550.34, "sql_generator_ms": 2734.79, "executor_repair_llm_ms": 3634.87, "executor_repair_attempts": 1.0, "executor_repair_ms": 3823.18} (Task: pg_036)
+- **[solved_sql]** task_sql::pg_037: question=Quais lotes tiveram registro no dia mais recente da base? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor
+FROM measure m
+JOIN lote l ON m.lote_id = l.id
+WHERE m.date_record = (SELECT MAX(date_record) FROM public.measure)
+ORDER BY l.name; (Task: pg_037)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 2437.18, "sql_generator_ms": 4403.05, "executor_repair_ms": 11136.9, "executor_repair_llm_ms": 5077.9, "executor_repair_attempts": 2.0} (Task: pg_037)
+- **[solved_sql]** task_sql::pg_038: question=Qual o dia com maior número de registros na base de lotes? || sql=SELECT date_record
+FROM measure
+GROUP BY date_record
+ORDER BY COUNT(*) DESC
+LIMIT 1; (Task: pg_038)
+- **[stage_metrics]** task_metrics::pg_038: {"planner_ms": 2780.83, "sql_generator_ms": 3127.9, "executor_repair_ms": 128.45} (Task: pg_038)
+- **[solved_sql]** task_sql::pg_039: question=Qual o dia com menor número de registros na base de lotes? || sql=SELECT
+  m.date_record AS dia
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY COUNT(m.id) ASC
+LIMIT 1; (Task: pg_039)
+- **[stage_metrics]** task_metrics::pg_039: {"planner_ms": 2810.45, "sql_generator_ms": 4214.63, "executor_repair_ms": 126.28} (Task: pg_039)
+- **[solved_sql]** task_sql::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT l.name AS lote, MAX(m.value) AS max_value, MIN(m.value) AS min_value FROM measure m JOIN farm f ON f.id = m.farm_id JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 2689.7, "sql_generator_ms": 4319.36, "executor_repair_ms": 163.09} (Task: pg_040)
+- **[solved_sql]** task_sql::pg_041: question=Quais lotes têm mais de 50 registros? || sql=SELECT l.name, COUNT(m.id) AS record_count FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name HAVING COUNT(m.id) > 50 ORDER BY l.name; (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_041: {"planner_ms": 2476.01, "sql_generator_ms": 3744.78, "executor_repair_ms": 101.39} (Task: pg_041)
+- **[solved_sql]** task_sql::pg_042: question=Quais lotes têm valor médio acima de 100? || sql=SELECT l.name, AVG(m.value) AS valor_medio 
+FROM measure m 
+JOIN lote l ON m.lote_id = l.id 
+WHERE m.value IS NOT NULL 
+GROUP BY l.name 
+HAVING AVG(m.value) > 100 
+ORDER BY valor_medio DESC; (Task: pg_042)
+- **[stage_metrics]** task_metrics::pg_042: {"planner_ms": 2942.4, "sql_generator_ms": 4592.88, "executor_repair_llm_ms": 8046.4, "executor_repair_attempts": 1.0, "executor_repair_ms": 8262.68} (Task: pg_042)
+- **[solved_sql]** task_sql::pg_043: question=Quais lotes nunca tiveram valor zero? || sql=SELECT DISTINCT l.name
+FROM lote l
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM measure m
+    WHERE m.lote_id = l.id
+      AND m.id_kpi_mea = 113
+      AND m.value = 0
+)
+ORDER BY l.name; (Task: pg_043)
+- **[stage_metrics]** task_metrics::pg_043: {"planner_ms": 2777.11, "sql_generator_ms": 4435.55, "executor_repair_ms": 127.51} (Task: pg_043)
+- **[solved_sql]** task_sql::pg_044: question=Para cada lote, qual foi o primeiro dia com registro? || sql=SELECT l.name, MIN(m.date_record) as first_day FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name; (Task: pg_044)
+- **[stage_metrics]** task_metrics::pg_044: {"planner_ms": 2493.76, "sql_generator_ms": 3676.62, "executor_repair_ms": 121.25} (Task: pg_044)
+- **[solved_sql]** task_sql::pg_045: question=Para cada lote, qual foi o último dia com registro? || sql=SELECT l.name, MAX(m.date_record) AS last_day FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name; (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_045: {"planner_ms": 2558.8, "sql_generator_ms": 3656.59, "executor_repair_ms": 122.88} (Task: pg_045)
+- **[solved_sql]** task_sql::pg_046: question=Quais foram os 10 registros mais recentes da base de lotes? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+ORDER BY l.id, m.date_record DESC
+LIMIT 10; (Task: pg_046)
+- **[stage_metrics]** task_metrics::pg_046: {"planner_ms": 2724.08, "sql_generator_ms": 3275.2, "executor_repair_ms": 128.3} (Task: pg_046)
+- **[solved_sql]** task_sql::pg_047: question=Qual a mediana aproximada (percentil 50) de valor por lote? || sql=SELECT lote_id, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY value) AS median_value
+FROM measure
+GROUP BY lote_id; (Task: pg_047)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 2872.35, "sql_generator_ms": 3432.52, "executor_repair_llm_ms": 3188.21, "executor_repair_attempts": 1.0, "executor_repair_ms": 3388.33} (Task: pg_047)
+- **[solved_sql]** task_sql::pg_048: question=Qual lote apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT l.name AS lote, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'Producao' GROUP BY l.name ORDER BY amplitude DESC LIMIT 1; (Task: pg_048)
+- **[stage_metrics]** task_metrics::pg_048: {"planner_ms": 2829.64, "sql_generator_ms": 4083.11, "executor_repair_ms": 129.61} (Task: pg_048)
+- **[solved_sql]** task_sql::pg_049: question=Qual lote apresenta a menor amplitude (máximo menos mínimo)? || sql=WITH amplitude_by_lote AS (
+  SELECT 
+    l.name AS lote_name, 
+    MAX(m.value) - MIN(m.value) AS amplitude 
+  FROM measure m 
+  JOIN kpi k ON m.id_kpi_mea = k.id 
+  JOIN lote l ON m.lote_id = l.id 
+  WHERE k.name_kpi = 'Producao' 
+  GROUP BY l.name
+) 
+SELECT 
+  lote_name, 
+  amplitude 
+FROM amplitude_by_lote 
+ORDER BY amplitude ASC 
+LIMIT 1; (Task: pg_049)
+- **[stage_metrics]** task_metrics::pg_049: {"planner_ms": 2786.45, "sql_generator_ms": 5349.18, "executor_repair_llm_ms": 3989.0, "executor_repair_attempts": 1.0, "executor_repair_ms": 4189.41} (Task: pg_049)
+- **[solved_sql]** task_sql::pg_050: question=Qual foi o total de registros no ano de 2026 por lote? || sql=SELECT 
+  l.name,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_050)
+- **[stage_metrics]** task_metrics::pg_050: {"planner_ms": 2714.13, "sql_generator_ms": 3401.72, "executor_repair_ms": 153.38} (Task: pg_050)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) AS valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+GROUP BY k.name_kpi
+ORDER BY valor DESC
+LIMIT 1; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2797.64, "sql_generator_ms": 4292.97, "executor_repair_ms": 133.45} (Task: pg_001)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, MIN(m.value) as min_value
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+GROUP BY k.name_kpi
+ORDER BY min_value ASC
+LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 2705.06, "sql_generator_ms": 4555.97, "executor_repair_ms": 124.15} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS quantidade_registros
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 2458.22, "sql_generator_ms": 3039.11, "executor_repair_ms": 124.24} (Task: pg_003)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT k.name_kpi, AVG(m.value) AS valor_medio
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 2912.64, "sql_generator_ms": 3058.29, "executor_repair_llm_ms": 3858.4, "executor_repair_attempts": 1.0, "executor_repair_ms": 3984.88} (Task: pg_004)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value DESC, m.date_record DESC LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 2791.81, "sql_generator_ms": 2499.66, "executor_repair_ms": 124.59} (Task: pg_005)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value ASC, m.date_record ASC LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 2787.26, "sql_generator_ms": 2483.95, "executor_repair_ms": 131.08} (Task: pg_006)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 2722.1, "sql_generator_ms": 4423.79, "executor_repair_ms": 125.68} (Task: pg_007)
+- **[solved_sql]** task_sql::pg_008: question=Em quantos dias diferentes houve registros por indicador? || sql=SELECT k.name_kpi, COUNT(DISTINCT m.date_record) AS dias_diferentes 
+FROM measure m 
+JOIN kpi k ON m.id_kpi_mea = k.id 
+GROUP BY k.name_kpi 
+ORDER BY k.name_kpi; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 2812.76, "sql_generator_ms": 3809.72, "executor_repair_llm_ms": 4054.42, "executor_repair_attempts": 1.0, "executor_repair_ms": 4192.16} (Task: pg_008)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY media_valor DESC LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 2840.99, "sql_generator_ms": 4272.83, "executor_repair_ms": 119.86} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT k.name_kpi, AVG(m.value) AS media_valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+GROUP BY k.name_kpi
+ORDER BY AVG(m.value) ASC
+LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 2782.96, "sql_generator_ms": 4383.15, "executor_repair_ms": 127.27} (Task: pg_010)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT k.name_kpi AS indicador, SUM(m.value) AS soma_total FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 2779.77, "sql_generator_ms": 3851.09, "executor_repair_ms": 117.49} (Task: pg_011)
+- **[solved_sql]** task_sql::pg_012: question=Quais indicadores tiveram registro no dia mais recente da base? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record = (SELECT MAX(date_record) FROM public.measure)
+ORDER BY l.name; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2584.84, "sql_generator_ms": 5065.03, "executor_repair_llm_ms": 4837.28, "executor_repair_attempts": 1.0, "executor_repair_ms": 5039.46} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT date_record
+FROM measure
+GROUP BY date_record
+ORDER BY COUNT(*) DESC
+LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 2657.93, "sql_generator_ms": 3116.26, "executor_repair_ms": 122.48} (Task: pg_013)
+- **[solved_sql]** task_sql::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=WITH animais_kpi AS (
+  SELECT id FROM kpi WHERE name_kpi = 'Animais'
+)
+SELECT
+  m.date_record AS data,
+  COUNT(*) AS registro_count
+FROM measure m
+JOIN animais_kpi ak ON m.id_kpi_mea = ak.id
+GROUP BY m.date_record
+ORDER BY registro_count ASC
+LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 2755.62, "sql_generator_ms": 4224.65, "executor_repair_llm_ms": 3910.47, "executor_repair_attempts": 1.0, "executor_repair_ms": 4097.89} (Task: pg_014)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT k.name_kpi, MAX(m.value) AS valor_maximo, MIN(m.value) AS valor_minimo FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 2928.17, "sql_generator_ms": 3993.67, "executor_repair_llm_ms": 3742.05, "executor_repair_attempts": 1.0, "executor_repair_ms": 3891.6} (Task: pg_015)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT 
+    k.name_kpi,
+    COUNT(*) AS record_count
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+HAVING COUNT(*) > 50
+ORDER BY record_count DESC; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2597.55, "sql_generator_ms": 3235.26, "executor_repair_ms": 140.54} (Task: pg_016)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi HAVING AVG(m.value) > 100 ORDER BY k.name_kpi; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 2863.67, "sql_generator_ms": 4780.12, "executor_repair_ms": 118.21} (Task: pg_017)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT k.name_kpi AS indicador FROM kpi k LEFT JOIN measure m ON k.id = m.id_kpi_mea AND m.value = 0 WHERE m.id_kpi_mea IS NULL ORDER BY k.name_kpi; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2659.79, "sql_generator_ms": 5190.36, "executor_repair_ms": 121.04} (Task: pg_018)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT k.name_kpi, MIN(m.date_record) AS first_day
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2566.45, "sql_generator_ms": 3449.43, "executor_repair_ms": 113.99} (Task: pg_019)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT k.name_kpi, MAX(m.date_record) AS last_record_date FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 2523.35, "sql_generator_ms": 3744.64, "executor_repair_ms": 139.35} (Task: pg_020)
+- **[solved_sql]** task_sql::pg_021: question=Quais foram os 10 registros mais recentes da base de indicadores? || sql=SELECT
+  m.date_record AS data,
+  k.name_kpi AS indicador,
+  l.name AS lote,
+  f.name AS fazenda,
+  m.value AS valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+JOIN lote l ON m.lote_id = l.id
+JOIN farm f ON m.farm_id = f.id
+ORDER BY m.date_record DESC
+LIMIT 10; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 3110.84, "sql_generator_ms": 4304.01, "executor_repair_ms": 128.94} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_022: question=Qual a mediana aproximada (percentil 50) de valor por indicador? || sql=SELECT
+  PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'IoFC / litro'; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 2822.3, "sql_generator_ms": 5351.26, "executor_repair_ms": 130.31} (Task: pg_022)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY amplitude DESC LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 2620.02, "sql_generator_ms": 4344.09, "executor_repair_ms": 123.68} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi, MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY amplitude ASC
+LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 2636.77, "sql_generator_ms": 3790.77, "executor_repair_ms": 126.16} (Task: pg_024)
+- **[solved_sql]** task_sql::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 2809.26, "sql_generator_ms": 4534.76, "executor_repair_llm_ms": 4212.7, "executor_repair_attempts": 2.0, "executor_repair_ms": 7182.23} (Task: pg_025)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT l.name AS lote, m.value AS valor
+FROM measure m
+JOIN lote l ON m.lote_id = l.id
+WHERE m.id_kpi_mea = 113
+ORDER BY m.value DESC
+LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 2784.42, "sql_generator_ms": 4585.2, "executor_repair_ms": 125.08} (Task: pg_026)
+- **[solved_sql]** task_sql::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT l.name FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' ORDER BY m.value ASC LIMIT 1; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 2784.78, "sql_generator_ms": 4912.1, "executor_repair_ms": 115.24} (Task: pg_027)
+- **[solved_sql]** task_sql::pg_028: question=Quantos registros existem por lote? || sql=SELECT l.name, COUNT(*) as record_count
+FROM measure m
+JOIN lote l ON m.lote_id = l.id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2539.71, "sql_generator_ms": 3432.57, "executor_repair_llm_ms": 4269.69, "executor_repair_attempts": 2.0, "executor_repair_ms": 7138.84} (Task: pg_028)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi IN ('IoFC', 'litro')
+  AND m.value IS NOT NULL
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 2989.58, "sql_generator_ms": 3343.16, "executor_repair_ms": 118.68} (Task: pg_029)
+- **[solved_sql]** task_sql::pg_030: question=Quais são os 5 maiores valores registrados com lote e data? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id ORDER BY m.value DESC, m.date_record DESC LIMIT 5; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 2707.95, "sql_generator_ms": 2607.53, "executor_repair_ms": 131.07} (Task: pg_030)
+- **[solved_sql]** task_sql::pg_031: question=Quais são os 5 menores valores registrados com lote e data? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'Marmitas' ORDER BY m.value ASC LIMIT 5; (Task: pg_031)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 2818.12, "sql_generator_ms": 4225.0, "executor_repair_ms": 123.1} (Task: pg_031)
+- **[solved_sql]** task_sql::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id) l.name AS lote, m.value AS valor, m.date_record AS data FROM measure m JOIN farm f ON f.id = m.farm_id JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[stage_metrics]** task_metrics::pg_032: {"planner_ms": 2674.48, "sql_generator_ms": 4427.27, "executor_repair_ms": 119.58} (Task: pg_032)
+- **[solved_sql]** task_sql::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT l.name, COUNT(DISTINCT m.date_record) AS dias_registrados
+FROM measure m
+JOIN lote l ON m.lote_id = l.id
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'DEL'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_033)
+- **[stage_metrics]** task_metrics::pg_033: {"planner_ms": 2701.16, "sql_generator_ms": 5600.7, "executor_repair_llm_ms": 3998.16, "executor_repair_attempts": 1.0, "executor_repair_ms": 4209.64} (Task: pg_033)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT l.name, AVG(m.value) as avg_value FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY avg_value DESC LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 2857.53, "sql_generator_ms": 4623.97, "executor_repair_ms": 116.94} (Task: pg_034)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT l.name, AVG(m.value) as avg_value FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi IN ('IoFC', 'litro') GROUP BY l.name ORDER BY avg_value ASC LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 2814.57, "sql_generator_ms": 4329.89, "executor_repair_ms": 128.0} (Task: pg_035)
+- **[solved_sql]** task_sql::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT l.name AS lote, SUM(m.value) AS total_valor 
+FROM measure m 
+JOIN lote l ON l.id = m.lote_id 
+GROUP BY l.name 
+ORDER BY l.name; (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_036: {"planner_ms": 2580.18, "sql_generator_ms": 2796.53, "executor_repair_llm_ms": 3671.57, "executor_repair_attempts": 1.0, "executor_repair_ms": 3873.59} (Task: pg_036)
+- **[solved_sql]** task_sql::pg_037: question=Quais lotes tiveram registro no dia mais recente da base? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor
+FROM measure m
+JOIN lote l ON m.lote_id = l.id
+WHERE m.date_record = (SELECT MAX(date_record) FROM public.measure)
+ORDER BY l.name; (Task: pg_037)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 2490.48, "sql_generator_ms": 4428.11, "executor_repair_ms": 11477.43, "executor_repair_llm_ms": 5237.02, "executor_repair_attempts": 2.0} (Task: pg_037)
+- **[solved_sql]** task_sql::pg_038: question=Qual o dia com maior número de registros na base de lotes? || sql=SELECT date_record
+FROM measure
+GROUP BY date_record
+ORDER BY COUNT(*) DESC
+LIMIT 1; (Task: pg_038)
+- **[stage_metrics]** task_metrics::pg_038: {"planner_ms": 2866.52, "sql_generator_ms": 3201.97, "executor_repair_ms": 136.81} (Task: pg_038)
+- **[solved_sql]** task_sql::pg_039: question=Qual o dia com menor número de registros na base de lotes? || sql=SELECT
+  m.date_record AS dia
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY COUNT(m.id) ASC
+LIMIT 1; (Task: pg_039)
+- **[stage_metrics]** task_metrics::pg_039: {"planner_ms": 2864.75, "sql_generator_ms": 4313.9, "executor_repair_ms": 127.87} (Task: pg_039)
+- **[solved_sql]** task_sql::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT l.name AS lote, MAX(m.value) AS max_value, MIN(m.value) AS min_value FROM measure m JOIN farm f ON f.id = m.farm_id JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 2835.16, "sql_generator_ms": 4480.75, "executor_repair_ms": 126.43} (Task: pg_040)
+- **[solved_sql]** task_sql::pg_041: question=Quais lotes têm mais de 50 registros? || sql=SELECT l.name, COUNT(m.id) AS record_count FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name HAVING COUNT(m.id) > 50 ORDER BY l.name; (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_041: {"planner_ms": 2549.04, "sql_generator_ms": 3907.5, "executor_repair_ms": 139.57} (Task: pg_041)
+- **[solved_sql]** task_sql::pg_042: question=Quais lotes têm valor médio acima de 100? || sql=SELECT l.name, AVG(m.value) AS valor_medio 
+FROM measure m 
+JOIN lote l ON m.lote_id = l.id 
+WHERE m.value IS NOT NULL 
+GROUP BY l.name 
+HAVING AVG(m.value) > 100 
+ORDER BY valor_medio DESC; (Task: pg_042)
+- **[stage_metrics]** task_metrics::pg_042: {"planner_ms": 2946.55, "sql_generator_ms": 4654.5, "executor_repair_llm_ms": 8290.94, "executor_repair_attempts": 1.0, "executor_repair_ms": 8482.02} (Task: pg_042)
+- **[solved_sql]** task_sql::pg_043: question=Quais lotes nunca tiveram valor zero? || sql=SELECT DISTINCT l.name
+FROM lote l
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM measure m
+    WHERE m.lote_id = l.id
+      AND m.id_kpi_mea = 113
+      AND m.value = 0
+)
+ORDER BY l.name; (Task: pg_043)
+- **[stage_metrics]** task_metrics::pg_043: {"planner_ms": 2822.49, "sql_generator_ms": 4585.43, "executor_repair_ms": 130.08} (Task: pg_043)
+- **[solved_sql]** task_sql::pg_044: question=Para cada lote, qual foi o primeiro dia com registro? || sql=SELECT l.name, MIN(m.date_record) as first_day FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name; (Task: pg_044)
+- **[stage_metrics]** task_metrics::pg_044: {"planner_ms": 2512.14, "sql_generator_ms": 3763.41, "executor_repair_ms": 128.36} (Task: pg_044)
+- **[solved_sql]** task_sql::pg_045: question=Para cada lote, qual foi o último dia com registro? || sql=SELECT l.name, MAX(m.date_record) AS last_day FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name; (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_045: {"planner_ms": 2590.41, "sql_generator_ms": 3755.96, "executor_repair_ms": 138.01} (Task: pg_045)
+- **[solved_sql]** task_sql::pg_046: question=Quais foram os 10 registros mais recentes da base de lotes? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN farm f ON f.id = m.farm_id
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+ORDER BY l.id, m.date_record DESC
+LIMIT 10; (Task: pg_046)
+- **[stage_metrics]** task_metrics::pg_046: {"planner_ms": 2774.67, "sql_generator_ms": 3398.3, "executor_repair_ms": 132.76} (Task: pg_046)
+- **[solved_sql]** task_sql::pg_047: question=Qual a mediana aproximada (percentil 50) de valor por lote? || sql=SELECT lote_id, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY value) AS median_value
+FROM measure
+GROUP BY lote_id; (Task: pg_047)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 2861.62, "sql_generator_ms": 3534.67, "executor_repair_llm_ms": 3217.69, "executor_repair_attempts": 1.0, "executor_repair_ms": 3409.31} (Task: pg_047)
+- **[solved_sql]** task_sql::pg_048: question=Qual lote apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT l.name AS lote, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'Producao' GROUP BY l.name ORDER BY amplitude DESC LIMIT 1; (Task: pg_048)
+- **[stage_metrics]** task_metrics::pg_048: {"planner_ms": 2891.97, "sql_generator_ms": 4238.59, "executor_repair_ms": 125.15} (Task: pg_048)
+- **[solved_sql]** task_sql::pg_049: question=Qual lote apresenta a menor amplitude (máximo menos mínimo)? || sql=WITH amplitude_by_lote AS (
+  SELECT 
+    l.name AS lote_name, 
+    MAX(m.value) - MIN(m.value) AS amplitude 
+  FROM measure m 
+  JOIN kpi k ON m.id_kpi_mea = k.id 
+  JOIN lote l ON m.lote_id = l.id 
+  WHERE k.name_kpi = 'Producao' 
+  GROUP BY l.name
+) 
+SELECT 
+  lote_name, 
+  amplitude 
+FROM amplitude_by_lote 
+ORDER BY amplitude ASC 
+LIMIT 1; (Task: pg_049)
+- **[stage_metrics]** task_metrics::pg_049: {"planner_ms": 2810.69, "sql_generator_ms": 5365.82, "executor_repair_llm_ms": 4186.54, "executor_repair_attempts": 1.0, "executor_repair_ms": 4381.79} (Task: pg_049)
+- **[solved_sql]** task_sql::pg_050: question=Qual foi o total de registros no ano de 2026 por lote? || sql=SELECT 
+  l.name,
+  COUNT(*) AS total_registros
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+WHERE m.date_record >= DATE '2026-01-01'
+  AND m.date_record < DATE '2027-01-01'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_050)
+- **[stage_metrics]** task_metrics::pg_050: {"planner_ms": 2728.12, "sql_generator_ms": 3437.59, "executor_repair_ms": 129.95} (Task: pg_050)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) AS valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY valor DESC LIMIT 1; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2757.13, "sql_generator_ms": 4904.96, "executor_repair_ms": 128.05} (Task: pg_001)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, MIN(m.value) as min_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY min_value ASC LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 2751.59, "sql_generator_ms": 5855.94, "executor_repair_ms": 122.61} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT k.name_kpi AS indicador, COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 2452.99, "sql_generator_ms": 2295.33, "executor_repair_ms": 117.61} (Task: pg_003)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT k.name_kpi, AVG(m.value) AS valor_medio
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 2913.93, "sql_generator_ms": 3854.88, "executor_repair_llm_ms": 3925.54, "executor_repair_attempts": 1.0, "executor_repair_ms": 4068.45} (Task: pg_004)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value DESC, m.date_record DESC LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 2788.64, "sql_generator_ms": 2505.07, "executor_repair_ms": 127.37} (Task: pg_005)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value ASC, m.date_record ASC LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 2815.84, "sql_generator_ms": 2498.19, "executor_repair_ms": 122.58} (Task: pg_006)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (l.id) l.name AS lote, m.value AS valor, m.date_record AS data FROM measure m JOIN farm f ON f.id = m.farm_id JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' ORDER BY l.id, m.date_record DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 2689.76, "sql_generator_ms": 4408.34, "executor_repair_ms": 128.07} (Task: pg_007)
+- **[solved_sql]** task_sql::pg_008: question=Em quantos dias diferentes houve registros por indicador? || sql=SELECT k.name_kpi, COUNT(DISTINCT m.date_record) AS dias_diferentes 
+FROM measure m 
+JOIN kpi k ON m.id_kpi_mea = k.id 
+GROUP BY k.name_kpi 
+ORDER BY k.name_kpi; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 2799.6, "sql_generator_ms": 3692.99, "executor_repair_llm_ms": 4015.7, "executor_repair_attempts": 1.0, "executor_repair_ms": 4159.13} (Task: pg_008)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY media_valor DESC LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 2810.56, "sql_generator_ms": 4601.53, "executor_repair_ms": 113.31} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT k.name_kpi, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY media_valor ASC LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 2760.22, "sql_generator_ms": 4859.14, "executor_repair_ms": 118.21} (Task: pg_010)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT k.name_kpi AS indicador, SUM(m.value) AS soma_total FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 2777.92, "sql_generator_ms": 3886.9, "executor_repair_ms": 130.54} (Task: pg_011)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) AS valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY valor DESC LIMIT 1; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2692.25, "sql_generator_ms": 4856.28, "executor_repair_ms": 127.46} (Task: pg_001)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, MIN(m.value) as min_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY min_value ASC LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 2722.66, "sql_generator_ms": 5779.59, "executor_repair_ms": 111.53} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT k.name_kpi AS indicador, COUNT(m.id) AS quantidade_registros
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 2449.46, "sql_generator_ms": 2256.14, "executor_repair_ms": 120.39} (Task: pg_003)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT
+  k.name_kpi,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 2698.22, "sql_generator_ms": 3055.09, "executor_repair_ms": 129.99} (Task: pg_004)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value DESC, m.date_record DESC LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 3044.89, "sql_generator_ms": 2504.56, "executor_repair_ms": 120.39} (Task: pg_005)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value ASC, m.date_record ASC LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 2790.33, "sql_generator_ms": 2477.96, "executor_repair_ms": 128.86} (Task: pg_006)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (k.id) k.name_kpi, m.date_record, m.value FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY k.id, m.date_record DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 2613.35, "sql_generator_ms": 3876.27, "executor_repair_ms": 135.43} (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 2556.93, "sql_generator_ms": 3754.1, "executor_repair_llm_ms": 4167.91, "executor_repair_attempts": 2.0, "executor_repair_ms": 8682.12} (Task: pg_008)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY media_valor DESC LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 2855.83, "sql_generator_ms": 4723.59, "executor_repair_ms": 136.2} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT k.name_kpi, AVG(m.value) as avg_value 
+FROM measure m 
+JOIN kpi k ON m.id_kpi_mea = k.id 
+GROUP BY k.name_kpi 
+ORDER BY avg_value ASC 
+LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 2822.29, "sql_generator_ms": 1766.65, "executor_repair_ms": 126.51} (Task: pg_010)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+GROUP BY k.name_kpi
+ORDER BY AVG(m.value) DESC
+LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 5360.31, "sql_generator_ms": 5135.21, "executor_repair_ms": 123.41} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  SUM(m.value) AS soma_valores
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 1714.7, "sql_generator_ms": 3340.43, "executor_repair_ms": 129.11} (Task: pg_011)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT k.name_kpi, AVG(m.value) AS media_valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+GROUP BY k.name_kpi
+ORDER BY media_valor ASC
+LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 1585.73, "sql_generator_ms": 4884.34, "executor_repair_ms": 127.13} (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2687.75, "sql_generator_ms": 3142.19, "executor_repair_ms": 63.26} (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2742.26, "sql_generator_ms": 1044.62, "executor_repair_llm_ms": 2696.47, "executor_repair_attempts": 2.0, "executor_repair_ms": 37.39} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT k.name_kpi, AVG(m.value) as avg_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi HAVING AVG(m.value) > 100 ORDER BY k.name_kpi; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 3247.79, "sql_generator_ms": 2683.5, "executor_repair_ms": 122.81} (Task: pg_017)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT date_record FROM measure GROUP BY date_record ORDER BY COUNT(*) DESC LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 2220.19, "sql_generator_ms": 3245.74, "executor_repair_ms": 134.34} (Task: pg_013)
+- **[solved_sql]** task_sql::pg_022: question=Qual a mediana aproximada (percentil 50) de valor por indicador? || sql=SELECT k.name_kpi, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 2787.53, "sql_generator_ms": 3049.56, "executor_repair_llm_ms": 4033.88, "executor_repair_attempts": 1.0, "executor_repair_ms": 4166.03} (Task: pg_022)
+- **[solved_sql]** task_sql::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=SELECT date_record
+FROM measure
+GROUP BY date_record
+ORDER BY COUNT(*) ASC
+LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 1897.9, "sql_generator_ms": 3086.53, "executor_repair_ms": 115.68} (Task: pg_014)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi AS indicador, m.value AS valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE (k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%')
+ORDER BY m.value DESC
+LIMIT 1; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3168.35, "sql_generator_ms": 3611.23, "executor_repair_ms": 114.17} (Task: pg_001)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT l.name AS lote, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' ORDER BY m.value DESC LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 1522.69, "sql_generator_ms": 5435.08, "executor_repair_ms": 130.04} (Task: pg_026)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT k.name_kpi, MAX(m.value) AS maximo, MIN(m.value) AS minimo FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY 1; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 5902.99, "sql_generator_ms": 7183.87, "executor_repair_llm_ms": 4045.46, "executor_repair_attempts": 1.0, "executor_repair_ms": 4176.4} (Task: pg_015)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, MIN(m.value) as min_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY min_value ASC LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3651.65, "sql_generator_ms": 6228.05, "executor_repair_ms": 133.09} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT l.name, AVG(m.value) AS valor_medio FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 1749.29, "sql_generator_ms": 7597.38, "executor_repair_ms": 119.21} (Task: pg_029)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT k.name_kpi, COUNT(*) as record_count 
+FROM measure m 
+JOIN kpi k ON m.id_kpi_mea = k.id 
+GROUP BY k.name_kpi ORDER BY 1; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 2089.26, "sql_generator_ms": 3181.67, "executor_repair_ms": 123.55} (Task: pg_003)
+- **[solved_sql]** task_sql::pg_031: question=Quais são os 5 menores valores registrados com lote e data? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id ORDER BY m.value ASC, m.date_record ASC LIMIT 5; (Task: pg_031)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 2059.56, "sql_generator_ms": 2956.48, "executor_repair_ms": 130.35} (Task: pg_031)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT k.name_kpi, COUNT(*) AS record_count
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+HAVING COUNT(*) > 50
+ORDER BY k.name_kpi; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2395.45, "sql_generator_ms": 4779.32, "executor_repair_ms": 107.69} (Task: pg_016)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT k.name_kpi, AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi IN ('IoFC', 'litro')
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 2244.78, "sql_generator_ms": 5754.08, "executor_repair_ms": 121.26} (Task: pg_004)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT l.name AS lote, AVG(m.value) AS media_valor FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi IN ('IoFC', 'litro') GROUP BY l.name ORDER BY media_valor DESC LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 3168.26, "sql_generator_ms": 5369.64, "executor_repair_ms": 119.23} (Task: pg_034)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value DESC, m.date_record DESC LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 2974.3, "sql_generator_ms": 1639.19, "executor_repair_ms": 120.58} (Task: pg_005)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT l.name, AVG(m.value) as media_valor FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi IN ('IoFC', 'litro') AND m.value IS NOT NULL GROUP BY l.name ORDER BY media_valor ASC LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 2289.23, "sql_generator_ms": 3809.03, "executor_repair_ms": 125.37} (Task: pg_035)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+HAVING AVG(m.value) > 100
+ORDER BY k.name_kpi; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 2277.97, "sql_generator_ms": 5336.27, "executor_repair_ms": 117.21} (Task: pg_017)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value ASC, m.date_record ASC LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 3501.5, "sql_generator_ms": 1083.12, "executor_repair_ms": 120.99} (Task: pg_006)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT DISTINCT k.name_kpi
+FROM kpi k
+WHERE k.id NOT IN (
+    SELECT DISTINCT m.id_kpi_mea
+    FROM measure m
+    WHERE m.value = 0
+)
+ORDER BY k.name_kpi; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2754.96, "sql_generator_ms": 7273.42, "executor_repair_ms": 142.75} (Task: pg_018)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (k.id) k.name_kpi, m.date_record, m.value FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' ORDER BY k.id, m.date_record DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4497.75, "sql_generator_ms": 4903.71, "executor_repair_ms": 126.93} (Task: pg_007)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT 
+  k.name_kpi,
+  MIN(m.date_record) AS first_day
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2071.85, "sql_generator_ms": 5483.13, "executor_repair_ms": 132.7} (Task: pg_019)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT k.name_kpi, MAX(m.date_record) AS last_record_date
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 2604.14, "sql_generator_ms": 5345.0, "executor_repair_ms": 124.48} (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 3550.34, "sql_generator_ms": 1880.87, "executor_repair_llm_ms": 5235.06, "executor_repair_attempts": 2.0, "executor_repair_ms": 58.99} (Task: pg_037)
+- **[solved_sql]** task_sql::pg_021: question=Quais foram os 10 registros mais recentes da base de indicadores? || sql=SELECT
+  m.date_record AS data,
+  k.name_kpi AS indicador,
+  l.name AS lote,
+  f.name AS fazenda,
+  m.value AS valor
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+JOIN lote l ON l.id = m.lote_id
+JOIN farm f ON f.id = m.farm_id
+ORDER BY m.date_record DESC
+LIMIT 10; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 2176.96, "sql_generator_ms": 2881.58, "executor_repair_ms": 126.48} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT
+  l.name AS lote,
+  MAX(m.value) AS max_value,
+  MIN(m.value) AS min_value
+FROM measure m
+JOIN lote l ON m.lote_id = l.id
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 5263.49, "sql_generator_ms": 7524.63, "executor_repair_ms": 113.85} (Task: pg_040)
+- **[solved_sql]** task_sql::pg_022: question=Qual a mediana aproximada (percentil 50) de valor por indicador? || sql=SELECT k.name_kpi, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana 
+FROM measure m 
+JOIN kpi k ON m.id_kpi_mea = k.id 
+GROUP BY k.name_kpi; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 3222.56, "sql_generator_ms": 8273.63, "executor_repair_llm_ms": 4161.1, "executor_repair_attempts": 1.0, "executor_repair_ms": 4297.28} (Task: pg_022)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY amplitude DESC LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 2306.73, "sql_generator_ms": 3242.8, "executor_repair_ms": 127.38} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_047: question=Qual a mediana aproximada (percentil 50) de valor por lote? || sql=SELECT
+  l.name AS lote,
+  PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m.value) AS median_value
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_047)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 4044.82, "sql_generator_ms": 7679.66, "executor_repair_ms": 126.36} (Task: pg_047)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 2563.94, "sql_generator_ms": 5396.12, "executor_repair_llm_ms": 6842.87, "executor_repair_attempts": 2.0, "executor_repair_ms": 14131.26} (Task: pg_008)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY amplitude ASC LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 2993.48, "sql_generator_ms": 8191.45, "executor_repair_ms": 118.64} (Task: pg_024)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY media_valor DESC LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 1094.05, "sql_generator_ms": 6361.33, "executor_repair_ms": 129.27} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT k.name_kpi, COUNT(*) as total_registros FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE m.date_record >= DATE '2026-01-01' AND m.date_record < DATE '2027-01-01' GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 1391.06, "sql_generator_ms": 6222.77, "executor_repair_ms": 132.49} (Task: pg_025)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT k.name_kpi, AVG(m.value) AS media_valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+GROUP BY k.name_kpi
+ORDER BY media_valor ASC
+LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 2718.92, "sql_generator_ms": 5480.52, "executor_repair_ms": 131.82} (Task: pg_010)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT l.name AS lote, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' ORDER BY m.value DESC LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 1248.4, "sql_generator_ms": 3122.19, "executor_repair_ms": 130.83} (Task: pg_026)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT k.name_kpi, SUM(m.value) AS total_value
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 1201.1, "sql_generator_ms": 4136.6, "executor_repair_ms": 94.46} (Task: pg_011)
+- **[solved_sql]** task_sql::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT l.name AS lote, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' ORDER BY m.value ASC LIMIT 1; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 3077.66, "sql_generator_ms": 5268.51, "executor_repair_ms": 110.03} (Task: pg_027)
+- **[solved_sql]** task_sql::pg_028: question=Quantos registros existem por lote? || sql=SELECT l.name, COUNT(*) AS record_count FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 3286.69, "sql_generator_ms": 3429.09, "executor_repair_ms": 132.04} (Task: pg_028)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT l.name, AVG(m.value) AS valor_medio FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 1085.31, "sql_generator_ms": 2471.95, "executor_repair_ms": 121.16} (Task: pg_029)
+- **[solved_sql]** task_sql::pg_030: question=Quais são os 5 maiores valores registrados com lote e data? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id ORDER BY m.value DESC, m.date_record DESC LIMIT 5; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 2484.45, "sql_generator_ms": 2868.17, "executor_repair_ms": 127.18} (Task: pg_030)
+- **[solved_sql]** task_sql::pg_031: question=Quais são os 5 menores valores registrados com lote e data? || sql=SELECT 
+    lote.name AS lote,
+    measure.date_record AS data,
+    measure.value AS valor
+FROM measure
+JOIN lote ON measure.lote_id = lote.id
+ORDER BY measure.value ASC
+LIMIT 5; (Task: pg_031)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 977.95, "sql_generator_ms": 2458.47, "executor_repair_ms": 115.62} (Task: pg_031)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 660.29, "sql_generator_ms": 2915.66, "executor_repair_llm_ms": 3569.66, "executor_repair_attempts": 2.0, "executor_repair_ms": 6699.58} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id)
+  l.name AS lote, m.value AS valor, m.date_record AS data
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[stage_metrics]** task_metrics::pg_032: {"planner_ms": 2734.09, "sql_generator_ms": 2855.32, "executor_repair_ms": 127.27} (Task: pg_032)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT m.date_record, COUNT(*) AS registro_count FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'Animais' GROUP BY m.date_record ORDER BY registro_count DESC LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 1972.76, "sql_generator_ms": 4482.77, "executor_repair_ms": 116.36} (Task: pg_013)
+- **[solved_sql]** task_sql::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT l.name, COUNT(DISTINCT m.date_record) AS dias_registrados FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'DEL' GROUP BY l.name ORDER BY l.name; (Task: pg_033)
+- **[stage_metrics]** task_metrics::pg_033: {"planner_ms": 2697.58, "sql_generator_ms": 2659.66, "executor_repair_ms": 120.08} (Task: pg_033)
+- **[solved_sql]** task_sql::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=SELECT date_record
+FROM measure
+GROUP BY date_record
+ORDER BY COUNT(*) ASC
+LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 1588.62, "sql_generator_ms": 1505.58, "executor_repair_ms": 100.41} (Task: pg_014)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT l.name, AVG(m.value) as media_valor FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi IN ('IoFC', 'litro') GROUP BY l.name ORDER BY media_valor DESC LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 3092.56, "sql_generator_ms": 5762.18, "executor_repair_ms": 118.15} (Task: pg_034)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) AS maximo, MIN(m.value) AS minimo FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 1994.7, "sql_generator_ms": 5180.98, "executor_repair_ms": 122.6} (Task: pg_015)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT l.name, AVG(m.value) as media_valor FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi IN ('IoFC', 'litro') AND m.value IS NOT NULL GROUP BY l.name ORDER BY media_valor ASC LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 1804.13, "sql_generator_ms": 5231.63, "executor_repair_ms": 124.57} (Task: pg_035)
+- **[solved_sql]** task_sql::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT l.name, SUM(m.value) AS total_value FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name; (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_036: {"planner_ms": 2360.51, "sql_generator_ms": 2589.74, "executor_repair_ms": 121.77} (Task: pg_036)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT k.name_kpi, COUNT(*) AS record_count
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+HAVING COUNT(*) > 50
+ORDER BY k.name_kpi; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 1664.35, "sql_generator_ms": 3716.61, "executor_repair_ms": 134.61} (Task: pg_016)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT k.name_kpi
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+HAVING AVG(m.value) > 100
+ORDER BY k.name_kpi; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 2458.56, "sql_generator_ms": 2631.35, "executor_repair_ms": 127.51} (Task: pg_017)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT k.name_kpi AS indicador
+FROM kpi k
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM measure m
+    WHERE m.id_kpi_mea = k.id
+    AND m.value = 0
+)
+ORDER BY k.name_kpi; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2587.94, "sql_generator_ms": 3372.35, "executor_repair_ms": 119.44} (Task: pg_018)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT 
+    k.name_kpi,
+    MIN(m.date_record) AS first_day
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2447.7, "sql_generator_ms": 1393.61, "executor_repair_ms": 129.19} (Task: pg_019)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT k.name_kpi, MAX(m.date_record) AS last_record_date
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 2571.74, "sql_generator_ms": 1980.78, "executor_repair_ms": 131.96} (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 2715.76, "sql_generator_ms": 3558.34, "executor_repair_ms": 50.81} (Task: pg_037)
+- **[solved_sql]** task_sql::pg_038: question=Qual o dia com maior número de registros na base de lotes? || sql=SELECT
+  m.date_record AS dia,
+  COUNT(m.id) AS registros
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY registros DESC
+LIMIT 1; (Task: pg_038)
+- **[stage_metrics]** task_metrics::pg_038: {"planner_ms": 2421.21, "sql_generator_ms": 2513.61, "executor_repair_ms": 131.53} (Task: pg_038)
+- **[solved_sql]** task_sql::pg_021: question=Quais foram os 10 registros mais recentes da base de indicadores? || sql=SELECT m.date_record, f.name AS farm_name, l.name AS lote_name, k.name_kpi, m.value FROM measure m JOIN farm f ON m.farm_id = f.id JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id ORDER BY m.date_record DESC LIMIT 10; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 3557.28, "sql_generator_ms": 4964.68, "executor_repair_ms": 120.51} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_039: question=Qual o dia com menor número de registros na base de lotes? || sql=SELECT
+  m.date_record
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY COUNT(m.id) ASC
+LIMIT 1; (Task: pg_039)
+- **[stage_metrics]** task_metrics::pg_039: {"planner_ms": 3190.39, "sql_generator_ms": 4865.17, "executor_repair_ms": 129.38} (Task: pg_039)
+- **[solved_sql]** task_sql::pg_022: question=Qual a mediana aproximada (percentil 50) de valor por indicador? || sql=SELECT
+  k.name_kpi,
+  PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 1854.72, "sql_generator_ms": 4571.36, "executor_repair_ms": 120.38} (Task: pg_022)
+- **[solved_sql]** task_sql::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT l.name, MAX(m.value) as max_value, MIN(m.value) as min_value FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 3066.12, "sql_generator_ms": 2603.58, "executor_repair_ms": 127.9} (Task: pg_040)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY amplitude DESC LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 1713.66, "sql_generator_ms": 3974.39, "executor_repair_ms": 131.28} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_041: question=Quais lotes têm mais de 50 registros? || sql=SELECT lote.name, COUNT(*) AS record_count
+FROM measure
+JOIN lote ON measure.lote_id = lote.id
+GROUP BY lote.name
+HAVING COUNT(*) > 50
+ORDER BY record_count DESC; (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_041: {"planner_ms": 1032.63, "sql_generator_ms": 857.5, "executor_repair_ms": 116.02} (Task: pg_041)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY amplitude ASC LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 2116.0, "sql_generator_ms": 2121.52, "executor_repair_ms": 128.26} (Task: pg_024)
+- **[solved_sql]** task_sql::pg_042: question=Quais lotes têm valor médio acima de 100? || sql=SELECT l.name AS lote_name, AVG(m.value) AS average_value 
+FROM measure m 
+JOIN lote l ON m.lote_id = l.id 
+WHERE m.value IS NOT NULL 
+GROUP BY l.name 
+HAVING AVG(m.value) > 100 
+ORDER BY average_value DESC; (Task: pg_042)
+- **[stage_metrics]** task_metrics::pg_042: {"planner_ms": 1639.88, "sql_generator_ms": 4554.41, "executor_repair_llm_ms": 3881.95, "executor_repair_attempts": 1.0, "executor_repair_ms": 4079.61} (Task: pg_042)
+- **[solved_sql]** task_sql::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT k.name_kpi, COUNT(*) as total_registros FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE m.date_record >= DATE '2026-01-01' AND m.date_record < DATE '2027-01-01' GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 4263.93, "sql_generator_ms": 6891.46, "executor_repair_ms": 139.15} (Task: pg_025)
+- **[solved_sql]** task_sql::pg_043: question=Quais lotes nunca tiveram valor zero? || sql=SELECT l.name
+FROM lote l
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM measure m
+    WHERE m.lote_id = l.id
+      AND m.id_kpi_mea = 113
+      AND m.value = 0
+)
+ORDER BY l.name; (Task: pg_043)
+- **[stage_metrics]** task_metrics::pg_043: {"planner_ms": 1401.24, "sql_generator_ms": 5410.39, "executor_repair_ms": 133.91} (Task: pg_043)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT l.name, m.value
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi = 'IoFC / litro'
+ORDER BY m.value DESC
+LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 1835.91, "sql_generator_ms": 4830.8, "executor_repair_ms": 120.76} (Task: pg_026)
+- **[solved_sql]** task_sql::pg_044: question=Para cada lote, qual foi o primeiro dia com registro? || sql=SELECT l.name, MIN(m.date_record) AS first_day
+FROM measure m
+JOIN lote l ON m.lote_id = l.id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_044)
+- **[stage_metrics]** task_metrics::pg_044: {"planner_ms": 873.18, "sql_generator_ms": 4400.43, "executor_repair_ms": 126.25} (Task: pg_044)
+- **[solved_sql]** task_sql::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT lote.name 
+FROM measure 
+JOIN lote ON measure.lote_id = lote.id 
+ORDER BY measure.value ASC 
+LIMIT 1; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 1561.98, "sql_generator_ms": 4097.77, "executor_repair_ms": 135.79} (Task: pg_027)
+- **[solved_sql]** task_sql::pg_045: question=Para cada lote, qual foi o último dia com registro? || sql=SELECT l.name, MAX(m.date_record) AS last_record_date FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name; (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_045: {"planner_ms": 876.76, "sql_generator_ms": 4000.7, "executor_repair_ms": 100.14} (Task: pg_045)
+- **[solved_sql]** task_sql::pg_028: question=Quantos registros existem por lote? || sql=SELECT
+  l.name AS lote,
+  COUNT(*) AS quantidade_registros
+FROM measure m
+JOIN lote l ON m.lote_id = l.id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 4017.08, "sql_generator_ms": 4159.56, "executor_repair_ms": 132.85} (Task: pg_028)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT l.name, AVG(m.value) AS valor_medio FROM measure m JOIN farm f ON f.id = m.farm_id JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 2042.29, "sql_generator_ms": 3145.31, "executor_repair_ms": 131.86} (Task: pg_029)
+- **[solved_sql]** task_sql::pg_030: question=Quais são os 5 maiores valores registrados com lote e data? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id ORDER BY m.value DESC, m.date_record DESC LIMIT 5; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 1706.09, "sql_generator_ms": 2688.22, "executor_repair_ms": 124.85} (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_046: {"planner_ms": 2804.12, "sql_generator_ms": 1831.35, "executor_repair_ms": 63.16} (Task: pg_046)
+- **[solved_sql]** task_sql::pg_031: question=Quais são os 5 menores valores registrados com lote e data? || sql=SELECT 
+    lote.name AS lote,
+    measure.date_record AS data,
+    measure.value AS valor
+FROM measure
+JOIN lote ON measure.lote_id = lote.id
+ORDER BY measure.value ASC
+LIMIT 5; (Task: pg_031)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 2139.69, "sql_generator_ms": 1415.43, "executor_repair_ms": 86.47} (Task: pg_031)
+- **[solved_sql]** task_sql::pg_047: question=Qual a mediana aproximada (percentil 50) de valor por lote? || sql=SELECT l.name, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_047)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 3622.22, "sql_generator_ms": 5282.21, "executor_repair_ms": 130.57} (Task: pg_047)
+- **[solved_sql]** task_sql::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id) l.name AS lote, m.value AS valor, m.date_record AS data FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[stage_metrics]** task_metrics::pg_032: {"planner_ms": 2004.5, "sql_generator_ms": 4550.13, "executor_repair_ms": 123.71} (Task: pg_032)
+- **[solved_sql]** task_sql::pg_048: question=Qual lote apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT l.name AS lote, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'Producao' GROUP BY l.name ORDER BY amplitude DESC LIMIT 1; (Task: pg_048)
+- **[stage_metrics]** task_metrics::pg_048: {"planner_ms": 2805.98, "sql_generator_ms": 2694.12, "executor_repair_ms": 119.78} (Task: pg_048)
+- **[solved_sql]** task_sql::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT l.name, COUNT(DISTINCT m.date_record) AS dias_registrados FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'DEL' GROUP BY l.name ORDER BY l.name; (Task: pg_033)
+- **[stage_metrics]** task_metrics::pg_033: {"planner_ms": 2619.2, "sql_generator_ms": 4118.75, "executor_repair_ms": 133.87} (Task: pg_033)
+- **[solved_sql]** task_sql::pg_049: question=Qual lote apresenta a menor amplitude (máximo menos mínimo)? || sql=WITH amplitude_per_lote AS (
+    SELECT lote_id, MAX(value) - MIN(value) as amplitude 
+    FROM measure 
+    GROUP BY lote_id
+)
+SELECT l.name 
+FROM amplitude_per_lote a 
+JOIN lote l ON a.lote_id = l.id 
+ORDER BY a.amplitude ASC 
+LIMIT 1; (Task: pg_049)
+- **[stage_metrics]** task_metrics::pg_049: {"planner_ms": 2840.31, "sql_generator_ms": 4152.06, "executor_repair_ms": 130.16} (Task: pg_049)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT l.name, AVG(m.value) AS average_value FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi IN ('IoFC', 'IoFC / litro') GROUP BY l.name ORDER BY average_value DESC LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 2066.2, "sql_generator_ms": 3534.77, "executor_repair_llm_ms": 1462.9, "executor_repair_attempts": 2.0, "executor_repair_ms": 121.93} (Task: pg_034)
+- **[solved_sql]** task_sql::pg_050: question=Qual foi o total de registros no ano de 2026 por lote? || sql=SELECT l.name, COUNT(*) AS total_registros FROM measure m JOIN lote l ON m.lote_id = l.id WHERE m.date_record >= DATE '2026-01-01' AND m.date_record < DATE '2027-01-01' GROUP BY l.name ORDER BY l.name; (Task: pg_050)
+- **[stage_metrics]** task_metrics::pg_050: {"planner_ms": 3043.97, "sql_generator_ms": 4984.46, "executor_repair_ms": 134.56} (Task: pg_050)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT l.name, AVG(m.value) as media_valor FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi IN ('IoFC', 'litro') AND m.value IS NOT NULL GROUP BY l.name ORDER BY media_valor ASC LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 1270.99, "sql_generator_ms": 4949.35, "executor_repair_ms": 102.91} (Task: pg_035)
+- **[solved_sql]** task_sql::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT
+  l.name AS lote,
+  SUM(m.value) AS soma_valores
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_036: {"planner_ms": 2699.36, "sql_generator_ms": 3032.85, "executor_repair_ms": 122.12} (Task: pg_036)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi, MAX(m.value) as max_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY max_value DESC LIMIT 1; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3532.23, "sql_generator_ms": 5557.42, "executor_repair_ms": 120.91} (Task: pg_001)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, MIN(m.value) as min_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY min_value ASC LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 3225.28, "sql_generator_ms": 5709.43, "executor_repair_ms": 133.34} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT k.name_kpi, COUNT(*) AS record_count
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 2192.78, "sql_generator_ms": 2297.68, "executor_repair_ms": 125.06} (Task: pg_003)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT k.name_kpi, AVG(m.value) AS avg_value
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi IN ('IoFC', 'litro')
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 1405.03, "sql_generator_ms": 3956.88, "executor_repair_ms": 125.22} (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 2311.51, "sql_generator_ms": 2129.59, "executor_repair_ms": 62.72} (Task: pg_037)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value DESC, m.date_record DESC LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 1347.31, "sql_generator_ms": 2600.45, "executor_repair_ms": 125.43} (Task: pg_005)
+- **[solved_sql]** task_sql::pg_038: question=Qual o dia com maior número de registros na base de lotes? || sql=SELECT
+  m.date_record AS dia,
+  COUNT(*) AS registro_count
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY registro_count DESC
+LIMIT 1; (Task: pg_038)
+- **[stage_metrics]** task_metrics::pg_038: {"planner_ms": 2375.7, "sql_generator_ms": 4223.47, "executor_repair_ms": 126.83} (Task: pg_038)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value ASC, m.date_record ASC LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 1203.26, "sql_generator_ms": 2592.77, "executor_repair_ms": 121.12} (Task: pg_006)
+- **[solved_sql]** task_sql::pg_039: question=Qual o dia com menor número de registros na base de lotes? || sql=SELECT m.date_record
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'Animais'
+GROUP BY m.date_record
+ORDER BY COUNT(*) ASC
+LIMIT 1; (Task: pg_039)
+- **[stage_metrics]** task_metrics::pg_039: {"planner_ms": 2390.68, "sql_generator_ms": 3614.08, "executor_repair_ms": 111.51} (Task: pg_039)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (k.id)
+  k.name_kpi AS name_kpi,
+  m.date_record AS date_record,
+  m.value AS value
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+ORDER BY k.id, m.date_record DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 4134.51, "sql_generator_ms": 4262.19, "executor_repair_ms": 127.24} (Task: pg_007)
+- **[solved_sql]** task_sql::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT l.name, MAX(m.value) AS max_value, MIN(m.value) AS min_value FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 1724.12, "sql_generator_ms": 3259.82, "executor_repair_ms": 132.55} (Task: pg_040)
+- **[solved_sql]** task_sql::pg_041: question=Quais lotes têm mais de 50 registros? || sql=SELECT l.name, COUNT(m.id) as record_count FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name HAVING COUNT(m.id) > 50 ORDER BY record_count DESC; (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_041: {"planner_ms": 1609.09, "sql_generator_ms": 3136.12, "executor_repair_ms": 121.04} (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 51314.68, "sql_generator_ms": 3090692.26} (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 317938.46, "sql_generator_ms": 3091973.97} (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3090287.74} (Task: pg_001)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi, MAX(m.value) as max_value
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+GROUP BY k.name_kpi
+ORDER BY max_value DESC
+LIMIT 1; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 404308.65, "sql_generator_ms": 3093102.6} (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2424916.03} (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 831256.87, "sql_generator_ms": 3094332.77} (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 1862928.14} (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2896875.07} (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 1792249.89} (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 3976.07, "sql_generator_ms": 3081084.75, "executor_repair_ms": 126.68} (Task: pg_001)
+- **[solved_sql]** task_sql::pg_042: question=Quais lotes têm valor médio acima de 100? || sql=SELECT l.name AS lote_name, AVG(m.value) AS average_value 
+FROM measure m 
+JOIN kpi k ON m.id_kpi_mea = k.id 
+JOIN lote l ON m.lote_id = l.id 
+WHERE k.name_kpi = 'Producao' 
+  AND m.value IS NOT NULL 
+GROUP BY l.name 
+HAVING AVG(m.value) > 100 
+ORDER BY average_value DESC; (Task: pg_042)
+- **[stage_metrics]** task_metrics::pg_042: {"planner_ms": 1027.97, "sql_generator_ms": 3349.17, "executor_repair_llm_ms": 10612.84, "executor_repair_attempts": 4.0, "executor_repair_ms": 6198072.92} (Task: pg_042)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, MIN(m.value) as min_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY min_value ASC LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 8240.67, "sql_generator_ms": 12388.0, "executor_repair_ms": 123.04} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, MIN(m.value) as min_value
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 8810.52, "sql_generator_ms": 13887.34, "executor_repair_ms": 125.37} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+ORDER BY m.value ASC
+LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 9484.69, "sql_generator_ms": 16614.88, "executor_repair_ms": 129.34} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY media_valor DESC LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 10358.05, "sql_generator_ms": 17951.04, "executor_repair_ms": 110.47} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, MIN(m.value) as min_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY min_value ASC LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 12290.93, "sql_generator_ms": 22829.43, "executor_repair_ms": 126.8} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, MIN(m.value) as min_value
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+GROUP BY k.name_kpi
+ORDER BY min_value ASC
+LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 13063.32, "sql_generator_ms": 24242.28, "executor_repair_ms": 117.31} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=WITH kpi_min_values AS (
+  SELECT k.name_kpi, MIN(m.value) as min_value
+  FROM measure m
+  JOIN kpi k ON m.id_kpi_mea = k.id
+  WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+  GROUP BY k.name_kpi
+)
+SELECT name_kpi, min_value
+FROM kpi_min_values
+ORDER BY min_value ASC
+LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 13720.95, "sql_generator_ms": 26672.25, "executor_repair_ms": 131.39} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, MIN(m.value) as min_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY min_value ASC LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 14554.54, "sql_generator_ms": 29079.76, "executor_repair_ms": 125.92} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi as metric, AVG(m.value) as avg_value
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY avg_value DESC
+LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 7484.47, "sql_generator_ms": 30157.18, "executor_repair_ms": 126.23} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi as metric, m.value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id ORDER BY m.value ASC LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 10860.26, "sql_generator_ms": 26467.33, "executor_repair_ms": 110.01} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_008: question=Em quantos dias diferentes houve registros por indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(DISTINCT m.date_record) AS dias
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY dias; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_043: {"planner_ms": 22028.61, "sql_generator_ms": 4191.77} (Task: pg_043)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 19140.9, "sql_generator_ms": 3583.81} (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 15200.89, "sql_generator_ms": 2807.63} (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 7303.23} (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 3413.2} (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 5011.91} (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 9579.79} (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 11878.53} (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 17171.69, "sql_generator_ms": 3197.77} (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 16380.13} (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 12676.76, "sql_generator_ms": 20732.26, "executor_repair_llm_ms": 26389.6, "executor_repair_attempts": 1.0, "executor_repair_ms": 26522.3} (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 8781.63, "sql_generator_ms": 12365.52} (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_044: {"planner_ms": 7906.23, "sql_generator_ms": 13238.83} (Task: pg_044)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 10624.26, "sql_generator_ms": 10516.0} (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 6843.57, "sql_generator_ms": 14297.12} (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 11272.38, "sql_generator_ms": 9748.32} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT
+  k.name_kpi AS indicador,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN kpi k ON k.id = m.id_kpi_mea
+WHERE k.name_kpi IN ('IoFC', 'litro')
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 9607.66, "sql_generator_ms": 11547.66} (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 7359.13, "sql_generator_ms": 13785.98} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT k.name_kpi, AVG(m.value) AS valor_medio
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi IN ('IoFC', 'litro')
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 12267.84, "sql_generator_ms": 8874.46} (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 5216.62, "sql_generator_ms": 13418.61, "executor_repair_ms": 117.44} (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 6013.01, "sql_generator_ms": 13728.68, "executor_repair_ms": 108.79} (Task: pg_004)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT k.name_kpi, COUNT(*) AS record_count FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 11435.02, "sql_generator_ms": 13034.45} (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT m.value AS valor, k.name_kpi AS indicador, m.date_record AS data FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'Marmitas' ORDER BY m.value DESC LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 10440.76, "sql_generator_ms": 9433.81, "executor_repair_ms": 65.8} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT k.name_kpi
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+GROUP BY k.name_kpi
+ORDER BY AVG(m.value) ASC
+LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 10795.7, "sql_generator_ms": 13800.18} (Task: pg_015)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT m.value, k.name_kpi, m.date_record FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'Marmitas' ORDER BY m.value DESC LIMIT 5; (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value DESC, m.date_record DESC LIMIT 5; (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value DESC, m.date_record DESC LIMIT 5; (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value DESC, m.date_record DESC LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 5345.96, "sql_generator_ms": 10350.59, "executor_repair_ms": 127.22} (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 9248.69, "sql_generator_ms": 12965.56, "executor_repair_ms": 132.54} (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 9993.94, "sql_generator_ms": 13931.55, "executor_repair_ms": 123.62} (Task: pg_005)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value DESC, m.date_record DESC LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 6783.4, "sql_generator_ms": 11070.25, "executor_repair_ms": 134.01} (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 4642.73, "sql_generator_ms": 10572.39, "executor_repair_ms": 108.89} (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 7735.18, "sql_generator_ms": 5691.36, "executor_repair_ms": 108.17} (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 8282.11, "sql_generator_ms": 5016.68, "executor_repair_ms": 106.04} (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 7047.22, "sql_generator_ms": 6478.44, "executor_repair_ms": 109.44} (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_045: {"planner_ms": 0.91, "sql_generator_ms": 7134.27, "executor_repair_ms": 60.03} (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 0.86} (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 0.67} (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 0.68} (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 0.98} (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 0.75} (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 0.82} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 0.78} (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 0.86} (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 0.93} (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 0.8} (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 0.78} (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_046: {"planner_ms": 0.91} (Task: pg_046)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 0.79} (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 0.73} (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 0.74} (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 0.89} (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 0.62} (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 0.68} (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 0.71} (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 0.68} (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 0.7} (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 0.75} (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 0.64} (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 0.94} (Task: pg_047)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 0.87} (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 0.96} (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 0.76} (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 0.86} (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 0.71} (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 0.84} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 0.74} (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 0.61} (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 0.68} (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 0.8} (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 0.64} (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_048: {"planner_ms": 0.94} (Task: pg_048)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT l.name AS lote, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' ORDER BY m.value DESC LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 2952.81, "sql_generator_ms": 11481.03, "executor_repair_ms": 134.6} (Task: pg_026)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY media_valor DESC LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 3476.53, "sql_generator_ms": 13316.98, "executor_repair_ms": 122.76} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=SELECT m.date_record AS dia FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'Animais' GROUP BY m.date_record ORDER BY COUNT(*) ASC LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 4446.29, "sql_generator_ms": 15268.59, "executor_repair_ms": 119.35} (Task: pg_014)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY media_valor DESC LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 5245.55, "sql_generator_ms": 16902.37, "executor_repair_ms": 120.7} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi IN ('IoFC', 'litro') GROUP BY k.name_kpi ORDER BY media_valor DESC LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 7457.21, "sql_generator_ms": 19849.63, "executor_repair_ms": 128.89} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi, AVG(m.value) as avg_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY avg_value DESC LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 8387.77, "sql_generator_ms": 21423.83, "executor_repair_ms": 117.12} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY media_valor DESC LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 9893.62, "sql_generator_ms": 23183.87, "executor_repair_ms": 125.65} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT
+  l.name AS lote,
+  AVG(m.value) AS valor_medio
+FROM measure m
+JOIN lote l ON l.id = m.lote_id
+JOIN kpi k ON k.id = m.id_kpi_mea
+GROUP BY l.name
+ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 6831.22, "sql_generator_ms": 18445.55, "executor_repair_llm_ms": 24768.61, "executor_repair_attempts": 1.0, "executor_repair_ms": 24897.51} (Task: pg_029)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi as metric, AVG(m.value) as avg_value
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY avg_value DESC
+LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 9316.53, "sql_generator_ms": 25869.18, "executor_repair_ms": 84.38} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_049: question=Qual lote apresenta a menor amplitude (máximo menos mínimo)? || sql=WITH amplitude_per_lote AS (
+    SELECT lote_id, MAX(value) - MIN(value) as amplitude 
+    FROM measure 
+    GROUP BY lote_id
+)
+SELECT l.name 
+FROM amplitude_per_lote a 
+JOIN lote l ON a.lote_id = l.id 
+ORDER BY a.amplitude ASC 
+LIMIT 1; (Task: pg_049)
+- **[stage_metrics]** task_metrics::pg_049: {"planner_ms": 10100.2, "sql_generator_ms": 25634.37, "executor_repair_ms": 128.72} (Task: pg_049)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi AS metric, AVG(m.value) AS average_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY average_value DESC LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 11500.51, "sql_generator_ms": 23388.27, "executor_repair_ms": 129.51} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=WITH ranked_measures AS ( SELECT k.name_kpi, m.date_record, m.value, ROW_NUMBER() OVER (PARTITION BY k.id ORDER BY m.date_record DESC) AS rn FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ) SELECT name_kpi, date_record, value FROM ranked_measures WHERE rn = 1 ORDER BY name_kpi; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 24807.53, "sql_generator_ms": 18800.46, "executor_repair_ms": 137.64} (Task: pg_007)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT l.name, AVG(m.value) AS valor_medio FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 19975.86, "sql_generator_ms": 19478.99, "executor_repair_ms": 107.11} (Task: pg_029)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT k.name_kpi, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY media_valor ASC LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 18207.75, "sql_generator_ms": 21769.74, "executor_repair_ms": 121.85} (Task: pg_010)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT k.name_kpi, MAX(m.value) AS max_value, MIN(m.value) AS min_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 17169.01, "sql_generator_ms": 23573.63, "executor_repair_ms": 125.79} (Task: pg_015)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT k.name_kpi, AVG(m.value) AS media_valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+GROUP BY k.name_kpi
+ORDER BY media_valor ASC
+LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 19200.05, "sql_generator_ms": 25052.17, "executor_repair_ms": 117.52} (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT k.name_kpi, AVG(m.value) AS media_valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+GROUP BY k.name_kpi
+ORDER BY media_valor ASC
+LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 15721.23, "sql_generator_ms": 26416.6, "executor_repair_ms": 130.73} (Task: pg_010)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT
+  k.name_kpi AS indicador,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi = 'IoFC / litro'
+GROUP BY k.name_kpi
+ORDER BY AVG(m.value) ASC
+LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 16471.64, "sql_generator_ms": 26369.5, "executor_repair_ms": 130.31} (Task: pg_010)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT l.name, AVG(m.value) as avg_value FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi IN ('IoFC', 'litro') GROUP BY l.name ORDER BY avg_value DESC LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 27216.93, "sql_generator_ms": 15778.73, "executor_repair_ms": 124.16} (Task: pg_034)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT
+  k.name_kpi,
+  AVG(m.value) AS media_valor
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%'
+GROUP BY k.name_kpi
+ORDER BY AVG(m.value) ASC
+LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 26884.7, "sql_generator_ms": 14256.38, "executor_repair_ms": 117.85} (Task: pg_010)
+- **[solved_sql]** task_sql::pg_050: question=Qual foi o total de registros no ano de 2026 por lote? || sql=SELECT l.name, COUNT(*) AS total_registros FROM measure m JOIN lote l ON m.lote_id = l.id WHERE m.date_record >= DATE '2026-01-01' AND m.date_record < DATE '2027-01-01' GROUP BY l.name ORDER BY l.name; (Task: pg_050)
+- **[stage_metrics]** task_metrics::pg_050: {"planner_ms": 21617.74, "sql_generator_ms": 15746.65, "executor_repair_ms": 122.55} (Task: pg_050)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT k.name_kpi, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' GROUP BY k.name_kpi ORDER BY media_valor ASC LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 19910.97, "sql_generator_ms": 18113.31, "executor_repair_ms": 122.41} (Task: pg_010)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT l.name AS lote, AVG(m.value) AS media_valor FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi IN ('IoFC', 'litro') GROUP BY l.name ORDER BY media_valor DESC LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 16551.1, "sql_generator_ms": 16591.22, "executor_repair_ms": 118.64} (Task: pg_034)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  SUM(m.value) AS soma_valores
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 16656.75, "sql_generator_ms": 16953.74, "executor_repair_ms": 128.54} (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT k.name_kpi, SUM(m.value) AS total_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 15498.63, "sql_generator_ms": 19353.84, "executor_repair_ms": 127.99} (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT
+  k.name_kpi AS indicador,
+  SUM(m.value) AS soma_valores
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 13059.03, "sql_generator_ms": 19736.37, "executor_repair_ms": 134.28} (Task: pg_011)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT k.name_kpi FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' OR k.name_kpi ILIKE '%litro%' GROUP BY k.name_kpi ORDER BY AVG(m.value) ASC LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 14635.66, "sql_generator_ms": 18627.61, "executor_repair_ms": 128.71} (Task: pg_010)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT k.name_kpi, SUM(m.value) AS total_value
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 15219.14, "sql_generator_ms": 20230.23, "executor_repair_ms": 127.66} (Task: pg_011)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT l.name, AVG(m.value) as media_valor FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi IN ('IoFC', 'litro') AND m.value IS NOT NULL GROUP BY l.name ORDER BY media_valor ASC LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 18868.98, "sql_generator_ms": 14569.55, "executor_repair_ms": 119.69} (Task: pg_035)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT k.name_kpi, SUM(m.value) AS total_value
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 19624.13, "sql_generator_ms": 14521.38, "executor_repair_ms": 98.54} (Task: pg_011)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT k.name_kpi AS indicador, SUM(m.value) AS soma_valores FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 15059.73, "sql_generator_ms": 15049.56, "executor_repair_ms": 140.04} (Task: pg_011)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT l.name, AVG(m.value) as media_valor FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi IN ('IoFC', 'litro') AND m.value IS NOT NULL GROUP BY l.name ORDER BY media_valor ASC LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 11326.91, "sql_generator_ms": 12688.65, "executor_repair_ms": 120.52} (Task: pg_035)
+- **[solved_sql]** task_sql::pg_012: question=Quais indicadores tiveram registro no dia mais recente da base? || sql=SELECT DISTINCT k.name_kpi
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE m.date_record = (SELECT MAX(date_record) FROM public.measure)
+ORDER BY k.name_kpi; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 9197.54, "sql_generator_ms": 13834.14, "executor_repair_ms": 133.35} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT k.name_kpi, COUNT(*) AS record_count
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+HAVING COUNT(*) > 50
+ORDER BY k.name_kpi; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 9480.83, "sql_generator_ms": 15268.15, "executor_repair_ms": 124.41} (Task: pg_016)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT k.name_kpi, SUM(m.value) AS total_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 8639.95, "sql_generator_ms": 17623.46, "executor_repair_ms": 132.01} (Task: pg_011)
+- **[solved_sql]** task_sql::pg_008: question=Em quantos dias diferentes houve registros por indicador? || sql=SELECT m.id_kpi_mea, COUNT(DISTINCT m.date_record) as days_count FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY m.id_kpi_mea ORDER BY 1; (Task: pg_008)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 9250.39, "sql_generator_ms": 15457.86, "executor_repair_llm_ms": 18106.63, "executor_repair_attempts": 2.0, "executor_repair_ms": 137.76} (Task: pg_008)
+- **[solved_sql]** task_sql::pg_012: question=Quais indicadores tiveram registro no dia mais recente da base? || sql=SELECT DISTINCT k.name_kpi AS indicador FROM public.measure m JOIN public.kpi k ON k.id = m.id_kpi_mea WHERE m.date_record = (SELECT MAX(m2.date_record) FROM public.measure m2) ORDER BY k.name_kpi; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 12947.0, "sql_generator_ms": 17704.38, "executor_repair_ms": 133.18} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT
+  m.date_record AS dia,
+  COUNT(*) AS registro_count
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%Animais%'
+GROUP BY m.date_record
+ORDER BY registro_count DESC
+LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 12621.61, "sql_generator_ms": 13385.29, "executor_repair_ms": 121.96} (Task: pg_013)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT
+  k.name_kpi
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+HAVING AVG(m.value) > 100
+ORDER BY AVG(m.value) DESC; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 12238.66, "sql_generator_ms": 17081.34, "executor_repair_ms": 124.08} (Task: pg_017)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' GROUP BY k.name_kpi ORDER BY media_valor DESC LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 17771.72, "sql_generator_ms": 12268.06, "executor_repair_ms": 127.7} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_012: question=Quais indicadores tiveram registro no dia mais recente da base? || sql=SELECT DISTINCT k.name_kpi
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE m.date_record = (SELECT MAX(date_record) FROM public.measure)
+ORDER BY k.name_kpi; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 15227.23, "sql_generator_ms": 14158.07, "executor_repair_ms": 129.09} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_012: question=Quais indicadores tiveram registro no dia mais recente da base? || sql=SELECT DISTINCT k.name_kpi
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE m.date_record = (SELECT MAX(date_record) FROM public.measure)
+ORDER BY k.name_kpi; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 10950.92, "sql_generator_ms": 13016.21, "executor_repair_ms": 117.83} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=SELECT m.date_record, COUNT(*) AS registro_count FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'Animais' GROUP BY m.date_record ORDER BY registro_count ASC LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 11189.77, "sql_generator_ms": 14302.76, "executor_repair_ms": 123.84} (Task: pg_014)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT DISTINCT k.name_kpi
+FROM kpi k
+WHERE NOT EXISTS (
+    SELECT 1
+    FROM measure m
+    WHERE m.id_kpi_mea = k.id
+    AND m.value = 0
+)
+ORDER BY k.name_kpi; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 9410.62, "sql_generator_ms": 15433.37, "executor_repair_ms": 125.92} (Task: pg_018)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT k.name_kpi, AVG(m.value) as avg_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' GROUP BY k.name_kpi ORDER BY avg_value ASC LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 12495.0, "sql_generator_ms": 11363.46, "executor_repair_ms": 128.33} (Task: pg_010)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT m.date_record, COUNT(*) AS registro_count FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%Animais%' GROUP BY m.date_record ORDER BY registro_count DESC LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 10440.41, "sql_generator_ms": 15696.43, "executor_repair_ms": 128.01} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 5622.79} (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 12964.55} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 15221.25, "sql_generator_ms": 15294.1} (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 15285.54, "sql_generator_ms": 15832.49, "executor_repair_ms": 43.29} (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 453.17, "sql_generator_ms": 12073.25, "executor_repair_ms": 31990.03, "executor_repair_llm_ms": 16256.29, "executor_repair_attempts": 2.0} (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 16709.59, "sql_generator_ms": 16337.78} (Task: pg_015)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT date_record FROM measure GROUP BY date_record ORDER BY COUNT(*) DESC LIMIT 1; (Task: pg_013)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT
+  m.date_record AS dia,
+  COUNT(*) AS registro_count
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE k.name_kpi ILIKE '%Animais%'
+GROUP BY m.date_record
+ORDER BY registro_count DESC
+LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 12721.97, "sql_generator_ms": 14253.73, "executor_repair_ms": 36.03} (Task: pg_037)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 11647.6, "sql_generator_ms": 16836.33, "executor_repair_ms": 121.54} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 11709.78, "sql_generator_ms": 18657.57, "executor_repair_ms": 129.86} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 8043.94, "sql_generator_ms": 14822.4} (Task: pg_040)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT m.date_record AS dia, COUNT(m.id) AS registro_count FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'Animais' GROUP BY m.date_record ORDER BY registro_count DESC LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 8593.96, "sql_generator_ms": 14276.12} (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 10134.57, "sql_generator_ms": 12737.16} (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 8864.87, "sql_generator_ms": 9426.82, "executor_repair_ms": 60.72} (Task: pg_037)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 9095.82, "sql_generator_ms": 13658.44} (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 10669.6, "sql_generator_ms": 12091.47} (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 7026.9, "sql_generator_ms": 15412.7, "executor_repair_ms": 127.46} (Task: pg_013)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT k.name_kpi, MAX(m.value) AS valor_maximo, MIN(m.value) AS valor_minimo FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' AND m.value IS NOT NULL GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 4975.62, "sql_generator_ms": 10448.44, "executor_repair_ms": 129.39} (Task: pg_015)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT date_record
+FROM measure GROUP BY date_record
+ORDER BY COUNT(*) DESC
+LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 7083.56, "sql_generator_ms": 11782.18, "executor_repair_ms": 127.58} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 7647.94, "sql_generator_ms": 15107.86, "executor_repair_llm_ms": 9009.45, "executor_repair_attempts": 2.0, "executor_repair_ms": 40.16} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT k.name_kpi, MAX(m.date_record) AS last_day
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 8227.82, "sql_generator_ms": 16014.1, "executor_repair_ms": 128.53} (Task: pg_020)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) AS maximo, MIN(m.value) AS minimo FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 8653.23, "sql_generator_ms": 18970.31, "executor_repair_ms": 121.44} (Task: pg_015)
+- **[solved_sql]** task_sql::pg_047: question=Qual a mediana aproximada (percentil 50) de valor por lote? || sql=SELECT l.name, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m.value) AS percentile_50 FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id JOIN lote l ON m.lote_id = l.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_047)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 9495.46, "sql_generator_ms": 20613.23, "executor_repair_ms": 119.59} (Task: pg_047)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 11801.99} (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 11357.53} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 6493.7} (Task: pg_016)
+- **[solved_sql]** task_sql::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=SELECT date_record
+FROM measure
+GROUP BY date_record
+ORDER BY COUNT(*) ASC
+LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 15386.41, "sql_generator_ms": 1501.09, "executor_repair_ms": 65.81} (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 13577.85} (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 9907.46, "sql_generator_ms": 13802.48, "executor_repair_ms": 48.62} (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 1275.25, "sql_generator_ms": 16207.52, "executor_repair_ms": 55.67} (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 9130.7} (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 10056.0, "sql_generator_ms": 16459.72, "executor_repair_ms": 127.95} (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 1.06, "sql_generator_ms": 18440.73, "executor_repair_llm_ms": 106.39, "executor_repair_attempts": 2.0, "executor_repair_ms": 15187.09} (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 0.66} (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 0.57} (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 0.57} (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 0.58} (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 1.1} (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 0.66} (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 0.68} (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 1.42} (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 0.81} (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 0.86} (Task: pg_047)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT k.name_kpi, MIN(m.date_record) AS first_day
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2797.04, "sql_generator_ms": 6409.19, "executor_repair_ms": 104.9} (Task: pg_019)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT
+  k.name_kpi AS indicador,
+  MAX(m.value) - MIN(m.value) AS amplitude
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY amplitude DESC
+LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 3371.5, "sql_generator_ms": 6884.73, "executor_repair_ms": 130.72} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT
+  k.name_kpi AS indicador,
+  COUNT(*) AS record_count
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+HAVING COUNT(*) > 50
+ORDER BY record_count DESC; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 3867.97, "sql_generator_ms": 8089.33, "executor_repair_ms": 108.92} (Task: pg_016)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT DISTINCT k.name_kpi FROM kpi k WHERE NOT EXISTS ( SELECT 1 FROM measure m WHERE m.id_kpi_mea = k.id AND m.value = 0 ) ORDER BY k.name_kpi; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 5686.49, "sql_generator_ms": 11807.5, "executor_repair_ms": 134.91} (Task: pg_018)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) AS maximo, MIN(m.value) AS minimo FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 6486.22, "sql_generator_ms": 13136.61, "executor_repair_ms": 129.91} (Task: pg_015)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT k.name_kpi, COUNT(m.id) AS record_count
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+HAVING COUNT(m.id) > 50
+ORDER BY record_count DESC; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 6911.22, "sql_generator_ms": 14187.68, "executor_repair_ms": 114.16} (Task: pg_016)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT k.name_kpi
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+WHERE m.value != 0
+GROUP BY k.name_kpi
+HAVING MIN(m.value) > 0
+ORDER BY k.name_kpi; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 7728.58, "sql_generator_ms": 15150.77, "executor_repair_ms": 130.73} (Task: pg_018)
+- **[solved_sql]** task_sql::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=SELECT date_record FROM measure GROUP BY date_record ORDER BY COUNT(*) ASC LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 5149.92, "sql_generator_ms": 16361.48, "executor_repair_ms": 94.94} (Task: pg_014)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT k.name_kpi, MAX(m.date_record) AS last_record_date
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 11312.58, "sql_generator_ms": 5113.36, "executor_repair_ms": 118.34} (Task: pg_020)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY amplitude ASC LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 9743.84, "sql_generator_ms": 7108.02, "executor_repair_ms": 130.15} (Task: pg_024)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT k.name_kpi AS indicator, AVG(m.value) AS average_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi IN ('IoFC', 'litro') GROUP BY k.name_kpi HAVING AVG(m.value) > 100 ORDER BY k.name_kpi; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 8837.48, "sql_generator_ms": 11555.25, "executor_repair_ms": 118.73} (Task: pg_017)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT k.name_kpi, MIN(m.date_record) AS first_day FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 7234.39, "sql_generator_ms": 11960.22, "executor_repair_ms": 135.69} (Task: pg_019)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT k.name_kpi, AVG(m.value) as avg_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi HAVING AVG(m.value) > 100 ORDER BY k.name_kpi; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 5511.48, "sql_generator_ms": 16021.11, "executor_repair_ms": 134.58} (Task: pg_017)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT k.name_kpi, MIN(m.date_record) AS first_day
+FROM measure m
+JOIN kpi k ON m.id_kpi_mea = k.id
+GROUP BY k.name_kpi
+ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 7121.74, "sql_generator_ms": 18867.54, "executor_repair_ms": 112.11} (Task: pg_019)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) AS valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' GROUP BY k.name_kpi ORDER BY valor DESC LIMIT 1; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2779.85, "sql_generator_ms": 5093.7, "executor_repair_ms": 127.15} (Task: pg_001)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, MIN(m.value) as min_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' GROUP BY k.name_kpi ORDER BY min_value ASC LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 2709.2, "sql_generator_ms": 5638.99, "executor_repair_ms": 128.24} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT k.name_kpi AS indicador, COUNT(m.id) AS quantidade_registros FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY 1; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 2485.39, "sql_generator_ms": 2331.53, "executor_repair_ms": 128.17} (Task: pg_003)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT k.name_kpi, AVG(m.value) AS valor_medio FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 2637.5, "sql_generator_ms": 3091.32, "executor_repair_ms": 123.57} (Task: pg_004)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value DESC, m.date_record DESC LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 2766.05, "sql_generator_ms": 2498.48, "executor_repair_ms": 121.97} (Task: pg_005)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value ASC, m.date_record ASC LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 2742.02, "sql_generator_ms": 2449.52, "executor_repair_ms": 125.12} (Task: pg_006)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (k.id) k.name_kpi, m.date_record, m.value FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY k.id, m.date_record DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 2672.02, "sql_generator_ms": 3922.1, "executor_repair_ms": 160.76} (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 2610.84, "sql_generator_ms": 3803.04, "executor_repair_llm_ms": 4118.55, "executor_repair_attempts": 2.0, "executor_repair_ms": 8556.84} (Task: pg_008)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' GROUP BY k.name_kpi ORDER BY media_valor DESC LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 2917.14, "sql_generator_ms": 4839.44, "executor_repair_ms": 167.48} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT k.name_kpi, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' GROUP BY k.name_kpi ORDER BY media_valor ASC LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 2797.98, "sql_generator_ms": 4916.44, "executor_repair_ms": 127.86} (Task: pg_010)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT k.name_kpi AS indicador, SUM(m.value) AS soma_valores FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 2681.4, "sql_generator_ms": 3144.8, "executor_repair_ms": 128.74} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2498.48, "sql_generator_ms": 2599.71, "executor_repair_ms": 66.52} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT date_record FROM measure GROUP BY date_record ORDER BY COUNT(*) DESC LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 2723.9, "sql_generator_ms": 3193.18, "executor_repair_ms": 131.22} (Task: pg_013)
+- **[solved_sql]** task_sql::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=SELECT m.date_record FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'Animais' GROUP BY m.date_record ORDER BY COUNT(*) ASC LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 2791.63, "sql_generator_ms": 3984.94, "executor_repair_ms": 137.33} (Task: pg_014)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) AS maximo, MIN(m.value) AS minimo FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 2890.71, "sql_generator_ms": 4602.49, "executor_repair_ms": 116.94} (Task: pg_015)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT k.name_kpi, COUNT(*) AS record_count FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi HAVING COUNT(*) > 50 ORDER BY k.name_kpi; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2559.93, "sql_generator_ms": 3061.03, "executor_repair_ms": 131.94} (Task: pg_016)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi HAVING AVG(m.value) > 100 ORDER BY k.name_kpi; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 2652.55, "sql_generator_ms": 4034.88, "executor_repair_ms": 139.63} (Task: pg_017)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT k.name_kpi FROM kpi k WHERE NOT EXISTS ( SELECT 1 FROM measure m WHERE m.id_kpi_mea = k.id AND m.value = 0 ) ORDER BY k.name_kpi; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2550.43, "sql_generator_ms": 4573.37, "executor_repair_ms": 149.01} (Task: pg_018)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT k.name_kpi, MIN(m.date_record) AS first_day FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2626.98, "sql_generator_ms": 3162.16, "executor_repair_ms": 128.01} (Task: pg_019)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT k.name_kpi, MAX(m.date_record) as last_day FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY last_day DESC; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 2706.53, "sql_generator_ms": 4829.11, "executor_repair_ms": 133.96} (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 2822.3, "sql_generator_ms": 2616.14, "executor_repair_ms": 56.35} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_022: question=Qual a mediana aproximada (percentil 50) de valor por indicador? || sql=SELECT k.name_kpi, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY k.name_kpi; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 2808.71, "sql_generator_ms": 5705.25, "executor_repair_ms": 126.46} (Task: pg_022)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY amplitude DESC LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 2695.11, "sql_generator_ms": 3975.67, "executor_repair_ms": 129.89} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY amplitude ASC LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 2655.34, "sql_generator_ms": 3903.29, "executor_repair_ms": 126.32} (Task: pg_024)
+- **[solved_sql]** task_sql::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT k.name_kpi AS indicador, COUNT(*) AS total_registros FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE EXTRACT(YEAR FROM m.date_record) = 2026 GROUP BY k.name_kpi ORDER BY 1; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 2832.83, "sql_generator_ms": 2419.15, "executor_repair_ms": 138.88} (Task: pg_025)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT l.name, m.value FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' ORDER BY m.value DESC LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 2822.23, "sql_generator_ms": 4353.6, "executor_repair_ms": 130.47} (Task: pg_026)
+- **[solved_sql]** task_sql::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT l.name, MIN(m.value) as min_value FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY min_value ASC LIMIT 1; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 2777.47, "sql_generator_ms": 4905.44, "executor_repair_ms": 142.5} (Task: pg_027)
+- **[solved_sql]** task_sql::pg_028: question=Quantos registros existem por lote? || sql=SELECT l.name, COUNT(*) AS record_count FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2479.64, "sql_generator_ms": 3498.78, "executor_repair_ms": 125.82} (Task: pg_028)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT l.name, AVG(m.value) AS valor_medio FROM measure m JOIN farm f ON f.id = m.farm_id JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 2882.49, "sql_generator_ms": 3326.5, "executor_repair_ms": 125.0} (Task: pg_029)
+- **[solved_sql]** task_sql::pg_030: question=Quais são os 5 maiores valores registrados com lote e data? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id ORDER BY m.value DESC, m.date_record DESC LIMIT 5; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 2801.5, "sql_generator_ms": 2688.58, "executor_repair_ms": 134.5} (Task: pg_030)
+- **[solved_sql]** task_sql::pg_031: question=Quais são os 5 menores valores registrados com lote e data? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id ORDER BY m.value ASC, m.date_record ASC LIMIT 5; (Task: pg_031)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 2816.6, "sql_generator_ms": 2529.61, "executor_repair_ms": 133.8} (Task: pg_031)
+- **[solved_sql]** task_sql::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id) l.name AS lote, m.value AS valor, m.date_record AS data FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[stage_metrics]** task_metrics::pg_032: {"planner_ms": 2741.96, "sql_generator_ms": 4209.36, "executor_repair_ms": 117.67} (Task: pg_032)
+- **[solved_sql]** task_sql::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT l.name, COUNT(DISTINCT m.date_record) AS dias_registrados FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'DEL' GROUP BY l.name ORDER BY l.name; (Task: pg_033)
+- **[stage_metrics]** task_metrics::pg_033: {"planner_ms": 2757.54, "sql_generator_ms": 4741.26, "executor_repair_ms": 130.8} (Task: pg_033)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT l.name FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY AVG(m.value) DESC LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 2893.65, "sql_generator_ms": 4705.07, "executor_repair_ms": 126.13} (Task: pg_034)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT l.name, AVG(m.value) as avg_value FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi IN ('IoFC', 'litro') GROUP BY l.name ORDER BY avg_value ASC LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 2898.62, "sql_generator_ms": 4261.74, "executor_repair_ms": 117.36} (Task: pg_035)
+- **[solved_sql]** task_sql::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT l.name AS lote, SUM(m.value) AS soma_valores FROM measure m JOIN lote l ON l.id = m.lote_id GROUP BY l.name ORDER BY l.name; (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_036: {"planner_ms": 2714.27, "sql_generator_ms": 3075.25, "executor_repair_ms": 121.65} (Task: pg_036)
+- **[solved_sql]** task_sql::pg_037: question=Quais lotes tiveram registro no dia mais recente da base? || sql=SELECT DISTINCT l.name AS lote FROM public.measure m JOIN public.lote l ON l.id = m.lote_id WHERE m.date_record = (SELECT MAX(m2.date_record) FROM public.measure m2) ORDER BY l.name; (Task: pg_037)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 2501.31, "sql_generator_ms": 4262.99, "executor_repair_ms": 135.84} (Task: pg_037)
+- **[solved_sql]** task_sql::pg_038: question=Qual o dia com maior número de registros na base de lotes? || sql=SELECT date_record FROM measure GROUP BY date_record ORDER BY COUNT(*) DESC LIMIT 1; (Task: pg_038)
+- **[stage_metrics]** task_metrics::pg_038: {"planner_ms": 2857.53, "sql_generator_ms": 3132.8, "executor_repair_ms": 131.29} (Task: pg_038)
+- **[solved_sql]** task_sql::pg_039: question=Qual o dia com menor número de registros na base de lotes? || sql=SELECT m.date_record, COUNT(m.id) AS registro_count FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'Animais' GROUP BY m.date_record ORDER BY registro_count ASC LIMIT 1; (Task: pg_039)
+- **[stage_metrics]** task_metrics::pg_039: {"planner_ms": 2988.53, "sql_generator_ms": 4177.43, "executor_repair_ms": 124.29} (Task: pg_039)
+- **[solved_sql]** task_sql::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT l.name AS lote, MAX(m.value) AS max_value, MIN(m.value) AS min_value FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 2996.07, "sql_generator_ms": 4127.05, "executor_repair_ms": 122.01} (Task: pg_040)
+- **[solved_sql]** task_sql::pg_041: question=Quais lotes têm mais de 50 registros? || sql=SELECT l.name, COUNT(m.id) AS record_count FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name HAVING COUNT(m.id) > 50 ORDER BY record_count DESC; (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_041: {"planner_ms": 2581.13, "sql_generator_ms": 3565.17, "executor_repair_ms": 126.99} (Task: pg_041)
+- **[solved_sql]** task_sql::pg_042: question=Quais lotes têm valor médio acima de 100? || sql=SELECT l.name FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id JOIN lote l ON m.lote_id = l.id WHERE k.name_kpi = 'Producao' GROUP BY l.name HAVING AVG(m.value) > 100 ORDER BY l.name; (Task: pg_042)
+- **[stage_metrics]** task_metrics::pg_042: {"planner_ms": 2743.45, "sql_generator_ms": 4072.19, "executor_repair_llm_ms": 4893.92, "executor_repair_attempts": 1.0, "executor_repair_ms": 5051.11} (Task: pg_042)
+- **[solved_sql]** task_sql::pg_043: question=Quais lotes nunca tiveram valor zero? || sql=SELECT l.name FROM lote l WHERE l.id NOT IN ( SELECT DISTINCT m.lote_id FROM measure m WHERE m.id_kpi_mea = 113 AND m.value = 0 ) ORDER BY l.name; (Task: pg_043)
+- **[stage_metrics]** task_metrics::pg_043: {"planner_ms": 2929.99, "sql_generator_ms": 4800.23, "executor_repair_ms": 124.3} (Task: pg_043)
+- **[solved_sql]** task_sql::pg_044: question=Para cada lote, qual foi o primeiro dia com registro? || sql=SELECT l.name, MIN(m.date_record) AS first_day FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name; (Task: pg_044)
+- **[stage_metrics]** task_metrics::pg_044: {"planner_ms": 2574.59, "sql_generator_ms": 3516.11, "executor_repair_ms": 127.19} (Task: pg_044)
+- **[solved_sql]** task_sql::pg_045: question=Para cada lote, qual foi o último dia com registro? || sql=SELECT l.name, MAX(m.date_record) AS last_record_date FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name; (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_045: {"planner_ms": 2568.56, "sql_generator_ms": 3559.36, "executor_repair_ms": 127.54} (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_046: {"planner_ms": 2721.21, "sql_generator_ms": 3175.73, "executor_repair_ms": 58.49} (Task: pg_046)
+- **[solved_sql]** task_sql::pg_047: question=Qual a mediana aproximada (percentil 50) de valor por lote? || sql=SELECT l.name, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana_valor FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_047)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 3009.76, "sql_generator_ms": 4596.24, "executor_repair_ms": 126.36} (Task: pg_047)
+- **[solved_sql]** task_sql::pg_048: question=Qual lote apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT l.name AS lote, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'Producao' GROUP BY l.name ORDER BY amplitude DESC LIMIT 1; (Task: pg_048)
+- **[stage_metrics]** task_metrics::pg_048: {"planner_ms": 2803.43, "sql_generator_ms": 4121.7, "executor_repair_ms": 122.41} (Task: pg_048)
+- **[solved_sql]** task_sql::pg_049: question=Qual lote apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT l.name AS lote, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'Producao' GROUP BY l.name ORDER BY amplitude ASC LIMIT 1; (Task: pg_049)
+- **[stage_metrics]** task_metrics::pg_049: {"planner_ms": 2776.78, "sql_generator_ms": 4463.55, "executor_repair_ms": 134.85} (Task: pg_049)
+- **[solved_sql]** task_sql::pg_050: question=Qual foi o total de registros no ano de 2026 por lote? || sql=SELECT lote.name AS lote_name, COUNT(*) AS total_records FROM measure JOIN lote ON measure.lote_id = lote.id WHERE EXTRACT(YEAR FROM measure.date_record) = 2026 GROUP BY lote.name ORDER BY 1; (Task: pg_050)
+- **[stage_metrics]** task_metrics::pg_050: {"planner_ms": 2816.34, "sql_generator_ms": 2446.75, "executor_repair_ms": 122.5} (Task: pg_050)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) AS valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' GROUP BY k.name_kpi ORDER BY valor DESC LIMIT 1; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2795.49, "sql_generator_ms": 5027.52, "executor_repair_ms": 125.5} (Task: pg_001)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, MIN(m.value) as min_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' GROUP BY k.name_kpi ORDER BY min_value ASC LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 2749.17, "sql_generator_ms": 5802.36, "executor_repair_ms": 127.33} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT k.name_kpi AS indicador, COUNT(m.id) AS quantidade_registros FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 2515.78, "sql_generator_ms": 2304.48, "executor_repair_ms": 126.4} (Task: pg_003)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT k.name_kpi, AVG(m.value) AS valor_medio FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 2639.12, "sql_generator_ms": 3038.35, "executor_repair_ms": 132.49} (Task: pg_004)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.date_record DESC, m.value DESC LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 2846.07, "sql_generator_ms": 2532.35, "executor_repair_ms": 121.19} (Task: pg_005)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.date_record ASC, m.value ASC LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 2797.32, "sql_generator_ms": 2504.57, "executor_repair_ms": 122.23} (Task: pg_006)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (k.id) k.name_kpi, m.date_record, m.value FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY k.id, m.date_record DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 2707.15, "sql_generator_ms": 3931.57, "executor_repair_ms": 132.98} (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 2609.31, "sql_generator_ms": 3830.62, "executor_repair_llm_ms": 4177.91, "executor_repair_attempts": 2.0, "executor_repair_ms": 8742.92} (Task: pg_008)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' GROUP BY k.name_kpi ORDER BY media_valor DESC LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 2838.84, "sql_generator_ms": 4607.82, "executor_repair_ms": 126.02} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT k.name_kpi, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' GROUP BY k.name_kpi ORDER BY media_valor ASC LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 2720.06, "sql_generator_ms": 4812.04, "executor_repair_ms": 107.93} (Task: pg_010)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT k.name_kpi AS indicador, SUM(m.value) AS soma_valores FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 2602.25, "sql_generator_ms": 3043.41, "executor_repair_ms": 130.24} (Task: pg_011)
+- **[solved_sql]** task_sql::pg_012: question=Quais indicadores tiveram registro no dia mais recente da base? || sql=SELECT DISTINCT k.name_kpi AS indicador FROM public.measure m JOIN public.kpi k ON k.id = m.id_kpi_mea WHERE m.date_record = (SELECT MAX(m2.date_record) FROM public.measure m2) ORDER BY k.name_kpi; (Task: pg_012)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2542.97, "sql_generator_ms": 2585.43, "executor_repair_ms": 138.64} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT date_record FROM measure GROUP BY date_record ORDER BY COUNT(*) DESC LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 2677.35, "sql_generator_ms": 3148.53, "executor_repair_ms": 112.77} (Task: pg_013)
+- **[solved_sql]** task_sql::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=SELECT m.date_record FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'Animais' GROUP BY m.date_record ORDER BY COUNT(*) ASC LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 2746.97, "sql_generator_ms": 3969.31, "executor_repair_ms": 122.75} (Task: pg_014)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) AS maximo, MIN(m.value) AS minimo FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 2883.97, "sql_generator_ms": 4617.76, "executor_repair_ms": 123.4} (Task: pg_015)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT k.name_kpi, COUNT(*) AS record_count FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi HAVING COUNT(*) > 50 ORDER BY k.name_kpi; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2546.08, "sql_generator_ms": 3063.26, "executor_repair_ms": 135.46} (Task: pg_016)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi HAVING AVG(m.value) > 100 ORDER BY k.name_kpi; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 2616.82, "sql_generator_ms": 3937.67, "executor_repair_ms": 160.53} (Task: pg_017)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT k.name_kpi FROM kpi k WHERE NOT EXISTS ( SELECT 1 FROM measure m WHERE m.id_kpi_mea = k.id AND m.value = 0 ) ORDER BY k.name_kpi; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2476.21, "sql_generator_ms": 4509.46, "executor_repair_ms": 164.32} (Task: pg_018)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT k.name_kpi, MIN(m.date_record) AS first_day FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2549.47, "sql_generator_ms": 3050.41, "executor_repair_ms": 124.99} (Task: pg_019)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT k.name_kpi, MAX(m.date_record) as last_day FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY last_day DESC; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 2671.08, "sql_generator_ms": 4710.4, "executor_repair_ms": 150.42} (Task: pg_020)
+- **[solved_sql]** task_sql::pg_021: question=Quais foram os 10 registros mais recentes da base de indicadores? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.date_record DESC, m.value DESC LIMIT 10; (Task: pg_021)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 3099.49, "sql_generator_ms": 2563.98, "executor_repair_ms": 129.74} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_022: question=Qual a mediana aproximada (percentil 50) de valor por indicador? || sql=SELECT k.name_kpi, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY k.name_kpi; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 2806.62, "sql_generator_ms": 5416.04, "executor_repair_ms": 103.93} (Task: pg_022)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY amplitude DESC LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 2645.12, "sql_generator_ms": 3924.92, "executor_repair_ms": 130.99} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY amplitude ASC LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 2688.71, "sql_generator_ms": 3887.37, "executor_repair_ms": 132.5} (Task: pg_024)
+- **[solved_sql]** task_sql::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT k.name_kpi AS indicador, COUNT(*) AS total_registros FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE EXTRACT(YEAR FROM m.date_record) = 2026 GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 2876.71, "sql_generator_ms": 2428.3, "executor_repair_ms": 130.45} (Task: pg_025)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT l.name, m.value FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' ORDER BY m.value DESC LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 2780.49, "sql_generator_ms": 4296.72, "executor_repair_ms": 117.28} (Task: pg_026)
+- **[solved_sql]** task_sql::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT l.name, MIN(m.value) as min_value FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY min_value ASC LIMIT 1; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 2765.17, "sql_generator_ms": 4839.78, "executor_repair_ms": 121.64} (Task: pg_027)
+- **[solved_sql]** task_sql::pg_028: question=Quantos registros existem por lote? || sql=SELECT l.name, COUNT(*) AS record_count FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2452.62, "sql_generator_ms": 3535.78, "executor_repair_ms": 125.85} (Task: pg_028)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT l.name, AVG(m.value) AS valor_medio FROM measure m JOIN farm f ON f.id = m.farm_id JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 2880.16, "sql_generator_ms": 3325.81, "executor_repair_ms": 128.85} (Task: pg_029)
+- **[solved_sql]** task_sql::pg_030: question=Quais são os 5 maiores valores registrados com lote e data? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id ORDER BY m.date_record DESC, m.value DESC LIMIT 5; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 2735.14, "sql_generator_ms": 2659.72, "executor_repair_ms": 125.66} (Task: pg_030)
+- **[solved_sql]** task_sql::pg_031: question=Quais são os 5 menores valores registrados com lote e data? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id ORDER BY m.date_record ASC, m.value ASC LIMIT 5; (Task: pg_031)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 2765.48, "sql_generator_ms": 2536.18, "executor_repair_ms": 127.53} (Task: pg_031)
+- **[solved_sql]** task_sql::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id) l.name AS lote, m.value AS valor, m.date_record AS data FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[stage_metrics]** task_metrics::pg_032: {"planner_ms": 2695.66, "sql_generator_ms": 4180.9, "executor_repair_ms": 138.07} (Task: pg_032)
+- **[solved_sql]** task_sql::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT l.name, COUNT(DISTINCT m.date_record) AS dias_registrados FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'DEL' GROUP BY l.name ORDER BY l.name; (Task: pg_033)
+- **[stage_metrics]** task_metrics::pg_033: {"planner_ms": 2717.36, "sql_generator_ms": 4671.85, "executor_repair_ms": 126.84} (Task: pg_033)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT l.name FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY AVG(m.value) DESC LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 2813.9, "sql_generator_ms": 4556.26, "executor_repair_ms": 118.07} (Task: pg_034)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT l.name, AVG(m.value) as avg_value FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi IN ('IoFC', 'litro') GROUP BY l.name ORDER BY avg_value ASC LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 2821.79, "sql_generator_ms": 4170.13, "executor_repair_ms": 136.6} (Task: pg_035)
+- **[solved_sql]** task_sql::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT l.name AS lote, SUM(m.value) AS soma_valores FROM measure m JOIN lote l ON l.id = m.lote_id GROUP BY l.name ORDER BY l.name; (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_036: {"planner_ms": 2681.57, "sql_generator_ms": 2946.48, "executor_repair_ms": 126.14} (Task: pg_036)
+- **[solved_sql]** task_sql::pg_037: question=Quais lotes tiveram registro no dia mais recente da base? || sql=SELECT DISTINCT l.name AS lote FROM public.measure m JOIN public.lote l ON l.id = m.lote_id WHERE m.date_record = (SELECT MAX(m2.date_record) FROM public.measure m2) ORDER BY l.name; (Task: pg_037)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 2499.5, "sql_generator_ms": 4154.06, "executor_repair_ms": 116.19} (Task: pg_037)
+- **[solved_sql]** task_sql::pg_038: question=Qual o dia com maior número de registros na base de lotes? || sql=SELECT date_record FROM measure GROUP BY date_record ORDER BY COUNT(*) DESC LIMIT 1; (Task: pg_038)
+- **[stage_metrics]** task_metrics::pg_038: {"planner_ms": 2840.06, "sql_generator_ms": 3081.14, "executor_repair_ms": 122.89} (Task: pg_038)
+- **[solved_sql]** task_sql::pg_039: question=Qual o dia com menor número de registros na base de lotes? || sql=SELECT m.date_record, COUNT(m.id) AS registro_count FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'Animais' GROUP BY m.date_record ORDER BY registro_count ASC LIMIT 1; (Task: pg_039)
+- **[stage_metrics]** task_metrics::pg_039: {"planner_ms": 2938.68, "sql_generator_ms": 4111.86, "executor_repair_ms": 120.96} (Task: pg_039)
+- **[solved_sql]** task_sql::pg_040: question=Qual foi o valor máximo e mínimo por lote? || sql=SELECT l.name AS lote, MAX(m.value) AS max_value, MIN(m.value) AS min_value FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_040)
+- **[stage_metrics]** task_metrics::pg_040: {"planner_ms": 2910.2, "sql_generator_ms": 3962.82, "executor_repair_ms": 117.68} (Task: pg_040)
+- **[solved_sql]** task_sql::pg_041: question=Quais lotes têm mais de 50 registros? || sql=SELECT l.name, COUNT(m.id) AS record_count FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name HAVING COUNT(m.id) > 50 ORDER BY record_count DESC; (Task: pg_041)
+- **[stage_metrics]** task_metrics::pg_041: {"planner_ms": 2506.84, "sql_generator_ms": 3520.32, "executor_repair_ms": 130.35} (Task: pg_041)
+- **[solved_sql]** task_sql::pg_042: question=Quais lotes têm valor médio acima de 100? || sql=SELECT l.name FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id JOIN lote l ON m.lote_id = l.id WHERE k.name_kpi = 'Producao' GROUP BY l.name HAVING AVG(m.value) > 100 ORDER BY l.name; (Task: pg_042)
+- **[stage_metrics]** task_metrics::pg_042: {"planner_ms": 2732.88, "sql_generator_ms": 4191.65, "executor_repair_llm_ms": 4809.44, "executor_repair_attempts": 1.0, "executor_repair_ms": 5005.49} (Task: pg_042)
+- **[solved_sql]** task_sql::pg_043: question=Quais lotes nunca tiveram valor zero? || sql=SELECT l.name FROM lote l WHERE l.id NOT IN ( SELECT DISTINCT m.lote_id FROM measure m WHERE m.id_kpi_mea = 113 AND m.value = 0 ) ORDER BY l.name; (Task: pg_043)
+- **[stage_metrics]** task_metrics::pg_043: {"planner_ms": 2864.39, "sql_generator_ms": 4865.32, "executor_repair_ms": 120.02} (Task: pg_043)
+- **[solved_sql]** task_sql::pg_044: question=Para cada lote, qual foi o primeiro dia com registro? || sql=SELECT l.name, MIN(m.date_record) AS first_day FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name; (Task: pg_044)
+- **[stage_metrics]** task_metrics::pg_044: {"planner_ms": 2618.65, "sql_generator_ms": 3592.67, "executor_repair_ms": 128.77} (Task: pg_044)
+- **[solved_sql]** task_sql::pg_045: question=Para cada lote, qual foi o último dia com registro? || sql=SELECT l.name, MAX(m.date_record) AS last_record_date FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name; (Task: pg_045)
+- **[stage_metrics]** task_metrics::pg_045: {"planner_ms": 2631.16, "sql_generator_ms": 3593.64, "executor_repair_ms": 128.16} (Task: pg_045)
+- **[solved_sql]** task_sql::pg_046: question=Quais foram os 10 registros mais recentes da base de lotes? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id ORDER BY m.date_record DESC LIMIT 10; (Task: pg_046)
+- **[stage_metrics]** task_metrics::pg_046: {"planner_ms": 2850.04, "sql_generator_ms": 3686.7, "executor_repair_ms": 128.98} (Task: pg_046)
+- **[solved_sql]** task_sql::pg_047: question=Qual a mediana aproximada (percentil 50) de valor por lote? || sql=SELECT l.name, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana_valor FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_047)
+- **[stage_metrics]** task_metrics::pg_047: {"planner_ms": 3027.34, "sql_generator_ms": 4701.8, "executor_repair_ms": 128.22} (Task: pg_047)
+- **[solved_sql]** task_sql::pg_048: question=Qual lote apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT l.name AS lote, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'Producao' GROUP BY l.name ORDER BY amplitude DESC LIMIT 1; (Task: pg_048)
+- **[stage_metrics]** task_metrics::pg_048: {"planner_ms": 2855.16, "sql_generator_ms": 4162.97, "executor_repair_ms": 130.99} (Task: pg_048)
+- **[solved_sql]** task_sql::pg_049: question=Qual lote apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT l.name AS lote, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'Producao' GROUP BY l.name ORDER BY amplitude ASC LIMIT 1; (Task: pg_049)
+- **[stage_metrics]** task_metrics::pg_049: {"planner_ms": 2821.33, "sql_generator_ms": 4368.78, "executor_repair_ms": 157.53} (Task: pg_049)
+- **[solved_sql]** task_sql::pg_050: question=Qual foi o total de registros no ano de 2026 por lote? || sql=SELECT lote.name AS lote_name, COUNT(*) AS total_records FROM measure JOIN lote ON measure.lote_id = lote.id WHERE EXTRACT(YEAR FROM measure.date_record) = 2026 GROUP BY lote.name ORDER BY 1; (Task: pg_050)
+- **[stage_metrics]** task_metrics::pg_050: {"planner_ms": 2735.59, "sql_generator_ms": 2391.94, "executor_repair_ms": 128.01} (Task: pg_050)
+- **[solved_sql]** task_sql::pg_001: question=Qual indicador possui o maior valor já registrado na base? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) AS valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' GROUP BY k.name_kpi ORDER BY valor DESC LIMIT 1; (Task: pg_001)
+- **[stage_metrics]** task_metrics::pg_001: {"planner_ms": 2779.03, "sql_generator_ms": 4901.97, "executor_repair_ms": 132.88} (Task: pg_001)
+- **[solved_sql]** task_sql::pg_002: question=Qual indicador possui o menor valor já registrado na base? || sql=SELECT k.name_kpi, MIN(m.value) as min_value FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' GROUP BY k.name_kpi ORDER BY min_value ASC LIMIT 1; (Task: pg_002)
+- **[stage_metrics]** task_metrics::pg_002: {"planner_ms": 2743.43, "sql_generator_ms": 5665.97, "executor_repair_ms": 130.16} (Task: pg_002)
+- **[solved_sql]** task_sql::pg_003: question=Quantos registros existem para cada indicador? || sql=SELECT k.name_kpi AS indicador, COUNT(m.id) AS quantidade_registros FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY 1; (Task: pg_003)
+- **[stage_metrics]** task_metrics::pg_003: {"planner_ms": 2511.4, "sql_generator_ms": 2332.83, "executor_repair_ms": 143.52} (Task: pg_003)
+- **[solved_sql]** task_sql::pg_004: question=Qual o valor médio por indicador em toda a base? || sql=SELECT k.name_kpi, AVG(m.value) AS valor_medio FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_004)
+- **[stage_metrics]** task_metrics::pg_004: {"planner_ms": 2700.09, "sql_generator_ms": 3074.61, "executor_repair_ms": 121.14} (Task: pg_004)
+- **[solved_sql]** task_sql::pg_005: question=Quais são os 5 maiores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value DESC, m.date_record DESC LIMIT 5; (Task: pg_005)
+- **[stage_metrics]** task_metrics::pg_005: {"planner_ms": 2808.03, "sql_generator_ms": 2509.54, "executor_repair_ms": 126.33} (Task: pg_005)
+- **[solved_sql]** task_sql::pg_006: question=Quais são os 5 menores valores registrados, com indicador e data? || sql=SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value ASC, m.date_record ASC LIMIT 5; (Task: pg_006)
+- **[stage_metrics]** task_metrics::pg_006: {"planner_ms": 2831.62, "sql_generator_ms": 2542.7, "executor_repair_ms": 141.3} (Task: pg_006)
+- **[solved_sql]** task_sql::pg_007: question=Qual foi o último valor registrado para cada indicador? || sql=SELECT DISTINCT ON (k.id) k.name_kpi, m.date_record, m.value FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY k.id, m.date_record DESC; (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_007: {"planner_ms": 2743.84, "sql_generator_ms": 3917.11, "executor_repair_ms": 134.01} (Task: pg_007)
+- **[stage_metrics]** task_metrics::pg_008: {"planner_ms": 2641.74, "sql_generator_ms": 3790.91, "executor_repair_llm_ms": 4163.23, "executor_repair_attempts": 2.0, "executor_repair_ms": 8711.91} (Task: pg_008)
+- **[solved_sql]** task_sql::pg_009: question=Qual indicador tem a maior média de valor? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' GROUP BY k.name_kpi ORDER BY media_valor DESC LIMIT 1; (Task: pg_009)
+- **[stage_metrics]** task_metrics::pg_009: {"planner_ms": 2870.44, "sql_generator_ms": 4682.81, "executor_repair_ms": 135.0} (Task: pg_009)
+- **[solved_sql]** task_sql::pg_010: question=Qual indicador tem a menor média de valor? || sql=SELECT k.name_kpi, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi ILIKE '%IoFC%' GROUP BY k.name_kpi ORDER BY media_valor ASC LIMIT 1; (Task: pg_010)
+- **[stage_metrics]** task_metrics::pg_010: {"planner_ms": 2780.0, "sql_generator_ms": 4970.63, "executor_repair_ms": 125.7} (Task: pg_010)
+- **[solved_sql]** task_sql::pg_011: question=Qual a soma total de valores por indicador? || sql=SELECT k.name_kpi AS indicador, SUM(m.value) AS soma_valores FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_011: {"planner_ms": 2616.56, "sql_generator_ms": 3071.26, "executor_repair_ms": 127.62} (Task: pg_011)
+- **[stage_metrics]** task_metrics::pg_012: {"planner_ms": 2562.28, "sql_generator_ms": 2678.56, "executor_repair_ms": 55.69} (Task: pg_012)
+- **[solved_sql]** task_sql::pg_013: question=Qual o dia com maior número de registros na base de indicadores? || sql=SELECT date_record FROM measure GROUP BY date_record ORDER BY COUNT(*) DESC LIMIT 1; (Task: pg_013)
+- **[stage_metrics]** task_metrics::pg_013: {"planner_ms": 2712.11, "sql_generator_ms": 3203.16, "executor_repair_ms": 138.72} (Task: pg_013)
+- **[solved_sql]** task_sql::pg_014: question=Qual o dia com menor número de registros na base de indicadores? || sql=SELECT m.date_record FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'Animais' GROUP BY m.date_record ORDER BY COUNT(*) ASC LIMIT 1; (Task: pg_014)
+- **[stage_metrics]** task_metrics::pg_014: {"planner_ms": 2750.52, "sql_generator_ms": 4141.26, "executor_repair_ms": 124.48} (Task: pg_014)
+- **[solved_sql]** task_sql::pg_015: question=Qual foi o valor máximo e mínimo por indicador? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) AS maximo, MIN(m.value) AS minimo FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_015)
+- **[stage_metrics]** task_metrics::pg_015: {"planner_ms": 2913.29, "sql_generator_ms": 4821.32, "executor_repair_ms": 124.83} (Task: pg_015)
+- **[solved_sql]** task_sql::pg_016: question=Quais indicadores têm mais de 50 registros? || sql=SELECT k.name_kpi, COUNT(*) AS record_count FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi HAVING COUNT(*) > 50 ORDER BY k.name_kpi; (Task: pg_016)
+- **[stage_metrics]** task_metrics::pg_016: {"planner_ms": 2560.99, "sql_generator_ms": 3069.8, "executor_repair_ms": 131.86} (Task: pg_016)
+- **[solved_sql]** task_sql::pg_017: question=Quais indicadores têm valor médio acima de 100? || sql=SELECT k.name_kpi AS indicador, AVG(m.value) AS media_valor FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi HAVING AVG(m.value) > 100 ORDER BY k.name_kpi; (Task: pg_017)
+- **[stage_metrics]** task_metrics::pg_017: {"planner_ms": 2684.62, "sql_generator_ms": 4077.39, "executor_repair_ms": 124.52} (Task: pg_017)
+- **[solved_sql]** task_sql::pg_018: question=Quais indicadores nunca tiveram valor zero? || sql=SELECT k.name_kpi FROM kpi k WHERE NOT EXISTS ( SELECT 1 FROM measure m WHERE m.id_kpi_mea = k.id AND m.value = 0 ) ORDER BY k.name_kpi; (Task: pg_018)
+- **[stage_metrics]** task_metrics::pg_018: {"planner_ms": 2521.55, "sql_generator_ms": 4548.24, "executor_repair_ms": 118.53} (Task: pg_018)
+- **[solved_sql]** task_sql::pg_019: question=Para cada indicador, qual foi o primeiro dia com registro? || sql=SELECT k.name_kpi, MIN(m.date_record) AS first_day FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY k.name_kpi; (Task: pg_019)
+- **[stage_metrics]** task_metrics::pg_019: {"planner_ms": 2600.87, "sql_generator_ms": 3102.18, "executor_repair_ms": 133.34} (Task: pg_019)
+- **[solved_sql]** task_sql::pg_020: question=Para cada indicador, qual foi o último dia com registro? || sql=SELECT k.name_kpi, MAX(m.date_record) as last_day FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY last_day DESC; (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_020: {"planner_ms": 2714.57, "sql_generator_ms": 4739.65, "executor_repair_ms": 136.74} (Task: pg_020)
+- **[stage_metrics]** task_metrics::pg_021: {"planner_ms": 2787.45, "sql_generator_ms": 2580.53, "executor_repair_ms": 66.14} (Task: pg_021)
+- **[solved_sql]** task_sql::pg_022: question=Qual a mediana aproximada (percentil 50) de valor por indicador? || sql=SELECT k.name_kpi, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY k.name_kpi; (Task: pg_022)
+- **[stage_metrics]** task_metrics::pg_022: {"planner_ms": 2739.2, "sql_generator_ms": 5549.04, "executor_repair_ms": 120.19} (Task: pg_022)
+- **[solved_sql]** task_sql::pg_023: question=Qual indicador apresenta a maior amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi AS indicador, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY amplitude DESC LIMIT 1; (Task: pg_023)
+- **[stage_metrics]** task_metrics::pg_023: {"planner_ms": 2648.38, "sql_generator_ms": 3981.55, "executor_repair_ms": 131.97} (Task: pg_023)
+- **[solved_sql]** task_sql::pg_024: question=Qual indicador apresenta a menor amplitude (máximo menos mínimo)? || sql=SELECT k.name_kpi, MAX(m.value) - MIN(m.value) AS amplitude FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi ORDER BY amplitude ASC LIMIT 1; (Task: pg_024)
+- **[stage_metrics]** task_metrics::pg_024: {"planner_ms": 2681.15, "sql_generator_ms": 3897.54, "executor_repair_ms": 132.92} (Task: pg_024)
+- **[solved_sql]** task_sql::pg_025: question=Qual foi o total de registros no ano de 2026 por indicador? || sql=SELECT k.name_kpi AS indicador, COUNT(*) AS total_registros FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE EXTRACT(YEAR FROM m.date_record) = 2026 GROUP BY k.name_kpi ORDER BY 1; (Task: pg_025)
+- **[stage_metrics]** task_metrics::pg_025: {"planner_ms": 2837.38, "sql_generator_ms": 2388.76, "executor_repair_ms": 136.66} (Task: pg_025)
+- **[solved_sql]** task_sql::pg_026: question=Qual lote possui o maior valor já registrado na base? || sql=SELECT l.name, m.value FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' ORDER BY m.value DESC LIMIT 1; (Task: pg_026)
+- **[stage_metrics]** task_metrics::pg_026: {"planner_ms": 2815.25, "sql_generator_ms": 4331.13, "executor_repair_ms": 128.39} (Task: pg_026)
+- **[solved_sql]** task_sql::pg_027: question=Qual lote possui o menor valor já registrado na base? || sql=SELECT l.name, MIN(m.value) as min_value FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY min_value ASC LIMIT 1; (Task: pg_027)
+- **[stage_metrics]** task_metrics::pg_027: {"planner_ms": 2820.19, "sql_generator_ms": 5030.87, "executor_repair_ms": 119.32} (Task: pg_027)
+- **[solved_sql]** task_sql::pg_028: question=Quantos registros existem por lote? || sql=SELECT l.name, COUNT(*) AS record_count FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name; (Task: pg_028)
+- **[stage_metrics]** task_metrics::pg_028: {"planner_ms": 2487.73, "sql_generator_ms": 3535.35, "executor_repair_ms": 125.02} (Task: pg_028)
+- **[solved_sql]** task_sql::pg_029: question=Qual o valor médio por lote em toda a base? || sql=SELECT l.name, AVG(m.value) AS valor_medio FROM measure m JOIN farm f ON f.id = m.farm_id JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY l.name; (Task: pg_029)
+- **[stage_metrics]** task_metrics::pg_029: {"planner_ms": 2932.21, "sql_generator_ms": 3342.36, "executor_repair_ms": 122.41} (Task: pg_029)
+- **[solved_sql]** task_sql::pg_030: question=Quais são os 5 maiores valores registrados com lote e data? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id ORDER BY m.value DESC, m.date_record DESC LIMIT 5; (Task: pg_030)
+- **[stage_metrics]** task_metrics::pg_030: {"planner_ms": 2769.91, "sql_generator_ms": 2646.24, "executor_repair_ms": 137.8} (Task: pg_030)
+- **[solved_sql]** task_sql::pg_031: question=Quais são os 5 menores valores registrados com lote e data? || sql=SELECT l.name AS lote, m.date_record AS data, m.value AS valor FROM measure m JOIN lote l ON l.id = m.lote_id ORDER BY m.value ASC, m.date_record ASC LIMIT 5; (Task: pg_031)
+- **[stage_metrics]** task_metrics::pg_031: {"planner_ms": 2769.49, "sql_generator_ms": 2535.83, "executor_repair_ms": 127.44} (Task: pg_031)
+- **[solved_sql]** task_sql::pg_032: question=Qual foi o último valor registrado para cada lote? || sql=SELECT DISTINCT ON (l.id) l.name AS lote, m.value AS valor, m.date_record AS data FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' ORDER BY l.id, m.date_record DESC; (Task: pg_032)
+- **[stage_metrics]** task_metrics::pg_032: {"planner_ms": 2729.58, "sql_generator_ms": 4286.87, "executor_repair_ms": 136.04} (Task: pg_032)
+- **[solved_sql]** task_sql::pg_033: question=Em quantos dias diferentes cada lote teve registro? || sql=SELECT l.name, COUNT(DISTINCT m.date_record) AS dias_registrados FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'DEL' GROUP BY l.name ORDER BY l.name; (Task: pg_033)
+- **[stage_metrics]** task_metrics::pg_033: {"planner_ms": 2972.74, "sql_generator_ms": 4618.51, "executor_repair_ms": 102.4} (Task: pg_033)
+- **[solved_sql]** task_sql::pg_034: question=Qual lote tem a maior média de valor? || sql=SELECT l.name FROM measure m JOIN lote l ON l.id = m.lote_id JOIN kpi k ON k.id = m.id_kpi_mea WHERE k.name_kpi = 'IoFC / litro' GROUP BY l.name ORDER BY AVG(m.value) DESC LIMIT 1; (Task: pg_034)
+- **[stage_metrics]** task_metrics::pg_034: {"planner_ms": 2847.16, "sql_generator_ms": 4677.64, "executor_repair_ms": 125.86} (Task: pg_034)
+- **[solved_sql]** task_sql::pg_035: question=Qual lote tem a menor média de valor? || sql=SELECT l.name, AVG(m.value) as avg_value FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi IN ('IoFC', 'litro') GROUP BY l.name ORDER BY avg_value ASC LIMIT 1; (Task: pg_035)
+- **[stage_metrics]** task_metrics::pg_035: {"planner_ms": 2810.77, "sql_generator_ms": 4256.84, "executor_repair_ms": 117.17} (Task: pg_035)
+- **[solved_sql]** task_sql::pg_036: question=Qual a soma total de valores por lote? || sql=SELECT l.name AS lote, SUM(m.value) AS soma_valores FROM measure m JOIN lote l ON l.id = m.lote_id GROUP BY l.name ORDER BY l.name; (Task: pg_036)
+- **[stage_metrics]** task_metrics::pg_036: {"planner_ms": 2688.77, "sql_generator_ms": 2971.66, "executor_repair_ms": 111.1} (Task: pg_036)
+- **[solved_sql]** task_sql::pg_037: question=Quais lotes tiveram registro no dia mais recente da base? || sql=SELECT DISTINCT l.name FROM measure m JOIN lote l ON m.lote_id = l.id WHERE m.date_record = (SELECT MAX(date_record) FROM public.measure) ORDER BY l.name; (Task: pg_037)
+- **[stage_metrics]** task_metrics::pg_037: {"planner_ms": 2370.35, "sql_generator_ms": 4187.44, "executor_repair_ms": 131.18} (Task: pg_037)

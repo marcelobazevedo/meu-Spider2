@@ -1,9 +1,1 @@
-SELECT
-  SUM(m.value) AS producao_total
-FROM measure m
-JOIN farm f ON f.id = m.farm_id
-JOIN kpi k ON k.id = m.id_kpi_mea
-WHERE f.name = 'Parousia'
-  AND k.name_kpi = 'Producao'
-  AND m.date_record >= DATE '2026-02-01'
-  AND m.date_record < DATE '2026-03-01';
+SELECT k.name_kpi AS indicador, m.date_record AS data, m.value AS valor FROM measure m JOIN kpi k ON k.id = m.id_kpi_mea ORDER BY m.value DESC, m.date_record DESC LIMIT 5;

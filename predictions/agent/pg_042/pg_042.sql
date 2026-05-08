@@ -1,0 +1,1 @@
+SELECT l.name FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id JOIN lote l ON m.lote_id = l.id WHERE k.name_kpi = 'Producao' GROUP BY l.name HAVING AVG(m.value) > 100 ORDER BY l.name;

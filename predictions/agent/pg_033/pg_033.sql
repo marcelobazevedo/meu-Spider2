@@ -1,0 +1,1 @@
+SELECT l.name, COUNT(DISTINCT m.date_record) AS dias_registrados FROM measure m JOIN lote l ON m.lote_id = l.id JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'DEL' GROUP BY l.name ORDER BY l.name;

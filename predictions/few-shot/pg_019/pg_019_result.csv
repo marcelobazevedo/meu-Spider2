@@ -1,7 +1,39 @@
-lote,total_producao
-Lote A,32875.75
-Lote B,30141.281
-Lote C,24050.88
-Lote D,25542.404
-Lote E,18457.652
-Lote N,24113.025
+indicador,primeiro_registro
+Animais,2026-01-01
+Consumo,2026-01-01
+Consumo Dry Matter,2026-01-01
+consumo_medio,2026-01-01
+Controle Leiteiro,2026-01-01
+Cow Feed Cost,2026-01-01
+DEL,2026-01-01
+Desperdicio Faturamento,2026-01-01
+Desperdicio Faturamento por Vaca,2026-01-01
+(%) Desperdicio/Lt,2026-01-01
+fat,2026-01-01
+Feed Cost,2026-01-01
+(%) Feed Cost/Lt,2026-01-01
+Feed Cost/Lt,2026-01-01
+Feed Efficiency,2026-01-01
+Feed Efficiency Product,2026-01-01
+humidity,2026-01-01
+IoFC,2026-01-01
+iofc_litro_%,2026-01-01
+IoFC / litro,2026-01-01
+IoFC / vaca,2026-01-01
+Marmitas,2026-01-01
+Media_Producao,2026-01-01
+Peso Marmitas,2026-01-01
+preco_leite,2026-01-01
+pro,2026-01-01
+Producao,2026-01-01
+Receita do Leite,2026-01-01
+Receita do Leite/ vaca,2026-01-01
+roi,2026-01-01
+Sobras,2026-01-01
+Sobras (%),2026-01-01
+sobras_media,2026-01-01
+temperature,2026-01-01
+thi,2026-01-01
+Total Feed Cost,2026-01-01
+vaca_carencia_mastite,2026-01-01
+vaca_mastite,2026-01-01

@@ -1,0 +1,28 @@
+{
+  "task_id": "pg_012",
+  "mode": "agent",
+  "started_at": "2026-05-07T00:33:24.032239+00:00",
+  "finished_at": "2026-05-07T00:33:37.932467+00:00",
+  "duration": 13.900114324998867,
+  "success": true,
+  "error_type": null,
+  "error_message": null,
+  "error": null,
+  "cache_hit": false,
+  "fallback_used": false,
+  "validated": true,
+  "retry_count": 0,
+  "fatal_error": null,
+  "last_db_error": null,
+  "retry_hint": "",
+  "candidate_errors": [
+    "candidate_1: contrato de resultado: recencia por grupo requer ao menos 3 colunas (grupo,data,valor)."
+  ],
+  "stage_metrics": {
+    "planner_ms": 2631.06,
+    "sql_generator_ms": 3722.26,
+    "executor_repair_llm_ms": 2681.96,
+    "executor_repair_attempts": 1.0,
+    "executor_repair_ms": 2884.12
+  }
+}

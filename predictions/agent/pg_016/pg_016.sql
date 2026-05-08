@@ -1,11 +1,1 @@
-SELECT
-  l.name AS lote,
-  COUNT(*) AS quantidade
-FROM measure m
-JOIN farm f ON f.id = m.farm_id
-JOIN lote l ON l.id = m.lote_id
-JOIN kpi k ON k.id = m.id_kpi_mea
-WHERE f.name = 'Parousia'
-  AND k.name_kpi = 'Producao'
-GROUP BY l.name
-ORDER BY l.name;
+SELECT k.name_kpi, COUNT(*) AS record_count FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id GROUP BY k.name_kpi HAVING COUNT(*) > 50 ORDER BY k.name_kpi;

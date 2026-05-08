@@ -24,6 +24,28 @@ is_mode() {
     esac
 }
 
+extract_output_dir() {
+    local params=("$@")
+    local i=0
+    while [ $i -lt ${#params[@]} ]; do
+        local arg="${params[$i]}"
+        case "$arg" in
+            --output-dir)
+                i=$((i+1))
+                echo "${params[$i]}"
+                return 0
+                ;;
+            --output-dir=*)
+                echo "${arg#--output-dir=}"
+                return 0
+                ;;
+        esac
+        i=$((i+1))
+    done
+    echo "predictions"
+    return 0
+}
+
 # Função para rodar um único modo
 run_mode() {
     local mode=$1
@@ -70,7 +92,8 @@ if [ "$MODE" == "all" ]; then
     run_mode "few-shot" "${PARAMS[@]}"
     run_mode "agent" "${PARAMS[@]}"
     echo "--- Gerando Comparativo Final ---"
-    uv run python scripts/compare_results.py
+    OUTDIR="$(extract_output_dir "${PARAMS[@]}")"
+    uv run python scripts/compare_results.py --predictions "$OUTDIR" --output "$OUTDIR/results_comparison.md"
     exit 0
 fi
 
@@ -99,7 +122,8 @@ if [[ "$MODE" =~ ^[0-9]+$ ]]; then
             run_mode "few-shot" "${PARAMS[@]}"
             run_mode "agent" "${PARAMS[@]}"
             echo "--- Gerando Comparativo Final (iteração $i) ---"
-            uv run python scripts/compare_results.py
+            OUTDIR="$(extract_output_dir "${PARAMS[@]}")"
+            uv run python scripts/compare_results.py --predictions "$OUTDIR" --output "$OUTDIR/results_comparison.md"
         else
             run_mode "$RUN_MODE" "$@"
         fi

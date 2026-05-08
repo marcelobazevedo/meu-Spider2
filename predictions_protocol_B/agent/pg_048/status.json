@@ -1,0 +1,24 @@
+{
+  "task_id": "pg_048",
+  "mode": "agent",
+  "started_at": "2026-05-07T00:41:01.937848+00:00",
+  "finished_at": "2026-05-07T00:41:14.535772+00:00",
+  "duration": 12.59783012600019,
+  "success": true,
+  "error_type": null,
+  "error_message": null,
+  "error": null,
+  "cache_hit": false,
+  "fallback_used": false,
+  "validated": true,
+  "retry_count": 0,
+  "fatal_error": null,
+  "last_db_error": null,
+  "retry_hint": "",
+  "candidate_errors": [],
+  "stage_metrics": {
+    "planner_ms": 3339.29,
+    "sql_generator_ms": 4140.51,
+    "executor_repair_ms": 139.64
+  }
+}

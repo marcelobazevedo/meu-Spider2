@@ -1,0 +1,1 @@
+SELECT l.name, MIN(m.date_record) AS first_day FROM measure m JOIN lote l ON m.lote_id = l.id GROUP BY l.name ORDER BY l.name;

@@ -1,0 +1,1 @@
+SELECT m.date_record, COUNT(m.id) AS registro_count FROM measure m JOIN kpi k ON m.id_kpi_mea = k.id WHERE k.name_kpi = 'Animais' GROUP BY m.date_record ORDER BY registro_count ASC LIMIT 1;
