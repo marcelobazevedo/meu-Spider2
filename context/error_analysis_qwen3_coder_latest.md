@@ -831,3 +831,224 @@ Use this file as the generic baseline for all models.
 - `wrong_result` (30): Reforcar exemplos de logica de negocio e ordenacao deterministica.
 - `generation_failure` (2): Reduzir rigidez excessiva de guardrails e melhorar prompt de repair para gerar candidato valido.
 - `execution_error` (1): Investigar categoria e adicionar regra/few-shot especifico.
+
+## Auto Taxonomy (2026-05-08 17:35:44Z)
+- mode: `few-shot`
+- total_tasks: `5`
+- total_error_tasks: `4`
+- execution_accuracy_pct: `20.0`
+
+### Category Counts
+- `wrong_result`: `2`
+- `schema_grounding_error`: `2`
+
+### Task Examples
+- `wrong_result`:
+  - pg_001: ex=0 without execution error
+  - pg_046: ex=0 without execution error
+- `schema_grounding_error`:
+  - pg_008: psql:<stdin>:7: ERROR:  column m.measurement_date does not exist
+LINE 3:   COUNT(DISTINCT DATE(m.measurement_date)) AS quantidade_dia...
+                              ^
+  - pg_021: psql:<stdin>:14: ERROR:  column m.created_at does not exist
+LINE 8:   m.created_at AS data_criacao
+          ^
+
+### Suggested Interventions
+- `wrong_result` (2): Reforcar exemplos de logica de negocio e ordenacao deterministica.
+- `schema_grounding_error` (2): Aumentar grounding de schema e mapeamentos KPI; reforcar colunas permitidas.
+
+## Runtime Event
+- [2026-05-08 17:51:56Z] mode=`agent` task=`pg_032` success=`False` category=`generation_failure` validated=`False` retry_count=`5` error=`Falha de execução SQL: nenhum candidato válido foi gerado após 5 tentativas.`
+
+## Runtime Event
+- [2026-05-08 17:52:55Z] mode=`agent` task=`pg_033` success=`False` category=`generation_failure` validated=`False` retry_count=`5` error=`Falha de execução SQL: nenhum candidato válido foi gerado após 5 tentativas.`
+
+## Runtime Event
+- [2026-05-08 17:56:12Z] mode=`agent` task=`pg_042` success=`False` category=`generation_failure` validated=`False` retry_count=`5` error=`Falha de execução SQL: nenhum candidato válido foi gerado após 5 tentativas.`
+
+## Runtime Event
+- [2026-05-08 17:57:10Z] mode=`agent` task=`pg_044` success=`False` category=`generation_failure` validated=`False` retry_count=`5` error=`Falha de execução SQL: nenhum candidato válido foi gerado após 5 tentativas.`
+
+## Runtime Event
+- [2026-05-08 17:58:25Z] mode=`agent` task=`pg_047` success=`False` category=`generation_failure` validated=`False` retry_count=`5` error=`Falha de execução SQL: nenhum candidato válido foi gerado após 5 tentativas.`
+
+## Auto Taxonomy (2026-05-08 17:59:36Z)
+- mode: `zero-shot`
+- total_tasks: `50`
+- total_error_tasks: `41`
+- execution_accuracy_pct: `18.0`
+
+### Category Counts
+- `wrong_result`: `41`
+
+### Task Examples
+- `wrong_result`:
+  - pg_001: ex=0 without execution error
+  - pg_002: ex=0 without execution error
+  - pg_003: ex=0 without execution error
+
+### Suggested Interventions
+- `wrong_result` (41): Reforcar exemplos de logica de negocio e ordenacao deterministica.
+
+## Auto Taxonomy (2026-05-08 17:59:49Z)
+- mode: `few-shot`
+- total_tasks: `50`
+- total_error_tasks: `25`
+- execution_accuracy_pct: `50.0`
+
+### Category Counts
+- `wrong_result`: `22`
+- `schema_grounding_error`: `3`
+
+### Task Examples
+- `wrong_result`:
+  - pg_001: ex=0 without execution error
+  - pg_002: ex=0 without execution error
+  - pg_007: ex=0 without execution error
+- `schema_grounding_error`:
+  - pg_008: psql:<stdin>:7: ERROR:  column m.measurement_date does not exist
+LINE 3:   COUNT(DISTINCT DATE(m.measurement_date)) AS quantidade_dia...
+                              ^
+  - pg_021: psql:<stdin>:14: ERROR:  column m.created_at does not exist
+LINE 8:   m.created_at AS data_criacao
+          ^
+  - pg_033: psql:<stdin>:11: ERROR:  column m.date does not exist
+LINE 3:   COUNT(DISTINCT m.date) AS dias_distintos
+                         ^
+HINT:  Perhaps you meant to reference the column "f.name" or the column "l.name".
+
+### Suggested Interventions
+- `wrong_result` (22): Reforcar exemplos de logica de negocio e ordenacao deterministica.
+- `schema_grounding_error` (3): Aumentar grounding de schema e mapeamentos KPI; reforcar colunas permitidas.
+
+## Auto Taxonomy (2026-05-08 18:01:17Z)
+- mode: `agent`
+- total_tasks: `50`
+- total_error_tasks: `34`
+- execution_accuracy_pct: `32.0`
+
+### Category Counts
+- `wrong_result`: `29`
+- `missing_prediction`: `5`
+
+### Task Examples
+- `wrong_result`:
+  - pg_001: ex=0 without execution error
+  - pg_002: ex=0 without execution error
+  - pg_005: ex=0 without execution error
+- `missing_prediction`:
+  - pg_032: missing prediction artifact
+  - pg_033: missing prediction artifact
+  - pg_042: missing prediction artifact
+
+### Suggested Interventions
+- `wrong_result` (29): Reforcar exemplos de logica de negocio e ordenacao deterministica.
+- `missing_prediction` (5): Garantir isolamento por output-dir para evitar mistura de artefatos.
+
+## Runtime Event
+- [2026-05-08 18:14:25Z] mode=`agent` task=`pg_032` success=`False` category=`generation_failure` validated=`False` retry_count=`5` error=`Falha de execução SQL: nenhum candidato válido foi gerado após 5 tentativas.`
+
+## Runtime Event
+- [2026-05-08 18:15:22Z] mode=`agent` task=`pg_033` success=`False` category=`generation_failure` validated=`False` retry_count=`5` error=`Falha de execução SQL: nenhum candidato válido foi gerado após 5 tentativas.`
+
+## Runtime Event
+- [2026-05-08 18:18:37Z] mode=`agent` task=`pg_042` success=`False` category=`generation_failure` validated=`False` retry_count=`5` error=`Falha de execução SQL: nenhum candidato válido foi gerado após 5 tentativas.`
+
+## Runtime Event
+- [2026-05-08 18:19:35Z] mode=`agent` task=`pg_044` success=`False` category=`generation_failure` validated=`False` retry_count=`5` error=`Falha de execução SQL: nenhum candidato válido foi gerado após 5 tentativas.`
+
+## Runtime Event
+- [2026-05-08 18:20:50Z] mode=`agent` task=`pg_047` success=`False` category=`generation_failure` validated=`False` retry_count=`5` error=`Falha de execução SQL: nenhum candidato válido foi gerado após 5 tentativas.`
+
+## Auto Taxonomy (2026-05-08 18:22:01Z)
+- mode: `agent`
+- total_tasks: `50`
+- total_error_tasks: `34`
+- execution_accuracy_pct: `32.0`
+
+### Category Counts
+- `wrong_result`: `29`
+- `missing_prediction`: `5`
+
+### Task Examples
+- `wrong_result`:
+  - pg_001: ex=0 without execution error
+  - pg_002: ex=0 without execution error
+  - pg_005: ex=0 without execution error
+- `missing_prediction`:
+  - pg_032: missing prediction artifact
+  - pg_033: missing prediction artifact
+  - pg_042: missing prediction artifact
+
+### Suggested Interventions
+- `wrong_result` (29): Reforcar exemplos de logica de negocio e ordenacao deterministica.
+- `missing_prediction` (5): Garantir isolamento por output-dir para evitar mistura de artefatos.
+
+## Auto Taxonomy (2026-05-08 18:39:35Z)
+- mode: `agent`
+- total_tasks: `50`
+- total_error_tasks: `32`
+- execution_accuracy_pct: `36.0`
+
+### Category Counts
+- `wrong_result`: `31`
+- `schema_grounding_error`: `1`
+
+### Task Examples
+- `wrong_result`:
+  - pg_001: ex=0 without execution error
+  - pg_002: ex=0 without execution error
+  - pg_005: ex=0 without execution error
+- `schema_grounding_error`:
+  - pg_033: psql:<stdin>:11: ERROR:  column m.date does not exist
+LINE 3:   COUNT(DISTINCT m.date) AS dias_distintos
+                         ^
+HINT:  Perhaps you meant to reference the column "f.name" or the column "l.name".
+
+### Suggested Interventions
+- `wrong_result` (31): Reforcar exemplos de logica de negocio e ordenacao deterministica.
+- `schema_grounding_error` (1): Aumentar grounding de schema e mapeamentos KPI; reforcar colunas permitidas.
+
+## Auto Taxonomy (2026-05-08 19:02:28Z)
+- mode: `agent`
+- total_tasks: `50`
+- total_error_tasks: `32`
+- execution_accuracy_pct: `36.0`
+
+### Category Counts
+- `wrong_result`: `31`
+- `schema_grounding_error`: `1`
+
+### Task Examples
+- `wrong_result`:
+  - pg_001: ex=0 without execution error
+  - pg_002: ex=0 without execution error
+  - pg_005: ex=0 without execution error
+- `schema_grounding_error`:
+  - pg_033: psql:<stdin>:11: ERROR:  column m.date does not exist
+LINE 3:   COUNT(DISTINCT m.date) AS dias_distintos
+                         ^
+HINT:  Perhaps you meant to reference the column "f.name" or the column "l.name".
+
+### Suggested Interventions
+- `wrong_result` (31): Reforcar exemplos de logica de negocio e ordenacao deterministica.
+- `schema_grounding_error` (1): Aumentar grounding de schema e mapeamentos KPI; reforcar colunas permitidas.
+
+## Auto Taxonomy (2026-05-08 19:19:22Z)
+- mode: `agent`
+- total_tasks: `50`
+- total_error_tasks: `30`
+- execution_accuracy_pct: `40.0`
+
+### Category Counts
+- `wrong_result`: `30`
+
+### Task Examples
+- `wrong_result`:
+  - pg_001: ex=0 without execution error
+  - pg_002: ex=0 without execution error
+  - pg_005: ex=0 without execution error
+
+### Suggested Interventions
+- `wrong_result` (30): Reforcar exemplos de logica de negocio e ordenacao deterministica.

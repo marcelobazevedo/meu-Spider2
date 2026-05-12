@@ -44,6 +44,8 @@
     "few_shot_max_chars": 2200,
     "use_context_files": true,
     "context_max_chars": 4200,
+    "fallback_few_shot": true,
+    "fallback_timeout_seconds": 12,
     "context_files_allowlist": [
       "schema_reference.md",
       "prompt_contract.md",

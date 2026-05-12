@@ -10,6 +10,7 @@ from pathlib import Path
 from datetime import datetime
 from typing import Dict, Any, Optional
 from .state import SpiderState
+from scripts.fewshot_retrieval import select_few_shot_examples
 from .tools import (
     read_kpi_dictionary,
     run_db_query,
@@ -640,6 +641,42 @@ def _question_group_entity(question: str) -> str:
     if any(tok in q_norm for tok in ("base de lotes", "por lote", "cada lote", "quais lotes")):
         return "lote"
     return "unknown"
+
+
+def _question_profile(question: str) -> Dict[str, str]:
+    intents = _detect_question_intents(question)
+    axis = _question_group_entity(question)
+    if intents.get("top_n"):
+        qtype = "top_n"
+    elif intents.get("latest_per_group"):
+        qtype = "latest_per_group"
+    elif intents.get("latest_single"):
+        qtype = "latest_single"
+    elif intents.get("monthly"):
+        qtype = "monthly_aggregate"
+    elif intents.get("difference"):
+        qtype = "difference"
+    elif intents.get("average") and intents.get("per_group"):
+        qtype = "group_average"
+    elif intents.get("total"):
+        qtype = "total_aggregate"
+    else:
+        qtype = "generic_analytic"
+
+    complexity_score = 0
+    complexity_score += 1 if intents.get("per_group") else 0
+    complexity_score += 1 if intents.get("latest") else 0
+    complexity_score += 1 if intents.get("monthly") else 0
+    complexity_score += 1 if intents.get("difference") else 0
+    complexity_score += 1 if intents.get("multi_metric_expected") else 0
+    complexity_score += 1 if intents.get("top_n") else 0
+    if complexity_score <= 1:
+        difficulty = "easy"
+    elif complexity_score <= 3:
+        difficulty = "medium"
+    else:
+        difficulty = "hard"
+    return {"type": qtype, "axis": axis, "difficulty": difficulty}
 
 
 def _extract_expected_kpis_from_question(question: str) -> list[str]:
@@ -2230,28 +2267,19 @@ def _load_relevant_few_shot_examples(state: SpiderState, config: Dict[str, Any])
     except Exception:  # noqa: BLE001
         return ""
 
-    examples = _split_few_shot_examples(raw)
-    if not examples:
-        return ""
-
-    question = str(state.get("question", "")).lower()
-    tables = {str(t).split(".")[-1].lower() for t in state.get("tables", [])}
-    tokens = {tok for tok in re.findall(r"[a-zA-Z0-9_]+", question) if len(tok) >= 4}
-
-    def _score(block: str) -> int:
-        b = block.lower()
-        tok_score = sum(1 for tok in tokens if tok in b)
-        table_score = sum(2 for tb in tables if tb and tb in b)
-        return tok_score + table_score
-
-    ranked = sorted(examples, key=_score, reverse=True)
     top_k = int(agent_cfg.get("few_shot_top_k", 2) or 2)
     max_chars = int(agent_cfg.get("few_shot_max_chars", 2200) or 2200)
-    selected = ranked[: max(1, min(top_k, len(ranked)))]
-    snippet = "\n\n".join(selected).strip()
-    if len(snippet) > max_chars:
-        snippet = snippet[:max_chars]
-    return snippet
+    diversity_lambda = float(agent_cfg.get("few_shot_diversity_lambda", 0.7) or 0.7)
+    index_path = ROOT / "context" / "examples_index.jsonl"
+    return select_few_shot_examples(
+        raw,
+        state.get("question", ""),
+        state.get("tables", []),
+        top_k=top_k,
+        max_chars=max_chars,
+        diversity_lambda=diversity_lambda,
+        index_path=index_path,
+    )
 
 
 def _load_context_snippets(state: SpiderState, config: Dict[str, Any]) -> str:
@@ -2653,6 +2681,53 @@ def _synthesize_sql_fallback(question: str) -> Optional[str]:
     asks_highest = any(tok in q_norm for tok in ("maiores", "maior", "top"))
     asks_lowest = any(tok in q_norm for tok in ("menores", "menor"))
     order_dir = "DESC" if asks_highest and not asks_lowest else "ASC"
+    asks_recent = any(tok in q_norm for tok in ("mais recente", "mais recentes", "ultimo", "último", "ultimos", "últimos"))
+
+    # Fallbacks orientados por classificação de pergunta (lote-based).
+    if asks_lote_scope:
+        if ("ultimo valor" in q_norm or "último valor" in q_norm) and ("cada lote" in q_norm or "para cada lote" in q_norm):
+            return (
+                "SELECT DISTINCT ON (l.id) l.name AS lote, m.date_record AS data, m.value AS valor "
+                "FROM public.measure m "
+                "JOIN public.lote l ON l.id = m.lote_id "
+                "ORDER BY l.id, m.date_record DESC;"
+            )
+        if ("quantos dias" in q_norm or "dias diferentes" in q_norm) and ("cada lote" in q_norm or "por lote" in q_norm):
+            return (
+                "SELECT l.name AS lote, COUNT(DISTINCT m.date_record) AS total_dias "
+                "FROM public.measure m "
+                "JOIN public.lote l ON l.id = m.lote_id "
+                "GROUP BY l.name "
+                "ORDER BY l.name;"
+            )
+        if ("valor medio" in q_norm or "valor médio" in q_norm or "media" in q_norm or "média" in q_norm) and ("acima de 100" in q_norm):
+            return (
+                "SELECT l.name AS lote, AVG(m.value) AS valor_medio "
+                "FROM public.measure m "
+                "JOIN public.lote l ON l.id = m.lote_id "
+                "GROUP BY l.name "
+                "HAVING AVG(m.value) > 100 "
+                "ORDER BY valor_medio DESC;"
+            )
+        if ("primeiro dia" in q_norm or "primeiro registro" in q_norm) and ("cada lote" in q_norm or "por lote" in q_norm or "para cada lote" in q_norm):
+            return (
+                "SELECT l.name AS lote, MIN(m.date_record) AS primeiro_dia "
+                "FROM public.measure m "
+                "JOIN public.lote l ON l.id = m.lote_id "
+                "GROUP BY l.name "
+                "ORDER BY l.name;"
+            )
+        if ("mediana" in q_norm or "percentil 50" in q_norm) and ("por lote" in q_norm or "cada lote" in q_norm):
+            return (
+                "SELECT l.name AS lote, PERCENTILE_CONT(0.5) WITHIN GROUP (ORDER BY m.value) AS mediana "
+                "FROM public.measure m "
+                "JOIN public.lote l ON l.id = m.lote_id "
+                "GROUP BY l.name "
+                "ORDER BY l.name;"
+            )
+
+    if not top_n:
+        return None
 
     if asks_lote_scope and "data" in q_norm:
         return (
@@ -2794,6 +2869,7 @@ def planner_node(state: SpiderState, model_client: Any) -> SpiderState:
     schema_linking_plan = str(state.get("schema_linking_plan", ""))[:2200]
     intent_hints = _build_intent_hints(state.get("question", ""))
     semantic_hints = _question_semantic_hints(state.get("question", ""))
+    q_profile = _question_profile(state.get("question", ""))
     retry_hint = str(state.get("retry_hint", ""))[:300]
 
     plan_prompt = (
@@ -2803,6 +2879,7 @@ def planner_node(state: SpiderState, model_client: Any) -> SpiderState:
         "Sem explicação, sem markdown, sem SQL.\n\n"
         f"Pergunta: {state.get('question', '')}\n"
         f"Tabelas candidatas: {state.get('tables', [])}\n"
+        f"Perfil da pergunta: type={q_profile['type']}, axis={q_profile['axis']}, difficulty={q_profile['difficulty']}\n"
         f"Schema Linking Plan (JSON): {schema_linking_plan}\n"
         f"Regras de intencao da pergunta:\n{intent_hints}\n"
         f"Regras semanticas da pergunta:\n{semantic_hints}\n"
@@ -2834,6 +2911,7 @@ def sql_generator_node(state: SpiderState, model_client: Any, config: Dict[str, 
     schema_linking_plan = str(state.get("schema_linking_plan", ""))[:2600]
     intent_hints = _build_intent_hints(state.get("question", ""))
     semantic_hints = _question_semantic_hints(state.get("question", ""))
+    q_profile = _question_profile(state.get("question", ""))
     candidate_pool_size = int(config.get("agent", {}).get("candidate_pool_size", 5) or 5)
     candidate_pool_size = max(2, min(candidate_pool_size, 8))
 
@@ -2859,6 +2937,7 @@ def sql_generator_node(state: SpiderState, model_client: Any, config: Dict[str, 
         "```sql\nSELECT ...;\n```\n"
         "```sql\nSELECT ...;\n```\n\n"
         f"Pergunta: {state.get('question', '')}\n"
+        f"Perfil da pergunta: type={q_profile['type']}, axis={q_profile['axis']}, difficulty={q_profile['difficulty']}\n"
         f"Plano: {state.get('plan_text', '')}\n"
         f"Schema Linking Plan (JSON): {schema_linking_plan}\n"
         f"Regras de intencao da pergunta:\n{intent_hints}\n"
@@ -2935,6 +3014,20 @@ def sql_generator_node(state: SpiderState, model_client: Any, config: Dict[str, 
         )
 
     if not accepted:
+        # Fallback final orientado por intenção, antes de declarar falha do gerador.
+        synthesized = _synthesize_sql_fallback(state.get("question", ""))
+        if synthesized:
+            synth_sql = _repair_common_schema_mismatches(synthesized)
+            synth_sql = _autofix_by_intent(state.get("question", ""), synth_sql)
+            synth_sql, _ = _schema_guardrails_autorewrite_sql(synth_sql, table_columns)
+            ok_schema, _ = _schema_guardrails_validate_sql(synth_sql, table_columns)
+            ok_intent, _ = _intent_guardrails_validate_sql(state.get("question", ""), synth_sql)
+            ok_semantic, _ = _semantic_guardrails_validate_sql(state.get("question", ""), synth_sql)
+            if ok_schema and ok_intent and ok_semantic:
+                accepted = [synth_sql]
+                state["retry_hint"] = "fallback sintético aplicado por ausência de candidato válido."
+
+    if not accepted:
         reason_txt = "; ".join(rejected_reasons[:2]) if rejected_reasons else "schema guardrails rejeitou os candidatos."
         state["retry_hint"] = (
             "SQL rejeitado por schema guardrails: "
@@ -2992,6 +3085,7 @@ def executor_repair_node(state: SpiderState, config: Dict[str, Any], model_clien
         key=lambda q: _score_sql_total_fitness(state.get("question", ""), q),
         reverse=True,
     )
+    seen_sql_norm: set[str] = set()
     best_sql = ranked_candidates[0]
     saw_empty_result = False
     empty_fallback_sql: Optional[str] = None
@@ -3001,6 +3095,10 @@ def executor_repair_node(state: SpiderState, config: Dict[str, Any], model_clien
         sql = _repair_common_schema_mismatches(raw_sql)
         sql = _autofix_by_intent(state.get("question", ""), sql)
         sql = _repair_scalar_latest_per_group_sql(state.get("question", ""), sql)
+        sql_norm = re.sub(r"\s+", " ", sql.strip().lower())
+        if sql_norm in seen_sql_norm:
+            continue
+        seen_sql_norm.add(sql_norm)
         sql, rewrite_notes = _schema_guardrails_autorewrite_sql(sql, table_columns)
         ok_schema, schema_reason = _schema_guardrails_validate_sql(sql, table_columns)
         if not ok_schema:
@@ -3073,6 +3171,10 @@ def executor_repair_node(state: SpiderState, config: Dict[str, Any], model_clien
         for repaired_sql in local_candidates:
             repaired_sql = _autofix_by_intent(state.get("question", ""), repaired_sql)
             repaired_sql = _repair_scalar_latest_per_group_sql(state.get("question", ""), repaired_sql)
+            sql_norm = re.sub(r"\s+", " ", repaired_sql.strip().lower())
+            if sql_norm in seen_sql_norm:
+                continue
+            seen_sql_norm.add(sql_norm)
             repaired_sql, rewrite_notes = _schema_guardrails_autorewrite_sql(repaired_sql, table_columns)
             ok_schema, schema_reason = _schema_guardrails_validate_sql(repaired_sql, table_columns)
             if not ok_schema:

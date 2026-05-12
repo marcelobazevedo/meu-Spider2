@@ -25,6 +25,7 @@ from scripts.spider_graph.tools import (
     retrieve_cached_sql_for_question,
     log_cache_hit_event,
 )
+from scripts.fewshot_retrieval import select_few_shot_examples
 
 try:
     from langchain_ollama import ChatOllama
@@ -350,10 +351,23 @@ def run_single_task(
     few_shot_examples: str,
 ) -> Tuple[Optional[str], Optional[Exception], Dict[str, Any]]:
     try:
+        agent_cfg = config.get("agent", {})
+        dynamic_examples = few_shot_examples
+        if few_shot_examples:
+            dynamic_examples = select_few_shot_examples(
+                few_shot_examples,
+                task.get("question", ""),
+                resolve_task_tables(task),
+                top_k=int(agent_cfg.get("few_shot_top_k", 2) or 2),
+                max_chars=int(agent_cfg.get("few_shot_max_chars", 2200) or 2200),
+                diversity_lambda=float(agent_cfg.get("few_shot_diversity_lambda", 0.7) or 0.7),
+                index_path=Path(ROOT) / "context" / "examples_index.jsonl",
+            ) or few_shot_examples
+
         if mode == "zero-shot":
             return run_zero_shot(task, model), None, {}
         if mode == "few-shot":
-            return run_few_shot(task, model, few_shot_examples, strict_mode=False), None, {}
+            return run_few_shot(task, model, dynamic_examples, strict_mode=False), None, {}
         if mode == "agent":
             meta: Dict[str, Any] = {}
             try:
@@ -365,7 +379,6 @@ def run_single_task(
                 raise RuntimeError("Agent returned empty/invalid SQL.")
             except Exception as agent_exc:  # noqa: BLE001
                 # Fallback opcional para preservar pureza do modo agent quando desejado.
-                agent_cfg = config.get("agent", {})
                 enable_fallback = bool(agent_cfg.get("fallback_few_shot", False))
                 if not enable_fallback:
                     return None, agent_exc, meta
@@ -374,7 +387,7 @@ def run_single_task(
                 fallback_sql = run_few_shot(
                     task,
                     model,
-                    few_shot_examples,
+                    dynamic_examples,
                     timeout_override=fallback_timeout,
                 )
                 if is_sql_candidate(fallback_sql):
